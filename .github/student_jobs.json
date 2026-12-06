@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-06T07:21:32Z",
+  "updated_at": "2026-12-06T11:18:13Z",
   "count": 33,
   "jobs": [
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Varicash",
       "location": "Bengaluru East, Karnataka, India",
@@ -17,7 +17,7 @@
       "prep_url": "https://drive.google.com/file/d/15EFKXSo6UawlQwA_7gihgyl3OyYvxhIB/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer 1",
       "company": "New Relic",
       "location": "Hyderabad, India",
@@ -31,7 +31,7 @@
       "prep_url": "https://drive.google.com/file/d/1lZb4vz3ndAt5nRy_yMvGC3AYyPRzRZzC/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Analyst Fresher , Data Analytics",
       "company": "Nova Technologies",
       "location": "Pune, Kolkata, Chennai, India",
@@ -45,7 +45,7 @@
       "prep_url": "https://drive.google.com/file/d/1AuirBgrJxTNLRbpAMkpWIhEeUXKE7wsE/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior Software Engineer",
       "company": "Aventrion",
       "location": "Hyderabad, India",

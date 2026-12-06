@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-06T07:21:32Z",
+  "updated_at": "2026-12-06T11:18:13Z",
   "count": 33,
   "jobs": [
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Varicash",
       "location": "Bengaluru East, Karnataka, India",
@@ -23,7 +23,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer 1",
       "company": "New Relic",
       "location": "Hyderabad, India",
@@ -43,7 +43,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/lochan-vm-aa3994145"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Analyst Fresher , Data Analytics",
       "company": "Nova Technologies",
       "location": "Pune, Kolkata, Chennai, India",
@@ -63,7 +63,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/aniket-rabari-010393419"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior Software Engineer",
       "company": "Aventrion",
       "location": "Hyderabad, India",
