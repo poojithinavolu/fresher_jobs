@@ -1,9 +1,89 @@
 {
-  "updated_at": "2026-12-08T07:25:53Z",
-  "count": 22,
+  "updated_at": "2026-12-08T11:25:10Z",
+  "count": 26,
   "jobs": [
     {
       "is_new": true,
+      "title": "Software Engineer: C , ASP.NET, .NET Core/.NET 8,RESTful APIs",
+      "company": "harman india",
+      "location": "Bengaluru, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:51:01Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": ".NET 8, C#, CI/CD, SQL Server, HTML, CSS, Angular, React, JavaScript, Blazor, ASP.NET, Microsoft Azure, RESTful APIs, .NET Core",
+      "apply_url": "https://www.linkedin.com/jobs/view/4490450290/",
+      "prep_url": "https://drive.google.com/file/d/1I9PJtWhpMZ3mrPgcRWodpakZKw-94rg2/view?usp=drivesdk",
+      "hr_name": "Meghana Venkatesh",
+      "hr_role": "Talent Acquisition Specialist II",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/meghana-venkatesh-814739172"
+    },
+    {
+      "is_new": true,
+      "title": "Capgemini Recruitment 2026 Hiring Software Engineer –  | Freshers Eligible | 2021–2026 Batch Apply Now",
+      "company": "Capgemini Recruitment 2026",
+      "location": "Bengaluru, Hyderabad, Mumbai, Pune, and Chennai, India",
+      "tech_category": "Web Developer",
+      "site": "freshersdunia",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:50:59Z",
+      "experience_range": "Experienced Professionals (More than 1 Year / 1+ Years)",
+      "salary": "",
+      "required_skills": "HTML, CSS, JavaScript, React, Node.js, Git, REST APIs",
+      "apply_url": "https://careers.capgemini.com/job/Bangalore-Software-Engineer/1462028733/",
+      "prep_url": "https://drive.google.com/file/d/1FnmsbVjRgwmCcZT9r6pNvUG42WpbcD1w/view?usp=drivesdk",
+      "hr_name": "Kalpana Gupta",
+      "hr_role": "Human Resources Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/kalpana-gupta-ba92b5217"
+    },
+    {
+      "is_new": true,
+      "title": "Software Engineer",
+      "company": "Nxtwave Disruptive Technologies",
+      "location": "Bengaluru, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:50:55Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "400000.0",
+      "required_skills": "Python, MySQL, CSS, HTML, JavaScript, React js, Node js, AI/ML",
+      "apply_url": "https://www.naukri.com/job-listings-software-engineer-nxtwave-disruptive-technologies-bengaluru-0-to-1-years-081226049745",
+      "prep_url": "https://drive.google.com/file/d/1oIJcKG8RnuOjUWKirtCN2W-7cTqbBUkA/view?usp=drivesdk",
+      "hr_name": "Mycharla Mycharla",
+      "hr_role": "Talent Acquisition Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/mycharla-samyuktha-samyuktha-mycharla-b03569367"
+    },
+    {
+      "is_new": true,
+      "title": "Data Analyst",
+      "company": "Solutionchamps Technologies Pvt. Ltd.,",
+      "location": "MH, India",
+      "tech_category": "Data Analyst",
+      "site": "indeed",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:50:54Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "306000.0 - 1320000.0",
+      "required_skills": "Data Analysis, SQL, Excel, Dashboards, Statistical Analysis",
+      "apply_url": "https://in.indeed.com/viewjob?jk=5017ebeecf703a3c",
+      "prep_url": "https://drive.google.com/file/d/1QnrXcBzf5zXqpAjdcNXHHy0p0cZJeyTi/view?usp=drivesdk",
+      "hr_name": "Shanth S",
+      "hr_role": "Talent Acquisition Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/shanth-s-491348201"
+    },
+    {
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Mumbai, Maharashtra, India",
@@ -23,7 +103,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Wipro Off Campus Hiring 2026 Associate Analyst | Freshers Eligible | 2024–2026 Batch Apply Now",
       "company": "Wipro Limited",
       "location": "Mumbai, Pune, Chennai, Bengaluru, Hyderabad (India)",
@@ -43,7 +123,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/padmashree-s-4a6345b3"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Bengaluru, Karnataka, India",
@@ -63,7 +143,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Apprentice Trainee",
       "company": "Baxter International Inc.",
       "location": "Bengaluru, Karnataka, India",
@@ -83,7 +163,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/elisabeth-harpal-01393861"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "perennation computer solutions global private limited",
       "location": "Bengaluru, India",
@@ -103,7 +183,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/payal-k-059b54243"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "talentrix digital private limited",
       "location": "Bengaluru, India",
@@ -123,7 +203,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/ernest-premkumar-b3595b17a"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Graduate Consultant – Oracle Cloud",
       "company": "Fusion Practices Limited",
       "location": "Mumbai, Maharashtra, India",
@@ -143,7 +223,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/sonali-shah-99a974185"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Full Stack Website Developer (Fresher)",
       "company": "Innomatrics Technologies",
       "location": "KA, India",
@@ -163,7 +243,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/srijegan-raman-a8322326"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Web Developer",
       "company": "Solutionchamps Technologies Pvt. Ltd.,",
       "location": "MH, India",
@@ -183,7 +263,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/shanth-s-491348201"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Java Spring boot - Fresher",
       "company": "Thinkhumble Creative Solutions",
       "location": "Pune, India",
@@ -203,7 +283,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/ratnika-srivastava-3b68303ab"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Data Analyst (New Graduate, Thai Speaking) (Marketing Analytics, Bangkok Based)",
       "company": "Agoda",
       "location": "Hyderabad, India",

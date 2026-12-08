@@ -1,9 +1,65 @@
 {
-  "updated_at": "2026-12-08T07:25:53Z",
-  "count": 22,
+  "updated_at": "2026-12-08T11:25:10Z",
+  "count": 26,
   "jobs": [
     {
       "is_new": true,
+      "title": "Software Engineer: C , ASP.NET, .NET Core/.NET 8,RESTful APIs",
+      "company": "harman india",
+      "location": "Bengaluru, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:51:01Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4490450290/",
+      "prep_url": "https://drive.google.com/file/d/1I9PJtWhpMZ3mrPgcRWodpakZKw-94rg2/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Capgemini Recruitment 2026 Hiring Software Engineer –  | Freshers Eligible | 2021–2026 Batch Apply Now",
+      "company": "Capgemini Recruitment 2026",
+      "location": "Bengaluru, Hyderabad, Mumbai, Pune, and Chennai, India",
+      "tech_category": "Web Developer",
+      "site": "freshersdunia",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:50:59Z",
+      "experience_range": "Experienced Professionals (More than 1 Year / 1+ Years)",
+      "salary": "",
+      "apply_url": "https://careers.capgemini.com/job/Bangalore-Software-Engineer/1462028733/",
+      "prep_url": "https://drive.google.com/file/d/1FnmsbVjRgwmCcZT9r6pNvUG42WpbcD1w/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Software Engineer",
+      "company": "Nxtwave Disruptive Technologies",
+      "location": "Bengaluru, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:50:55Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "400000.0",
+      "apply_url": "https://www.naukri.com/job-listings-software-engineer-nxtwave-disruptive-technologies-bengaluru-0-to-1-years-081226049745",
+      "prep_url": "https://drive.google.com/file/d/1oIJcKG8RnuOjUWKirtCN2W-7cTqbBUkA/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Data Analyst",
+      "company": "Solutionchamps Technologies Pvt. Ltd.,",
+      "location": "MH, India",
+      "tech_category": "Data Analyst",
+      "site": "indeed",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-08T05:50:54Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "306000.0 - 1320000.0",
+      "apply_url": "https://in.indeed.com/viewjob?jk=5017ebeecf703a3c",
+      "prep_url": "https://drive.google.com/file/d/1QnrXcBzf5zXqpAjdcNXHHy0p0cZJeyTi/view?usp=drivesdk"
+    },
+    {
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Mumbai, Maharashtra, India",
@@ -17,7 +73,7 @@
       "prep_url": "https://drive.google.com/file/d/1o_x8-HvfjqqbnQzkcKNM5SZ76dhiLS8I/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Wipro Off Campus Hiring 2026 Associate Analyst | Freshers Eligible | 2024–2026 Batch Apply Now",
       "company": "Wipro Limited",
       "location": "Mumbai, Pune, Chennai, Bengaluru, Hyderabad (India)",
@@ -31,7 +87,7 @@
       "prep_url": "https://drive.google.com/file/d/1oK-KzRMLDJSsdPRshsFe3LtRf4lVqKvj/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Bengaluru, Karnataka, India",
@@ -45,7 +101,7 @@
       "prep_url": "https://drive.google.com/file/d/1rU2YpLd5SCOWsDFDtVJncMjxFFlwLzhe/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Apprentice Trainee",
       "company": "Baxter International Inc.",
       "location": "Bengaluru, Karnataka, India",
@@ -59,7 +115,7 @@
       "prep_url": "https://drive.google.com/file/d/1cbuVZ7UZv1uFuwZD9NogGd0HLC83lKrm/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "perennation computer solutions global private limited",
       "location": "Bengaluru, India",
@@ -73,7 +129,7 @@
       "prep_url": "https://drive.google.com/file/d/1osnuy3ocQTQJjfTyPSdyYPrFMgkIgPND/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "talentrix digital private limited",
       "location": "Bengaluru, India",
@@ -87,7 +143,7 @@
       "prep_url": "https://drive.google.com/file/d/1ae-szzs-AF8y_1cbd-AoeuQvVqeAEUBu/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Graduate Consultant – Oracle Cloud",
       "company": "Fusion Practices Limited",
       "location": "Mumbai, Maharashtra, India",
@@ -101,7 +157,7 @@
       "prep_url": "https://drive.google.com/file/d/1aFS5pVXWjkmfWjE1Z_p-gwOy1IR72pKF/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Full Stack Website Developer (Fresher)",
       "company": "Innomatrics Technologies",
       "location": "KA, India",
@@ -115,7 +171,7 @@
       "prep_url": "https://drive.google.com/file/d/1Cg48kKnHW5pjex_Ifv7wx6wGwSxvqYC4/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Web Developer",
       "company": "Solutionchamps Technologies Pvt. Ltd.,",
       "location": "MH, India",
@@ -129,7 +185,7 @@
       "prep_url": "https://drive.google.com/file/d/1kvnBSkzSPHCgD4Pq0NC7GBQEC6MruYnP/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Java Spring boot - Fresher",
       "company": "Thinkhumble Creative Solutions",
       "location": "Pune, India",
@@ -143,7 +199,7 @@
       "prep_url": "https://drive.google.com/file/d/1XCTZ2ZGu2lLE3WozRyLfgz7mbOWsgXWg/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Data Analyst (New Graduate, Thai Speaking) (Marketing Analytics, Bangkok Based)",
       "company": "Agoda",
       "location": "Hyderabad, India",
