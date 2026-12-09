@@ -1,9 +1,121 @@
 {
-  "updated_at": "2026-12-08T11:25:10Z",
-  "count": 26,
+  "updated_at": "2026-12-09T07:26:46Z",
+  "count": 30,
   "jobs": [
     {
       "is_new": true,
+      "title": "Software Engineer",
+      "company": "MERAQUI",
+      "location": "Bengaluru, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-09T01:52:46Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4496467265/",
+      "prep_url": "https://drive.google.com/file/d/1sMFTTE-0rwWzwfAgrKMr8PrQfB79C2RR/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Backend Developer",
+      "company": "Dechub",
+      "location": "KA, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-09",
+      "uploaded_at": "2026-12-09T01:52:44Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "180000.0 - 245000.0",
+      "apply_url": "https://in.indeed.com/viewjob?jk=cead062c54f3adff",
+      "prep_url": "https://drive.google.com/file/d/1oUAyyPHTrAmOlFsqjv38MQOjoWBICqlj/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "AI-Augmented Full Stack Trainee Software Engineer (Vibe Coding)",
+      "company": "Transdigital Technology Services",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Full Stack Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-09T01:52:43Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "400000.0 - 600000.0",
+      "apply_url": "https://in.indeed.com/viewjob?jk=a6ce664fb9985316",
+      "prep_url": "https://drive.google.com/file/d/1AXSNqC2YKclLTdq7fuUBUjWGFhrYiehv/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Associate - Data",
+      "company": "DAVIES",
+      "location": "MH, India",
+      "tech_category": "Data Analyst",
+      "site": "indeed",
+      "date_posted": "2026-12-09",
+      "uploaded_at": "2026-12-09T01:52:41Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "apply_url": "https://davies.pinpointhq.com/postings/bda194cd-3dc1-4a4b-9afa-474691e682a9?utm_medium=job_board&utm_source=indeed",
+      "prep_url": "https://drive.google.com/file/d/1yCO-y7T0xkBERvWp0MuZ-yp-1PbvCpmk/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Associate Software Engineer",
+      "company": "talentrabbit",
+      "location": "Mumbai, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-09T01:52:40Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4496478511/",
+      "prep_url": "https://drive.google.com/file/d/1zEwKedaWsh3a5bMifaqhoqOz2uLQC1wM/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Software Dev Engineer I, Amazon University Talent Acquisition",
+      "company": "Amazon",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Software Engineer",
+      "site": "linkedin",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-09T01:52:39Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500043422",
+      "prep_url": "https://drive.google.com/file/d/1JFfuxlfE8TAMTUDYaRNfLp_FXqsVofrH/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Data Analyst",
+      "company": "college kaksha",
+      "location": "Pune, India",
+      "tech_category": "Data Analyst",
+      "site": "monsterindia",
+      "date_posted": "2026-12-08",
+      "uploaded_at": "2026-12-09T01:52:37Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4498065474/",
+      "prep_url": "https://drive.google.com/file/d/1P1szB_38EoLuyHUFUnVQ20GxUjhnNr1D/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Quant Research Analyst",
+      "company": "Neo Wealth",
+      "location": "Mumbai(Lower Parel), India",
+      "tech_category": "Analyst",
+      "site": "naukri",
+      "date_posted": "2026-12-09",
+      "uploaded_at": "2026-12-09T01:52:35Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "apply_url": "https://www.naukri.com/job-listings-quant-research-analyst-neo-wealth-mumbai-0-to-1-years-091226008956",
+      "prep_url": "https://drive.google.com/file/d/1uj_nq8cmr9rlTU3DZG66oQCwV9yWkp0Y/view?usp=drivesdk"
+    },
+    {
+      "is_new": false,
       "title": "Software Engineer: C , ASP.NET, .NET Core/.NET 8,RESTful APIs",
       "company": "harman india",
       "location": "Bengaluru, India",
@@ -17,7 +129,7 @@
       "prep_url": "https://drive.google.com/file/d/1I9PJtWhpMZ3mrPgcRWodpakZKw-94rg2/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Capgemini Recruitment 2026 Hiring Software Engineer –  | Freshers Eligible | 2021–2026 Batch Apply Now",
       "company": "Capgemini Recruitment 2026",
       "location": "Bengaluru, Hyderabad, Mumbai, Pune, and Chennai, India",
@@ -31,7 +143,7 @@
       "prep_url": "https://drive.google.com/file/d/1FnmsbVjRgwmCcZT9r6pNvUG42WpbcD1w/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Nxtwave Disruptive Technologies",
       "location": "Bengaluru, India",
@@ -45,7 +157,7 @@
       "prep_url": "https://drive.google.com/file/d/1oIJcKG8RnuOjUWKirtCN2W-7cTqbBUkA/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Analyst",
       "company": "Solutionchamps Technologies Pvt. Ltd.,",
       "location": "MH, India",
@@ -309,62 +421,6 @@
       "salary": "",
       "apply_url": "https://www.linkedin.com/jobs/view/4499214249",
       "prep_url": "https://drive.google.com/file/d/1VyrYO_zaz1akzNk0tKXY3SbEojIzkHSu/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Software Engineer",
-      "company": "Varicash",
-      "location": "Bengaluru East, Karnataka, India",
-      "tech_category": "Web Developer",
-      "site": "linkedin",
-      "date_posted": "2026-12-05",
-      "uploaded_at": "2026-12-06T01:49:49Z",
-      "experience_range": "0-1 Yrs (Fresher)",
-      "salary": "",
-      "apply_url": "https://www.linkedin.com/jobs/view/4497757189",
-      "prep_url": "https://drive.google.com/file/d/15EFKXSo6UawlQwA_7gihgyl3OyYvxhIB/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Software Engineer 1",
-      "company": "New Relic",
-      "location": "Hyderabad, India",
-      "tech_category": "Web Developer",
-      "site": "monsterindia",
-      "date_posted": "2026-12-05",
-      "uploaded_at": "2026-12-06T01:49:48Z",
-      "experience_range": "0-0 Yrs",
-      "salary": "",
-      "apply_url": "https://www.linkedin.com/jobs/view/4498544827/",
-      "prep_url": "https://drive.google.com/file/d/1lZb4vz3ndAt5nRy_yMvGC3AYyPRzRZzC/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Data Analyst Fresher , Data Analytics",
-      "company": "Nova Technologies",
-      "location": "Pune, Kolkata, Chennai, India",
-      "tech_category": "Data Analyst",
-      "site": "naukri",
-      "date_posted": "2026-12-05",
-      "uploaded_at": "2026-12-06T01:49:46Z",
-      "experience_range": "0-1 Yrs",
-      "salary": "450000.0 - 650000.0",
-      "apply_url": "https://www.naukri.com/job-listings-data-analyst-fresher-data-analytics-nova-technologies-kolkata-pune-chennai-0-to-1-years-191026019525",
-      "prep_url": "https://drive.google.com/file/d/1AuirBgrJxTNLRbpAMkpWIhEeUXKE7wsE/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Junior Software Engineer",
-      "company": "Aventrion",
-      "location": "Hyderabad, India",
-      "tech_category": "Software Engineer",
-      "site": "naukri",
-      "date_posted": "2026-12-06",
-      "uploaded_at": "2026-12-06T01:49:46Z",
-      "experience_range": "0-1 Yrs",
-      "salary": "216000.0 - 240000.0",
-      "apply_url": "https://www.naukri.com/job-listings-junior-software-engineer-aventrion-hyderabad-0-to-1-years-061226001743",
-      "prep_url": "https://drive.google.com/file/d/1PzlR2HWvOEubySeWSiGDd9vhceSE-XTv/view?usp=drivesdk"
     }
   ]
 }
