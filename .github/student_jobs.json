@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-09T07:26:46Z",
+  "updated_at": "2026-12-09T08:03:03Z",
   "count": 30,
   "jobs": [
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "MERAQUI",
       "location": "Bengaluru, India",
@@ -17,7 +17,7 @@
       "prep_url": "https://drive.google.com/file/d/1sMFTTE-0rwWzwfAgrKMr8PrQfB79C2RR/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Backend Developer",
       "company": "Dechub",
       "location": "KA, India",
@@ -31,7 +31,7 @@
       "prep_url": "https://drive.google.com/file/d/1oUAyyPHTrAmOlFsqjv38MQOjoWBICqlj/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "AI-Augmented Full Stack Trainee Software Engineer (Vibe Coding)",
       "company": "Transdigital Technology Services",
       "location": "Mumbai, Maharashtra, India",
@@ -45,7 +45,7 @@
       "prep_url": "https://drive.google.com/file/d/1AXSNqC2YKclLTdq7fuUBUjWGFhrYiehv/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate - Data",
       "company": "DAVIES",
       "location": "MH, India",
@@ -59,7 +59,7 @@
       "prep_url": "https://drive.google.com/file/d/1yCO-y7T0xkBERvWp0MuZ-yp-1PbvCpmk/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "talentrabbit",
       "location": "Mumbai, India",
@@ -73,7 +73,7 @@
       "prep_url": "https://drive.google.com/file/d/1zEwKedaWsh3a5bMifaqhoqOz2uLQC1wM/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Dev Engineer I, Amazon University Talent Acquisition",
       "company": "Amazon",
       "location": "Hyderabad, Telangana, India",
@@ -87,7 +87,7 @@
       "prep_url": "https://drive.google.com/file/d/1JFfuxlfE8TAMTUDYaRNfLp_FXqsVofrH/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Analyst",
       "company": "college kaksha",
       "location": "Pune, India",
@@ -101,7 +101,7 @@
       "prep_url": "https://drive.google.com/file/d/1P1szB_38EoLuyHUFUnVQ20GxUjhnNr1D/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Quant Research Analyst",
       "company": "Neo Wealth",
       "location": "Mumbai(Lower Parel), India",

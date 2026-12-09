@@ -743,6 +743,7 @@ def export_portal_feeds(
     new_url_set = {str(u).strip().casefold() for u in (new_urls or set()) if u}
 
     records: List[Dict[str, Any]] = []
+    hr_records: List[Dict[str, Any]] = []
     for r in rows:
         if not r or len(r) < 9:
             continue
@@ -770,11 +771,11 @@ def export_portal_feeds(
             continue
 
         ts = _parse_sheet_timestamp(last_updated, date_posted)
-        if ts is None or ts < cutoff:
+        if ts is None:
             continue
 
         is_new = apply_url.casefold() in new_url_set
-        records.append({
+        rec = {
             "_ts": ts.timestamp(),
             "is_new": is_new,
             "title": title,
@@ -794,10 +795,14 @@ def export_portal_feeds(
             "hr_email": "" if hr_email.lower() == "not found" else hr_email,
             "hr_phone": "" if hr_phone.lower() == "not found" else hr_phone,
             "hr_linkedin": "" if hr_linkedin.lower() == "not found" else hr_linkedin,
-        })
+        }
+        hr_records.append(rec)
+        if ts >= cutoff:
+            records.append(rec)
 
     # Newly added jobs first, then newest uploaded_at
     records.sort(key=lambda x: (1 if x["is_new"] else 0, x["_ts"]), reverse=True)
+    hr_records.sort(key=lambda x: (1 if x["is_new"] else 0, x["_ts"]), reverse=True)
 
     base_dir = github_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github")
     os.makedirs(base_dir, exist_ok=True)
@@ -823,7 +828,7 @@ def export_portal_feeds(
 
     hr_jobs = [
         {k: v for k, v in rec.items() if k != "_ts"}
-        for rec in records
+        for rec in hr_records
     ]
 
     with open(os.path.join(base_dir, "student_jobs.json"), "w", encoding="utf-8") as f:
