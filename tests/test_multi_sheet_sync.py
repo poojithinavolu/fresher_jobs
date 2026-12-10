@@ -11,6 +11,10 @@ def test_get_configured_spreadsheet_ids_supports_primary_and_secondary(monkeypat
     monkeypatch.setenv("GOOGLE_SPREADSHEET_ID_2", "sheet_3")
     monkeypatch.delenv("GOOGLE_SHEET_ID", raising=False)
     monkeypatch.delenv("GOOGLE_SHEET_ID_2", raising=False)
+    monkeypatch.delenv("GOOGLE_SPREADSHEET_ID_3", raising=False)
+    monkeypatch.delenv("GOOGLE_SHEET_ID_3", raising=False)
+    monkeypatch.delenv("GOOGLE_SPREADSHEET_ID_3", raising=False)
+    monkeypatch.delenv("GOOGLE_SHEET_ID_3", raising=False)
     assert get_configured_spreadsheet_ids() == ["sheet_1", "sheet_2", "sheet_3"]
 
 
@@ -19,6 +23,8 @@ def test_sync_configured_google_sheet_syncs_both_and_only_tracks_new_on_primary(
     monkeypatch.setenv("GOOGLE_SPREADSHEET_ID_2", "sheet_secondary")
     monkeypatch.delenv("GOOGLE_SHEET_ID", raising=False)
     monkeypatch.delenv("GOOGLE_SHEET_ID_2", raising=False)
+    monkeypatch.delenv("GOOGLE_SPREADSHEET_ID_3", raising=False)
+    monkeypatch.delenv("GOOGLE_SHEET_ID_3", raising=False)
 
     calls = []
 
