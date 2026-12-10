@@ -1,9 +1,79 @@
 {
-  "updated_at": "2026-12-09T11:24:22Z",
-  "count": 35,
+  "updated_at": "2026-12-10T07:24:12Z",
+  "count": 33,
   "jobs": [
     {
       "is_new": true,
+      "title": "Software Dev Engineer I, Amazon University Talent Acquisition",
+      "company": "Amazon ASIN",
+      "location": "Hyderabad, India",
+      "tech_category": "Software Engineer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-09",
+      "uploaded_at": "2026-12-10T01:51:30Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500043422/",
+      "prep_url": "https://drive.google.com/file/d/1OPJ4BDjUT_Pf5aFiaYbacUqmmOmhQGHV/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Programmer/Analyst",
+      "company": "Amazon",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-09",
+      "uploaded_at": "2026-12-10T01:51:29Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4499401968",
+      "prep_url": "https://drive.google.com/file/d/1u72YKvqRnigBcWrB22n1pj80_0nL-jnu/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Web Developer New Associate",
+      "company": "MilegiJob.com",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-09",
+      "uploaded_at": "2026-12-10T01:51:27Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500447975",
+      "prep_url": "https://drive.google.com/file/d/11bElHMS2rG02lfbOMgcw-mTY-TRpEKgt/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Software Engineer - Frontend Developer || Bangalore/Bengaluru",
+      "company": "Info Edge India Ltd",
+      "location": "KA, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-09",
+      "uploaded_at": "2026-12-10T01:51:17Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "apply_url": "https://careers.infoedge.com/infoedge/jobview/software-engineer-bangalore-2025103014002823",
+      "prep_url": "https://drive.google.com/file/d/1yVmqd1nNRIK7K6A73LSA1Je7wlU86pdc/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Multiple Opening For Java Software Python Html CSS Angular SQL",
+      "company": "Syntrex Technology",
+      "location": "Pune, Bengaluru, India",
+      "tech_category": "Web Developer",
+      "site": "naukri",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-10T01:51:14Z",
+      "experience_range": "0 Yrs",
+      "salary": "400000.0 - 700000.0",
+      "apply_url": "https://www.naukri.com/job-listings-multiple-opening-for-java-software-python-html-css-angular-sql-syntrex-technology-pune-bengaluru-0-to-0-years-101226012000",
+      "prep_url": "https://drive.google.com/file/d/1PN2pb5G1Xn_wTx87BDg_d08q2CBmZ5IR/view?usp=drivesdk"
+    },
+    {
+      "is_new": false,
       "title": "Wipro Recruitment 2026 – Associate Role | Freshers Hiring | Salary ₹5 – ₹8 LPA |Across India",
       "company": "Wipro",
       "location": "Mumbai, Gurugram, Pune, Chennai, Bengaluru, Hyderabad & Kochi",
@@ -17,7 +87,7 @@
       "prep_url": "https://drive.google.com/file/d/1twoGz3bGMIxHpiyTlBM4xo7rguWpH_7B/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer - AI",
       "company": "Siemens Digital Industries Software",
       "location": "Pune Division, Maharashtra, India",
@@ -31,7 +101,7 @@
       "prep_url": "https://drive.google.com/file/d/1I2omSsF2muC6NjiuOcTr0a56zH3-5E8h/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "Hyderabad, Telangana, India",
@@ -45,7 +115,7 @@
       "prep_url": "https://drive.google.com/file/d/1vDTqNcmojjyRijtDVlQR-BzuxIYLSWmx/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Application Software Centre- IIT Bombay",
       "location": "Mumbai, Maharashtra, India",
@@ -59,7 +129,7 @@
       "prep_url": "https://drive.google.com/file/d/1STKhffi7gorwgDiZmq89lBxpjBsgC3pU/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "Pune Division, Maharashtra, India",
@@ -393,104 +463,6 @@
       "salary": "",
       "apply_url": "https://www.linkedin.com/jobs/view/4480782026/",
       "prep_url": "https://drive.google.com/file/d/1_Xqjz8h6NkFDDLfKiH2Zxn9aV3YR9SmX/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Systems Engineering Associate",
-      "company": "SalesForce-ad",
-      "location": "Hyderabad, Telangana, India",
-      "tech_category": "Data Analyst",
-      "site": "linkedin",
-      "date_posted": "2026-12-07",
-      "uploaded_at": "2026-12-07T05:49:52Z",
-      "experience_range": "0-1 Yrs (Junior / Trainee)",
-      "salary": "",
-      "apply_url": "https://www.linkedin.com/jobs/view/4499232519",
-      "prep_url": "https://drive.google.com/file/d/1mcsrPBAUI4pUC_lejbRV1NeSG14Mfuwg/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "DEVELOPER L1",
-      "company": "Wipro",
-      "location": "Bengaluru, Karnataka, India",
-      "tech_category": "Web Developer",
-      "site": "linkedin",
-      "date_posted": "2026-12-07",
-      "uploaded_at": "2026-12-07T05:49:47Z",
-      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
-      "salary": "",
-      "apply_url": "https://www.linkedin.com/jobs/view/4499214237",
-      "prep_url": "https://drive.google.com/file/d/1J3ELhCuv7Dx-cBxAXZsiDU7qLsb6Zq5y/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Software Programmer Apprentice",
-      "company": "QKTech",
-      "location": "Navi Mumbai, India",
-      "tech_category": "Software Engineer",
-      "site": "naukri",
-      "date_posted": "2026-12-07",
-      "uploaded_at": "2026-12-07T05:49:41Z",
-      "experience_range": "0-1 Yrs",
-      "salary": "",
-      "apply_url": "https://careers-qualitykiosk.peoplestrong.com/job/detail/QK11013",
-      "prep_url": "https://drive.google.com/file/d/1zbOgRfYME6MDq-Yvf9oNVVLASxu8GTbg/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Data Analyst",
-      "company": "Systematix Shares & Stocks",
-      "location": "Mumbai, India",
-      "tech_category": "Data Analyst",
-      "site": "naukri",
-      "date_posted": "2026-12-07",
-      "uploaded_at": "2026-12-07T05:49:40Z",
-      "experience_range": "0-1 Yrs",
-      "salary": "",
-      "apply_url": "https://www.naukri.com/job-listings-data-analyst-systematix-shares-stocks-mumbai-0-to-1-years-071226018973",
-      "prep_url": "https://drive.google.com/file/d/1wE2W4Kcki9ZamtET_KF4Rm054mZD6DD0/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Data Analyst",
-      "company": "Livetech India",
-      "location": "Mumbai(Andheri), India",
-      "tech_category": "Data Analyst",
-      "site": "naukri",
-      "date_posted": "2026-12-07",
-      "uploaded_at": "2026-12-07T05:49:38Z",
-      "experience_range": "0-1 Yrs",
-      "salary": "250000.0 - 300000.0",
-      "apply_url": "https://www.naukri.com/job-listings-data-analyst-livetech-india-mumbai-0-to-1-years-071226016040",
-      "prep_url": "https://drive.google.com/file/d/1V-CuyicVQWoKndwnGkz-0UjhrxyjYgid/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Data Analyst Trainee (NAPS)",
-      "company": "SBFC Finance",
-      "location": "Mumbai (All Areas)(Chakala), India",
-      "tech_category": "Data Analyst",
-      "site": "naukri",
-      "date_posted": "2026-12-07",
-      "uploaded_at": "2026-12-07T05:49:36Z",
-      "experience_range": "0 Yrs",
-      "salary": "200000.0 - 225000.0",
-      "apply_url": "https://www.naukri.com/job-listings-data-analyst-trainee-naps-sbfc-finance-mumbai-all-areas-0-to-0-years-071226019795",
-      "prep_url": "https://drive.google.com/file/d/1fT34mFTOEquj_DA7eYEOXdQ4RrR8szK2/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "DEVELOPER L1",
-      "company": "Wipro",
-      "location": "Bengaluru, Karnataka, India",
-      "tech_category": "Web Developer",
-      "site": "linkedin",
-      "date_posted": "2026-12-07",
-      "uploaded_at": "2026-12-07T01:51:19Z",
-      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
-      "salary": "",
-      "apply_url": "https://www.linkedin.com/jobs/view/4499214249",
-      "prep_url": "https://drive.google.com/file/d/1VyrYO_zaz1akzNk0tKXY3SbEojIzkHSu/view?usp=drivesdk"
     }
   ]
 }
