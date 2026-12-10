@@ -19,7 +19,7 @@ logger = logging.getLogger("interview_prep.drive")
 GDRIVE_UPLOAD_URL_ENV = "GDRIVE_UPLOAD_URL"
 GDRIVE_SERVICE_ACCOUNT_ENV = "GDRIVE_SERVICE_ACCOUNT_FILE"
 GDRIVE_FOLDER_ID_ENV = "GDRIVE_FOLDER_ID"
-DEFAULT_FOLDER_ID = "10VvfeWYKf0fTVuihc8nWYSpeipVZwSiz"
+DEFAULT_FOLDER_ID = "1iboJxI4iJTbOTVYSny3p-7x6hvjD2jCg"
 
 
 def get_drive_credentials_path() -> Optional[str]:

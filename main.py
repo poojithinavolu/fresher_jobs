@@ -45,6 +45,7 @@ from google_sheets_sync import (
     get_existing_sheet_job_urls,
     export_portal_feeds,
     get_todays_sheet_jobs,
+    ensure_per_job_sheets,
 )
 from excel_exporter import export_to_excel
 from core.run_status import RunReport, build_report_from_stats, OUTCOME_SUCCESS, OUTCOME_NO_JOBS
@@ -490,8 +491,12 @@ def main():
         except Exception as exc:
             print(f"[!] Brevo alert notification encountered an error: {exc}")
 
-    # 2d. Export 72-hour Student & HR Portal JSON feeds from Google Sheet1 (with Prep PDF links & HR contacts)
+    # 2d. Ensure per-job applicant sheets exist (<=72h) & export Student/HR portal feeds
     if not getattr(args, "diagnostic_only", False):
+        try:
+            ensure_per_job_sheets(max_hours=72)
+        except Exception as exc:
+            print(f"[!] Per-job sheet creation encountered an error: {exc}")
         try:
             new_url_set = {
                 str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or "").strip()

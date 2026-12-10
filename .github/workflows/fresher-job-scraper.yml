@@ -64,6 +64,7 @@ jobs:
     env:
       GOOGLE_SPREADSHEET_ID: ${{ secrets.GOOGLE_SPREADSHEET_ID }}
       GOOGLE_SPREADSHEET_ID_2: ${{ secrets.GOOGLE_SPREADSHEET_ID_2 || '1ryl5GtmHKgahxlqJxyufONoNVot62KpjzOkfOHrixY8' }}
+      GOOGLE_SPREADSHEET_ID_3: ${{ secrets.GOOGLE_SPREADSHEET_ID_3 || '1IBCiTIkwGt351_Wl69vwylqKySIpNxCiDdr808VmRok' }}
       GOOGLE_SERVICE_ACCOUNT_FILE: credentials.json
       GOOGLE_JOBS_WORKSHEET: Sheet1
       # LLM API Keys passed from GitHub Secrets (Rotating multi-key pool: OpenRouter primary, Groq fallback)
@@ -85,9 +86,10 @@ jobs:
       GROQ_MODEL: "qwen/qwen3.8-27b"
       # RocketReach HR Recruiter Enrichment API Key
       ROCKETREACH_API_KEY: ${{ secrets.ROCKETREACH_API_KEY || '1cfb3c5k109696672f1c5538929215d9ef473989' }}
-      # Google Drive Upload Integration
-      GDRIVE_UPLOAD_URL: ${{ secrets.GDRIVE_UPLOAD_URL || 'https://script.google.com/macros/s/AKfycbxdnDqgef2bf570oe13cmFtZg819lmv8NQNQqyYky_-jhJFPq_WRHS0zOUmMVKts8Zlsg/exec' }}
-      GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID || '10VvfeWYKf0fTVuihc8nWYSpeipVZwSiz' }}
+      # Google Drive Upload Integration (New Google Account)
+      GDRIVE_UPLOAD_URL: "https://script.google.com/macros/s/AKfycbxMV4GSmfmpMNpW-k1ogJkmufVy-hGy1eDCM7EsU7rcy-o2TU_0H2d_vSfONZeithCx3Q/exec"
+      GDRIVE_FOLDER_ID: "1iboJxI4iJTbOTVYSny3p-7x6hvjD2jCg"
+      PER_JOB_GSHEET_FOLDER_ID: "1wx3_t_z9Dn09UkS6PlZaGyXmd3UPzFmy"
       # LinkedIn-only rotating proxy pool (Scenario A)
       JOBSPY_PROXIES: ${{ secrets.JOBSPY_PROXIES }}
       MAX_LINKEDIN_REQUESTS: "250"
@@ -283,6 +285,7 @@ jobs:
           git add .github/last-successful-run.txt
           [ -f .github/latest_jobs.json ] && git add .github/latest_jobs.json
           [ -f .github/student_jobs.json ] && git add .github/student_jobs.json
+          [ -f .github/job_sheets_map.json ] && git add .github/job_sheets_map.json
           git commit -m "Record successful scraper run"
           git pull --rebase origin main
           git push

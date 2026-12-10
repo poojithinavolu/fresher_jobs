@@ -602,6 +602,8 @@ def get_configured_spreadsheet_ids() -> List[str]:
         os.getenv("GOOGLE_SHEET_ID", ""),
         os.getenv("GOOGLE_SPREADSHEET_ID_2", ""),
         os.getenv("GOOGLE_SHEET_ID_2", ""),
+        os.getenv("GOOGLE_SPREADSHEET_ID_3", ""),
+        os.getenv("GOOGLE_SHEET_ID_3", ""),
     ]
     ids: List[str] = []
     for raw in raw_values:
@@ -808,6 +810,21 @@ def export_portal_feeds(
     os.makedirs(base_dir, exist_ok=True)
     updated_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    map_path = os.path.join(base_dir, "job_sheets_map.json")
+    job_sheets_map: Dict[str, Dict[str, str]] = {}
+    if os.path.exists(map_path):
+        try:
+            with open(map_path, "r", encoding="utf-8") as mf:
+                job_sheets_map = json.load(mf) or {}
+        except Exception:
+            job_sheets_map = {}
+
+    for rec in records + hr_records:
+        u_key = rec["apply_url"].casefold()
+        meta = job_sheets_map.get(u_key) or {}
+        rec["applicant_sheet_id"] = meta.get("sheet_id", "")
+        rec["applicant_sheet_url"] = meta.get("sheet_url", "")
+
     student_jobs = [
         {
             "is_new": rec["is_new"],
@@ -822,6 +839,8 @@ def export_portal_feeds(
             "salary": rec["salary"],
             "apply_url": rec["apply_url"],
             "prep_url": rec["prep_url"],
+            "applicant_sheet_id": rec.get("applicant_sheet_id", ""),
+            "applicant_sheet_url": rec.get("applicant_sheet_url", ""),
         }
         for rec in records
     ]
@@ -912,6 +931,118 @@ def get_todays_sheet_jobs(
         })
 
     return todays_jobs
+
+
+DEFAULT_PER_JOB_FOLDER_ID = "1wx3_t_z9Dn09UkS6PlZaGyXmd3UPzFmy"
+DEFAULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxMV4GSmfmpMNpW-k1ogJkmufVy-hGy1eDCM7EsU7rcy-o2TU_0H2d_vSfONZeithCx3Q/exec"
+
+
+def ensure_per_job_sheets(
+    spreadsheet_id: Optional[str] = None,
+    max_hours: int = 72,
+    github_dir: Optional[str] = None,
+) -> Dict[str, int]:
+    """
+    Ensures every Sheet1 job within `max_hours` (default 72h) has a dedicated per-job Google Sheet
+    created in the new Google Drive folder via the Apps Script Web App.
+    Persists mappings in `.github/job_sheets_map.json` so sheets are never duplicated.
+    """
+    import requests
+
+    webapp_url = os.getenv("GDRIVE_UPLOAD_URL", DEFAULT_WEBAPP_URL).strip() or DEFAULT_WEBAPP_URL
+    folder_id = os.getenv("PER_JOB_GSHEET_FOLDER_ID", DEFAULT_PER_JOB_FOLDER_ID).strip() or DEFAULT_PER_JOB_FOLDER_ID
+    ids = [spreadsheet_id] if spreadsheet_id else get_configured_spreadsheet_ids()
+    if not ids:
+        return {"created": 0, "existing": 0, "failed": 0}
+
+    cred_path = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE") or CREDENTIALS_FILE
+    if not os.path.isabs(cred_path):
+        cred_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), cred_path)
+    if not os.path.exists(cred_path):
+        return {"created": 0, "existing": 0, "failed": 0}
+
+    try:
+        import gspread
+        from google.oauth2.service_account import Credentials
+
+        creds = Credentials.from_service_account_file(
+            cred_path,
+            scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"],
+        )
+        gc = gspread.authorize(creds)
+        ws = _get_jobs_worksheet(gc.open_by_key(ids[0]))
+        header_row = _find_jobs_header_row(ws) or 3
+        rows = ws.get(f"A{header_row + 1}:R")
+    except Exception as exc:
+        print(f"[!] ensure_per_job_sheets: could not read Sheet1: {exc}")
+        return {"created": 0, "existing": 0, "failed": 0}
+
+    base_dir = github_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github")
+    os.makedirs(base_dir, exist_ok=True)
+    map_path = os.path.join(base_dir, "job_sheets_map.json")
+    job_map: Dict[str, Dict[str, str]] = {}
+    if os.path.exists(map_path):
+        try:
+            with open(map_path, "r", encoding="utf-8") as mf:
+                job_map = json.load(mf) or {}
+        except Exception:
+            job_map = {}
+
+    now_utc = datetime.now(timezone.utc)
+    cutoff = now_utc - timedelta(hours=max_hours)
+    created = existing = failed = 0
+
+    for r in rows:
+        if not r or len(r) < 9:
+            continue
+        title = str(r[0] or "").strip()
+        company = str(r[1] or "").strip()
+        date_posted = str(r[4] or "").strip()
+        apply_url = str(r[8] or "").strip()
+        last_updated = str(r[10] or "").strip() if len(r) > 10 else ""
+        if not title or not company or not apply_url.startswith("http"):
+            continue
+        ts = _parse_sheet_timestamp(last_updated, date_posted)
+        if ts is None or ts < cutoff:
+            continue
+
+        u_key = apply_url.casefold()
+        if u_key in job_map and job_map[u_key].get("sheet_id"):
+            existing += 1
+            continue
+
+        try:
+            resp = requests.post(
+                webapp_url,
+                json={
+                    "action": "create_job_sheet",
+                    "folderId": folder_id,
+                    "company": company,
+                    "title": title,
+                },
+                timeout=30,
+            )
+            data = resp.json() if resp.ok else {}
+            if data.get("ok") and data.get("sheet_id"):
+                job_map[u_key] = {
+                    "sheet_id": data["sheet_id"],
+                    "sheet_url": data.get("sheet_url", ""),
+                    "company": company,
+                    "title": title,
+                    "created_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                }
+                with open(map_path, "w", encoding="utf-8") as mf:
+                    json.dump(job_map, mf, indent=2, ensure_ascii=False)
+                created += 1
+            else:
+                failed += 1
+                print(f"[!] create_job_sheet failed for {company} - {title}: {resp.text[:150]}")
+        except Exception as exc:
+            failed += 1
+            print(f"[!] create_job_sheet error for {company} - {title}: {exc}")
+
+    print(f"[✓] Per-job sheets: {created} created, {existing} existing, {failed} failed.")
+    return {"created": created, "existing": existing, "failed": failed}
 
 
 if __name__ == "__main__":
