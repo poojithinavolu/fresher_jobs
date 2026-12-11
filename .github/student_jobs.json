@@ -1,9 +1,57 @@
 {
-  "updated_at": "2026-12-11T07:25:59Z",
-  "count": 37,
+  "updated_at": "2026-12-11T11:20:53Z",
+  "count": 40,
   "jobs": [
     {
       "is_new": true,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments Inc.",
+      "location": "Pune/Pimpri-Chinchwad Area",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T05:49:24Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501340272",
+      "prep_url": "https://drive.google.com/file/d/1T192mYVlh02oPzsYc3T9B9ZZyvSAKiiv/view",
+      "applicant_sheet_id": "1qxNfZ-vIN8_-Mo6DHp2excNu49GysAG3s6PDrwKOrug",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1qxNfZ-vIN8_-Mo6DHp2excNu49GysAG3s6PDrwKOrug/edit"
+    },
+    {
+      "is_new": true,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments",
+      "location": "MH, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T05:49:22Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "apply_url": "https://tsys.wd1.myworkdayjobs.com/TSYS/job/PUNE--INDIA/Associate-Software-Engineer_R0075298-1",
+      "prep_url": "https://drive.google.com/file/d/1_S0VQz0nKRomn-eUy5J9LW0kAiU4oKmw/view",
+      "applicant_sheet_id": "10q0-DH_hXTVJSXYT5YXDJgkbvVWNg3zBvieh_Tx4m3s",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10q0-DH_hXTVJSXYT5YXDJgkbvVWNg3zBvieh_Tx4m3s/edit"
+    },
+    {
+      "is_new": true,
+      "title": "Associate Analyst – Advanced Analytics, GIC SC Analytics",
+      "company": "General Mills",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T05:49:21Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4492173492",
+      "prep_url": "https://drive.google.com/file/d/1b4jXQ-rtK0WGG80TuR2V2jsgUYEks2Op/view",
+      "applicant_sheet_id": "1wQ6iPQRVOoeeJRLyN3sd130RvwMWeLtxFqgbBDtNMOo",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1wQ6iPQRVOoeeJRLyN3sd130RvwMWeLtxFqgbBDtNMOo/edit"
+    },
+    {
+      "is_new": false,
       "title": "Data Engineer",
       "company": "Fogwing® Operations Management Platform",
       "location": "Bengaluru, Karnataka, India",
@@ -19,7 +67,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1GCHppo1yMqHIp6vlABLB7NbrnkU8RH21YhrQg_6gv4Y/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Web Developer New Associate",
       "company": "milegijob.com",
       "location": "Mumbai, India",
@@ -35,7 +83,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1cvr7I21cW83JU92HLcS5rGKusXgalLZil2cI5pp14Ec/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "g narayanamma institute of technology and sciences",
       "location": "Hyderabad, India",
@@ -51,7 +99,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1xLWvyA9M_2HJUgAoPsKKKL52xQ5WwWnNm-bPGlIURdA/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "Hyderabad, India",
@@ -67,7 +115,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1RyRbZ63_UQUPBhmsdJG56OY-6S2XHC2r-t1mgS-3b8Q/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "Pune, India",
@@ -83,7 +131,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1OepL1XF5FI89dma32OnFbYl-fdLn1f_HacNHZqU3xI4/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Engineer-Software Development",
       "company": "Evolute Group",
       "location": "Mumbai Metropolitan Region",
@@ -99,7 +147,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1XJ5sp9QPcL1-8wGb9yRb_uORREeMsFfw3jytb-CgCJ4/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer (AI Training)",
       "company": "Alignerr",
       "location": "Mumbai Metropolitan Region",
@@ -115,7 +163,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1QYUvWwneAEmufPt1kSpKdQRFAo5_vEHl-AnJ6qb61Y8/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior iOS Developer",
       "company": "F&F Consulting Services",
       "location": "Pune, India",
@@ -131,7 +179,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1id9y_1KqQN7fjxpdcrT1euMofkeMhU1k7KvyZkzCIHc/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior iOS Developer",
       "company": "F&F Consulting Services",
       "location": "Hyderabad, India",
@@ -147,7 +195,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1FfRfzbw5w-tlNaag0-A8jTTx9bjBv5qs9fFuESpIh0A/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior iOS Developer",
       "company": "F&F Consulting Services",
       "location": "Bengaluru, India",
@@ -163,7 +211,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/11CZ7YlTYKOOPBt5pFg3nHUkOPcP9m6ugIfINsOr5lfs/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Full Stack Developer Trainee",
       "company": "milegijob.com",
       "location": "Pune, India",
@@ -179,7 +227,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1fQiMtSacuvZYca7zBya0h73HODCuzPBaPCl_8hjpdYw/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior iOS Developer",
       "company": "F&F Consulting Services",
       "location": "Mumbai, India",
