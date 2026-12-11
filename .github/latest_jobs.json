@@ -1,9 +1,53 @@
 {
-  "updated_at": "2026-12-11T11:20:53Z",
-  "count": 345,
+  "updated_at": "2026-12-11T15:43:58Z",
+  "count": 347,
   "jobs": [
     {
       "is_new": true,
+      "title": "MTX Campus Drive - Junior Associate Consultant (PITS, Tenali)",
+      "company": "MTX Group",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Data Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T10:11:33Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Salesforce, Microsoft Azure, AWS, Python, Java, C, C++, JavaScript, SQL, Apex, Lightning Web Components, Flows, C#, .NET, Power Apps, Power Automate",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500146167",
+      "prep_url": "https://drive.google.com/file/d/1AFVfngB3SUzi6IqkVyJbNaOgudGiL9Vy/view",
+      "hr_name": "Surabhi Sukhija",
+      "hr_role": "Lead- Talent Acquisition and Growth",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/surabhi-sukhija-a09810101",
+      "applicant_sheet_id": "1JFZPSfzg4qkGqVG6MYPU38T_4h3JSsSGrr8emR51-jo",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1JFZPSfzg4qkGqVG6MYPU38T_4h3JSsSGrr8emR51-jo/edit"
+    },
+    {
+      "is_new": true,
+      "title": "MTX Campus Drive - Junior Associate Consultant (Chalapathi Institute Of Tech)",
+      "company": "MTX Group",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Data Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T10:11:31Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Salesforce, Microsoft Azure, AWS, Python, Java, C++, C, JavaScript, SQL, Apex, Lightning Web Components, Power Apps, Power Automate, .NET, C#",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500127901",
+      "prep_url": "https://drive.google.com/file/d/1KRfdvHHSNIjf8M9zqh3IatEbGnfvh3Jx/view",
+      "hr_name": "Surabhi Sukhija",
+      "hr_role": "Lead- Talent Acquisition and Growth",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/surabhi-sukhija-a09810101",
+      "applicant_sheet_id": "1B1bAwFrni49hW4Ama-gHnFPQ1eOXXlIGeDUyhrvHFX4",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1B1bAwFrni49hW4Ama-gHnFPQ1eOXXlIGeDUyhrvHFX4/edit"
+    },
+    {
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Global Payments Inc.",
       "location": "Pune/Pimpri-Chinchwad Area",
@@ -25,7 +69,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1qxNfZ-vIN8_-Mo6DHp2excNu49GysAG3s6PDrwKOrug/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Global Payments",
       "location": "MH, India",
@@ -47,7 +91,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10q0-DH_hXTVJSXYT5YXDJgkbvVWNg3zBvieh_Tx4m3s/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Analyst – Advanced Analytics, GIC SC Analytics",
       "company": "General Mills",
       "location": "Mumbai Metropolitan Region",
