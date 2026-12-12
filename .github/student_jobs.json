@@ -1,9 +1,73 @@
 {
-  "updated_at": "2026-12-12T07:21:56Z",
-  "count": 39,
+  "updated_at": "2026-12-12T11:21:27Z",
+  "count": 43,
   "jobs": [
     {
       "is_new": true,
+      "title": "Deloitte India Hiring 2027 – Data Analytics & AI Analyst | 0-2 Years Exp | Freshers & Early Career",
+      "company": "Deloitte India",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Data Analyst",
+      "site": "freshersdunia",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T05:49:48Z",
+      "experience_range": "0–2 Years (Freshers with Internships/Projects & Early-Career Professionals)",
+      "salary": "",
+      "apply_url": "https://southasiacareers.deloitte.com/job/Mumbai-Analyst-Data-Analytics-Mumbai-Engineering-Data-Modernization-&-Migration/62234644/",
+      "prep_url": "https://drive.google.com/file/d/1opwKJGn7AoFiroDu_h_etugvyBvs9zn9/view",
+      "applicant_sheet_id": "14izKjzRIj5PrzRn180p9WdUUR6-LB3OsS6usBnSPR18",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/14izKjzRIj5PrzRn180p9WdUUR6-LB3OsS6usBnSPR18/edit"
+    },
+    {
+      "is_new": true,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments Inc.",
+      "location": "Pune/Pimpri-Chinchwad Area",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T05:49:47Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501384254",
+      "prep_url": "https://drive.google.com/file/d/1hhPm1xJMl7oNhIDmz-Rp09A9dAkI6MkA/view",
+      "applicant_sheet_id": "1hkc9sihDItTRByDr8eeRDSfUN6gPkH609Yt_8OpQ0n8",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1hkc9sihDItTRByDr8eeRDSfUN6gPkH609Yt_8OpQ0n8/edit"
+    },
+    {
+      "is_new": true,
+      "title": "Software Developer",
+      "company": "Emkay Global Financial Services Ltd",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T05:49:45Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4499183274",
+      "prep_url": "https://drive.google.com/file/d/15d9GNBlAefb57co0MGZQDkFe-YNBXQwO/view",
+      "applicant_sheet_id": "1SikoWWtkygaCg2mBW1dbX0eKhtB7mm1NcSNYw5gQhKM",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1SikoWWtkygaCg2mBW1dbX0eKhtB7mm1NcSNYw5gQhKM/edit"
+    },
+    {
+      "is_new": true,
+      "title": "Full Stack Developer & Software Engineer",
+      "company": "Kibo Solutions",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Full Stack Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-12",
+      "uploaded_at": "2026-12-12T05:49:44Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "30000.0 - 60000.0",
+      "apply_url": "https://in.indeed.com/viewjob?jk=95b0ce41bd2c91bc",
+      "prep_url": "https://drive.google.com/file/d/1W3-xKce2XWQJA4_ov3dskjdHBtvFd-Le/view",
+      "applicant_sheet_id": "1vpVktOhUKKEygwHzf-XUWPY1GfPPpOO2uC_hBtyc6hQ",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1vpVktOhUKKEygwHzf-XUWPY1GfPPpOO2uC_hBtyc6hQ/edit"
+    },
+    {
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Global Payments Inc.",
       "location": "Pune/Pimpri-Chinchwad Area",
@@ -19,7 +83,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1vOfoDSxxb59zCRq7UphHSSuGIGkn4jnLw04E55XqlyE/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior Java Backend Software Engineer",
       "company": "Uplers",
       "location": "Pune Division, Maharashtra, India",
@@ -35,7 +99,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1EBPFSpsA3pIsrpbJvUp-l78KvYaNrJhj-mPaqq1wdcg/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Physical AI Engineer Trainee Freshers",
       "company": "Things I Like",
       "location": "Pune, India",
@@ -51,7 +115,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/13BZicsWdMnfWFLZkmY9ULN5H9Y3mbZQe6AMCv7wjXek/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Global Payments",
       "location": "Pune, India",
@@ -67,7 +131,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1lPODaez9MDGi3IPsEan1xmobU88o0ZnsInwdbVsRxeA/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Graduate Engineer Trainee Software Development",
       "company": "milegijob.com",
       "location": "Pune, India",
@@ -83,7 +147,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/11cpAUKwc0jM1WQVunngBsOY6x_l1iYaNEr9ZBw6xCSs/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Global Payments",
       "location": "MH, India",
@@ -99,7 +163,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1usmaA-R5zu_YvbW8w-j-WvVQFEtXlNXz7PcpY6igyTA/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate - Data",
       "company": "Davies North America",
       "location": "Pune Division, Maharashtra, India",
@@ -115,7 +179,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/19lOCc_GtzS0BtwpZemGCHPzMwpXIvM93GpsHO11Co68/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior Cybersecurity Analyst - VAPT",
       "company": "Shieldbyte Infosec Pvt. Ltd.",
       "location": "Mumbai, India",
@@ -131,7 +195,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1cQVETQgAZEGf8GXygWUY7Y5Nq1J16Gj1JMAKPuOWm4Q/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Business Analyst Support, ROW AOP",
       "company": "Amazon",
       "location": "Bengaluru, Karnataka, India",
@@ -147,7 +211,7 @@
       "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1g5m6SEZbQA_dKRarzwcLEHl2_u34XGq2BqAzZjH6nQw/edit"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "BIU:Business Analyst-WBP",
       "company": "Axis Bank",
       "location": "Mumbai, India",
