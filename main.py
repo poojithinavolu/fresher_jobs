@@ -491,12 +491,17 @@ def main():
         except Exception as exc:
             print(f"[!] Brevo alert notification encountered an error: {exc}")
 
-    # 2d. Ensure per-job applicant sheets exist (<=72h) & export Student/HR portal feeds
+    # 2d. Ensure per-job applicant sheets exist (<=72h), generate today's MCQ assessments, & export portal feeds
     if not getattr(args, "diagnostic_only", False):
         try:
             ensure_per_job_sheets(max_hours=72)
         except Exception as exc:
             print(f"[!] Per-job sheet creation encountered an error: {exc}")
+        try:
+            from interview_prep.assessments import ensure_job_assessments
+            ensure_job_assessments()
+        except Exception as exc:
+            print(f"[!] Assessment generation encountered an error: {exc}")
         try:
             new_url_set = {
                 str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or "").strip()

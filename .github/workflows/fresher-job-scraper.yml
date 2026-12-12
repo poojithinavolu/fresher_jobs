@@ -286,6 +286,7 @@ jobs:
           [ -f .github/latest_jobs.json ] && git add .github/latest_jobs.json
           [ -f .github/student_jobs.json ] && git add .github/student_jobs.json
           [ -f .github/job_sheets_map.json ] && git add .github/job_sheets_map.json
+          [ -f .github/assessments_map.json ] && git add .github/assessments_map.json
           git commit -m "Record successful scraper run"
           git pull --rebase origin main
           git push

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T11:21:27Z",
+  "updated_at": "2026-12-12T14:52:56Z",
   "count": 361,
   "jobs": [
     {
@@ -686,6 +686,719 @@
     },
     {
       "is_new": false,
+      "title": "Deloitte India Hiring 2027 – Data Analytics & AI Analyst | 0-2 Years Exp | Freshers & Early Career",
+      "company": "Deloitte India",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Data Analyst",
+      "site": "freshersdunia",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T05:49:48Z",
+      "experience_range": "0–2 Years (Freshers with Internships/Projects & Early-Career Professionals)",
+      "salary": "",
+      "required_skills": "Python, SQL, Pandas, NumPy, Data Analysis",
+      "apply_url": "https://southasiacareers.deloitte.com/job/Mumbai-Analyst-Data-Analytics-Mumbai-Engineering-Data-Modernization-&-Migration/62234644/",
+      "prep_url": "https://drive.google.com/file/d/1opwKJGn7AoFiroDu_h_etugvyBvs9zn9/view",
+      "hr_name": "Dhirender Mishra",
+      "hr_role": "Talent Acquisition Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/dhirender-mishra-95903731",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments Inc.",
+      "location": "Pune/Pimpri-Chinchwad Area",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T05:49:47Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "required_skills": "Python, SQL, JavaScript, React, Node.js, Java, HTML/CSS, Linux",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501384254",
+      "prep_url": "https://drive.google.com/file/d/1hhPm1xJMl7oNhIDmz-Rp09A9dAkI6MkA/view",
+      "hr_name": "Priyanka Dey",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/priyankadutta",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Software Developer",
+      "company": "Emkay Global Financial Services Ltd",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T05:49:45Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "Python, JavaScript, Express, Fastify, FastAPI, MSSQL, MySQL, MongoDB, Git, Postman",
+      "apply_url": "https://www.linkedin.com/jobs/view/4499183274",
+      "prep_url": "https://drive.google.com/file/d/15d9GNBlAefb57co0MGZQDkFe-YNBXQwO/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Full Stack Developer & Software Engineer",
+      "company": "Kibo Solutions",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Full Stack Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-12",
+      "uploaded_at": "2026-12-12T05:49:44Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "30000.0 - 60000.0",
+      "required_skills": "HTML, CSS, JavaScript, React.js, Angular, Node.js, Python, Java, PHP, .NET, MySQL, MongoDB, PostgreSQL, REST APIs, Git, GitHub",
+      "apply_url": "https://in.indeed.com/viewjob?jk=95b0ce41bd2c91bc",
+      "prep_url": "https://drive.google.com/file/d/1W3-xKce2XWQJA4_ov3dskjdHBtvFd-Le/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments Inc.",
+      "location": "Pune/Pimpri-Chinchwad Area",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:24Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "required_skills": "Python, SQL, JavaScript, React, Node.js, Java, HTML/CSS, Linux",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501377808",
+      "prep_url": "https://drive.google.com/file/d/1wDxD1QE0TjtXvW1O8eoeB-n8YOHyDzqI/view",
+      "hr_name": "Priyanka Dey",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/priyankadutta",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Junior Java Backend Software Engineer",
+      "company": "Uplers",
+      "location": "Pune Division, Maharashtra, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:22Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "",
+      "required_skills": "Java, Spring Boot, SQL, Oracle Database, REST APIs, Hibernate, JPA, Git, Maven",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501347601",
+      "prep_url": "https://drive.google.com/file/d/1LYjS3ELb-xd4bTC3nwiXuzW2L8CKEtgd/view",
+      "hr_name": "Tanu Shahi",
+      "hr_role": "Talent Acquisition Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/tanu-shahi-159a1897",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Physical AI Engineer Trainee Freshers",
+      "company": "Things I Like",
+      "location": "Pune, India",
+      "tech_category": "Software Engineer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:21Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "Robotics, Edge Computing, Single-Board Computers, Robotic Arm Development, Embedded Systems Engineering, C, Artificial Intelligence, C++, Python, Computer Vision",
+      "apply_url": "https://www.linkedin.com/jobs/view/4498365872/",
+      "prep_url": "https://drive.google.com/file/d/1fGYIwYrINrTo9_8T7q_Gl9Mo_HZsnhx_/view",
+      "hr_name": "Muhammed C",
+      "hr_role": "Human Resources Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/muhammed-safvan-c-74090513b",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments",
+      "location": "Pune, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-12",
+      "uploaded_at": "2026-12-12T01:47:15Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "Java, Machine Learning, .NET, Node.js, HTML, Angular, iOS, Android, jQuery, Javascript, Ruby, React.js, Python",
+      "apply_url": "https://tsys.wd1.myworkdayjobs.com/en-US/TSYS/job/PUNE--INDIA/Associate-Software-Engineer_R0075298-1",
+      "prep_url": "https://drive.google.com/file/d/1-9P0bR7w57FfKxCbbtbPDXFYnwNtFHcL/view",
+      "hr_name": "Priyanka Dey",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/priyankadutta",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Graduate Engineer Trainee Software Development",
+      "company": "milegijob.com",
+      "location": "Pune, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:15Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "C++, Core Java, SQL, Git, GitHub, APIs, XML, Web Services, Data Structures And Algorithms",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500464466/",
+      "prep_url": "https://drive.google.com/file/d/1drh9IPlM_2CmcWK4Zg1B3dMHpgLz7jdK/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments",
+      "location": "MH, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:14Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "required_skills": "Python, SQL, JavaScript, React, Node.js, Java, HTML/CSS, Linux",
+      "apply_url": "https://tsys.wd1.myworkdayjobs.com/TSYS/job/PUNE--INDIA/Associate-Software-Engineer_R0075295",
+      "prep_url": "https://drive.google.com/file/d/12CxSLrOI1VY0gu6dPndaMSV-VoUoYb3b/view",
+      "hr_name": "Priyanka Dey",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/priyankadutta",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Associate - Data",
+      "company": "Davies North America",
+      "location": "Pune Division, Maharashtra, India",
+      "tech_category": "Data Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:12Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "SQL, Python, Excel, ETL, Relational Databases",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501521548",
+      "prep_url": "https://drive.google.com/file/d/117fbMGtqlGOtCVGTgeM8dTViVU37g3KJ/view",
+      "hr_name": "Mukul Soni",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/mukul-soni-17aa27121",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Junior Cybersecurity Analyst - VAPT",
+      "company": "Shieldbyte Infosec Pvt. Ltd.",
+      "location": "Mumbai, India",
+      "tech_category": "Analyst",
+      "site": "monsterindia",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:11Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "Bug Bounty, CTF challenges, Penetration Testing, Kali Linux, Burp Suite, Ethical Hacking, Cybersecurity, Owasp Top 10, Nmap, Vulnerability Assessment",
+      "apply_url": "https://www.linkedin.com/jobs/view/4498750063/",
+      "prep_url": "https://drive.google.com/file/d/1q9Q3dHN9fxknZQKNaF1-tQBhN56oT4D5/view",
+      "hr_name": "Riya Roy",
+      "hr_role": "Talent Acquisition Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/riya-roy-6329761b7",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "Business Analyst Support, ROW AOP",
+      "company": "Amazon",
+      "location": "Bengaluru, Karnataka, India",
+      "tech_category": "Business Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-12T01:47:10Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "SQL, Python, R, MS Excel",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501353599",
+      "prep_url": "https://drive.google.com/file/d/1rOj9oB65m5qY-1qhhQHcRqiZ9Qr-VZrJ/view",
+      "hr_name": "Vidya Ravi",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/vidyaravi1",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "BIU:Business Analyst-WBP",
+      "company": "Axis Bank",
+      "location": "Mumbai, India",
+      "tech_category": "Business Analyst",
+      "site": "monsterindia",
+      "date_posted": "2026-12-12",
+      "uploaded_at": "2026-12-12T01:47:09Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "SAS, R, Bigdata, Python",
+      "apply_url": "https://axisbank.ripplehire.com/candidate/?token=WIXhCuz0XRZ7H0GZCwjJ&source=CAREERSITE#detail/job/792758",
+      "prep_url": "https://drive.google.com/file/d/1t5-eL6MYLMOXMoGdITXvDsjIb0VmefDV/view",
+      "hr_name": "Shivangi Bali",
+      "hr_role": "Talent Acquisition Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/shivangibali",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
+      "title": "MTX Campus Drive - Junior Associate Consultant (PITS, Tenali)",
+      "company": "MTX Group",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Data Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T10:11:33Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Salesforce, Microsoft Azure, AWS, Python, Java, C, C++, JavaScript, SQL, Apex, Lightning Web Components, Flows, C#, .NET, Power Apps, Power Automate",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500146167",
+      "prep_url": "https://drive.google.com/file/d/1AFVfngB3SUzi6IqkVyJbNaOgudGiL9Vy/view",
+      "hr_name": "Surabhi Sukhija",
+      "hr_role": "Lead- Talent Acquisition and Growth",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/surabhi-sukhija-a09810101",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "MTX Campus Drive - Junior Associate Consultant (Chalapathi Institute Of Tech)",
+      "company": "MTX Group",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Data Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T10:11:31Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Salesforce, Microsoft Azure, AWS, Python, Java, C++, C, JavaScript, SQL, Apex, Lightning Web Components, Power Apps, Power Automate, .NET, C#",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500127901",
+      "prep_url": "https://drive.google.com/file/d/1KRfdvHHSNIjf8M9zqh3IatEbGnfvh3Jx/view",
+      "hr_name": "Surabhi Sukhija",
+      "hr_role": "Lead- Talent Acquisition and Growth",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/surabhi-sukhija-a09810101",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments Inc.",
+      "location": "Pune/Pimpri-Chinchwad Area",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T05:49:24Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "required_skills": "Python, SQL, JavaScript, React, Node.js, Java, HTML/CSS, Linux",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501340272",
+      "prep_url": "https://drive.google.com/file/d/1T192mYVlh02oPzsYc3T9B9ZZyvSAKiiv/view",
+      "hr_name": "Priyanka Dey",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/priyankadutta",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Global Payments",
+      "location": "MH, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T05:49:22Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "required_skills": "Python, SQL, JavaScript, React, Node.js, Java, HTML/CSS, Linux",
+      "apply_url": "https://tsys.wd1.myworkdayjobs.com/TSYS/job/PUNE--INDIA/Associate-Software-Engineer_R0075298-1",
+      "prep_url": "https://drive.google.com/file/d/1_S0VQz0nKRomn-eUy5J9LW0kAiU4oKmw/view",
+      "hr_name": "Priyanka Dey",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/priyankadutta",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Associate Analyst – Advanced Analytics, GIC SC Analytics",
+      "company": "General Mills",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T05:49:21Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Excel, Python, Power BI, Tableau, SQL",
+      "apply_url": "https://www.linkedin.com/jobs/view/4492173492",
+      "prep_url": "https://drive.google.com/file/d/1b4jXQ-rtK0WGG80TuR2V2jsgUYEks2Op/view",
+      "hr_name": "Natasha Khanna",
+      "hr_role": "Talent Acquisition Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/natasha-khanna-a9b623b",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Data Engineer",
+      "company": "Fogwing® Operations Management Platform",
+      "location": "Bengaluru, Karnataka, India",
+      "tech_category": "Software Engineer",
+      "site": "linkedin",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:50:02Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "Python, SQL, Pandas, Numpy, PySpark, Rabbit MQ, Apache Airflow, Kafka, Spark, Kudu, Celery",
+      "apply_url": "https://www.linkedin.com/jobs/view/4499702448",
+      "prep_url": "https://drive.google.com/file/d/1RC9X7DzOLQtJnaKBXJ3uL9XGmqbojsft/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Web Developer New Associate",
+      "company": "milegijob.com",
+      "location": "Mumbai, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:57Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "HTML, CSS, Web Application Development, Adobe Experience Manager AEM",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500447975/",
+      "prep_url": "https://drive.google.com/file/d/11s4r9_Zzp4tzOrlr6qVnkjxRPl8vGEib/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Software Engineer",
+      "company": "g narayanamma institute of technology and sciences",
+      "location": "Hyderabad, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:57Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "Java, C++, Python, SQL, NoSQL, APIs, Version Control",
+      "apply_url": "https://www.linkedin.com/jobs/view/4497971432/",
+      "prep_url": "https://drive.google.com/file/d/14btgbb5dhcZhhhuuRN3SPBlTe723g2zR/view",
+      "hr_name": "Selvin Kumar",
+      "hr_role": "Human Resources Executive",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/selvin-jeba-kumar-b95773261",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Cornerstone OnDemand",
+      "location": "Hyderabad, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:56Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "Generative AI, Object-Oriented Programming, Large Language Models, NoSQL, C#, React.js, .Net Core, SQL, AWS",
+      "apply_url": "https://www.foundit.in/job/associate-software-engineer-cornerstone-ondemand-hyderabad-secunderabad-telangana-70224428",
+      "prep_url": "https://drive.google.com/file/d/1k3pkKhRSzXbw-TvRtdHANunUgiZD9U01/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Associate Software Engineer",
+      "company": "Cornerstone OnDemand",
+      "location": "Pune, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:54Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "Generative AI, Object-Oriented Programming, Large Language Models, C#, CSS, SQL, HTML, NoSQL, React, Git, TypeScript, JavaScript, .NET Core, AWS",
+      "apply_url": "https://www.foundit.in/job/associate-software-engineer-cornerstone-ondemand-pune-70224429",
+      "prep_url": "https://drive.google.com/file/d/1pT9CNIL-UXR0xeB2q9yE6KQLWR8f6lPP/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Engineer-Software Development",
+      "company": "Evolute Group",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:53Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "",
+      "required_skills": "Java, Python, SpringBoot, Android, Core Java, Eclipse, Visual Studio Code, Android Studio",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500861163",
+      "prep_url": "https://drive.google.com/file/d/1o-cwszv2rS65-UTfmhZPBE-fdHEOvZ8R/view",
+      "hr_name": "Nandkishor Kadam",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/nandkishor-kadam-18956918",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Software Engineer (AI Training)",
+      "company": "Alignerr",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-11",
+      "uploaded_at": "2026-12-11T01:49:51Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "Python, JavaScript, Java, C++, Go, TypeScript, Data Structures, Algorithms, Software Design, Code Review, Prompt Engineering",
+      "apply_url": "https://www.linkedin.com/jobs/view/4501098474",
+      "prep_url": "https://drive.google.com/file/d/1Mj_s_a7k1wvdp2CR0aCAd02E5nG41gEF/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Junior iOS Developer",
+      "company": "F&F Consulting Services",
+      "location": "Pune, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:49Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "350000.0 - 475000.0",
+      "required_skills": "Swift, Cocoa Touch, Xcode, iOS SDK, Core Data, Combine, Push Notifications, Firebase, MVVM, MVC, VIPER, Unit Testing, UI Testing",
+      "apply_url": "https://www.naukri.com/job-listings-junior-ios-developer-f-f-consulting-services-pune-0-to-1-years-101226937925",
+      "prep_url": "https://drive.google.com/file/d/1QsgyKds7C-QFBwr2gWkd49kGIPVzyxQx/view",
+      "hr_name": "Sonia Saini",
+      "hr_role": "Recruitment Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/sonia-saini-1aa3a67b",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Junior iOS Developer",
+      "company": "F&F Consulting Services",
+      "location": "Hyderabad, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:49Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "350000.0 - 475000.0",
+      "required_skills": "Swift, Cocoa Touch, Xcode, iOS SDK, Core Data, Combine, Push Notifications, Firebase, MVVM, MVC, VIPER, Unit Testing, UI Testing",
+      "apply_url": "https://www.naukri.com/job-listings-junior-ios-developer-f-f-consulting-services-hyderabad-0-to-1-years-101226937924",
+      "prep_url": "https://drive.google.com/file/d/14BNgBTG8Rs3D1Cb298qS4X0mHAvoayC2/view",
+      "hr_name": "Sonia Saini",
+      "hr_role": "Recruitment Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/sonia-saini-1aa3a67b",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Junior iOS Developer",
+      "company": "F&F Consulting Services",
+      "location": "Bengaluru, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:49Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "350000.0 - 475000.0",
+      "required_skills": "Swift, Cocoa Touch, Xcode, iOS SDK, Core Data, Combine, Push Notifications, Firebase, MVVM, MVC, VIPER, Unit Testing, UI Testing",
+      "apply_url": "https://www.naukri.com/job-listings-junior-ios-developer-f-f-consulting-services-bengaluru-0-to-1-years-101226937918",
+      "prep_url": "https://drive.google.com/file/d/1ccLzWp95V3WQQYrFZFqfuClO0BLrE4Vj/view",
+      "hr_name": "Sonia Saini",
+      "hr_role": "Recruitment Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/sonia-saini-1aa3a67b",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Software Full Stack Developer Trainee",
+      "company": "milegijob.com",
+      "location": "Pune, India",
+      "tech_category": "Full Stack Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:49Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "Programming Fundamentals, Logical Reasoning, Github, Express.Js, CSS, PostgreSQL, Node.js, HTML, Git, Javascript, MySQL, MongoDB, Rest Apis, react.js",
+      "apply_url": "https://www.linkedin.com/jobs/view/4500459568/",
+      "prep_url": "https://drive.google.com/file/d/1-P71-sF7i1hmLqdHMCLLQUWUaC1zeLhv/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
+      "title": "Junior iOS Developer",
+      "company": "F&F Consulting Services",
+      "location": "Mumbai, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-10",
+      "uploaded_at": "2026-12-11T01:49:47Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "350000.0 - 475000.0",
+      "required_skills": "Swift, Cocoa Touch, Xcode, iOS SDK, Core Data, Combine, Push Notifications, Firebase, MVVM, MVC, VIPER, Unit Testing, UI Testing",
+      "apply_url": "https://www.naukri.com/job-listings-junior-ios-developer-f-f-consulting-services-mumbai-0-to-1-years-101226937922",
+      "prep_url": "https://drive.google.com/file/d/1zKezMZw5opokaBjt5v5HejKL7X8rzqzp/view",
+      "hr_name": "Sonia Saini",
+      "hr_role": "Recruitment Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/sonia-saini-1aa3a67b",
+      "applicant_sheet_id": "",
+      "applicant_sheet_url": "",
+      "has_assessment": false
+    },
+    {
+      "is_new": false,
       "title": "Wipro Off Campus Hiring 2026 – Developer L1 & TURBO Jobs in Bengaluru",
       "company": "Wipro Off Campus",
       "location": "Pan India / Multiple",
@@ -704,7 +1417,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/off-campus-india-47245a136",
       "applicant_sheet_id": "12yBiOHf_kDZBI9k8QgxKDjhA6E-mouTOnqhgir1EMPo",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/12yBiOHf_kDZBI9k8QgxKDjhA6E-mouTOnqhgir1EMPo/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/12yBiOHf_kDZBI9k8QgxKDjhA6E-mouTOnqhgir1EMPo/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -726,7 +1440,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/simran-kaur-b0b915256",
       "applicant_sheet_id": "1tzX4s8ixZgWnSs4078A6NpnJIBsKO09ZZXMX3PYCnMw",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1tzX4s8ixZgWnSs4078A6NpnJIBsKO09ZZXMX3PYCnMw/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1tzX4s8ixZgWnSs4078A6NpnJIBsKO09ZZXMX3PYCnMw/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -748,7 +1463,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1J6KyYua-JO0e8ohSq3qc8UFzVmpTYAw98ippKMiPIHU",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1J6KyYua-JO0e8ohSq3qc8UFzVmpTYAw98ippKMiPIHU/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1J6KyYua-JO0e8ohSq3qc8UFzVmpTYAw98ippKMiPIHU/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -770,7 +1486,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/bablu-kumar-mahto-b830b02b4",
       "applicant_sheet_id": "1WwnXcpdKbOm03yTpf_MAuPf5m_3y9mwXvIj8wBoSS1M",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1WwnXcpdKbOm03yTpf_MAuPf5m_3y9mwXvIj8wBoSS1M/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1WwnXcpdKbOm03yTpf_MAuPf5m_3y9mwXvIj8wBoSS1M/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -792,7 +1509,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kavita-sharma-35521916b",
       "applicant_sheet_id": "1UEleCipi2nU3pyUft1OgX0KJvYids-QCdnZCh1DjB2g",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1UEleCipi2nU3pyUft1OgX0KJvYids-QCdnZCh1DjB2g/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1UEleCipi2nU3pyUft1OgX0KJvYids-QCdnZCh1DjB2g/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -814,7 +1532,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/mycharla-samyuktha-samyuktha-mycharla-b03569367",
       "applicant_sheet_id": "12AWMMb4F8QC9nh3iNQXnu46m7Vr-hLjuSEwRME7cePY",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/12AWMMb4F8QC9nh3iNQXnu46m7Vr-hLjuSEwRME7cePY/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/12AWMMb4F8QC9nh3iNQXnu46m7Vr-hLjuSEwRME7cePY/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -836,7 +1555,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1DtqOFGz2Ppxh0bTrA84SkP13V1x8Dlc0QNO4USrCWww",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1DtqOFGz2Ppxh0bTrA84SkP13V1x8Dlc0QNO4USrCWww/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1DtqOFGz2Ppxh0bTrA84SkP13V1x8Dlc0QNO4USrCWww/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -858,7 +1578,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1ngDjX8iYc0uIy9vSRoAdvZreo-4nAXbANUVbNC-fmcQ",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1ngDjX8iYc0uIy9vSRoAdvZreo-4nAXbANUVbNC-fmcQ/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1ngDjX8iYc0uIy9vSRoAdvZreo-4nAXbANUVbNC-fmcQ/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -880,7 +1601,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vidyaravi1",
       "applicant_sheet_id": "1no2GAfsW_HfIKjMlO5eyZX8F35-RYRJyu10a8P492C8",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1no2GAfsW_HfIKjMlO5eyZX8F35-RYRJyu10a8P492C8/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1no2GAfsW_HfIKjMlO5eyZX8F35-RYRJyu10a8P492C8/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -902,7 +1624,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1I1az8l0oLYL3Vg4Dswa2eRdXPYmXqhxg_dyqOW40Trs",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1I1az8l0oLYL3Vg4Dswa2eRdXPYmXqhxg_dyqOW40Trs/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1I1az8l0oLYL3Vg4Dswa2eRdXPYmXqhxg_dyqOW40Trs/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -924,7 +1647,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vandana-sharma-53965956",
       "applicant_sheet_id": "1ylLaxtnS4pl-cR7DM07vYYimQKNgQMWXJm6sVQ-uiHE",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1ylLaxtnS4pl-cR7DM07vYYimQKNgQMWXJm6sVQ-uiHE/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1ylLaxtnS4pl-cR7DM07vYYimQKNgQMWXJm6sVQ-uiHE/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -946,7 +1670,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1Jm0BnlVH_ZCqO-Dffb-sPL6yRm8PHRJrOLZiY7rYcTg",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1Jm0BnlVH_ZCqO-Dffb-sPL6yRm8PHRJrOLZiY7rYcTg/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1Jm0BnlVH_ZCqO-Dffb-sPL6yRm8PHRJrOLZiY7rYcTg/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -968,7 +1693,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/jatin-sharma-82a501a5",
       "applicant_sheet_id": "1XwtLgFCKkd1W-eraomdd4R0p04rUHKSUCBcoY6rLekI",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1XwtLgFCKkd1W-eraomdd4R0p04rUHKSUCBcoY6rLekI/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1XwtLgFCKkd1W-eraomdd4R0p04rUHKSUCBcoY6rLekI/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -990,7 +1716,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kritika21",
       "applicant_sheet_id": "1J3DQatbR7d-KsBAVQwkcUjFBfPTvm3Qc8xdMwAWx-2Q",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1J3DQatbR7d-KsBAVQwkcUjFBfPTvm3Qc8xdMwAWx-2Q/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1J3DQatbR7d-KsBAVQwkcUjFBfPTvm3Qc8xdMwAWx-2Q/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1012,7 +1739,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "10F6_dF4pI1R5CoQJfgzr6Brf6VMA4TsVCZK_SDKYeKk",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10F6_dF4pI1R5CoQJfgzr6Brf6VMA4TsVCZK_SDKYeKk/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10F6_dF4pI1R5CoQJfgzr6Brf6VMA4TsVCZK_SDKYeKk/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1034,7 +1762,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1hm58Zbeu91RRdCWVzxSbPrCvaUg8H0GAGwPtNm6RGao",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1hm58Zbeu91RRdCWVzxSbPrCvaUg8H0GAGwPtNm6RGao/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1hm58Zbeu91RRdCWVzxSbPrCvaUg8H0GAGwPtNm6RGao/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1056,7 +1785,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1GaCSAiqA-hxeOedcIy5b8r1y8WWpO5EciI1CGDETrsE",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1GaCSAiqA-hxeOedcIy5b8r1y8WWpO5EciI1CGDETrsE/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1GaCSAiqA-hxeOedcIy5b8r1y8WWpO5EciI1CGDETrsE/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1078,7 +1808,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sumedh-gaikwad-592a83208",
       "applicant_sheet_id": "1ikhN5GWAApCj93Vpvj6gRzsUrY93g-EXUMcahLClrqo",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1ikhN5GWAApCj93Vpvj6gRzsUrY93g-EXUMcahLClrqo/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1ikhN5GWAApCj93Vpvj6gRzsUrY93g-EXUMcahLClrqo/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1100,7 +1831,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "17JTsR4lJ25WTmnHvkeWErmKlV0bkR_KV5NPnfqgikvE",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/17JTsR4lJ25WTmnHvkeWErmKlV0bkR_KV5NPnfqgikvE/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/17JTsR4lJ25WTmnHvkeWErmKlV0bkR_KV5NPnfqgikvE/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1122,7 +1854,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/tarunvenkat-paruchuri-8305138a",
       "applicant_sheet_id": "1c3F30fHC7VwI6XcuCgKLhrs9gYrjB4U4Jfn4i9myinE",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1c3F30fHC7VwI6XcuCgKLhrs9gYrjB4U4Jfn4i9myinE/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1c3F30fHC7VwI6XcuCgKLhrs9gYrjB4U4Jfn4i9myinE/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1144,7 +1877,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/akshada-more-191540152",
       "applicant_sheet_id": "1lADGjC7IBsz9K1nRDTg5sLE3XobRQo1LHT-XkEsWSM8",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1lADGjC7IBsz9K1nRDTg5sLE3XobRQo1LHT-XkEsWSM8/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1lADGjC7IBsz9K1nRDTg5sLE3XobRQo1LHT-XkEsWSM8/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1166,7 +1900,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256",
       "applicant_sheet_id": "1nessCAfvZSTa3GSQb9GJxxRZRuoZ94rkBw6Ehv7y5bk",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1nessCAfvZSTa3GSQb9GJxxRZRuoZ94rkBw6Ehv7y5bk/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1nessCAfvZSTa3GSQb9GJxxRZRuoZ94rkBw6Ehv7y5bk/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1188,7 +1923,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vidyaravi1",
       "applicant_sheet_id": "11eqL2UXBd2zTtCVsL7NrzLVATziH0IBvTEF5A2zbEoQ",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/11eqL2UXBd2zTtCVsL7NrzLVATziH0IBvTEF5A2zbEoQ/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/11eqL2UXBd2zTtCVsL7NrzLVATziH0IBvTEF5A2zbEoQ/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1210,7 +1946,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "1e5Z4hHJgDn8cH-K9KMb6LUinW1d2Yr3YUf5c0ITwa-g",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1e5Z4hHJgDn8cH-K9KMb6LUinW1d2Yr3YUf5c0ITwa-g/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1e5Z4hHJgDn8cH-K9KMb6LUinW1d2Yr3YUf5c0ITwa-g/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1232,7 +1969,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/pranali-misal-a9085931b",
       "applicant_sheet_id": "10arAEIqf9UkYyBFdE21H2A57PS613z2_AEEn3BHFwbU",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10arAEIqf9UkYyBFdE21H2A57PS613z2_AEEn3BHFwbU/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10arAEIqf9UkYyBFdE21H2A57PS613z2_AEEn3BHFwbU/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1254,7 +1992,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/meghana-venkatesh-814739172",
       "applicant_sheet_id": "1WcONrRwUdc2OFmoSEoEoJOus8rCxwiSKgoS5lAl3mPk",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1WcONrRwUdc2OFmoSEoEoJOus8rCxwiSKgoS5lAl3mPk/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1WcONrRwUdc2OFmoSEoEoJOus8rCxwiSKgoS5lAl3mPk/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1276,7 +2015,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kalpana-gupta-ba92b5217",
       "applicant_sheet_id": "1dAXWnb-CddiftdId5dT3Q-9I57AyRZ8P2qC4hh8RnFU",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1dAXWnb-CddiftdId5dT3Q-9I57AyRZ8P2qC4hh8RnFU/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1dAXWnb-CddiftdId5dT3Q-9I57AyRZ8P2qC4hh8RnFU/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1298,7 +2038,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/mycharla-samyuktha-samyuktha-mycharla-b03569367",
       "applicant_sheet_id": "1iklDYz73hMJL3tasd5M_7U7Y_rpj7jNpjr2DGAQBWYc",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1iklDYz73hMJL3tasd5M_7U7Y_rpj7jNpjr2DGAQBWYc/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1iklDYz73hMJL3tasd5M_7U7Y_rpj7jNpjr2DGAQBWYc/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1320,7 +2061,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shanth-s-491348201",
       "applicant_sheet_id": "1BfDaBhivhNCgyurw_8--gZLk8MuTw4FqUIDx2dEUWg0",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1BfDaBhivhNCgyurw_8--gZLk8MuTw4FqUIDx2dEUWg0/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1BfDaBhivhNCgyurw_8--gZLk8MuTw4FqUIDx2dEUWg0/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1342,7 +2084,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256",
       "applicant_sheet_id": "1q8drcW2lbO29FA6oS2__772PwUkyaCx4zhBbBBmBGEo",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1q8drcW2lbO29FA6oS2__772PwUkyaCx4zhBbBBmBGEo/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1q8drcW2lbO29FA6oS2__772PwUkyaCx4zhBbBBmBGEo/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1364,7 +2107,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/padmashree-s-4a6345b3",
       "applicant_sheet_id": "1Oc48yRUWFOST2YpoFM0R2O1QGCDtU75XhUmKm6HcCA8",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1Oc48yRUWFOST2YpoFM0R2O1QGCDtU75XhUmKm6HcCA8/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1Oc48yRUWFOST2YpoFM0R2O1QGCDtU75XhUmKm6HcCA8/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1386,7 +2130,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256",
       "applicant_sheet_id": "1PVIPiDE3hVtCv7Fat4MOnBkYzsiqooV79tST3ovqydg",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1PVIPiDE3hVtCv7Fat4MOnBkYzsiqooV79tST3ovqydg/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1PVIPiDE3hVtCv7Fat4MOnBkYzsiqooV79tST3ovqydg/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1408,7 +2153,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/elisabeth-harpal-01393861",
       "applicant_sheet_id": "1skZsXN6fGzp_cu_oOkjeueBO4qY8xGWRoxFXfV-SwyY",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1skZsXN6fGzp_cu_oOkjeueBO4qY8xGWRoxFXfV-SwyY/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1skZsXN6fGzp_cu_oOkjeueBO4qY8xGWRoxFXfV-SwyY/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1430,7 +2176,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/payal-k-059b54243",
       "applicant_sheet_id": "10Zaj63ZTNvRGjZ3h2HhjqTZLizPMKdWYufq8QHqZfJU",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10Zaj63ZTNvRGjZ3h2HhjqTZLizPMKdWYufq8QHqZfJU/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/10Zaj63ZTNvRGjZ3h2HhjqTZLizPMKdWYufq8QHqZfJU/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1452,7 +2199,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ernest-premkumar-b3595b17a",
       "applicant_sheet_id": "1yrV4O5DmHzu-zinSGGMxNkfw8WUnbfVi5TGOuQ4TWGw",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1yrV4O5DmHzu-zinSGGMxNkfw8WUnbfVi5TGOuQ4TWGw/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1yrV4O5DmHzu-zinSGGMxNkfw8WUnbfVi5TGOuQ4TWGw/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1474,7 +2222,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sonali-shah-99a974185",
       "applicant_sheet_id": "11udjv0akekq7EESHdNH1RpOpNVFLaf6vnC3GVYMH5Xk",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/11udjv0akekq7EESHdNH1RpOpNVFLaf6vnC3GVYMH5Xk/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/11udjv0akekq7EESHdNH1RpOpNVFLaf6vnC3GVYMH5Xk/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1496,7 +2245,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/srijegan-raman-a8322326",
       "applicant_sheet_id": "1uwO_2biOOMtl6f-86jKXWVBHfQ2_-XjYjxtjGJiE-_U",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1uwO_2biOOMtl6f-86jKXWVBHfQ2_-XjYjxtjGJiE-_U/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1uwO_2biOOMtl6f-86jKXWVBHfQ2_-XjYjxtjGJiE-_U/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1518,7 +2268,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shanth-s-491348201",
       "applicant_sheet_id": "1G6CMphK_K8MKDQ-c9RCNx1GfAoakR-iavfc8pyyFvBc",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1G6CMphK_K8MKDQ-c9RCNx1GfAoakR-iavfc8pyyFvBc/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1G6CMphK_K8MKDQ-c9RCNx1GfAoakR-iavfc8pyyFvBc/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1540,7 +2291,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ratnika-srivastava-3b68303ab",
       "applicant_sheet_id": "1OEsj74sZaBs62tDlYr5XSGtoBkdrerI2E5WavkXA5Bw",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1OEsj74sZaBs62tDlYr5XSGtoBkdrerI2E5WavkXA5Bw/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1OEsj74sZaBs62tDlYr5XSGtoBkdrerI2E5WavkXA5Bw/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1562,7 +2314,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/tanuj-puri-084a75100",
       "applicant_sheet_id": "1WPtf1lKdEDpMVBKpj0B9lsxbWbrtgLtqzFU3wOdHOtU",
-      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1WPtf1lKdEDpMVBKpj0B9lsxbWbrtgLtqzFU3wOdHOtU/edit"
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1WPtf1lKdEDpMVBKpj0B9lsxbWbrtgLtqzFU3wOdHOtU/edit",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1584,7 +2337,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1606,7 +2360,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sabarinathanm",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1628,7 +2383,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vinaya8237",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1650,7 +2406,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/agalya-agalya-332bb883",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1672,7 +2429,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1694,7 +2452,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/bhargav-vishwakarma-581826216",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1716,7 +2475,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/jatin-sharma-82a501a5",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1738,7 +2498,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1760,7 +2521,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/lochan-vm-aa3994145",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1782,7 +2544,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/aniket-rabari-010393419",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1804,7 +2567,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1826,7 +2590,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/aniket-rabari-010393419",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1848,7 +2613,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1870,7 +2636,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ami-dave-patel-19a2a338",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1892,7 +2659,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shriyabuchasia",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1914,7 +2682,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/piyush-mahamuni-018790135",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1936,7 +2705,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1958,7 +2728,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -1980,7 +2751,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/saloni-khandelwal-b8aa26217",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2002,7 +2774,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/harshita-sharma-3ab245172",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2024,7 +2797,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2046,7 +2820,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shaileskkumar",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2068,7 +2843,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2090,7 +2866,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2112,7 +2889,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/teja-smitha-13b9961b3",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2134,7 +2912,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/lakshay-taneja-38005798",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2156,7 +2935,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sanchari-dutta-b3ab8133",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2178,7 +2958,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sonali-ray-697b45217",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2200,7 +2981,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/harshita-sharma-3ab245172",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2222,7 +3004,8 @@
       "hr_phone": "+914696392644",
       "hr_linkedin": "https://www.linkedin.com/in/magicianrohit",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2244,7 +3027,8 @@
       "hr_phone": "+919533623237",
       "hr_linkedin": "https://www.linkedin.com/in/karishma-sinha-6317094",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2266,7 +3050,8 @@
       "hr_phone": "+919987457388",
       "hr_linkedin": "https://www.linkedin.com/in/vijay-pawar-28522b93",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2288,7 +3073,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/megha-r-a97347201",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2310,7 +3096,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2332,7 +3119,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-guha-631aa881",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2354,7 +3142,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/akshara-bantipawan-945849171",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2376,7 +3165,8 @@
       "hr_phone": "+919986012712",
       "hr_linkedin": "https://www.linkedin.com/in/sunitha-marigowda",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2398,7 +3188,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/grishma-p-7844a018a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2420,7 +3211,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2442,7 +3234,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/riyagaonkar24",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2464,7 +3257,8 @@
       "hr_phone": "+916369938875",
       "hr_linkedin": "https://www.linkedin.com/in/bencia-ruth-a20527219",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2486,7 +3280,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/haritha-kanaparthi-401b35296",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2508,7 +3303,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2530,7 +3326,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2552,7 +3349,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyankakundu19",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2574,7 +3372,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2596,7 +3395,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/nandkishor-kadam-18956918",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2618,7 +3418,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/chanul-gupta-972a53101",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2640,7 +3441,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/manisha-gupta-980b20142",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2662,7 +3464,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2684,7 +3487,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2706,7 +3510,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/manorma-kapoor-77a4a3111",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2728,7 +3533,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/mohd-abed-hussain-b3949b164",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2750,7 +3556,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2772,7 +3579,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/subhashis-dash-0309aa135",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2794,7 +3602,8 @@
       "hr_phone": "+919741657594",
       "hr_linkedin": "https://www.linkedin.com/in/sheela-l-505671202",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2816,7 +3625,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/prashant-sharma-0b2924b3",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2838,7 +3648,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/manorma-kapoor-77a4a3111",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2860,7 +3671,8 @@
       "hr_phone": "+15132534510",
       "hr_linkedin": "https://www.linkedin.com/in/pavithra-n-682921ab",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2882,7 +3694,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/prashant-sharma-0b2924b3",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2904,7 +3717,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2926,7 +3740,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kumar-ravi-1ba0a99b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2948,7 +3763,8 @@
       "hr_phone": "+919650296900",
       "hr_linkedin": "https://www.linkedin.com/in/vamita-satsangi-3ba752186",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2970,7 +3786,8 @@
       "hr_phone": "+918608236396",
       "hr_linkedin": "https://www.linkedin.com/in/rajesh-m-85604533",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -2992,7 +3809,8 @@
       "hr_phone": "+918660843632",
       "hr_linkedin": "https://www.linkedin.com/in/nandha-p-975504180",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3014,7 +3832,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3036,7 +3855,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3058,7 +3878,8 @@
       "hr_phone": "+919099014570",
       "hr_linkedin": "https://www.linkedin.com/in/shivangibali",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3080,7 +3901,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/jaspreet-walia-5b8ba580",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3102,7 +3924,8 @@
       "hr_phone": "+918575005531",
       "hr_linkedin": "https://www.linkedin.com/in/moink",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3124,7 +3947,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shivani-g-606770126",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3146,7 +3970,8 @@
       "hr_phone": "+919990289359",
       "hr_linkedin": "https://www.linkedin.com/in/mansi-kulshrestha-6a948510",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3168,7 +3993,8 @@
       "hr_phone": "+919099014570",
       "hr_linkedin": "https://www.linkedin.com/in/shivangibali",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3190,7 +4016,8 @@
       "hr_phone": "+918249136640",
       "hr_linkedin": "https://www.linkedin.com/in/saniya-supakar-3a4602284",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3212,7 +4039,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/moorthym",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3234,7 +4062,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kumar-ravi-1ba0a99b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3256,7 +4085,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/nandkishor-kadam-18956918",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3278,7 +4108,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3300,7 +4131,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3322,7 +4154,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kumar-ravi-1ba0a99b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3344,7 +4177,8 @@
       "hr_phone": "+918476665261",
       "hr_linkedin": "https://www.linkedin.com/in/sreejithappu",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3366,7 +4200,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shravan-kumar-karla-893420218",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3388,7 +4223,8 @@
       "hr_phone": "+919940277175",
       "hr_linkedin": "https://www.linkedin.com/in/anand-robertson-1b741950",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3410,7 +4246,8 @@
       "hr_phone": "+918800141615",
       "hr_linkedin": "https://www.linkedin.com/in/rachitsingh02031987",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3432,7 +4269,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3454,7 +4292,8 @@
       "hr_phone": "+916369938875",
       "hr_linkedin": "https://www.linkedin.com/in/bencia-ruth-a20527219",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3476,7 +4315,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/lokesh-r-29126418a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3498,7 +4338,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3520,7 +4361,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/samanth-t-9091b2287",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3542,7 +4384,8 @@
       "hr_phone": "+917871050000",
       "hr_linkedin": "https://www.linkedin.com/in/aravinddhan",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3564,7 +4407,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/baljeet-kaur-9a2b75206",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3586,7 +4430,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3608,7 +4453,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/mycharla-samyuktha-samyuktha-mycharla-b03569367",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3630,7 +4476,8 @@
       "hr_phone": "+919122846230",
       "hr_linkedin": "https://www.linkedin.com/in/ajish-prabhakaran-28385160",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3652,7 +4499,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/niranjan-s-s-078013226",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3674,7 +4522,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/gayathri-moorthy-65329b1a5",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3696,7 +4545,8 @@
       "hr_phone": "+918028540800",
       "hr_linkedin": "https://www.linkedin.com/in/ravikannan",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3718,7 +4568,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/purva-kohli-manocha-572b4361",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3740,7 +4591,8 @@
       "hr_phone": "+15039953712",
       "hr_linkedin": "https://www.linkedin.com/in/chanul-gupta-972a53101",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3762,7 +4614,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/disha-purohit-3801ba64",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3784,7 +4637,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3806,7 +4660,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/anamika-singh-b1609027",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3828,7 +4683,8 @@
       "hr_phone": "+918374723962",
       "hr_linkedin": "https://www.linkedin.com/in/raja-sekhar-reddy-aduri-285705105",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3850,7 +4706,8 @@
       "hr_phone": "+15039953712",
       "hr_linkedin": "https://www.linkedin.com/in/chanul-gupta-972a53101",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3872,7 +4729,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/deviprasad0501",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3894,7 +4752,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3916,7 +4775,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/jagadish-nath-50a76370",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3938,7 +4798,8 @@
       "hr_phone": "+919582886276",
       "hr_linkedin": "https://www.linkedin.com/in/ng-vijeta-singh-4705b823",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3960,7 +4821,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/madan-k-568a5914",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -3982,7 +4844,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4004,7 +4867,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/geetika-22a166206",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4026,7 +4890,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kumar-b-895a6b241",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4048,7 +4913,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/neha-jahagirdar-b97751b7",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4070,7 +4936,8 @@
       "hr_phone": "+17327185871",
       "hr_linkedin": "https://www.linkedin.com/in/joseph-orth-618172129",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4092,7 +4959,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/monika-m-14bb871b9",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4114,7 +4982,8 @@
       "hr_phone": "+918046001209",
       "hr_linkedin": "https://www.linkedin.com/in/aj7890",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4136,7 +5005,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/prabu-ramasamy-bb1567166",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4158,7 +5028,8 @@
       "hr_phone": "+917816881575",
       "hr_linkedin": "https://www.linkedin.com/in/anjalijagtap",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4180,7 +5051,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/noor-ayesha-916496225",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4202,7 +5074,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/urmimala-sarkar",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4224,7 +5097,8 @@
       "hr_phone": "+919555714744",
       "hr_linkedin": "https://www.linkedin.com/in/monika-rana-7998b145",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4246,7 +5120,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/urmimala-sarkar",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4268,7 +5143,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/urmimala-sarkar",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4290,7 +5166,8 @@
       "hr_phone": "+919964516436",
       "hr_linkedin": "https://www.linkedin.com/in/shiva-gowda-b2718a13",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4312,7 +5189,8 @@
       "hr_phone": "+918439064026",
       "hr_linkedin": "https://www.linkedin.com/in/varunbhavsar1",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4334,7 +5212,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4356,7 +5235,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/disha-purohit-3801ba64",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4378,7 +5258,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ridhi-garg-420890120",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4400,7 +5281,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/monika-rana-7998b145",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4422,7 +5304,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/akshay-joshi-b5225813a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4444,7 +5327,8 @@
       "hr_phone": "+919742378405",
       "hr_linkedin": "https://www.linkedin.com/in/mohammednayazuddin",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4466,7 +5350,8 @@
       "hr_phone": "+919964516436",
       "hr_linkedin": "https://www.linkedin.com/in/shiva-gowda-b2718a13",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4488,7 +5373,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4510,7 +5396,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4532,7 +5419,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4554,7 +5442,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ujjwal-trivedi-068112149",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4576,7 +5465,8 @@
       "hr_phone": "+918046001209",
       "hr_linkedin": "https://www.linkedin.com/in/aj7890",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4598,7 +5488,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4620,7 +5511,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4642,7 +5534,8 @@
       "hr_phone": "+919099014570",
       "hr_linkedin": "https://www.linkedin.com/in/shivangibali",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4664,7 +5557,8 @@
       "hr_phone": "+918886764646",
       "hr_linkedin": "https://www.linkedin.com/in/jobin-achath-pulappadi-273a4242",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4686,7 +5580,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/namitha-ramakrishnan-72857611b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4708,7 +5603,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4730,7 +5626,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shivangibali",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4752,7 +5649,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/siesarreeves",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4774,7 +5672,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/bhuvaneshwari-n-k-aa96ba178",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4796,7 +5695,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/bhargav-vishwakarma-581826216",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4818,7 +5718,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/krishna-rajpoot-8101141b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4840,7 +5741,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4862,7 +5764,8 @@
       "hr_phone": "+919871413404",
       "hr_linkedin": "https://www.linkedin.com/in/alam-sahab-39675852",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4884,7 +5787,8 @@
       "hr_phone": "+919873736413",
       "hr_linkedin": "https://www.linkedin.com/in/pankajmgm",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4906,7 +5810,8 @@
       "hr_phone": "+15039953712",
       "hr_linkedin": "https://www.linkedin.com/in/chanul-gupta-972a53101",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4928,7 +5833,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vishal-bellanki-7660ab14b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4950,7 +5856,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kritika21",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4972,7 +5879,8 @@
       "hr_phone": "+919871413404",
       "hr_linkedin": "https://www.linkedin.com/in/alam-sahab-39675852",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -4994,7 +5902,8 @@
       "hr_phone": "+919916172160",
       "hr_linkedin": "https://www.linkedin.com/in/shobana-kannan-255a7a4",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5016,7 +5925,8 @@
       "hr_phone": "+918951548285",
       "hr_linkedin": "https://www.linkedin.com/in/akritibansal",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5038,7 +5948,8 @@
       "hr_phone": "+919122846230",
       "hr_linkedin": "https://www.linkedin.com/in/ajish-prabhakaran-28385160",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5060,7 +5971,8 @@
       "hr_phone": "+919866422634",
       "hr_linkedin": "https://www.linkedin.com/in/shaileskkumar",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5082,7 +5994,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/prakash-nanda-",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5104,7 +6017,8 @@
       "hr_phone": "+917731014818",
       "hr_linkedin": "https://www.linkedin.com/in/pragathi-mekarthi-3a0008287",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5126,7 +6040,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sam-738b54169",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5148,7 +6063,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vasanta-b-305b569",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5170,7 +6086,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/bhavya-mehrotra-1ab887162",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5192,7 +6109,8 @@
       "hr_phone": "+919179323575",
       "hr_linkedin": "https://www.linkedin.com/in/anushansa-kar",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5214,7 +6132,8 @@
       "hr_phone": "+917276653561",
       "hr_linkedin": "https://www.linkedin.com/in/neelima-kukreja-a8263285",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5236,7 +6155,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/garima-malhotra-208b44241",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5258,7 +6178,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/zeenath-fatima-b16a91233",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5280,7 +6201,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/abhilash-rao-485826112",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5302,7 +6224,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/saptamita-chandra-singh",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5324,7 +6247,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5346,7 +6270,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5368,7 +6293,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sunny-sharma-b82ba5183",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5390,7 +6316,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/alpana-chaubey-29837517a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5412,7 +6339,8 @@
       "hr_phone": "+919082068057",
       "hr_linkedin": "https://www.linkedin.com/in/aradhana-gautam-966682a3",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5434,7 +6362,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5456,7 +6385,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/tahaney-shaikh-46547b102",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5478,7 +6408,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shivi-d-886451235",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5500,7 +6431,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kritika21",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5522,7 +6454,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vashu-tyagi-6b609a321",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5544,7 +6477,8 @@
       "hr_phone": "+919930305738",
       "hr_linkedin": "https://www.linkedin.com/in/meghakapilpwc",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5566,7 +6500,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/swetha-56b854252",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5588,7 +6523,8 @@
       "hr_phone": "+919930305738",
       "hr_linkedin": "https://www.linkedin.com/in/meghakapilpwc",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5610,7 +6546,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5632,7 +6569,8 @@
       "hr_phone": "+919810949342",
       "hr_linkedin": "https://www.linkedin.com/in/nipun-anand",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5654,7 +6592,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5676,7 +6615,8 @@
       "hr_phone": "+15039953712",
       "hr_linkedin": "https://www.linkedin.com/in/chanul-gupta-972a53101",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5698,7 +6638,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/spandana-tattipally-a45034109",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5720,7 +6661,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5742,7 +6684,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5764,7 +6707,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5786,7 +6730,8 @@
       "hr_phone": "+919108553234",
       "hr_linkedin": "https://www.linkedin.com/in/sandeep-guntuku-93519615",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5808,7 +6753,8 @@
       "hr_phone": "+919035168860",
       "hr_linkedin": "https://www.linkedin.com/in/gurudatramakrishna",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5830,7 +6776,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sushanth-suvarna-012665125",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5852,7 +6799,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5874,7 +6822,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/two-side-brothers-6ba9a725a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5896,7 +6845,8 @@
       "hr_phone": "+919483917408",
       "hr_linkedin": "https://www.linkedin.com/in/sathwi-shetty-693a731b2",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5918,7 +6868,8 @@
       "hr_phone": "+918046001209",
       "hr_linkedin": "https://www.linkedin.com/in/aj7890",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5940,7 +6891,8 @@
       "hr_phone": "+442071971574",
       "hr_linkedin": "https://www.linkedin.com/in/declan-mallon",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5962,7 +6914,8 @@
       "hr_phone": "+919810949342",
       "hr_linkedin": "https://www.linkedin.com/in/nipun-anand",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -5984,7 +6937,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-shirke-496406279",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6006,7 +6960,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/mycharla-samyuktha-samyuktha-mycharla-b03569367",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6028,7 +6983,8 @@
       "hr_phone": "+919930711169",
       "hr_linkedin": "https://www.linkedin.com/in/ami-dave-patel-19a2a338",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6050,7 +7006,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6072,7 +7029,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/mycharla-samyuktha-samyuktha-mycharla-b03569367",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6094,7 +7052,8 @@
       "hr_phone": "+919990289359",
       "hr_linkedin": "https://www.linkedin.com/in/mansi-kulshrestha-6a948510",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6116,7 +7075,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/manoj-kumar-kumar-01300b398",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6138,7 +7098,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6160,7 +7121,8 @@
       "hr_phone": "+918657544694",
       "hr_linkedin": "https://www.linkedin.com/in/gayatri-iyer-a772a5122",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6182,7 +7144,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/divya-harsoor-0ba446298",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6204,7 +7167,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/aanchal-seth-062b25140",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6226,7 +7190,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/manisha-kushwaha-88b80462",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6248,7 +7213,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/tintu-mathew-67669982",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6270,7 +7236,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/gayathri-moorthy-65329b1a5",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6292,7 +7259,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ssumairsyed",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6314,7 +7282,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ranjanijayananth",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6336,7 +7305,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/astha-simon-92a547247",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6358,7 +7328,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/arjun-ganesh-b950769a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6380,7 +7351,8 @@
       "hr_phone": "+919175314377",
       "hr_linkedin": "https://www.linkedin.com/in/khushboo-karavade",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6402,7 +7374,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6424,7 +7397,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/muskan-talekar-7b2b86269",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6446,7 +7420,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/divya-r-b3b220205",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6468,7 +7443,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/divya-r-b3b220205",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6490,7 +7466,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ravalika-reddy-katpally-0b936221b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6512,7 +7489,8 @@
       "hr_phone": "+917259379553",
       "hr_linkedin": "https://www.linkedin.com/in/mahadeva-k-s-8854891a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6534,7 +7512,8 @@
       "hr_phone": "+918010765244",
       "hr_linkedin": "https://www.linkedin.com/in/natasha-khanna-a9b623b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6556,7 +7535,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6578,7 +7558,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/deepthy-joseph-7a4b53226",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6600,7 +7581,8 @@
       "hr_phone": "+919990289359",
       "hr_linkedin": "https://www.linkedin.com/in/mansi-kulshrestha-6a948510",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6622,7 +7604,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shraddha-jadhav-8346b520a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6644,7 +7627,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/manoj-ym-490894121",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6666,7 +7650,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/jatin-sharma-82a501a5",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6688,7 +7673,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/bhargav-vishwakarma-581826216",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6710,7 +7696,8 @@
       "hr_phone": "+919176512488",
       "hr_linkedin": "https://www.linkedin.com/in/philomena-lincy-2b7a4610",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6732,7 +7719,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/veena-dakshinamoorthy-03a266240",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6754,7 +7742,8 @@
       "hr_phone": "+912265194103",
       "hr_linkedin": "https://www.linkedin.com/in/eliza-lobo",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6776,7 +7765,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/surekha-vajrala-8597b4214",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6798,7 +7788,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/iram-fatima-shah-b61655312",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6820,7 +7811,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/iram-fatima-shah-b61655312",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6842,7 +7834,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shraddha-jadhav-8346b520a",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6864,7 +7857,8 @@
       "hr_phone": "+918187808666",
       "hr_linkedin": "https://www.linkedin.com/in/ramakrishna-nallala-053b9b39",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6886,7 +7880,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/arpitha-s-39166b18b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6908,7 +7903,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6930,7 +7926,8 @@
       "hr_phone": "+917731014818",
       "hr_linkedin": "https://www.linkedin.com/in/pragathi-mekarthi-3a0008287",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6952,7 +7949,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/ashirwad-a-rao-60048b84",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6974,7 +7972,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/goldaa-kumar-3392b6106",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -6996,7 +7995,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/leena-d-535b6222b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7018,7 +8018,8 @@
       "hr_phone": "+918459651112",
       "hr_linkedin": "https://www.linkedin.com/in/shruti-dubey-b5661419b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7040,7 +8041,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/hardik-l-79123538",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7062,7 +8064,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7084,7 +8087,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/harish-kumar-2a367a176",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7106,7 +8110,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/neelima-lobo-18b719135",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7128,7 +8133,8 @@
       "hr_phone": "+919664631710",
       "hr_linkedin": "https://www.linkedin.com/in/aditya-gaikar-b256004b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7150,7 +8156,8 @@
       "hr_phone": "+917338405614",
       "hr_linkedin": "https://www.linkedin.com/in/robert-rahul-18a201112",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7172,7 +8179,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/reema-prasad-0287a99b",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7194,7 +8202,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/akhil-nair-99a412182",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7216,7 +8225,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7238,7 +8248,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7260,7 +8271,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7282,7 +8294,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7304,7 +8317,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7326,7 +8340,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7348,7 +8363,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7370,7 +8386,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7392,7 +8409,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7414,7 +8432,8 @@
       "hr_phone": "+917707155923",
       "hr_linkedin": "https://www.linkedin.com/in/mohammed-ilyas-928238154",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7436,7 +8455,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7458,7 +8478,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7480,7 +8501,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7502,7 +8524,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7524,7 +8547,8 @@
       "hr_phone": "+919989990864",
       "hr_linkedin": "https://www.linkedin.com/in/supriyabuddhavarapu",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7546,7 +8570,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/sathiya-priya-hr",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7568,7 +8593,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/prasath-p-shrm-scp-9635272",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7590,7 +8616,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/jatin-sharma-82a501a5",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7612,7 +8639,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/benjimin-j",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7634,7 +8662,8 @@
       "hr_phone": "+914044335555",
       "hr_linkedin": "https://www.linkedin.com/in/sravanthi-pulloori-9913a7116",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7656,7 +8685,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/banish-kumar-74a471153",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7678,7 +8708,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/faran-ahmad-765421bb",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7700,7 +8731,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/faran-ahmad-765421bb",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7722,7 +8754,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/prabakaran-m-196585102",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7744,7 +8777,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/banish-kumar-74a471153",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7766,7 +8800,8 @@
       "hr_phone": "+919920808089",
       "hr_linkedin": "https://www.linkedin.com/in/sameer-joshi-951754b4",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7788,7 +8823,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/vigneshkumarkpm",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7810,7 +8846,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/hemant-kumar-6a9328129",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7832,7 +8869,8 @@
       "hr_phone": "",
       "hr_linkedin": "",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7854,7 +8892,8 @@
       "hr_phone": "+17047156016",
       "hr_linkedin": "https://www.linkedin.com/in/tiffany-riley-94053b246",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7876,7 +8915,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/kavya-sharma-88983a144",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7898,7 +8938,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/mycharla-samyuktha-samyuktha-mycharla-b03569367",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7920,7 +8961,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/hemant-kumar-6a9328129",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     },
     {
       "is_new": false,
@@ -7942,7 +8984,8 @@
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/akshita-kaushik-553068382",
       "applicant_sheet_id": "",
-      "applicant_sheet_url": ""
+      "applicant_sheet_url": "",
+      "has_assessment": false
     }
   ]
 }

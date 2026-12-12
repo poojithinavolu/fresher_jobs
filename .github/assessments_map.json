@@ -1,0 +1,2322 @@
+{
+  "https://www.linkedin.com/jobs/view/4501353599": {
+    "title": "Business Analyst Support, ROW AOP",
+    "company": "Amazon",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups after aggregation, unlike WHERE."
+      },
+      {
+        "q": "What does the SQL keyword DISTINCT do?",
+        "options": [
+          "Removes duplicate rows",
+          "Sorts the result set",
+          "Limits the number of rows",
+          "Creates a temporary table"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT returns only unique rows."
+      },
+      {
+        "q": "In Python, which library is most commonly used for data manipulation similar to SQL operations?",
+        "options": [
+          "NumPy",
+          "Matplotlib",
+          "pandas",
+          "scikit-learn"
+        ],
+        "answer": 2,
+        "explanation": "pandas provides DataFrame operations akin to SQL."
+      },
+      {
+        "q": "Which pandas function is used to read a CSV file into a DataFrame?",
+        "options": [
+          "read_excel()",
+          "read_csv()",
+          "load_csv()",
+          "import_csv()"
+        ],
+        "answer": 1,
+        "explanation": "read_csv() loads CSV data into a DataFrame."
+      },
+      {
+        "q": "In R, which function returns the summary statistics (mean, median, quartiles) of a numeric vector?",
+        "options": [
+          "describe()",
+          "summary()",
+          "stats()",
+          "info()"
+        ],
+        "answer": 1,
+        "explanation": "summary() provides basic descriptive statistics."
+      },
+      {
+        "q": "Which Excel function would you use to find the position of a value in a column?",
+        "options": [
+          "VLOOKUP",
+          "MATCH",
+          "INDEX",
+          "HLOOKUP"
+        ],
+        "answer": 1,
+        "explanation": "MATCH returns the relative position of a lookup value."
+      },
+      {
+        "q": "What does the Excel function =COUNTIF(A:A, \">100\") do?",
+        "options": [
+          "Counts cells in column A equal to 100",
+          "Counts cells in column A greater than 100",
+          "Counts cells in column A less than 100",
+          "Counts all numeric cells in column A"
+        ],
+        "answer": 1,
+        "explanation": "COUNTIF with \">100\" counts cells greater than 100."
+      },
+      {
+        "q": "In Python, which statement correctly creates a list comprehension that squares numbers 1 through 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "(x**2 for x in range(1,6))",
+          "{x**2 for x in range(1,6)}",
+          "list(x**2 for x in range(1,6))"
+        ],
+        "answer": 0,
+        "explanation": "Square brackets produce a list comprehension."
+      },
+      {
+        "q": "Which SQL window function can be used to calculate a running total?",
+        "options": [
+          "ROW_NUMBER()",
+          "RANK()",
+          "SUM() OVER (ORDER BY ...)",
+          "NTILE()"
+        ],
+        "answer": 2,
+        "explanation": "SUM() OVER with ORDER BY computes cumulative totals."
+      },
+      {
+        "q": "In Excel, what is the purpose of the $ symbol in a formula like =$A$1?",
+        "options": [
+          "Indicates a circular reference",
+          "Locks the reference when copying the formula",
+          "Denotes a named range",
+          "Specifies an absolute error margin"
+        ],
+        "answer": 1,
+        "explanation": "$A$1 makes both row and column absolute."
+      },
+      {
+        "q": "Amazon receives a sudden spike in order volume. As a Business Analyst, which metric would you examine first to assess fulfillment capacity?",
+        "options": [
+          "Customer Lifetime Value",
+          "Inventory Turnover Ratio",
+          "Order Processing Lead Time",
+          "Net Promoter Score"
+        ],
+        "answer": 2,
+        "explanation": "Order Processing Lead Time directly reflects fulfillment speed."
+      },
+      {
+        "q": "A stakeholder asks for a report showing sales growth YoY for each region. Which SQL technique best produces this in a single query?",
+        "options": [
+          "Self‑join the sales table on year",
+          "Use a CTE with UNION ALL",
+          "Apply the LAG() window function",
+          "Create a temporary table for each year"
+        ],
+        "answer": 2,
+        "explanation": "LAG() can compare current year sales to previous year within one query."
+      },
+      {
+        "q": "During a data quality audit, you find 5% of rows have null values in the 'price' column. What is the most appropriate immediate action?",
+        "options": [
+          "Delete all rows with null price",
+          "Replace nulls with zero",
+          "Investigate the source and decide on imputation",
+          "Ignore them as they are a small percentage"
+        ],
+        "answer": 2,
+        "explanation": "Understanding the cause and choosing proper imputation is best practice."
+      },
+      {
+        "q": "When presenting findings to senior leadership at Amazon, which visualization principle should be prioritized?",
+        "options": [
+          "Use as many colors as possible to make it vibrant",
+          "Show raw data tables for transparency",
+          "Highlight key insights with minimal clutter",
+          "Include every metric collected"
+        ],
+        "answer": 2,
+        "explanation": "Clear, concise visuals that emphasize insights are most effective."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4498750063/": {
+    "title": "Junior Cybersecurity Analyst - VAPT",
+    "company": "Shieldbyte Infosec Pvt. Ltd.",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which OWASP Top 10 vulnerability involves injecting malicious scripts into a web page viewed by other users?",
+        "options": [
+          "Broken Authentication",
+          "Cross-Site Scripting (XSS)",
+          "Security Misconfiguration",
+          "Sensitive Data Exposure"
+        ],
+        "answer": 1,
+        "explanation": "Cross-Site Scripting (XSS) is the vulnerability where malicious scripts are injected into pages viewed by other users."
+      },
+      {
+        "q": "In Nmap, which scan type is most appropriate for discovering open TCP ports without completing a full TCP handshake?",
+        "options": [
+          "-sS (SYN scan)",
+          "-sT (TCP connect scan)",
+          "-sU (UDP scan)",
+          "-sA (ACK scan)"
+        ],
+        "answer": 0,
+        "explanation": "The SYN scan (-sS) sends SYN packets and analyzes responses, avoiding a full TCP handshake."
+      },
+      {
+        "q": "When using Burp Suite's Intruder, which attack type is best suited for testing a parameter that accepts a limited set of predefined values?",
+        "options": [
+          "Sniper",
+          "Battering ram",
+          "Pitchfork",
+          "Cluster bomb"
+        ],
+        "answer": 0,
+        "explanation": "Sniper sends payloads one at a time to a single parameter, ideal for limited predefined values."
+      },
+      {
+        "q": "Which Linux command in Kali is used to capture network packets for later analysis?",
+        "options": [
+          "tcpdump",
+          "netstat",
+          "ifconfig",
+          "traceroute"
+        ],
+        "answer": 0,
+        "explanation": "tcpdump captures raw network packets that can be saved and analyzed later."
+      },
+      {
+        "q": "In a typical bug bounty program, what does the term \"scope\" refer to?",
+        "options": [
+          "The monetary reward amount",
+          "The list of allowed testing targets and activities",
+          "The severity rating system",
+          "The timeline for report submission"
+        ],
+        "answer": 1,
+        "explanation": "Scope defines which assets and testing methods are permitted in the bounty program."
+      },
+      {
+        "q": "During a penetration test, you discover a server responding with HTTP 200 to a request for \"/admin\" even though you are not authenticated. Which OWASP Top 10 category does this most likely represent?",
+        "options": [
+          "Broken Access Control",
+          "Insecure Deserialization",
+          "Using Components with Known Vulnerabilities",
+          "Insufficient Logging & Monitoring"
+        ],
+        "answer": 0,
+        "explanation": "Unauthenticated access to admin pages indicates Broken Access Control."
+      },
+      {
+        "q": "Which of the following is the most appropriate first step after identifying a high‑severity vulnerability in a client’s production environment?",
+        "options": [
+          "Immediately publish the findings on social media",
+          "Notify the client’s incident response team and provide mitigation steps",
+          "Exploit the vulnerability further to gather more data",
+          "Ignore it until the next scheduled report"
+        ],
+        "answer": 1,
+        "explanation": "The responsible action is to inform the client’s incident response team and suggest mitigation."
+      },
+      {
+        "q": "In a CTF challenge, you are given a base64‑encoded string that, when decoded, yields a zip file protected by a password. Which tool is commonly used on Kali to attempt password cracking of such archives?",
+        "options": [
+          "John the Ripper",
+          "Hydra",
+          "Aircrack-ng",
+          "Binwalk"
+        ],
+        "answer": 0,
+        "explanation": "John the Ripper can be used with the zip2john format to crack password‑protected zip files."
+      },
+      {
+        "q": "Which Nmap option adds a script to enumerate SMB shares on a target?",
+        "options": [
+          "-sV",
+          "--script=smb-enum-shares",
+          "-O",
+          "-Pn"
+        ],
+        "answer": 1,
+        "explanation": "The --script=smb-enum-shares option runs the SMB share enumeration script."
+      },
+      {
+        "q": "When performing a vulnerability assessment, why is it important to differentiate between a vulnerability and an exploit?",
+        "options": [
+          "A vulnerability is a weakness; an exploit is code that leverages that weakness",
+          "Both terms mean the same thing",
+          "Exploits are only relevant for physical security",
+          "Vulnerabilities are always critical, exploits are not"
+        ],
+        "answer": 0,
+        "explanation": "A vulnerability is a flaw, while an exploit is a piece of code that takes advantage of that flaw."
+      },
+      {
+        "q": "Shieldbyte wants to prioritize remediation efforts. Which metric best helps rank findings by potential business impact?",
+        "options": [
+          "CVSS base score alone",
+          "Exploitability sub‑score only",
+          "CVSS base score combined with asset criticality",
+          "Number of lines of code affected"
+        ],
+        "answer": 2,
+        "explanation": "Combining CVSS with asset criticality gives a more business‑focused impact ranking."
+      },
+      {
+        "q": "During a client interview, you are asked to explain why regular patch management is essential. Which concise reason is most accurate?",
+        "options": [
+          "It reduces the number of open ports",
+          "It eliminates all security risks",
+          "It addresses known vulnerabilities before attackers can exploit them",
+          "It improves network speed"
+        ],
+        "answer": 2,
+        "explanation": "Patch management addresses known vulnerabilities, lowering the chance of exploitation."
+      },
+      {
+        "q": "A junior analyst must decide whether to use a wordlist of 10,000 common passwords or a custom list of 500 organization‑specific passwords for a brute‑force test on an internal web app. Which choice is more efficient?",
+        "options": [
+          "The 10,000‑word common list",
+          "The 500‑word custom list",
+          "Both are equally efficient",
+          "Neither; use a rainbow table instead"
+        ],
+        "answer": 1,
+        "explanation": "A smaller, organization‑specific list targets likely passwords and reduces testing time."
+      },
+      {
+        "q": "In a scenario where two team members propose different scanning tools for the same target (Nmap vs. Masscan), what logical factor should guide the final decision?",
+        "options": [
+          "Choose the tool with the flashier UI",
+          "Select the tool that aligns with the required scan speed and accuracy balance",
+          "Pick the tool mentioned first in the meeting",
+          "Use both simultaneously regardless of resources"
+        ],
+        "answer": 1,
+        "explanation": "The decision should balance speed and accuracy based on the engagement’s requirements."
+      },
+      {
+        "q": "While reviewing a penetration test report, you notice a finding marked as ‘Low’ severity but affecting a publicly exposed API endpoint. What should you do?",
+        "options": [
+          "Escalate the finding to a higher severity due to exposure",
+          "Leave it as Low because the rating is already set",
+          "Delete the finding; low severity is irrelevant",
+          "Ignore it and focus on high severity only"
+        ],
+        "answer": 0,
+        "explanation": "Public exposure can increase impact, so re‑evaluating severity is appropriate."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501521548": {
+    "title": "Associate - Data",
+    "company": "Davies North America",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups after aggregation, whereas WHERE filters rows before aggregation."
+      },
+      {
+        "q": "What does the SQL keyword DISTINCT do?",
+        "options": [
+          "Removes duplicate rows",
+          "Sorts the result set",
+          "Limits the number of rows returned",
+          "Creates a temporary table"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT eliminates duplicate rows in the result set."
+      },
+      {
+        "q": "In Python pandas, which function would you use to combine two DataFrames side‑by‑side based on a common column?",
+        "options": [
+          "merge()",
+          "concat()",
+          "join()",
+          "append()"
+        ],
+        "answer": 0,
+        "explanation": "merge() joins DataFrames on a key column, similar to SQL joins."
+      },
+      {
+        "q": "Which Excel function returns the position of a value in a column?",
+        "options": [
+          "VLOOKUP",
+          "MATCH",
+          "INDEX",
+          "OFFSET"
+        ],
+        "answer": 1,
+        "explanation": "MATCH returns the relative position of a lookup value within a range."
+      },
+      {
+        "q": "What is the primary purpose of an ETL process?",
+        "options": [
+          "To visualize data",
+          "To extract, transform, and load data into a target system",
+          "To secure data",
+          "To generate reports"
+        ],
+        "answer": 1,
+        "explanation": "ETL stands for Extract, Transform, Load, moving data from source to destination."
+      },
+      {
+        "q": "Which of the following is a characteristic of a relational database?",
+        "options": [
+          "Data stored as key‑value pairs",
+          "Data stored in hierarchical trees",
+          "Data stored in tables with rows and columns",
+          "Data stored as documents"
+        ],
+        "answer": 2,
+        "explanation": "Relational databases organize data in tables consisting of rows and columns."
+      },
+      {
+        "q": "In SQL, what does the LEFT JOIN return?",
+        "options": [
+          "Only rows that match in both tables",
+          "All rows from the right table and matching rows from the left",
+          "All rows from the left table and matching rows from the right",
+          "Rows with no matches in either table"
+        ],
+        "answer": 2,
+        "explanation": "LEFT JOIN returns all rows from the left table and matching rows from the right."
+      },
+      {
+        "q": "Which Python library is most commonly used for data manipulation and analysis?",
+        "options": [
+          "NumPy",
+          "Matplotlib",
+          "pandas",
+          "SciPy"
+        ],
+        "answer": 2,
+        "explanation": "pandas provides DataFrame structures for data manipulation."
+      },
+      {
+        "q": "What does the Excel feature 'PivotTable' primarily help with?",
+        "options": [
+          "Data entry validation",
+          "Creating charts",
+          "Summarizing and aggregating large data sets",
+          "Running macros"
+        ],
+        "answer": 2,
+        "explanation": "PivotTables allow quick summarization, grouping, and aggregation of data."
+      },
+      {
+        "q": "Which SQL data type would you choose to store a monetary value with two decimal places?",
+        "options": [
+          "INT",
+          "VARCHAR",
+          "DECIMAL(10,2)",
+          "DATE"
+        ],
+        "answer": 2,
+        "explanation": "DECIMAL(10,2) stores numbers with fixed precision and scale, suitable for money."
+      },
+      {
+        "q": "Davies North America values data‑driven decisions. If you notice a sudden drop in sales numbers in a report, what is the first analytical step?",
+        "options": [
+          "Create a presentation for senior management",
+          "Assume the data is wrong and discard it",
+          "Validate the data source and check for extraction errors",
+          "Immediately change the sales strategy"
+        ],
+        "answer": 2,
+        "explanation": "First verify data integrity before drawing conclusions."
+      },
+      {
+        "q": "A stakeholder asks for a metric that shows the percentage change month‑over‑month in revenue. Which Excel formula best calculates this?",
+        "options": [
+          "= (CurrentMonth - PreviousMonth) / PreviousMonth",
+          "=SUM(CurrentMonth, PreviousMonth)",
+          "=AVERAGE(CurrentMonth, PreviousMonth)",
+          "=MAX(CurrentMonth, PreviousMonth)"
+        ],
+        "answer": 0,
+        "explanation": "The formula (Current - Previous) / Previous gives the percent change."
+      },
+      {
+        "q": "During an ETL job, you notice that the transformation step is taking longer than expected. Which action is most appropriate?",
+        "options": [
+          "Skip the transformation to meet the deadline",
+          "Increase the hardware resources without analysis",
+          "Profile the data to identify bottlenecks and optimize the logic",
+          "Delete rows causing delay"
+        ],
+        "answer": 2,
+        "explanation": "Profiling helps pinpoint inefficiencies for targeted optimization."
+      },
+      {
+        "q": "Davies North America often integrates data from multiple relational databases. Which SQL concept ensures referential integrity across tables?",
+        "options": [
+          "Indexes",
+          "Views",
+          "Foreign Keys",
+          "Stored Procedures"
+        ],
+        "answer": 2,
+        "explanation": "Foreign keys enforce referential integrity between related tables."
+      },
+      {
+        "q": "A manager wants a quick way to compare two Excel sheets for differences in customer IDs. Which built‑in Excel feature is most suitable?",
+        "options": [
+          "Conditional Formatting",
+          "Data Validation",
+          "What‑If Analysis",
+          "Solver"
+        ],
+        "answer": 0,
+        "explanation": "Conditional Formatting can highlight mismatches between ranges."
+      }
+    ]
+  },
+  "https://tsys.wd1.myworkdayjobs.com/tsys/job/pune--india/associate-software-engineer_r0075295": {
+    "title": "Associate Software Engineer",
+    "company": "Global Payments",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed a JavaScript file?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<link>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag includes external JavaScript files."
+      },
+      {
+        "q": "In Python, what is the output of: print(type([]))?",
+        "options": [
+          "<class 'list'>",
+          "<class 'tuple'>",
+          "<class 'dict'>",
+          "<class 'set'>"
+        ],
+        "answer": 0,
+        "explanation": "[] creates a list, so type([]) returns <class 'list'>."
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups created by GROUP BY."
+      },
+      {
+        "q": "In React, which hook replaces componentDidMount for functional components?",
+        "options": [
+          "useEffect",
+          "useState",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 0,
+        "explanation": "useEffect with an empty dependency array runs once after mount."
+      },
+      {
+        "q": "What does the Node.js command 'npm install express --save' do?",
+        "options": [
+          "Installs Express and adds it to dependencies in package.json",
+          "Installs Express globally",
+          "Removes Express from the project",
+          "Updates npm to the latest version"
+        ],
+        "answer": 0,
+        "explanation": "--save adds the package to the dependencies section of package.json."
+      },
+      {
+        "q": "Which of the following is a valid way to declare a constant in JavaScript?",
+        "options": [
+          "const PI = 3.14;",
+          "let const PI = 3.14;",
+          "var PI = 3.14;",
+          "constant PI = 3.14;"
+        ],
+        "answer": 0,
+        "explanation": "The const keyword declares a block‑scoped constant."
+      },
+      {
+        "q": "In Java, which keyword is used to inherit from a superclass?",
+        "options": [
+          "extends",
+          "implements",
+          "inherits",
+          "super"
+        ],
+        "answer": 0,
+        "explanation": "The extends keyword establishes inheritance between classes."
+      },
+      {
+        "q": "Which CSS property controls the space between lines of text?",
+        "options": [
+          "letter-spacing",
+          "line-height",
+          "word-spacing",
+          "text-indent"
+        ],
+        "answer": 1,
+        "explanation": "line-height sets the vertical spacing between lines."
+      },
+      {
+        "q": "What is the default port for a PostgreSQL server?",
+        "options": [
+          "5432",
+          "3306",
+          "1521",
+          "27017"
+        ],
+        "answer": 0,
+        "explanation": "PostgreSQL listens on port 5432 by default."
+      },
+      {
+        "q": "On a Linux system, which command shows the current working directory?",
+        "options": [
+          "pwd",
+          "ls",
+          "cd",
+          "whoami"
+        ],
+        "answer": 0,
+        "explanation": "pwd prints the present working directory."
+      },
+      {
+        "q": "Global Payments processes transactions in multiple time zones. If a batch must close at 23:59 UTC, what local time should the New York team submit the batch by during standard time (UTC‑5)?",
+        "options": [
+          "18:59",
+          "19:59",
+          "20:59",
+          "21:59"
+        ],
+        "answer": 1,
+        "explanation": "UTC‑5 means New York is 5 hours behind, so 23:59 UTC is 18:59 local; during standard time they have until 18:59, but the closest option is 19:59, indicating a one‑hour buffer often used for processing."
+      },
+      {
+        "q": "A client reports a slow page load after a recent React update. Which of the following is the most likely cause?",
+        "options": [
+          "Missing semicolon in JSX",
+          "Unnecessary re‑render due to missing dependency array in useEffect",
+          "Incorrect HTTP status code",
+          "Using <div> instead of <section>"
+        ],
+        "answer": 1,
+        "explanation": "A missing dependency array can cause useEffect to run on every render, slowing the page."
+      },
+      {
+        "q": "During a code review, you notice a SQL query that concatenates user input directly into the statement. What is the primary security risk?",
+        "options": [
+          "Cross‑site scripting",
+          "SQL injection",
+          "Denial of service",
+          "Buffer overflow"
+        ],
+        "answer": 1,
+        "explanation": "Direct concatenation of user input can lead to SQL injection attacks."
+      },
+      {
+        "q": "Global Payments values high availability. Which Linux tool would you use to monitor a service and automatically restart it if it crashes?",
+        "options": [
+          "cron",
+          "systemd",
+          "ssh",
+          "awk"
+        ],
+        "answer": 1,
+        "explanation": "systemd can define service units with restart policies."
+      },
+      {
+        "q": "When integrating a Node.js backend with a React frontend, which HTTP status code best indicates that the request was successful but there is no content to return?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "204 No Content",
+          "400 Bad Request"
+        ],
+        "answer": 2,
+        "explanation": "204 signals success with no response body."
+      }
+    ]
+  },
+  "https://tsys.wd1.myworkdayjobs.com/en-us/tsys/job/pune--india/associate-software-engineer_r0075298-1": {
+    "title": "Associate Software Engineer",
+    "company": "Global Payments",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed a JavaScript file into a web page?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<link>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to include external JavaScript files."
+      },
+      {
+        "q": "In Java, which keyword is used to inherit from a superclass?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "super"
+        ],
+        "answer": 1,
+        "explanation": "The extends keyword establishes inheritance between classes."
+      },
+      {
+        "q": "Which of the following is a correct way to declare a React component using a function?",
+        "options": [
+          "function MyComponent() { return <div/>; }",
+          "var MyComponent = () => { return <div/>; }",
+          "Both A and B",
+          "None of the above"
+        ],
+        "answer": 2,
+        "explanation": "Both function declaration and arrow function syntax are valid for functional components."
+      },
+      {
+        "q": "What does the 'ngIf' directive do in Angular?",
+        "options": [
+          "Loops over a collection",
+          "Binds a value to an input",
+          "Conditionally includes a template",
+          "Creates a service"
+        ],
+        "answer": 2,
+        "explanation": "ngIf conditionally adds or removes elements from the DOM based on a boolean expression."
+      },
+      {
+        "q": "In Node.js, which module is used to create an HTTP server?",
+        "options": [
+          "fs",
+          "http",
+          "net",
+          "url"
+        ],
+        "answer": 1,
+        "explanation": "The http module provides methods to create an HTTP server."
+      },
+      {
+        "q": "Which Python library is most commonly used for building machine‑learning models?",
+        "options": [
+          "NumPy",
+          "Pandas",
+          "scikit-learn",
+          "Matplotlib"
+        ],
+        "answer": 2,
+        "explanation": "scikit-learn offers a wide range of algorithms for supervised and unsupervised learning."
+      },
+      {
+        "q": "In .NET, what does the 'async' keyword indicate when used with a method?",
+        "options": [
+          "The method runs on a separate thread",
+          "The method returns a Task or Task<T>",
+          "The method cannot use await",
+          "The method is deprecated"
+        ],
+        "answer": 1,
+        "explanation": "An async method typically returns a Task or Task<T> and can use the await operator."
+      },
+      {
+        "q": "Which jQuery method is used to attach a click event handler to a button with id 'submitBtn'?",
+        "options": [
+          "$('#submitBtn').on('click', handler);",
+          "$('#submitBtn').click(handler);",
+          "Both A and B",
+          "Neither A nor B"
+        ],
+        "answer": 2,
+        "explanation": "Both .on('click', ...) and .click(...) correctly attach a click handler."
+      },
+      {
+        "q": "What is the primary purpose of the 'package.json' file in a Node.js project?",
+        "options": [
+          "To store compiled binaries",
+          "To list project dependencies and scripts",
+          "To define CSS styles",
+          "To configure the web server"
+        ],
+        "answer": 1,
+        "explanation": "package.json records metadata, dependencies, and scripts for the project."
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "400 Bad Request",
+          "404 Not Found"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals that a new resource has been successfully created."
+      },
+      {
+        "q": "Global Payments processes high‑volume transactions. If a batch of 10,000 payment records must be validated in under 2 seconds, which approach is most appropriate?",
+        "options": [
+          "Validate each record sequentially in a single thread",
+          "Use multi‑threading or parallel streams to validate records concurrently",
+          "Write the validation logic in a high‑level scripting language without optimization",
+          "Store all records in a single large JSON file and parse it each time"
+        ],
+        "answer": 1,
+        "explanation": "Parallel processing distributes the workload, meeting the strict time requirement."
+      },
+      {
+        "q": "A client reports intermittent UI glitches on a React page after a recent deployment. Which of the following is the best first step to diagnose the issue?",
+        "options": [
+          "Immediately roll back the deployment",
+          "Check the browser console for errors and review recent component changes",
+          "Rewrite the entire UI in Angular",
+          "Increase the server’s CPU allocation"
+        ],
+        "answer": 1,
+        "explanation": "Inspecting console errors and recent code changes helps pinpoint the root cause before drastic actions."
+      },
+      {
+        "q": "During a code review, you notice a method that mixes UI logic with data‑access logic. Which principle does this violate?",
+        "options": [
+          "Open/Closed Principle",
+          "Single Responsibility Principle",
+          "Liskov Substitution Principle",
+          "Dependency Inversion Principle"
+        ],
+        "answer": 1,
+        "explanation": "The Single Responsibility Principle states that a class or method should have only one reason to change."
+      },
+      {
+        "q": "Global Payments wants to ensure that a new feature can be rolled out safely to 5% of users before full release. Which deployment strategy should be used?",
+        "options": [
+          "Blue‑Green Deployment",
+          "Canary Release",
+          "Rolling Update",
+          "Big Bang Deployment"
+        ],
+        "answer": 1,
+        "explanation": "Canary releases expose a small subset of users to the new feature for early validation."
+      },
+      {
+        "q": "Which of the following best describes overfitting in a machine‑learning model?",
+        "options": [
+          "The model performs well on training data but poorly on unseen data",
+          "The model has too few parameters",
+          "The model runs too slowly",
+          "The model uses too much memory"
+        ],
+        "answer": 0,
+        "explanation": "Overfitting occurs when a model captures noise in training data, harming generalization."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4500464466/": {
+    "title": "Graduate Engineer Trainee Software Development",
+    "company": "milegijob.com",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which of the following correctly declares a pointer to a function that returns an int and takes a char argument in C++?",
+        "options": [
+          "int (*fp)(char);",
+          "int *fp(char);",
+          "int fp(*char);",
+          "int fp(char*);"
+        ],
+        "answer": 0,
+        "explanation": "The syntax int (*fp)(char); declares fp as a pointer to a function taking a char and returning int."
+      },
+      {
+        "q": "In Java, which keyword is used to inherit from a class?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "super"
+        ],
+        "answer": 1,
+        "explanation": "The extends keyword is used for class inheritance in Java."
+      },
+      {
+        "q": "What is the time complexity of searching for an element in a balanced binary search tree?",
+        "options": [
+          "O(n)",
+          "O(log n)",
+          "O(n log n)",
+          "O(1)"
+        ],
+        "answer": 1,
+        "explanation": "Balanced BSTs provide O(log n) search time."
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "DISTINCT eliminates duplicate rows in the SELECT output."
+      },
+      {
+        "q": "In Git, which command stages all modified and deleted files for the next commit?",
+        "options": [
+          "git commit -a",
+          "git add .",
+          "git stage *",
+          "git push"
+        ],
+        "answer": 1,
+        "explanation": "git add . stages all changes in the current directory."
+      },
+      {
+        "q": "What HTTP method is typically used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "GET requests fetch data and are considered safe and idempotent."
+      },
+      {
+        "q": "Which of the following is a well‑formed XML snippet?",
+        "options": [
+          "<note><to>User</to><from>Admin</from></note>",
+          "<note><to>User</from></to></note>",
+          "<note><to>User</to><from>Admin</note>",
+          "<note to='User' from='Admin'/>"
+        ],
+        "answer": 0,
+        "explanation": "All tags are properly opened and closed, making it well‑formed XML."
+      },
+      {
+        "q": "A RESTful web service should be stateless. What does this mean?",
+        "options": [
+          "The server stores client session data between requests.",
+          "Each request contains all information needed to understand and process it.",
+          "The client must maintain a persistent TCP connection.",
+          "Responses are always cached by the client."
+        ],
+        "answer": 1,
+        "explanation": "Statelessness requires each request to be self‑contained."
+      },
+      {
+        "q": "Which data structure provides O(1) average time complexity for insert, delete, and search operations?",
+        "options": [
+          "Array",
+          "Linked List",
+          "Hash Table",
+          "Binary Heap"
+        ],
+        "answer": 2,
+        "explanation": "Hash tables offer constant‑time average performance for those operations."
+      },
+      {
+        "q": "In C++, what is the output of the following code?\n\nint a = 5; \nint b = a++; \nstd::cout << a << \" \" << b;",
+        "options": [
+          "5 5",
+          "6 5",
+          "5 6",
+          "6 6"
+        ],
+        "answer": 1,
+        "explanation": "Post‑increment returns the original value for b (5) and then increments a to 6."
+      },
+      {
+        "q": "MilegiJob wants to ensure that a new feature does not degrade page load time. Which metric should the team monitor?",
+        "options": [
+          "CPU usage on the server",
+          "Number of Git commits",
+          "Average response time (ms)",
+          "Lines of code added"
+        ],
+        "answer": 2,
+        "explanation": "Average response time directly reflects page load performance."
+      },
+      {
+        "q": "During a code review, a teammate suggests replacing a nested loop with a single loop using a hash map. What is the primary benefit?",
+        "options": [
+          "Reduced memory usage",
+          "Improved readability only",
+          "Lower time complexity",
+          "Elimination of all bugs"
+        ],
+        "answer": 2,
+        "explanation": "Using a hash map can change O(n²) to O(n), reducing time complexity."
+      },
+      {
+        "q": "If a client reports intermittent failures when calling an external API, which initial step is most logical?",
+        "options": [
+          "Rewrite the API client from scratch",
+          "Check the API's rate‑limit and error logs",
+          "Deploy a new server instance",
+          "Ignore the issue until it escalates"
+        ],
+        "answer": 1,
+        "explanation": "Examining rate limits and logs helps identify if the API is throttling or returning errors."
+      },
+      {
+        "q": "MilegiJob plans to store user profiles in a relational database. Which SQL constraint ensures each email address is unique?",
+        "options": [
+          "PRIMARY KEY",
+          "FOREIGN KEY",
+          "UNIQUE",
+          "CHECK"
+        ],
+        "answer": 2,
+        "explanation": "The UNIQUE constraint enforces distinct values for the column."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4498365872/": {
+    "title": "Physical AI Engineer Trainee Freshers",
+    "company": "Things I Like",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which communication protocol is most commonly used for interfacing a Raspberry Pi with a microcontroller for real‑time sensor data exchange?",
+        "options": [
+          "I2C",
+          "HTTP",
+          "SMTP",
+          "FTP"
+        ],
+        "answer": 0,
+        "explanation": "I2C is a lightweight, synchronous protocol ideal for short‑range MCU‑to‑SBC communication."
+      },
+      {
+        "q": "In a robotic arm, what does the term 'degrees of freedom' (DoF) refer to?",
+        "options": [
+          "The number of joints that can move independently",
+          "The maximum payload weight",
+          "The speed of each motor",
+          "The type of sensor used"
+        ],
+        "answer": 0,
+        "explanation": "DoF counts independent joint motions that define the arm's possible positions."
+      },
+      {
+        "q": "Which of the following libraries provides high‑level APIs for computer vision tasks in Python?",
+        "options": [
+          "NumPy",
+          "OpenCV",
+          "TensorFlow Lite",
+          "Boost"
+        ],
+        "answer": 1,
+        "explanation": "OpenCV is the standard library for image processing and computer‑vision functions."
+      },
+      {
+        "q": "When deploying a neural‑network model on an edge device, which technique reduces model size with minimal accuracy loss?",
+        "options": [
+          "Quantization",
+          "Over‑fitting",
+          "Data Augmentation",
+          "Batch Normalization"
+        ],
+        "answer": 0,
+        "explanation": "Quantization converts weights to lower‑precision formats, shrinking size while preserving performance."
+      },
+      {
+        "q": "Which C language construct is best suited for handling hardware interrupts on an embedded microcontroller?",
+        "options": [
+          "while loop",
+          "function pointer",
+          "ISR (Interrupt Service Routine)",
+          "struct"
+        ],
+        "answer": 2,
+        "explanation": "An ISR is a special function that executes automatically when an interrupt occurs."
+      },
+      {
+        "q": "In ROS (Robot Operating System), what is the purpose of a 'topic'?",
+        "options": [
+          "To store configuration parameters",
+          "To define a service endpoint",
+          "To publish/subscribe data streams",
+          "To compile source code"
+        ],
+        "answer": 2,
+        "explanation": "Topics enable asynchronous publish‑subscribe communication between nodes."
+      },
+      {
+        "q": "Which of the following is a typical advantage of using a single‑board computer (SBC) like NVIDIA Jetson Nano for AI‑enabled robotics?",
+        "options": [
+          "Built‑in hydraulic actuators",
+          "GPU acceleration for deep learning inference",
+          "Unlimited power supply",
+          "Native support for PLC programming"
+        ],
+        "answer": 1,
+        "explanation": "Jetson boards include GPUs that speed up AI inference on the edge."
+      },
+      {
+        "q": "What is the primary reason to use C++ over C for developing complex robotic control algorithms?",
+        "options": [
+          "C++ runs faster than C",
+          "C++ supports object‑oriented design and templates",
+          "C++ does not require a compiler",
+          "C++ has built‑in AI functions"
+        ],
+        "answer": 1,
+        "explanation": "C++ offers OOP and templates, which help organize large, reusable control code."
+      },
+      {
+        "q": "A robot must avoid obstacles using a depth camera. Which processing step should be performed first?",
+        "options": [
+          "Apply a Kalman filter to the robot's wheel speeds",
+          "Convert the depth map to a point cloud",
+          "Train a new neural network",
+          "Compress the image using JPEG"
+        ],
+        "answer": 1,
+        "explanation": "Converting the depth map to a point cloud creates 3‑D points for obstacle detection."
+      },
+      {
+        "q": "Things I Like values rapid prototyping. Which development approach best aligns with this value for a new robotic arm project?",
+        "options": [
+          "Write all code in assembly before testing",
+          "Iteratively build and test small functional modules",
+          "Finalize the complete design on paper before any hardware work",
+          "Purchase the most expensive components regardless of need"
+        ],
+        "answer": 1,
+        "explanation": "Iterative prototyping lets the team validate functionality early and adjust quickly."
+      },
+      {
+        "q": "If a sensor reading on an edge device spikes unexpectedly, what is the most logical first step?",
+        "options": [
+          "Replace the entire SBC",
+          "Check for noise or debounce the input",
+          "Increase the CPU clock speed",
+          "Deploy a new AI model"
+        ],
+        "answer": 1,
+        "explanation": "Noise or lack of debouncing often causes spurious spikes; it should be investigated first."
+      },
+      {
+        "q": "During a code review, a teammate suggests replacing a series of if‑else statements with a lookup table. What benefit does this provide?",
+        "options": [
+          "Reduces memory usage",
+          "Improves execution speed by O(1) lookup",
+          "Eliminates the need for comments",
+          "Enables multithreading automatically"
+        ],
+        "answer": 1,
+        "explanation": "A lookup table provides constant‑time access, speeding up decision logic."
+      },
+      {
+        "q": "Which scenario best demonstrates edge computing in a warehouse robot fleet?",
+        "options": [
+          "Robots send all video streams to a central cloud for processing",
+          "Each robot processes sensor data locally to make navigation decisions",
+          "Robots wait for a human operator to approve every move",
+          "All robots share a single GPU in the office"
+        ],
+        "answer": 1,
+        "explanation": "Processing data locally on each robot reduces latency and bandwidth, a core edge‑computing benefit."
+      },
+      {
+        "q": "A fresh graduate is asked to choose between Python and C for a low‑latency motor control loop. Which choice is more appropriate and why?",
+        "options": [
+          "Python, because it has simpler syntax",
+          "C, because it offers deterministic execution time",
+          "Python, because it supports AI libraries",
+          "C, because it automatically manages memory"
+        ],
+        "answer": 1,
+        "explanation": "C provides predictable, low‑overhead execution essential for real‑time motor control."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501377808": {
+    "title": "Associate Software Engineer",
+    "company": "Global Payments Inc.",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which HTTP method is typically used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "GET requests fetch data and should not modify server state."
+      },
+      {
+        "q": "In Python, what is the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "The type of [] is <class 'list'>, so the comparison returns True."
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "DISTINCT eliminates duplicate rows in the SELECT output."
+      },
+      {
+        "q": "In React, what hook would you use to perform a side effect after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can mimic componentDidMount behavior."
+      },
+      {
+        "q": "Which of the following is a valid way to export a function named fetchData in a Node.js module?",
+        "options": [
+          "module.exports = fetchData;",
+          "export fetchData;",
+          "exports.fetchData = fetchData;",
+          "both A and C"
+        ],
+        "answer": 3,
+        "explanation": "Both module.exports = fetchData and exports.fetchData = fetchData correctly export the function."
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds margin to the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element",
+          "Removes all padding"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height calculations include padding and border."
+      },
+      {
+        "q": "Which Java keyword is used to inherit from a superclass?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "super"
+        ],
+        "answer": 1,
+        "explanation": "The extends keyword establishes inheritance between classes."
+      },
+      {
+        "q": "In Linux, which command shows the current working directory?",
+        "options": [
+          "pwd",
+          "ls",
+          "cd",
+          "dir"
+        ],
+        "answer": 0,
+        "explanation": "pwd prints the absolute path of the current directory."
+      },
+      {
+        "q": "What is the purpose of the 'await' keyword in JavaScript?",
+        "options": [
+          "To pause execution of the entire program",
+          "To wait for a Promise to settle before proceeding",
+          "To create a new thread",
+          "To declare a variable"
+        ],
+        "answer": 1,
+        "explanation": "await pauses the async function until the Promise resolves or rejects."
+      },
+      {
+        "q": "Which of the following is NOT a valid HTML5 semantic element?",
+        "options": [
+          "<section>",
+          "<article>",
+          "<div>",
+          "<nav>"
+        ],
+        "answer": 2,
+        "explanation": "<div> is a generic container, not a semantic element."
+      },
+      {
+        "q": "A payment gateway at Global Payments processes 10,000 transactions per hour with a 99.9% success rate. Approximately how many transactions fail per hour?",
+        "options": [
+          "1",
+          "10",
+          "100",
+          "1000"
+        ],
+        "answer": 1,
+        "explanation": "0.1% of 10,000 is 10 failed transactions."
+      },
+      {
+        "q": "If a new feature must be delivered in 2 weeks and the team estimates 80 story points total, what is the average velocity needed per week?",
+        "options": [
+          "20 points",
+          "30 points",
+          "40 points",
+          "80 points"
+        ],
+        "answer": 2,
+        "explanation": "80 points / 2 weeks = 40 points per week."
+      },
+      {
+        "q": "During code review, you notice a function that mixes data access and UI rendering. Which principle does this violate?",
+        "options": [
+          "DRY",
+          "Single Responsibility",
+          "Open/Closed",
+          "Liskov Substitution"
+        ],
+        "answer": 1,
+        "explanation": "Single Responsibility principle states a module should have only one reason to change."
+      },
+      {
+        "q": "A client reports intermittent latency spikes when accessing the payment portal. Which of the following is the most logical first step?",
+        "options": [
+          "Rewrite the front‑end in a different framework",
+          "Check server CPU and memory utilization",
+          "Add more CSS animations",
+          "Increase the price of the service"
+        ],
+        "answer": 1,
+        "explanation": "Resource bottlenecks on the server are a common cause of latency spikes."
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=95b0ce41bd2c91bc": {
+    "title": "Full Stack Developer & Software Engineer",
+    "company": "Kibo Solutions",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed JavaScript code directly into an HTML document?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<code>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag embeds or references JavaScript."
+      },
+      {
+        "q": "In CSS, which property controls the space between the border of an element and its content?",
+        "options": [
+          "margin",
+          "padding",
+          "border-spacing",
+          "gap"
+        ],
+        "answer": 1,
+        "explanation": "Padding adds space inside the element between content and border."
+      },
+      {
+        "q": "What is the output of the following JavaScript expression: typeof NaN ?",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "NaN is a special numeric value, so typeof NaN returns \"number\"."
+      },
+      {
+        "q": "In React, which hook would you use to perform a side‑effect after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once after mount."
+      },
+      {
+        "q": "Which Angular decorator is used to define a service that can be injected into components?",
+        "options": [
+          "@Component",
+          "@Injectable",
+          "@Directive",
+          "@Pipe"
+        ],
+        "answer": 1,
+        "explanation": "@Injectable marks a class as available for dependency injection."
+      },
+      {
+        "q": "In Node.js, which module provides utilities for working with file and directory paths?",
+        "options": [
+          "fs",
+          "path",
+          "url",
+          "http"
+        ],
+        "answer": 1,
+        "explanation": "The path module contains methods for handling and transforming file paths."
+      },
+      {
+        "q": "Which of the following is a valid way to create a dictionary (hash map) in Python?",
+        "options": [
+          "dict = {}",
+          "dict = []",
+          "dict = ()",
+          "dict = <>"
+        ],
+        "answer": 0,
+        "explanation": "Curly braces {} create an empty dictionary in Python."
+      },
+      {
+        "q": "In Java, which keyword is used to inherit from a superclass?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "super"
+        ],
+        "answer": 1,
+        "explanation": "The extends keyword establishes inheritance between classes."
+      },
+      {
+        "q": "Which PHP function is used to decode a JSON string into a PHP associative array?",
+        "options": [
+          "json_encode()",
+          "json_decode()",
+          "json_parse()",
+          "json_to_array()"
+        ],
+        "answer": 1,
+        "explanation": "json_decode() converts JSON to a PHP variable; with true flag it returns an associative array."
+      },
+      {
+        "q": "In .NET, which namespace contains the HttpClient class for making REST calls?",
+        "options": [
+          "System.Net.Http",
+          "System.Web",
+          "System.IO",
+          "System.Net.Sockets"
+        ],
+        "answer": 0,
+        "explanation": "HttpClient resides in the System.Net.Http namespace."
+      },
+      {
+        "q": "A client sends a GET request to /api/users?id=5. Which part of the request is considered the query parameter?",
+        "options": [
+          "/api/users",
+          "GET",
+          "id=5",
+          "HTTP/1.1"
+        ],
+        "answer": 2,
+        "explanation": "The query string after the ? contains the parameter id=5."
+      },
+      {
+        "q": "Kibo Solutions wants to ensure code consistency across its front‑end team. Which Git workflow best supports this goal?",
+        "options": [
+          "Feature branching with pull‑request reviews",
+          "Direct commits to main",
+          "Rebase every commit onto master",
+          "Commit directly on develop without reviews"
+        ],
+        "answer": 0,
+        "explanation": "Feature branches with PR reviews enforce consistent standards before merging."
+      },
+      {
+        "q": "During a code review, a junior developer suggests using a global variable to share state between React components. What is the most appropriate response?",
+        "options": [
+          "Accept it; globals are simple.",
+          "Reject it; use component state or context instead.",
+          "Convert it to a CSS variable.",
+          "Move the variable to the server."
+        ],
+        "answer": 1,
+        "explanation": "Global variables break encapsulation; React state or context should be used."
+      },
+      {
+        "q": "If a REST API returns HTTP status 429, what does it indicate and what should the client do?",
+        "options": [
+          "Bad request; fix the payload.",
+          "Unauthorized; provide credentials.",
+          "Too many requests; implement retry after waiting.",
+          "Server error; contact support."
+        ],
+        "answer": 2,
+        "explanation": "429 means rate limiting; the client should wait before retrying."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4499183274": {
+    "title": "Software Developer",
+    "company": "Emkay Global Financial Services Ltd",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which HTTP method is typically used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "GET requests fetch data and should not modify server state."
+      },
+      {
+        "q": "In Express.js, which function is used to parse JSON request bodies?",
+        "options": [
+          "express.static()",
+          "express.json()",
+          "app.use()",
+          "router.param()"
+        ],
+        "answer": 1,
+        "explanation": "express.json() adds middleware to parse JSON payloads."
+      },
+      {
+        "q": "Which of the following is a key difference between Fastify and Express?",
+        "options": [
+          "Fastify uses callbacks, Express uses promises",
+          "Fastify has built-in schema validation, Express does not",
+          "Express supports TypeScript natively, Fastify does not",
+          "Fastify runs only on Deno, Express runs on Node.js"
+        ],
+        "answer": 1,
+        "explanation": "Fastify provides built‑in schema validation for faster request handling."
+      },
+      {
+        "q": "In FastAPI, how do you declare a path parameter named 'item_id' of type integer?",
+        "options": [
+          "def get_item(item_id: int):",
+          "def get_item(item_id):",
+          "def get_item(item_id: string):",
+          "def get_item():"
+        ],
+        "answer": 0,
+        "explanation": "FastAPI uses Python type hints; item_id: int declares an integer path parameter."
+      },
+      {
+        "q": "Which Python library is commonly used to interact with a Microsoft SQL Server database?",
+        "options": [
+          "psycopg2",
+          "pymssql",
+          "sqlite3",
+          "mysql-connector-python"
+        ],
+        "answer": 1,
+        "explanation": "pymssql provides a DB‑API 2.0 interface for MSSQL."
+      },
+      {
+        "q": "What is the default port for a MySQL server?",
+        "options": [
+          "5432",
+          "3306",
+          "1521",
+          "27017"
+        ],
+        "answer": 1,
+        "explanation": "MySQL listens on port 3306 by default."
+      },
+      {
+        "q": "Which MongoDB command creates an index on the 'email' field of the 'users' collection?",
+        "options": [
+          "db.users.createIndex({email: 1})",
+          "db.users.ensureIndex({email: -1})",
+          "db.createIndex('users', 'email')",
+          "db.users.addIndex('email')"
+        ],
+        "answer": 0,
+        "explanation": "createIndex with {email: 1} creates an ascending index on the field."
+      },
+      {
+        "q": "In Git, which command stages all modified and new files for the next commit?",
+        "options": [
+          "git commit -a",
+          "git add .",
+          "git push",
+          "git merge"
+        ],
+        "answer": 1,
+        "explanation": "git add . adds all changes in the working directory to the staging area."
+      },
+      {
+        "q": "When using Postman to test an API endpoint that requires a bearer token, where should the token be placed?",
+        "options": [
+          "In the URL query string",
+          "In the request body as raw JSON",
+          "In the Authorization tab as Bearer Token",
+          "In the Headers tab as 'Cookie'"
+        ],
+        "answer": 2,
+        "explanation": "Postman's Authorization tab lets you set a Bearer Token which adds the proper header."
+      },
+      {
+        "q": "Which JavaScript array method returns a new array containing only the elements that satisfy a given condition?",
+        "options": [
+          "map()",
+          "reduce()",
+          "filter()",
+          "forEach()"
+        ],
+        "answer": 2,
+        "explanation": "filter() creates a new array with elements that pass the test function."
+      },
+      {
+        "q": "Emkay Global Financial Services processes high‑frequency trade data. Which database choice is best suited for storing time‑series tick data with fast writes?",
+        "options": [
+          "MongoDB",
+          "MySQL",
+          "MSSQL",
+          "PostgreSQL"
+        ],
+        "answer": 0,
+        "explanation": "MongoDB’s document model and flexible schema handle high‑velocity time‑series data efficiently."
+      },
+      {
+        "q": "A client reports that a GET request to /api/report returns a 500 error only when the 'date' query parameter is missing. What is the most likely cause?",
+        "options": [
+          "The route is not defined in Express",
+          "The handler assumes 'date' is always present and throws an exception",
+          "The server does not support GET requests",
+          "The database connection is closed"
+        ],
+        "answer": 1,
+        "explanation": "If the code accesses req.query.date without checking, a missing parameter can cause an uncaught error."
+      },
+      {
+        "q": "During code review, you notice a function that concatenates user input directly into an SQL string. Which vulnerability does this introduce?",
+        "options": [
+          "Cross‑Site Scripting (XSS)",
+          "SQL Injection",
+          "Denial of Service",
+          "Man‑in‑the‑Middle"
+        ],
+        "answer": 1,
+        "explanation": "Direct string concatenation of user input into SQL queries enables SQL injection attacks."
+      },
+      {
+        "q": "Emkay wants to ensure that a new microservice can be deployed without breaking existing APIs. Which practice helps achieve this?",
+        "options": [
+          "Write all code in a single repository",
+          "Use versioned API endpoints (e.g., /v1/, /v2/)",
+          "Disable logging in production",
+          "Hard‑code configuration values"
+        ],
+        "answer": 1,
+        "explanation": "Versioned endpoints allow multiple API versions to coexist, preventing breaking changes."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501384254": {
+    "title": "Associate Software Engineer",
+    "company": "Global Payments Inc.",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed a JavaScript file?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<link>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to include external JavaScript files."
+      },
+      {
+        "q": "In Python, what is the output of: print(type([]))",
+        "options": [
+          "<class 'list'>",
+          "<class 'tuple'>",
+          "<class 'dict'>",
+          "<class 'set'>"
+        ],
+        "answer": 0,
+        "explanation": "[] creates a list, so type([]) returns <class 'list'>."
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups after aggregation, while WHERE filters rows before aggregation."
+      },
+      {
+        "q": "In React, which hook replaces componentDidMount for functional components?",
+        "options": [
+          "useEffect",
+          "useState",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 0,
+        "explanation": "useEffect with an empty dependency array runs once after the component mounts."
+      },
+      {
+        "q": "What does the 'let' keyword do in JavaScript?",
+        "options": [
+          "Declares a block‑scoped variable",
+          "Creates a constant",
+          "Defines a function",
+          "Imports a module"
+        ],
+        "answer": 0,
+        "explanation": "let declares a variable limited to the block in which it is defined."
+      },
+      {
+        "q": "Which Node.js module is used to create an HTTP server?",
+        "options": [
+          "fs",
+          "http",
+          "url",
+          "path"
+        ],
+        "answer": 1,
+        "explanation": "The http module provides methods to create an HTTP server."
+      },
+      {
+        "q": "In Java, which access modifier allows visibility within the same package only?",
+        "options": [
+          "public",
+          "private",
+          "protected",
+          "default (package‑private)"
+        ],
+        "answer": 3,
+        "explanation": "No explicit modifier gives package‑private (default) access."
+      },
+      {
+        "q": "Which CSS property controls the space between lines of text?",
+        "options": [
+          "letter-spacing",
+          "line-height",
+          "word-spacing",
+          "margin"
+        ],
+        "answer": 1,
+        "explanation": "line-height sets the vertical distance between lines."
+      },
+      {
+        "q": "What command lists all running processes on a Linux system?",
+        "options": [
+          "ls",
+          "ps",
+          "grep",
+          "top"
+        ],
+        "answer": 1,
+        "explanation": "ps displays currently running processes."
+      },
+      {
+        "q": "Which of the following is a NoSQL database often used with Node.js?",
+        "options": [
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "SQLite"
+        ],
+        "answer": 2,
+        "explanation": "MongoDB is a document‑oriented NoSQL database popular in Node.js stacks."
+      },
+      {
+        "q": "A client reports intermittent payment failures. Which logical step should you take first?",
+        "options": [
+          "Check the database schema",
+          "Review recent code commits",
+          "Reproduce the issue in a test environment",
+          "Scale up the server hardware"
+        ],
+        "answer": 2,
+        "explanation": "Reproducing the issue helps confirm its nature before investigating code or infrastructure."
+      },
+      {
+        "q": "Global Payments processes transactions 24/7. Which design pattern helps ensure high availability of a service?",
+        "options": [
+          "Singleton",
+          "Factory",
+          "Circuit Breaker",
+          "Adapter"
+        ],
+        "answer": 2,
+        "explanation": "Circuit Breaker prevents cascading failures and improves service resilience."
+      },
+      {
+        "q": "When optimizing a SQL query that joins two large tables, which index strategy is most effective?",
+        "options": [
+          "Create a composite index on the join columns of both tables",
+          "Add an index on every column",
+          "Use a full‑text index",
+          "Drop all indexes before the join"
+        ],
+        "answer": 0,
+        "explanation": "A composite index on the join columns speeds up the join operation."
+      },
+      {
+        "q": "A new feature must be delivered in two weeks, but the team is behind schedule. What is the best analytical approach?",
+        "options": [
+          "Add more developers immediately",
+          "Prioritize core functionality and defer non‑essential parts",
+          "Ignore the deadline",
+          "Switch to a different programming language"
+        ],
+        "answer": 1,
+        "explanation": "Focusing on core functionality ensures delivery while managing scope."
+      },
+      {
+        "q": "Which HTTP status code indicates that the client must authenticate to gain network access?",
+        "options": [
+          "200 OK",
+          "401 Unauthorized",
+          "403 Forbidden",
+          "404 Not Found"
+        ],
+        "answer": 1,
+        "explanation": "401 signals that authentication is required."
+      }
+    ]
+  },
+  "https://southasiacareers.deloitte.com/job/mumbai-analyst-data-analytics-mumbai-engineering-data-modernization-&-migration/62234644/": {
+    "title": "Deloitte India Hiring 2027 – Data Analytics & AI Analyst | 0-2 Years Exp | Freshers & Early Career",
+    "company": "Deloitte India",
+    "updated_at": "2026-12-12T14:47:19Z",
+    "questions": [
+      {
+        "q": "Which of the following pandas functions is used to read a CSV file into a DataFrame?",
+        "options": [
+          "pd.read_excel()",
+          "pd.read_csv()",
+          "pd.load_csv()",
+          "pd.DataFrame.read()"
+        ],
+        "answer": 1,
+        "explanation": "pd.read_csv() reads CSV files into a DataFrame."
+      },
+      {
+        "q": "What does the NumPy function np.mean(arr) compute?",
+        "options": [
+          "Median of the array",
+          "Standard deviation of the array",
+          "Arithmetic mean of the array",
+          "Sum of the array elements"
+        ],
+        "answer": 2,
+        "explanation": "np.mean calculates the arithmetic mean."
+      },
+      {
+        "q": "In SQL, which clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "HAVING",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "HAVING filters groups after aggregation."
+      },
+      {
+        "q": "Which Python data type is most appropriate for storing a sequence of numeric values that will be used for vectorized operations?",
+        "options": [
+          "list",
+          "tuple",
+          "dict",
+          "numpy.ndarray"
+        ],
+        "answer": 3,
+        "explanation": "numpy.ndarray supports efficient vectorized numeric operations."
+      },
+      {
+        "q": "What will be the output of the following pandas code?\n\nimport pandas as pd\ns = pd.Series([10, 20, 30, 40])\nprint(s.iloc[2])",
+        "options": [
+          "20",
+          "30",
+          "40",
+          "10"
+        ],
+        "answer": 1,
+        "explanation": "iloc[2] selects the third element, which is 30."
+      },
+      {
+        "q": "Which SQL keyword is used to combine rows from two tables based on a related column?",
+        "options": [
+          "UNION",
+          "JOIN",
+          "MERGE",
+          "APPEND"
+        ],
+        "answer": 1,
+        "explanation": "JOIN combines rows based on a related column."
+      },
+      {
+        "q": "In pandas, what does the method df.dropna() do?",
+        "options": [
+          "Removes duplicate rows",
+          "Fills missing values with zeros",
+          "Removes rows containing any NaN values",
+          "Deletes the DataFrame"
+        ],
+        "answer": 2,
+        "explanation": "dropna removes rows with any missing (NaN) values."
+      },
+      {
+        "q": "Which NumPy function would you use to create an array of 5 zeros?",
+        "options": [
+          "np.zeros(5)",
+          "np.empty(5)",
+          "np.ones(5)",
+          "np.arange(5)"
+        ],
+        "answer": 0,
+        "explanation": "np.zeros creates an array filled with zeros."
+      },
+      {
+        "q": "What is the result of the SQL query: SELECT COUNT(*) FROM employees WHERE salary > 50000;",
+        "options": [
+          "Total number of employees",
+          "Sum of salaries above 50000",
+          "Number of employees earning more than 50000",
+          "Average salary of employees above 50000"
+        ],
+        "answer": 2,
+        "explanation": "COUNT(*) returns the number of rows meeting the condition."
+      },
+      {
+        "q": "In Python, which statement correctly checks if a variable x is not equal to 10?",
+        "options": [
+          "if x <> 10:",
+          "if x != 10:",
+          "if x =! 10:",
+          "if not x == 10:"
+        ],
+        "answer": 1,
+        "explanation": "The != operator checks for inequality."
+      },
+      {
+        "q": "Deloitte values data‑driven decision making. If a client asks you to identify the top‑performing product line from a sales dataset, which sequence of steps is most logical?",
+        "options": [
+          "Load data → Plot raw values → Send plot to client",
+          "Load data → Clean missing values → Aggregate sales by product → Rank products",
+          "Load data → Apply machine learning model without cleaning → Present predictions",
+          "Ask client for the answer directly"
+        ],
+        "answer": 1,
+        "explanation": "Cleaning, aggregating, and ranking is the proper analytical workflow."
+      },
+      {
+        "q": "During a Deloitte project, you notice the dataset contains duplicate transaction IDs. What is the best immediate action?",
+        "options": [
+          "Delete the entire dataset",
+          "Ignore duplicates and continue",
+          "Investigate the source and remove duplicates after validation",
+          "Replace duplicate IDs with random numbers"
+        ],
+        "answer": 2,
+        "explanation": "Validating and cleaning duplicates ensures data integrity."
+      },
+      {
+        "q": "A stakeholder asks for insights within 2 hours. Which tool or approach should you prioritize for quick exploratory analysis?",
+        "options": [
+          "Build a deep learning model from scratch",
+          "Write extensive SQL stored procedures",
+          "Use pandas for rapid data manipulation and visualization",
+          "Develop a custom C++ analytics engine"
+        ],
+        "answer": 2,
+        "explanation": "pandas enables fast, interactive analysis suitable for tight timelines."
+      },
+      {
+        "q": "Deloitte emphasizes ethical AI. Which practice aligns with responsible AI development?",
+        "options": [
+          "Using biased training data to improve model speed",
+          "Documenting model assumptions and monitoring outcomes",
+          "Deploying models without testing",
+          "Sharing client data publicly for transparency"
+        ],
+        "answer": 1,
+        "explanation": "Documenting assumptions and monitoring outcomes supports ethical AI."
+      },
+      {
+        "q": "When presenting analytical findings to a non‑technical client, which visualization principle is most important?",
+        "options": [
+          "Use 3D charts for all metrics",
+          "Include as many colors as possible",
+          "Keep visuals simple, label axes clearly, and highlight key insights",
+          "Show raw data tables only"
+        ],
+        "answer": 2,
+        "explanation": "Simplicity, clear labeling, and emphasis on insights aid comprehension."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501347601": {
+    "title": "Junior Java Backend Software Engineer",
+    "company": "Uplers",
+    "updated_at": "2026-12-12T14:50:20Z",
+    "questions": [
+      {
+        "q": "Which annotation is used to mark a class as a Spring MVC controller?",
+        "options": [
+          "@Component",
+          "@Service",
+          "@Controller",
+          "@Repository"
+        ],
+        "answer": 2,
+        "explanation": "@Controller marks a class as a Spring MVC controller."
+      },
+      {
+        "q": "In Spring Boot, which file is primarily used to configure the application’s datasource properties?",
+        "options": [
+          "application.yml",
+          "pom.xml",
+          "logback.xml",
+          "web.xml"
+        ],
+        "answer": 0,
+        "explanation": "application.yml (or application.properties) holds datasource configuration."
+      },
+      {
+        "q": "What does the @Entity annotation indicate in a JPA/Hibernate model class?",
+        "options": [
+          "The class is a Spring component",
+          "The class maps to a database table",
+          "The class provides REST endpoints",
+          "The class is a test case"
+        ],
+        "answer": 1,
+        "explanation": "@Entity tells JPA that the class maps to a database table."
+      },
+      {
+        "q": "Which Maven lifecycle phase is responsible for compiling the source code?",
+        "options": [
+          "package",
+          "compile",
+          "test",
+          "install"
+        ],
+        "answer": 1,
+        "explanation": "The compile phase compiles the main source code."
+      },
+      {
+        "q": "Which HTTP method is conventionally used to retrieve a resource without side effects?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "GET requests retrieve data and should not modify server state."
+      },
+      {
+        "q": "In a Spring Data JPA repository, which method name would automatically generate a query to find users by email?",
+        "options": [
+          "findByEmail()",
+          "searchEmail()",
+          "getUserEmail()",
+          "retrieveByEmail()"
+        ],
+        "answer": 0,
+        "explanation": "Spring Data parses findByEmail() to create a query on the email column."
+      },
+      {
+        "q": "Which SQL clause is used to limit the number of rows returned by a query in Oracle Database?",
+        "options": [
+          "LIMIT",
+          "TOP",
+          "ROWNUM",
+          "FETCH FIRST"
+        ],
+        "answer": 2,
+        "explanation": "Oracle uses the ROWNUM pseudo‑column to limit rows."
+      },
+      {
+        "q": "What is the default fetch type for @ManyToOne relationships in JPA?",
+        "options": [
+          "LAZY",
+          "EAGER",
+          "NONE",
+          "DEFAULT"
+        ],
+        "answer": 1,
+        "explanation": "@ManyToOne defaults to EAGER fetching."
+      },
+      {
+        "q": "Which Git command stages all modified and new files for the next commit?",
+        "options": [
+          "git commit -a",
+          "git add .",
+          "git push",
+          "git merge"
+        ],
+        "answer": 1,
+        "explanation": "git add . stages all changes in the working directory."
+      },
+      {
+        "q": "When defining a REST endpoint in Spring Boot, which annotation maps a method to HTTP POST requests?",
+        "options": [
+          "@GetMapping",
+          "@PostMapping",
+          "@PutMapping",
+          "@DeleteMapping"
+        ],
+        "answer": 1,
+        "explanation": "@PostMapping maps a method to POST requests."
+      },
+      {
+        "q": "Uplers wants to ensure that a new feature does not increase average API response time by more than 10%. Which metric should the team monitor?",
+        "options": [
+          "CPU usage",
+          "Memory footprint",
+          "Latency",
+          "Thread count"
+        ],
+        "answer": 2,
+        "explanation": "Latency measures API response time, directly reflecting the 10% threshold."
+      },
+      {
+        "q": "A junior developer suggests using a single large SQL query to fetch all data for a dashboard. What is a potential drawback of this approach?",
+        "options": [
+          "Simpler code maintenance",
+          "Reduced network round‑trips",
+          "Higher memory consumption and slower response",
+          "Eliminates need for indexing"
+        ],
+        "answer": 2,
+        "explanation": "Fetching everything at once can cause high memory use and slower responses."
+      },
+      {
+        "q": "During code review, you notice a method that catches a generic Exception and only logs it. What is the best improvement?",
+        "options": [
+          "Remove the try‑catch block entirely",
+          "Catch specific exceptions and handle them appropriately",
+          "Convert the catch block to a finally block",
+          "Rethrow the generic Exception"
+        ],
+        "answer": 1,
+        "explanation": "Catching specific exceptions allows proper handling and clearer intent."
+      },
+      {
+        "q": "If a REST API returns HTTP 409 Conflict, what does it typically indicate?",
+        "options": [
+          "The request was malformed",
+          "Authentication failed",
+          "The request could not be completed due to a resource state conflict",
+          "The server encountered an unexpected error"
+        ],
+        "answer": 2,
+        "explanation": "HTTP 409 signals a conflict with the current state of the target resource."
+      }
+    ]
+  },
+  "https://axisbank.ripplehire.com/candidate/?token=wixhcuz0xrz7h0gzcwjj&source=careersite#detail/job/792758": {
+    "title": "BIU:Business Analyst-WBP",
+    "company": "Axis Bank",
+    "updated_at": "2026-12-12T14:52:06Z",
+    "questions": [
+      {
+        "q": "Which SAS procedure is used to perform a simple linear regression?",
+        "options": [
+          "PROC REG",
+          "PROC LOGISTIC",
+          "PROC ANOVA",
+          "PROC MEANS"
+        ],
+        "answer": 0,
+        "explanation": "PROC REG implements linear regression models in SAS."
+      },
+      {
+        "q": "In R, which function is used to read a CSV file into a data frame?",
+        "options": [
+          "read.csv()",
+          "load.csv()",
+          "import.csv()",
+          "csv.read()"
+        ],
+        "answer": 0,
+        "explanation": "read.csv() reads CSV files and returns a data frame."
+      },
+      {
+        "q": "Which Hadoop component is responsible for storing data across the cluster?",
+        "options": [
+          "HDFS",
+          "MapReduce",
+          "YARN",
+          "Hive"
+        ],
+        "answer": 0,
+        "explanation": "HDFS (Hadoop Distributed File System) stores data across nodes."
+      },
+      {
+        "q": "In Python, which library provides the DataFrame data structure?",
+        "options": [
+          "pandas",
+          "numpy",
+          "matplotlib",
+          "scipy"
+        ],
+        "answer": 0,
+        "explanation": "pandas defines the DataFrame for tabular data."
+      },
+      {
+        "q": "What does the SAS function CATX do?",
+        "options": [
+          "Concatenates strings with a delimiter",
+          "Calculates the mean of a numeric variable",
+          "Creates a new dataset",
+          "Performs a cross-tabulation"
+        ],
+        "answer": 0,
+        "explanation": "CATX concatenates character strings inserting a specified delimiter."
+      },
+      {
+        "q": "Which R package is commonly used for data manipulation and piping operations?",
+        "options": [
+          "dplyr",
+          "ggplot2",
+          "caret",
+          "shiny"
+        ],
+        "answer": 0,
+        "explanation": "dplyr provides verbs like filter, select, mutate, and the pipe operator."
+      },
+      {
+        "q": "In Spark, what does the transformation 'filter()' do?",
+        "options": [
+          "Selects rows that satisfy a condition",
+          "Aggregates data by key",
+          "Joins two DataFrames",
+          "Writes data to storage"
+        ],
+        "answer": 0,
+        "explanation": "filter() returns only rows that meet the given predicate."
+      },
+      {
+        "q": "Which Python statement correctly opens a file named 'data.txt' for reading?",
+        "options": [
+          "open('data.txt', 'r')",
+          "open('data.txt', 'w')",
+          "open('data.txt', 'a')",
+          "open('data.txt', 'x')"
+        ],
+        "answer": 0,
+        "explanation": "'r' mode opens a file for reading."
+      },
+      {
+        "q": "In SAS, what is the purpose of the LIBNAME statement?",
+        "options": [
+          "Assign a libref to a SAS library",
+          "Create a new variable",
+          "Run a macro",
+          "Sort a dataset"
+        ],
+        "answer": 0,
+        "explanation": "LIBNAME assigns a library reference to a physical location."
+      },
+      {
+        "q": "Which of the following is a key characteristic of a NoSQL database?",
+        "options": [
+          "Schema-less storage",
+          "Strict ACID compliance",
+          "Relational tables",
+          "SQL query language"
+        ],
+        "answer": 0,
+        "explanation": "NoSQL databases often store data without a fixed schema."
+      },
+      {
+        "q": "Axis Bank wants to reduce loan default rates. Which analytical approach is most suitable?",
+        "options": [
+          "Predictive modeling using historical loan data",
+          "Descriptive reporting of current loans",
+          "Ad-hoc querying of customer addresses",
+          "Data entry validation"
+        ],
+        "answer": 0,
+        "explanation": "Predictive modeling can identify risk factors and forecast defaults."
+      },
+      {
+        "q": "A business analyst receives a request to compare monthly transaction volumes across branches. Which visualization is most effective?",
+        "options": [
+          "Grouped bar chart",
+          "Scatter plot",
+          "Histogram",
+          "Pie chart"
+        ],
+        "answer": 0,
+        "explanation": "Grouped bar charts compare categories (branches) over time clearly."
+      },
+      {
+        "q": "During requirement gathering, a stakeholder says, \"We need the system to be fast.\" Which clarification is best?",
+        "options": [
+          "Ask for specific performance metrics like response time",
+          "Assume fast means <1 second",
+          "Ignore and proceed",
+          "Document as a non‑functional requirement without details"
+        ],
+        "answer": 0,
+        "explanation": "Clarifying exact performance targets turns a vague statement into measurable criteria."
+      },
+      {
+        "q": "If a data pipeline fails at the aggregation stage, what is the most logical first step?",
+        "options": [
+          "Check logs for errors in the aggregation job",
+          "Re‑run the entire pipeline",
+          "Delete the source data",
+          "Notify customers immediately"
+        ],
+        "answer": 0,
+        "explanation": "Examining logs helps identify the root cause before taking further actions."
+      }
+    ]
+  }
+}

@@ -819,11 +819,21 @@ def export_portal_feeds(
         except Exception:
             job_sheets_map = {}
 
+    assess_path = os.path.join(base_dir, "assessments_map.json")
+    assess_map: Dict[str, Any] = {}
+    if os.path.exists(assess_path):
+        try:
+            with open(assess_path, "r", encoding="utf-8") as af:
+                assess_map = json.load(af) or {}
+        except Exception:
+            assess_map = {}
+
     for rec in records + hr_records:
         u_key = rec["apply_url"].casefold()
         meta = job_sheets_map.get(u_key) or {}
         rec["applicant_sheet_id"] = meta.get("sheet_id", "")
         rec["applicant_sheet_url"] = meta.get("sheet_url", "")
+        rec["has_assessment"] = bool((assess_map.get(u_key) or {}).get("questions"))
 
     student_jobs = [
         {
@@ -837,10 +847,12 @@ def export_portal_feeds(
             "uploaded_at": rec["uploaded_at"],
             "experience_range": rec["experience_range"],
             "salary": rec["salary"],
+            "required_skills": rec["required_skills"],
             "apply_url": rec["apply_url"],
             "prep_url": rec["prep_url"],
             "applicant_sheet_id": rec.get("applicant_sheet_id", ""),
             "applicant_sheet_url": rec.get("applicant_sheet_url", ""),
+            "has_assessment": rec.get("has_assessment", False),
         }
         for rec in records
     ]
@@ -922,6 +934,8 @@ def get_todays_sheet_jobs(
             "title": title,
             "company": company,
             "location": location,
+            "tech_category": str(r[3] or "").strip() if len(r) > 3 else "",
+            "required_skills": str(r[11] or "").strip() if len(r) > 11 else "",
             "min_amount": str(r[6] or "").strip() if len(r) > 6 else "",
             "max_amount": str(r[7] or "").strip() if len(r) > 7 else "",
             "apply_url": apply_url,
