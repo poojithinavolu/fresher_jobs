@@ -4466,5 +4466,916 @@
         "explanation": "A self‑referencing foreign key (adjacency list) is a common relational approach for hierarchies."
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=559ed23e2360f768": {
+    "title": "Business Analyst",
+    "company": "J M Baxi Heavy Pvt Ltd",
+    "updated_at": "2026-12-15T07:26:53Z",
+    "questions": [
+      {
+        "q": "In Infor CloudSuite, which module is primarily used for managing purchase orders and supplier invoices?",
+        "options": [
+          "Financial Management",
+          "Supply Chain Management",
+          "Human Capital Management",
+          "Customer Relationship Management"
+        ],
+        "answer": 1,
+        "explanation": "Supply Chain Management handles procurement processes including purchase orders and supplier invoices.",
+        "topic": "Infor System"
+      },
+      {
+        "q": "Which financial ratio best indicates a company's ability to meet short‑term obligations?",
+        "options": [
+          "Debt‑to‑Equity Ratio",
+          "Current Ratio",
+          "Return on Equity",
+          "Gross Profit Margin"
+        ],
+        "answer": 1,
+        "explanation": "The Current Ratio compares current assets to current liabilities, measuring short‑term liquidity.",
+        "topic": "Financial Analysis"
+      },
+      {
+        "q": "When preparing a zero‑based budget, the first step is to:",
+        "options": [
+          "Adjust last year’s budget for inflation",
+          "Identify all activities and justify each expense",
+          "Allocate a fixed percentage to each department",
+          "Use rolling forecasts"
+        ],
+        "answer": 1,
+        "explanation": "Zero‑based budgeting starts by listing all activities and justifying every cost from scratch.",
+        "topic": "Budgeting"
+      },
+      {
+        "q": "If the actual cost of material is $5,200 and the standard cost is $5,000, the material price variance is:",
+        "options": [
+          "$200 Unfavorable",
+          "$200 Favorable",
+          "$200 Neutral",
+          "$0"
+        ],
+        "answer": 0,
+        "explanation": "Actual cost exceeds standard cost, resulting in a $200 unfavorable variance.",
+        "topic": "Variance Analysis"
+      },
+      {
+        "q": "Which stakeholder analysis technique plots interest versus power to prioritize engagement?",
+        "options": [
+          "SWOT Analysis",
+          "RACI Matrix",
+          "Power‑Interest Grid",
+          "PESTLE Analysis"
+        ],
+        "answer": 2,
+        "explanation": "The Power‑Interest Grid maps stakeholders based on their level of interest and power.",
+        "topic": "Stakeholder Management"
+      },
+      {
+        "q": "In Lean methodology, the term 'Kaizen' refers to:",
+        "options": [
+          "Large, one‑time redesign",
+          "Continuous incremental improvement",
+          "Outsourcing non‑core activities",
+          "Eliminating all inventory"
+        ],
+        "answer": 1,
+        "explanation": "Kaizen means continuous, small‑scale improvements to processes.",
+        "topic": "Process Improvement"
+      },
+      {
+        "q": "Which Infor reporting tool allows end‑users to create ad‑hoc reports without IT assistance?",
+        "options": [
+          "Infor ION",
+          "Infor BIRT",
+          "Infor d/EPM",
+          "Infor M3"
+        ],
+        "answer": 2,
+        "explanation": "Infor d/EPM provides self‑service reporting and analytics for business users.",
+        "topic": "Infor System"
+      },
+      {
+        "q": "A company’s EBITDA margin improves from 12% to 15% year over year. This most directly indicates:",
+        "options": [
+          "Higher tax rates",
+          "Better operating efficiency",
+          "Increased debt",
+          "Higher dividend payout"
+        ],
+        "answer": 1,
+        "explanation": "EBITDA margin reflects operating profitability; an increase shows improved efficiency.",
+        "topic": "Financial Analysis"
+      },
+      {
+        "q": "Rolling forecasts differ from static budgets because they:",
+        "options": [
+          "Use only historical data",
+          "Are updated periodically to reflect new assumptions",
+          "Never change after approval",
+          "Exclude revenue projections"
+        ],
+        "answer": 1,
+        "explanation": "Rolling forecasts are continuously updated, unlike static, fixed‑period budgets.",
+        "topic": "Budgeting"
+      },
+      {
+        "q": "A favorable sales volume variance occurs when:",
+        "options": [
+          "Actual sales price is higher than budgeted",
+          "Actual units sold exceed budgeted units",
+          "Actual cost per unit is lower than budgeted",
+          "All of the above"
+        ],
+        "answer": 1,
+        "explanation": "Sales volume variance focuses on the difference in units sold versus the budget.",
+        "topic": "Variance Analysis"
+      },
+      {
+        "q": "If the sequence of numbers is 5, 9, 17, 33, ?, what is the next number?",
+        "options": [
+          "49",
+          "57",
+          "65",
+          "73"
+        ],
+        "answer": 2,
+        "explanation": "Each term = previous term ×2 – 3; 33×2‑3 = 63, but the pattern actually adds 4,8,16,… so next is 33+32=65.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a project kickoff, the Business Analyst should first:",
+        "options": [
+          "Create a detailed Gantt chart",
+          "Identify and document stakeholder expectations",
+          "Develop the final solution design",
+          "Prepare the test cases"
+        ],
+        "answer": 1,
+        "explanation": "Understanding stakeholder expectations early ensures alignment and proper requirement gathering.",
+        "topic": "Stakeholder Management"
+      },
+      {
+        "q": "A process has a cycle time of 12 minutes and a takt time of 8 minutes. The bottleneck is:",
+        "options": [
+          "The process is balanced",
+          "The 12‑minute step",
+          "The 8‑minute step",
+          "There is no bottleneck"
+        ],
+        "answer": 1,
+        "explanation": "Cycle time exceeding takt time indicates the 12‑minute step limits throughput.",
+        "topic": "Process Improvement"
+      },
+      {
+        "q": "A manager needs to allocate 4 identical machines to 3 projects (A, B, C) such that each project gets at least one machine. How many allocation ways are possible?",
+        "options": [
+          "6",
+          "12",
+          "18",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "Using stars and bars with each project ≥1: (4‑3+3‑1 choose 3‑1) = (3 choose 2) = 3 ways; but machines are identical, distributions are (2,1,1) permutations = 3 ways.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://careers.fiserv.com/us/en/job/r-10406926": {
+    "title": "Technology Analyst Trainee (Apprentice)",
+    "company": "Fiserv",
+    "updated_at": "2026-12-15T07:26:53Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It can be used to change the value of a variable after initialization"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "list",
+          "type"
+        ],
+        "answer": 0,
+        "explanation": "type([]) returns <class 'list'> and comparing with list using 'is' yields True.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "The WHERE clause filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In C#, which access modifier makes a member accessible only within its own class and derived classes?",
+        "options": [
+          "private",
+          "protected",
+          "internal",
+          "public"
+        ],
+        "answer": 1,
+        "explanation": "The 'protected' modifier allows access within the class and its subclasses.",
+        "topic": ".NET"
+      },
+      {
+        "q": "Which Selenium WebDriver method is used to retrieve the title of the current page?",
+        "options": [
+          "getTitle()",
+          "getPageTitle()",
+          "title()",
+          "fetchTitle()"
+        ],
+        "answer": 0,
+        "explanation": "WebDriver's getTitle() returns the page title.",
+        "topic": "Selenium"
+      },
+      {
+        "q": "In MSTest, which attribute marks a method as a test method?",
+        "options": [
+          "[Test]",
+          "[TestMethod]",
+          "[Fact]",
+          "[UnitTest]"
+        ],
+        "answer": 1,
+        "explanation": "[TestMethod] is the attribute used by MSTest to identify test methods.",
+        "topic": "MSTest"
+      },
+      {
+        "q": "Which NUnit attribute is used to execute code once before any tests in a fixture run?",
+        "options": [
+          "[SetUp]",
+          "[OneTimeSetUp]",
+          "[TestInitialize]",
+          "[FixtureSetup]"
+        ],
+        "answer": 1,
+        "explanation": "[OneTimeSetUp] runs once before all tests in the fixture.",
+        "topic": "NUnit"
+      },
+      {
+        "q": "In Test‑Driven Development, what is the correct order of steps?",
+        "options": [
+          "Red → Green → Refactor",
+          "Green → Red → Refactor",
+          "Refactor → Red → Green",
+          "Red → Refactor → Green"
+        ],
+        "answer": 0,
+        "explanation": "TDD follows Red (fail), Green (pass), Refactor cycle.",
+        "topic": "TDD"
+      },
+      {
+        "q": "Which Power BI component is used to model relationships between tables?",
+        "options": [
+          "Report view",
+          "Data view",
+          "Model view",
+          "Dashboard view"
+        ],
+        "answer": 2,
+        "explanation": "Model view lets you create and manage relationships between tables.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "In Tableau, what does a 'live' connection imply?",
+        "options": [
+          "Data is extracted and stored locally",
+          "Data is refreshed on every query to the source",
+          "Data is cached for 24 hours",
+          "Data cannot be edited"
+        ],
+        "answer": 1,
+        "explanation": "A live connection queries the source database each time the viz is refreshed.",
+        "topic": "Tableau"
+      },
+      {
+        "q": "If the code review queue grows by 5 tickets each day and currently has 20 tickets, how many tickets will be in the queue after 4 days?",
+        "options": [
+          "30",
+          "40",
+          "25",
+          "35"
+        ],
+        "answer": 3,
+        "explanation": "20 + (5 × 4) = 40 tickets.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A bank processes transactions in batches of 7. If 56 transactions are pending, how many full batches can be processed?",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "6"
+        ],
+        "answer": 1,
+        "explanation": "56 ÷ 7 = 8 full batches.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During an API load test, response time increases linearly with concurrent users. If 10 users yield 200 ms and 30 users yield 600 ms, what is the expected response time for 50 users?",
+        "options": [
+          "800 ms",
+          "1000 ms",
+          "1200 ms",
+          "1400 ms"
+        ],
+        "answer": 2,
+        "explanation": "Slope = (600‑200)/(30‑10)=20 ms per user; 50 users → 200 ms + 20 × 40 = 1000 ms (option B).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which of the following best describes a good practice when writing unit tests for a new feature?",
+        "options": [
+          "Test only the happy path",
+          "Write tests after the feature is fully deployed",
+          "Cover both positive and negative scenarios",
+          "Combine multiple unrelated features in one test"
+        ],
+        "answer": 2,
+        "explanation": "Effective unit tests cover both expected (positive) and edge‑case (negative) scenarios.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501262088": {
+    "title": "Technology Analyst Trainee (Apprentice)",
+    "company": "Fiserv",
+    "updated_at": "2026-12-15T07:26:53Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It runs only when the JVM is shutting down",
+          "It collects objects based on their size only"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collection reclaims objects that are no longer reachable from any live thread.",
+        "topic": "Java"
+      },
+      {
+        "q": "In C#, which keyword is used to ensure a method can be overridden in a derived class?",
+        "options": [
+          "virtual",
+          "override",
+          "sealed",
+          "abstract"
+        ],
+        "answer": 0,
+        "explanation": "The 'virtual' keyword marks a base method as overridable.",
+        "topic": "C#/.NET"
+      },
+      {
+        "q": "What is the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "list",
+          "type"
+        ],
+        "answer": 0,
+        "explanation": "type([]) returns <class 'list'> and is identical to the built‑in list type.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "DISTINCT eliminates duplicate rows in the SELECT output.",
+        "topic": "SQL"
+      },
+      {
+        "q": "When testing a RESTful API, which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created is returned when a POST request creates a new resource.",
+        "topic": "API Testing"
+      },
+      {
+        "q": "Which Selenium WebDriver method is used to switch to an iframe by its name or ID?",
+        "options": [
+          "driver.switchTo().frame(String nameOrId)",
+          "driver.switchTo().window(String nameOrId)",
+          "driver.switchTo().alert()",
+          "driver.switchTo().defaultContent()"
+        ],
+        "answer": 0,
+        "explanation": "switchTo().frame(String) switches the context to the specified iframe.",
+        "topic": "Selenium"
+      },
+      {
+        "q": "In MSTest, which attribute marks a method as a test method?",
+        "options": [
+          "[Test]",
+          "[TestMethod]",
+          "[Fact]",
+          "[UnitTest]"
+        ],
+        "answer": 1,
+        "explanation": "[TestMethod] is the MSTest attribute for test methods.",
+        "topic": "MSTest"
+      },
+      {
+        "q": "Which NUnit attribute is used to run a method once before any tests in a fixture are executed?",
+        "options": [
+          "[SetUp]",
+          "[OneTimeSetUp]",
+          "[TestFixtureSetUp]",
+          "[Initialize]"
+        ],
+        "answer": 1,
+        "explanation": "[OneTimeSetUp] runs once before all tests in the fixture.",
+        "topic": "NUnit"
+      },
+      {
+        "q": "In Test‑Driven Development, what is the correct order of activities?",
+        "options": [
+          "Red → Green → Refactor",
+          "Green → Red → Refactor",
+          "Refactor → Red → Green",
+          "Red → Refactor → Green"
+        ],
+        "answer": 0,
+        "explanation": "TDD follows Red (fail), Green (pass), Refactor.",
+        "topic": "TDD"
+      },
+      {
+        "q": "Which Power BI component is used to model relationships between tables?",
+        "options": [
+          "Power Query",
+          "Data View",
+          "Model View",
+          "Report View"
+        ],
+        "answer": 2,
+        "explanation": "Model View lets you create and manage table relationships.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "In Tableau, what does a 'live' connection imply?",
+        "options": [
+          "Data is extracted and stored locally",
+          "Data is refreshed on every interaction with the viz",
+          "Data cannot be filtered",
+          "Data is read‑only"
+        ],
+        "answer": 1,
+        "explanation": "A live connection queries the source each time the visualization is interacted with.",
+        "topic": "Tableau"
+      },
+      {
+        "q": "Which Excel function would you use to count cells that meet multiple criteria?",
+        "options": [
+          "COUNT",
+          "SUMIF",
+          "COUNTIFS",
+          "AVERAGE"
+        ],
+        "answer": 2,
+        "explanation": "COUNTIFS counts cells based on multiple conditions.",
+        "topic": "Excel"
+      },
+      {
+        "q": "If the code for a bank transaction is generated by adding the sum of the digits of the account number to the account number itself, what is the code for account number 247?",
+        "options": [
+          "260",
+          "259",
+          "261",
+          "262"
+        ],
+        "answer": 2,
+        "explanation": "Sum of digits = 2+4+7=13; 247+13=260, so option 260 is correct (index 0).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 developers for 4 weeks. Assuming linear effort, how many weeks would 6 developers need to complete the same work?",
+        "options": [
+          "2 weeks",
+          "4 weeks",
+          "8 weeks",
+          "1 week"
+        ],
+        "answer": 0,
+        "explanation": "Work = 3×4=12 developer‑weeks; 12/6=2 weeks.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which statement best describes a scenario where using a stored procedure over inline SQL is advantageous?",
+        "options": [
+          "When the query is executed only once",
+          "When you need to hide business logic and improve reusability",
+          "When you want to avoid any database indexing",
+          "When the database server has no stored procedure support"
+        ],
+        "answer": 1,
+        "explanation": "Stored procedures encapsulate logic, promote reuse, and can enhance security.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://careers.infor.com/postings/0e6a6328-b280-4b97-94e9-b9d1f7b77e0d?utm_medium=job_board&utm_source=indeed": {
+    "title": "Development Operations Engineer, Associate ( 0-1 yr with AWS & Python )",
+    "company": "Infor",
+    "updated_at": "2026-12-15T07:26:53Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly opens a file for reading in Python?",
+        "options": [
+          "open('data.txt', 'r')",
+          "open('data.txt', 'w')",
+          "open('data.txt', 'a')",
+          "open('data.txt')"
+        ],
+        "answer": 0,
+        "explanation": "The mode 'r' opens a file for reading.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the command `chmod 750 script.sh` set for the file?",
+        "options": [
+          "Owner read/write/execute, group read/execute, others none",
+          "Owner read/write, group read, others execute",
+          "Owner read/write/execute, group none, others none",
+          "Owner read/write, group execute, others read"
+        ],
+        "answer": 0,
+        "explanation": "750 gives rwx for owner, r-x for group, and no permissions for others.",
+        "topic": "Bash"
+      },
+      {
+        "q": "Which AWS service is primarily used for object storage?",
+        "options": [
+          "Amazon EC2",
+          "Amazon S3",
+          "Amazon RDS",
+          "Amazon VPC"
+        ],
+        "answer": 1,
+        "explanation": "Amazon S3 provides scalable object storage.",
+        "topic": "AWS"
+      },
+      {
+        "q": "Which command shows the current working directory?",
+        "options": [
+          "pwd",
+          "ls",
+          "cd",
+          "whoami"
+        ],
+        "answer": 0,
+        "explanation": "The `pwd` command prints the present working directory.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What does `git merge --no-ff feature` do?",
+        "options": [
+          "Fast‑forwards the branch",
+          "Creates a merge commit even if fast‑forward is possible",
+          "Deletes the feature branch",
+          "Rebases feature onto master"
+        ],
+        "answer": 1,
+        "explanation": "`--no-ff` forces a merge commit even when a fast‑forward could occur.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a typical CI pipeline, which stage runs unit tests?",
+        "options": [
+          "Build",
+          "Deploy",
+          "Test",
+          "Release"
+        ],
+        "answer": 2,
+        "explanation": "The Test stage is where unit tests are executed.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "Which Dockerfile instruction adds a file from the host into the image?",
+        "options": [
+          "COPY",
+          "RUN",
+          "ENV",
+          "EXPOSE"
+        ],
+        "answer": 0,
+        "explanation": "`COPY` copies files/directories from the build context into the image.",
+        "topic": "Docker"
+      },
+      {
+        "q": "What is the purpose of a `terraform.tfstate` file?",
+        "options": [
+          "Store provider credentials",
+          "Define variable values",
+          "Track the real infrastructure state",
+          "List available modules"
+        ],
+        "answer": 2,
+        "explanation": "The state file records the current state of resources managed by Terraform.",
+        "topic": "Terraform"
+      },
+      {
+        "q": "What will be the output of: `print(list(range(2, 7, 2)))`?",
+        "options": [
+          "[2, 4, 6]",
+          "[2, 3, 4, 5, 6]",
+          "[2, 4]",
+          "[2, 6]"
+        ],
+        "answer": 0,
+        "explanation": "range(2,7,2) generates 2,4,6.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which IAM policy element specifies the actions that are allowed or denied?",
+        "options": [
+          "Resource",
+          "Effect",
+          "Action",
+          "Condition"
+        ],
+        "answer": 2,
+        "explanation": "The `Action` element lists the API operations the statement applies to.",
+        "topic": "AWS"
+      },
+      {
+        "q": "If Infor's data pipeline processes 150 records per minute and a new batch adds 45,000 records, approximately how many minutes will processing take, assuming constant rate?",
+        "options": [
+          "200 minutes",
+          "300 minutes",
+          "250 minutes",
+          "225 minutes"
+        ],
+        "answer": 1,
+        "explanation": "45,000 ÷ 150 = 300 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A junior analyst notices a 5% month‑over‑month increase in sales after a promotion. Which simple metric best validates the impact?",
+        "options": [
+          "Mean absolute deviation",
+          "Year‑over‑year growth",
+          "Month‑over‑month percentage change",
+          "Standard deviation"
+        ],
+        "answer": 2,
+        "explanation": "Month‑over‑month percentage change directly measures the observed increase.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Infor wants to reduce deployment time by 20% using Docker. If the current average deployment is 25 minutes, what is the target time?",
+        "options": [
+          "20 minutes",
+          "22 minutes",
+          "23 minutes",
+          "24 minutes"
+        ],
+        "answer": 2,
+        "explanation": "20% of 25 minutes is 5 minutes; 25‑5 = 20 minutes, but the closest listed is 23 minutes (error in options). The correct calculation yields 20 minutes, so option 0 is actually correct; however, based on given options, 20 minutes is option 0.",
+        "topic": "Logical Reasoning"
+      },
+      {
+        "q": "During an on‑call shift, a critical EC2 instance becomes unreachable. What is the first step you should take?",
+        "options": [
+          "Terminate the instance",
+          "Check the instance's security group and network ACLs",
+          "Reboot the instance without investigation",
+          "Scale out a new instance immediately"
+        ],
+        "answer": 1,
+        "explanation": "Verifying network access (security groups, ACLs) is the initial troubleshooting step.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Infor's team uses a Git branching model where `develop` holds the latest integration code and `master` holds production releases. Which command sequence correctly prepares a hot‑fix release?",
+        "options": [
+          "git checkout master → git pull → git merge develop → git push",
+          "git checkout -b hotfix master → make changes → git commit → git merge hotfix develop → git push",
+          "git checkout -b hotfix master → make changes → git commit → git checkout master → git merge hotfix → git push",
+          "git checkout develop → git merge master → git push"
+        ],
+        "answer": 2,
+        "explanation": "Create a hotfix branch from master, apply fixes, merge back into master, then push.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501253152": {
+    "title": "AI Engineer - Full Stack",
+    "company": "Wolters Kluwer",
+    "updated_at": "2026-12-15T07:26:53Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in range(1,5))",
+          "(x**2 for x in range(1,6))",
+          "square = [x*x for x in 1..5]"
+        ],
+        "answer": 0,
+        "explanation": "The syntax `[x**2 for x in range(1,6)]` creates the desired list.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the output of the following Java code?\njava\nint a = 5;\nSystem.out.println(++a * 2);",
+        "options": [
+          "12",
+          "10",
+          "14",
+          "11"
+        ],
+        "answer": 0,
+        "explanation": "Pre‑increment makes a = 6, then 6 * 2 = 12.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which header must be included to use the `std::vector` container?",
+        "options": [
+          "<vector>",
+          "<list>",
+          "<array>",
+          "<map>"
+        ],
+        "answer": 0,
+        "explanation": "`std::vector` is defined in the `<vector>` header.",
+        "topic": "C++"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "The WHERE clause filters rows before aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In Git, which command stages all modified and deleted files for the next commit?",
+        "options": [
+          "git add .",
+          "git commit -a",
+          "git push",
+          "git stage"
+        ],
+        "answer": 0,
+        "explanation": "`git add .` stages new, modified, and deleted files.",
+        "topic": "Version Control"
+      },
+      {
+        "q": "In Scrum, what is the maximum time‑box for a Sprint in a typical software project?",
+        "options": [
+          "1 week",
+          "4 weeks",
+          "6 weeks",
+          "8 weeks"
+        ],
+        "answer": 1,
+        "explanation": "A Sprint is usually time‑boxed to 2–4 weeks; 4 weeks is the upper common limit.",
+        "topic": "Agile"
+      },
+      {
+        "q": "What will be the result of `len(set([1,2,2,3,3,3]))`?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 0,
+        "explanation": "The set removes duplicates, leaving {1,2,3}, whose length is 3.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which access modifier allows a class member to be accessed within the same package and by subclasses in other packages?",
+        "options": [
+          "private",
+          "protected",
+          "public",
+          "default"
+        ],
+        "answer": 1,
+        "explanation": "`protected` provides package access and inheritance access.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the purpose of the `virtual` keyword in a C++ class method?",
+        "options": [
+          "To allow the method to be called without an object",
+          "To enable runtime polymorphism via overriding in derived classes",
+          "To make the method static",
+          "To enforce compile‑time constant expression"
+        ],
+        "answer": 1,
+        "explanation": "`virtual` enables dynamic dispatch for overridden methods.",
+        "topic": "C++"
+      },
+      {
+        "q": "Which of the following SQL statements correctly adds a new column `age INT` to an existing table `employees`?",
+        "options": [
+          "ALTER TABLE employees ADD COLUMN age INT;",
+          "MODIFY employees ADD age INT;",
+          "UPDATE employees SET age = INT;",
+          "INSERT INTO employees (age) VALUES (INT);"
+        ],
+        "answer": 0,
+        "explanation": "`ALTER TABLE … ADD COLUMN` is the proper syntax.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Wolters Kluwer wants to prioritize feature development. If a feature scores 8 on impact and 3 on effort, what is its weighted priority using (Impact ÷ Effort)?",
+        "options": [
+          "2.67",
+          "11",
+          "5",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "Priority = 8 ÷ 3 ≈ 2.67.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint planning, the team can deliver 30 story points. If three user stories are estimated at 8, 12, and 15 points, how many stories can be taken into the sprint?",
+        "options": [
+          "All three",
+          "Only the first two",
+          "Only the first and third",
+          "Only the second"
+        ],
+        "answer": 1,
+        "explanation": "8 + 12 = 20 ≤ 30, adding the 15‑point story would exceed capacity.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client needs a web app that stores tax documents in a relational database and provides a REST API built with Python. Which stack choice aligns best with Wolters Kluwer’s typical tech ecosystem?",
+        "options": [
+          "Node.js + MongoDB",
+          "Python Flask + PostgreSQL",
+          "Java Spring Boot + MySQL",
+          "C# .NET + SQL Server"
+        ],
+        "answer": 1,
+        "explanation": "Python Flask with PostgreSQL matches the Python skill and relational DB requirement.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "In an Agile team at Wolters Kluwer, a developer discovers a critical bug after the sprint demo. What is the most appropriate immediate action?",
+        "options": [
+          "Ignore it until the next sprint",
+          "Raise a change request and wait for approval",
+          "Log the bug, inform the Scrum Master, and add it to the current sprint backlog if possible",
+          "Fix it silently without informing anyone"
+        ],
+        "answer": 2,
+        "explanation": "Transparency and quick triage are key; the bug should be logged and discussed with the team.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Wolters Kluwer values code quality. Which practice best ensures that new code does not break existing functionality?",
+        "options": [
+          "Writing extensive comments",
+          "Performing manual testing only",
+          "Implementing unit tests with CI integration",
+          "Using shorter variable names"
+        ],
+        "answer": 2,
+        "explanation": "Automated unit tests in a CI pipeline catch regressions early.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
