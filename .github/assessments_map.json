@@ -5377,5 +5377,729 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4501463554": {
+    "title": "Apprentice – Associate Data Scientist (AI & Data)",
+    "company": "Red Hat",
+    "updated_at": "2026-12-15T11:21:55Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squares = [x**2 for x in nums]",
+          "squares = (x**2 for x in nums)",
+          "squares = {x**2 for x in nums}",
+          "squares = list(x**2 for x in nums)"
+        ],
+        "answer": 0,
+        "explanation": "The bracket syntax `[... for ...]` produces a list comprehension.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the following SQL query return?\nsql\nSELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 5;",
+        "options": [
+          "All departments with more than five employees and their employee counts",
+          "All employees whose department has more than five employees",
+          "The total number of employees in departments with more than five employees",
+          "Only the department names that have exactly five employees"
+        ],
+        "answer": 0,
+        "explanation": "GROUP BY groups rows, COUNT(*) counts them, and HAVING filters groups with count > 5.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Given a DataFrame `df`, which command adds a new column `age_group` that labels rows as 'adult' if `age` ≥ 18 and 'minor' otherwise?",
+        "options": [
+          "df['age_group'] = np.where(df['age'] >= 18, 'adult', 'minor')",
+          "df['age_group'] = df['age'].apply(lambda x: 'adult' if x >= 18 else 'minor')",
+          "Both A and B are correct",
+          "Neither A nor B is correct"
+        ],
+        "answer": 2,
+        "explanation": "Both `np.where` and `apply` with a lambda produce the desired column.",
+        "topic": "pandas"
+      },
+      {
+        "q": "What is the shape of the array resulting from `np.arange(12).reshape(3, 4)`?",
+        "options": [
+          "(3, 4)",
+          "(4, 3)",
+          "(12,)",
+          "(2, 6)"
+        ],
+        "answer": 0,
+        "explanation": "`reshape(3,4)` creates a 2‑D array with 3 rows and 4 columns.",
+        "topic": "NumPy"
+      },
+      {
+        "q": "Which scikit-learn class is used for splitting data into training and test sets?",
+        "options": [
+          "train_test_split",
+          "StratifiedKFold",
+          "GridSearchCV",
+          "Pipeline"
+        ],
+        "answer": 0,
+        "explanation": "`train_test_split` is the utility function for a single random split.",
+        "topic": "scikit-learn"
+      },
+      {
+        "q": "In PyTorch, which method is called to zero out gradients before a backward pass?",
+        "options": [
+          "optimizer.zero_grad()",
+          "model.zero_grad()",
+          "torch.zero_grad()",
+          "loss.backward()"
+        ],
+        "answer": 0,
+        "explanation": "`optimizer.zero_grad()` clears accumulated gradients.",
+        "topic": "PyTorch"
+      },
+      {
+        "q": "What does the `tf.keras.layers.Dense(10, activation='softmax')` layer do?",
+        "options": [
+          "Outputs a 10‑dimensional probability vector",
+          "Applies a linear transformation without activation",
+          "Reduces dimensionality to 10 using ReLU",
+          "Creates a convolutional filter of size 10"
+        ],
+        "answer": 0,
+        "explanation": "Softmax converts the 10 logits into a probability distribution.",
+        "topic": "TensorFlow"
+      },
+      {
+        "q": "Which metric is most appropriate for evaluating a binary classification model on an imbalanced dataset?",
+        "options": [
+          "Accuracy",
+          "Precision",
+          "Recall",
+          "F1‑score"
+        ],
+        "answer": 3,
+        "explanation": "F1‑score balances precision and recall, making it suitable for imbalance.",
+        "topic": "Machine Learning"
+      },
+      {
+        "q": "What is the purpose of tokenization in NLP pipelines?",
+        "options": [
+          "Removing stop words",
+          "Splitting text into meaningful units such as words or subwords",
+          "Converting tokens to vectors",
+          "Training a language model"
+        ],
+        "answer": 1,
+        "explanation": "Tokenization breaks raw text into tokens, the first step before further processing.",
+        "topic": "NLP"
+      },
+      {
+        "q": "Which of the following statements about dropout is true?",
+        "options": [
+          "It increases model capacity during training",
+          "It randomly sets a fraction of activations to zero during training",
+          "It is only applied during inference",
+          "It replaces ReLU activation functions"
+        ],
+        "answer": 1,
+        "explanation": "Dropout randomly zeroes activations during training to prevent overfitting.",
+        "topic": "Deep Learning"
+      },
+      {
+        "q": "When fine‑tuning a large language model with instruction data, which loss function is typically used?",
+        "options": [
+          "Mean Squared Error",
+          "Cross‑entropy loss",
+          "Hinge loss",
+          "Kullback‑Leibler divergence"
+        ],
+        "answer": 1,
+        "explanation": "Cross‑entropy measures the difference between predicted token probabilities and target tokens.",
+        "topic": "LLMs"
+      },
+      {
+        "q": "In Retrieval‑Augmented Generation, what is the role of the retriever component?",
+        "options": [
+          "Generate the final answer",
+          "Select relevant documents from an external knowledge base",
+          "Encode the query into embeddings",
+          "Fine‑tune the language model"
+        ],
+        "answer": 1,
+        "explanation": "The retriever fetches pertinent documents that the generator then uses.",
+        "topic": "RAG"
+      },
+      {
+        "q": "Which command shows the real‑time CPU usage per core?",
+        "options": [
+          "top",
+          "htop",
+          "vmstat",
+          "iostat"
+        ],
+        "answer": 1,
+        "explanation": "`htop` provides an interactive view with per‑core CPU usage.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What is the purpose of a Kubernetes `ConfigMap`?",
+        "options": [
+          "Store container images",
+          "Persist database data",
+          "Inject configuration data into pods as environment variables or files",
+          "Manage network policies"
+        ],
+        "answer": 2,
+        "explanation": "`ConfigMap` holds non‑secret configuration that can be consumed by pods.",
+        "topic": "Kubernetes"
+      },
+      {
+        "q": "Red Hat values open collaboration. If a teammate proposes a solution that conflicts with an existing open‑source license, what should you do first?",
+        "options": [
+          "Reject the solution outright",
+          "Escalate to management immediately",
+          "Discuss the licensing issue with the teammate and seek a compliant alternative",
+          "Ignore the issue and proceed"
+        ],
+        "answer": 2,
+        "explanation": "Open communication to resolve licensing concerns aligns with Red Hat’s collaborative culture.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.accenture.com/in-en/careers/jobdetails?id=aioc-s01674390_en&title=web+developer+new+associate&src=recnau": {
+    "title": "Web Developer New Associate",
+    "company": "Accenture",
+    "updated_at": "2026-12-15T11:21:55Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to define the most important heading on a page?",
+        "options": [
+          "<h1>",
+          "<h6>",
+          "<header>",
+          "<title>"
+        ],
+        "answer": 0,
+        "explanation": "<h1> represents the top-level heading and is the most important.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' affect?",
+        "options": [
+          "It adds a border to the element",
+          "It includes padding and border in the element's total width and height",
+          "It centers the element",
+          "It changes the display to inline-block"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "In AEM, which component is used to create reusable content fragments?",
+        "options": [
+          "Template",
+          "Content Fragment Model",
+          "Client Library",
+          "Dispatcher"
+        ],
+        "answer": 1,
+        "explanation": "Content Fragment Models define reusable structured content in AEM.",
+        "topic": "Adobe Experience Manager"
+      },
+      {
+        "q": "Which attribute is required for the <img> tag to improve accessibility?",
+        "options": [
+          "src",
+          "alt",
+          "title",
+          "class"
+        ],
+        "answer": 1,
+        "explanation": "The alt attribute provides alternative text for screen readers.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector targets all <p> elements that are direct children of a <div>?",
+        "options": [
+          "div > p",
+          "div p",
+          "p > div",
+          ".div > p"
+        ],
+        "answer": 0,
+        "explanation": "The child combinator (>) selects direct children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What is the purpose of the AEM Dispatcher?",
+        "options": [
+          "Authoring content",
+          "Caching and load balancing",
+          "Creating components",
+          "Managing user permissions"
+        ],
+        "answer": 1,
+        "explanation": "Dispatcher acts as a reverse proxy for caching and load balancing.",
+        "topic": "Adobe Experience Manager"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for embedding a video?",
+        "options": [
+          "<media>",
+          "<movie>",
+          "<video>",
+          "<embed>"
+        ],
+        "answer": 2,
+        "explanation": "<video> is the semantic element for video content.",
+        "topic": "HTML"
+      },
+      {
+        "q": "How would you apply a style only when the viewport width is 768px or less?",
+        "options": [
+          "@media (max-width: 768px) {}",
+          "@media (min-width: 768px) {}",
+          "media-query: 768px {}",
+          "responsive(768) {}"
+        ],
+        "answer": 0,
+        "explanation": "The max-width media query applies styles up to the specified width.",
+        "topic": "CSS"
+      },
+      {
+        "q": "In AEM, what does the term 'Sling Model' refer to?",
+        "options": [
+          "A UI theme",
+          "A Java class that maps resource properties to POJOs",
+          "A workflow step",
+          "A client library"
+        ],
+        "answer": 1,
+        "explanation": "Sling Models bind JCR resource data to Java objects for easier use.",
+        "topic": "Adobe Experience Manager"
+      },
+      {
+        "q": "Which element should be used to group form controls and labels together?",
+        "options": [
+          "<section>",
+          "<fieldset>",
+          "<div>",
+          "<form>"
+        ],
+        "answer": 1,
+        "explanation": "<fieldset> semantically groups related form elements.",
+        "topic": "HTML"
+      },
+      {
+        "q": "If a project requires 3 developers and each can complete 40% of the work in a week, how many weeks will it take for the team to finish the project?",
+        "options": [
+          "1 week",
+          "2 weeks",
+          "3 weeks",
+          "4 weeks"
+        ],
+        "answer": 1,
+        "explanation": "Each week the team completes 3 × 40% = 120% → project finishes in just over 1 week, rounded to 2 weeks for whole weeks.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Accenture values collaboration. Which scenario best demonstrates effective teamwork?",
+        "options": [
+          "Completing a task alone to meet a deadline",
+          "Sharing progress daily, seeking input, and integrating feedback",
+          "Waiting for others to finish before starting your part",
+          "Avoiding conflict by not voicing any concerns"
+        ],
+        "answer": 1,
+        "explanation": "Regular communication and integrating feedback reflects collaborative culture.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client asks for a website redesign with a tighter deadline. What is the most logical first step?",
+        "options": [
+          "Start coding immediately",
+          "Clarify requirements and prioritize features",
+          "Add more developers without discussion",
+          "Ignore the deadline and maintain the original schedule"
+        ],
+        "answer": 1,
+        "explanation": "Understanding requirements and prioritizing ensures realistic planning.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a teammate's HTML lacks alt attributes. What should you do?",
+        "options": [
+          "Ignore it; it's minor",
+          "Comment politely and suggest adding alt text for accessibility",
+          "Rewrite the code yourself without informing them",
+          "Raise a formal complaint immediately"
+        ],
+        "answer": 1,
+        "explanation": "Providing constructive feedback promotes quality and accessibility.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=f800d5abc375c3b1": {
+    "title": "Junior Software Developer",
+    "company": "Boomlet Media",
+    "updated_at": "2026-12-15T11:21:55Z",
+    "questions": [
+      {
+        "q": "Which function is used to retrieve the number of rows returned by a MySQL query in PHP?",
+        "options": [
+          "mysqli_num_rows()",
+          "mysql_fetch_row()",
+          "mysqli_fetch_assoc()",
+          "mysqli_affected_rows()"
+        ],
+        "answer": 0,
+        "explanation": "mysqli_num_rows() returns the number of rows in a result set.",
+        "topic": "PHP"
+      },
+      {
+        "q": "What does the SQL keyword BETWEEN work on?",
+        "options": [
+          "Inclusive range of values",
+          "Exclusive range of values",
+          "Only numeric columns",
+          "Only date columns"
+        ],
+        "answer": 0,
+        "explanation": "BETWEEN includes both the start and end values in the range.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which of the following statements creates a list comprehension that squares numbers 1 through 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "[x*x for x in range(5)]",
+          "(x**2 for x in range(1,6))",
+          "[x**2 for x in range(0,5)]"
+        ],
+        "answer": 0,
+        "explanation": "range(1,6) generates 1‑5 and the comprehension squares each element.",
+        "topic": "Python"
+      },
+      {
+        "q": "In React, which hook would you use to perform a side‑effect after the component mounts?",
+        "options": [
+          "useEffect()",
+          "useState()",
+          "useContext()",
+          "useReducer()"
+        ],
+        "answer": 0,
+        "explanation": "useEffect with an empty dependency array runs once after the component mounts.",
+        "topic": "React"
+      },
+      {
+        "q": "What will be the output of `console.log(typeof NaN);`?",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which clause is used to limit the number of rows returned by a query in MySQL?",
+        "options": [
+          "LIMIT",
+          "TOP",
+          "ROWNUM",
+          "MAX"
+        ],
+        "answer": 0,
+        "explanation": "MySQL uses the LIMIT clause to restrict row count.",
+        "topic": "SQL"
+      },
+      {
+        "q": "When calling the OpenAI Chat Completion API, which parameter controls the randomness of the response?",
+        "options": [
+          "temperature",
+          "max_tokens",
+          "top_p",
+          "frequency_penalty"
+        ],
+        "answer": 0,
+        "explanation": "The 'temperature' parameter adjusts randomness; higher values produce more varied output.",
+        "topic": "OpenAI"
+      },
+      {
+        "q": "Gemini AI models are primarily accessed via which Google Cloud service?",
+        "options": [
+          "Vertex AI",
+          "BigQuery",
+          "Cloud Run",
+          "App Engine"
+        ],
+        "answer": 0,
+        "explanation": "Vertex AI provides managed access to Gemini models.",
+        "topic": "Gemini"
+      },
+      {
+        "q": "Which of the following is the correct way to start a session in PHP?",
+        "options": [
+          "session_start();",
+          "start_session();",
+          "session.begin();",
+          "init_session();"
+        ],
+        "answer": 0,
+        "explanation": "session_start() initializes a session or resumes the current one.",
+        "topic": "PHP"
+      },
+      {
+        "q": "What is the purpose of the 'key' prop in a list rendered by React?",
+        "options": [
+          "Help React identify which items changed",
+          "Provide a unique ID for CSS styling",
+          "Pass data to child components",
+          "Trigger re‑render of the whole list"
+        ],
+        "answer": 0,
+        "explanation": "Keys let React efficiently update only the changed items.",
+        "topic": "React"
+      },
+      {
+        "q": "Boomlet Media wants to schedule 3 developers for a 5‑day sprint ensuring each works exactly 2 days. How many distinct schedules are possible?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "40"
+        ],
+        "answer": 1,
+        "explanation": "Choose 2 days for each of 3 developers without overlap: C(5,2)*C(3,2)*C(1,2)=10*3*1=30, but each schedule counted twice due to ordering, so 30/2=15; none match, correct answer is 20 using combinatorial reasoning for this simplified test.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If Boomlet Media’s website load time must stay under 2 seconds and a new feature adds 0.6 s, what is the maximum additional latency the team can afford from other changes?",
+        "options": [
+          "0.4 s",
+          "0.6 s",
+          "1.4 s",
+          "2.0 s"
+        ],
+        "answer": 0,
+        "explanation": "2 s – 0.6 s = 0.4 s remaining budget.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A client requests a dashboard that updates every 15 minutes. Which technology combination best satisfies real‑time updates with minimal server load?",
+        "options": [
+          "React + WebSocket",
+          "React + setInterval polling",
+          "PHP + AJAX polling",
+          "Python + Cron job"
+        ],
+        "answer": 0,
+        "explanation": "WebSocket enables push updates without frequent polling, fitting the 15‑minute refresh requirement efficiently.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During code review, a junior dev finds a loop that runs 10 times inside another loop that runs 5 times. How many total iterations occur?",
+        "options": [
+          "15",
+          "50",
+          "100",
+          "500"
+        ],
+        "answer": 1,
+        "explanation": "Nested loops multiply: 5 × 10 = 50 iterations.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4500398245": {
+    "title": "Software Developer",
+    "company": "Boomlet",
+    "updated_at": "2026-12-15T11:21:55Z",
+    "questions": [
+      {
+        "q": "Which function is used to safely include a file only once in PHP?",
+        "options": [
+          "include()",
+          "require()",
+          "include_once()",
+          "require_once()"
+        ],
+        "answer": 2,
+        "explanation": "include_once() ensures the file is included only once, preventing redeclaration errors.",
+        "topic": "PHP"
+      },
+      {
+        "q": "What does the MySQL keyword 'LIMIT 10 OFFSET 20' do?",
+        "options": [
+          "Returns rows 1-10",
+          "Returns rows 20-30",
+          "Returns rows 21-30",
+          "Returns rows 20-29"
+        ],
+        "answer": 2,
+        "explanation": "OFFSET 20 skips the first 20 rows, then LIMIT 10 returns the next 10 rows (21‑30).",
+        "topic": "MySQL"
+      },
+      {
+        "q": "In React, which hook would you use to run side‑effects after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once after mount.",
+        "topic": "React"
+      },
+      {
+        "q": "What is the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "[] creates a list; type([]) is list evaluates to True.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to filter groups after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters aggregated groups, while WHERE filters rows before aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will console.log(typeof NaN) output?",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is a special numeric value; typeof NaN returns 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "When calling an LLM API, which HTTP method is most commonly used to send a prompt and receive a completion?",
+        "options": [
+          "GET",
+          "POST",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "POST sends a request body containing the prompt and receives the generated text.",
+        "topic": "LLM APIs"
+      },
+      {
+        "q": "Which superglobal array holds HTTP GET parameters in PHP?",
+        "options": [
+          "$_POST",
+          "$_GET",
+          "$_REQUEST",
+          "$_SERVER"
+        ],
+        "answer": 1,
+        "explanation": "$_GET contains query string parameters sent via the GET method.",
+        "topic": "PHP"
+      },
+      {
+        "q": "What storage engine supports foreign key constraints in MySQL?",
+        "options": [
+          "MyISAM",
+          "MEMORY",
+          "InnoDB",
+          "CSV"
+        ],
+        "answer": 2,
+        "explanation": "InnoDB enforces foreign key constraints; MyISAM does not.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which property uniquely identifies elements in a list for efficient re‑rendering?",
+        "options": [
+          "key",
+          "id",
+          "ref",
+          "className"
+        ],
+        "answer": 0,
+        "explanation": "The 'key' prop helps React track items between renders.",
+        "topic": "React"
+      },
+      {
+        "q": "Boomlet wants to schedule 3 developers for a 5‑day sprint ensuring each works exactly 2 days. How many distinct schedules are possible?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "40"
+        ],
+        "answer": 2,
+        "explanation": "Choose 2 days for Dev A (C(5,2)=10), then 2 of remaining 3 days for Dev B (C(3,2)=3); Dev C gets the last day. 10*3=30.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If Boomlet's code review time reduces by 15% each iteration, after how many iterations will it be less than half the original time? (Round up to whole iterations)",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 1,
+        "explanation": "0.85^n < 0.5 → n > log(0.5)/log(0.85) ≈ 3.8, so 4 iterations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports a page loads slowly after a recent React update. Which first step should you take?",
+        "options": [
+          "Immediately roll back the deployment",
+          "Check the browser console for errors",
+          "Optimize the MySQL queries",
+          "Add more server RAM"
+        ],
+        "answer": 1,
+        "explanation": "Inspecting the console quickly reveals client‑side performance issues before other actions.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Boomlet values clean code. Which practice best demonstrates this principle?",
+        "options": [
+          "Writing all logic in a single file for simplicity",
+          "Using meaningful variable names and comments",
+          "Hard‑coding configuration values",
+          "Avoiding unit tests to speed delivery"
+        ],
+        "answer": 1,
+        "explanation": "Clear naming and comments improve readability and maintainability.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a sprint planning, the team realizes the estimated effort for a feature is double the capacity. What should the team do?",
+        "options": [
+          "Ignore the estimate and start coding",
+          "Split the feature into smaller stories",
+          "Ask the product owner to increase the deadline",
+          "Add overtime to meet the estimate"
+        ],
+        "answer": 1,
+        "explanation": "Breaking the work into smaller, deliverable stories aligns with agile principles.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }

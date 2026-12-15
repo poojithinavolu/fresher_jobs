@@ -635,5 +635,33 @@
     "company": "Wolters Kluwer",
     "title": "AI Engineer - Full Stack",
     "created_at": "2026-12-15T07:26:11Z"
+  },
+  "https://www.linkedin.com/jobs/view/4501463554": {
+    "sheet_id": "1mmBbTI5aNFQSJQekcDneL3j9IiUS8k91RU1LWDLZna0",
+    "sheet_url": "https://docs.google.com/spreadsheets/d/1mmBbTI5aNFQSJQekcDneL3j9IiUS8k91RU1LWDLZna0/edit",
+    "company": "Red Hat",
+    "title": "Apprentice – Associate Data Scientist (AI & Data)",
+    "created_at": "2026-12-15T11:21:28Z"
+  },
+  "https://www.accenture.com/in-en/careers/jobdetails?id=aioc-s01674390_en&title=web+developer+new+associate&src=recnau": {
+    "sheet_id": "1gK-iXeYrl3_GVi4cP4gQ9ZRl-yD0oRGwpOA8_URBsls",
+    "sheet_url": "https://docs.google.com/spreadsheets/d/1gK-iXeYrl3_GVi4cP4gQ9ZRl-yD0oRGwpOA8_URBsls/edit",
+    "company": "Accenture",
+    "title": "Web Developer New Associate",
+    "created_at": "2026-12-15T11:21:28Z"
+  },
+  "https://in.indeed.com/viewjob?jk=f800d5abc375c3b1": {
+    "sheet_id": "1tMssHhmamh-xSMi0jgLdK9EshfWeCs_QT_8r1sTi5wE",
+    "sheet_url": "https://docs.google.com/spreadsheets/d/1tMssHhmamh-xSMi0jgLdK9EshfWeCs_QT_8r1sTi5wE/edit",
+    "company": "Boomlet Media",
+    "title": "Junior Software Developer",
+    "created_at": "2026-12-15T11:21:28Z"
+  },
+  "https://www.linkedin.com/jobs/view/4500398245": {
+    "sheet_id": "1glZwmB0G99Vzi0Or-nMU47sPjvKpaMzi7HHnCzsroT0",
+    "sheet_url": "https://docs.google.com/spreadsheets/d/1glZwmB0G99Vzi0Or-nMU47sPjvKpaMzi7HHnCzsroT0/edit",
+    "company": "Boomlet",
+    "title": "Software Developer",
+    "created_at": "2026-12-15T11:21:28Z"
   }
 }
