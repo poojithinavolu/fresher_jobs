@@ -7398,5 +7398,192 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-associate-software-developer-java-nuchange-informatics-bengaluru-0-to-1-years-161226916151": {
+    "title": "Associate Software Developer - Java",
+    "company": "Nuchange Informatics",
+    "updated_at": "2026-12-16T11:21:32Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the Java 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It makes a variable mutable"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of the following code?\n\nint[] arr = {1,2,3,4};\nSystem.out.println(arr[2]);",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "Compilation error"
+        ],
+        "answer": 1,
+        "explanation": "Array indices start at 0, so arr[2] refers to the third element, which is 3.",
+        "topic": "Java"
+      },
+      {
+        "q": "In Spring Boot, which annotation is used to mark the main class that triggers auto‑configuration and component scanning?",
+        "options": [
+          "@Component",
+          "@EnableAutoConfiguration",
+          "@SpringBootApplication",
+          "@Configuration"
+        ],
+        "answer": 2,
+        "explanation": "@SpringBootApplication combines @EnableAutoConfiguration, @ComponentScan, and @Configuration.",
+        "topic": "SpringBoot"
+      },
+      {
+        "q": "Which file is the default location for configuring an embedded H2 database in a Spring Boot application?",
+        "options": [
+          "application.yml",
+          "application.properties",
+          "bootstrap.yml",
+          "logback.xml"
+        ],
+        "answer": 1,
+        "explanation": "Spring Boot reads datasource settings from application.properties (or application.yml).",
+        "topic": "SpringBoot"
+      },
+      {
+        "q": "What does the SQL clause 'GROUP BY' do?",
+        "options": [
+          "Filters rows based on a condition",
+          "Aggregates rows that share the same values in specified columns",
+          "Sorts the result set",
+          "Limits the number of rows returned"
+        ],
+        "answer": 1,
+        "explanation": "GROUP BY groups rows with identical values in the listed columns for aggregate functions.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which SQL statement correctly adds a new column 'email' of type VARCHAR(255) to the table 'employees'?",
+        "options": [
+          "ALTER TABLE employees ADD COLUMN email VARCHAR(255);",
+          "MODIFY employees ADD email VARCHAR(255);",
+          "UPDATE employees SET email VARCHAR(255);",
+          "INSERT INTO employees (email) VALUES (VARCHAR(255));"
+        ],
+        "answer": 0,
+        "explanation": "ALTER TABLE … ADD COLUMN adds a new column to an existing table.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In Test‑Driven Development, what is the correct order of steps?",
+        "options": [
+          "Red, Green, Refactor",
+          "Write code, Write test, Refactor",
+          "Refactor, Write test, Run test",
+          "Green, Red, Refactor"
+        ],
+        "answer": 0,
+        "explanation": "TDD follows the cycle: write a failing test (Red), make it pass (Green), then improve the code (Refactor).",
+        "topic": "TDD"
+      },
+      {
+        "q": "Which JUnit annotation is used to execute a method once before all tests in a class?",
+        "options": [
+          "@BeforeEach",
+          "@BeforeAll",
+          "@BeforeTest",
+          "@Setup"
+        ],
+        "answer": 1,
+        "explanation": "@BeforeAll runs a static method once before any test methods in the class.",
+        "topic": "TDD"
+      },
+      {
+        "q": "In a typical CI pipeline, which stage comes immediately after code is committed to the repository?",
+        "options": [
+          "Deployment to production",
+          "Static code analysis",
+          "Build and compile",
+          "User acceptance testing"
+        ],
+        "answer": 2,
+        "explanation": "After a commit, the CI pipeline usually triggers a build and compile step.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "Which tool is commonly used for container orchestration in a CI/CD workflow?",
+        "options": [
+          "Jenkins",
+          "Docker Compose",
+          "Kubernetes",
+          "Maven"
+        ],
+        "answer": 2,
+        "explanation": "Kubernetes orchestrates containers, often integrated into CI/CD pipelines.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "If Nuchange Informatics wants to assign 3 junior developers to 2 projects such that each project gets at least one developer, how many possible assignments are there? (Developers are distinct.)",
+        "options": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "Total assignments = 2^3 = 8; subtract the 2 cases where all go to one project, leaving 6 valid assignments.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a feature that will increase API response time by 20% but reduce server load by 30%. Which trade‑off analysis is most appropriate for a fresher to present?",
+        "options": [
+          "Cost‑benefit analysis focusing on monetary savings",
+          "Performance‑impact matrix weighing latency vs. resource usage",
+          "Risk assessment of security vulnerabilities",
+          "SWOT analysis of the feature"
+        ],
+        "answer": 1,
+        "explanation": "A performance‑impact matrix directly compares the latency increase against the resource reduction.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a method that is 120 lines long. According to best practices, what should you recommend?",
+        "options": [
+          "Leave it as is; length is irrelevant",
+          "Refactor it into smaller, single‑purpose methods",
+          "Delete the method and rewrite from scratch",
+          "Add more comments to explain the logic"
+        ],
+        "answer": 1,
+        "explanation": "Long methods should be refactored into smaller, cohesive units for readability and maintainability.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Nuchange plans to adopt a microservices architecture. Which of the following is a primary advantage of this approach for a new developer team?",
+        "options": [
+          "Eliminates the need for any testing",
+          "Allows independent deployment of services",
+          "Guarantees zero bugs in production",
+          "Requires only a single database"
+        ],
+        "answer": 1,
+        "explanation": "Microservices enable teams to develop, test, and deploy services independently.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which Java collection guarantees insertion order and does not allow duplicate elements?",
+        "options": [
+          "HashSet",
+          "LinkedHashSet",
+          "TreeSet",
+          "ArrayList"
+        ],
+        "answer": 1,
+        "explanation": "LinkedHashSet maintains insertion order while ensuring uniqueness.",
+        "topic": "Java"
+      }
+    ]
   }
 }
