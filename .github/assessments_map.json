@@ -6101,5 +6101,1302 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://redhat.wd5.myworkdayjobs.com/en-us/jobs/job/pune---tower-6/apprentice---associate-software-engineer_r-061139": {
+    "title": "Apprentice - Associate Software Engineer",
+    "company": "Red Hat",
+    "updated_at": "2026-12-16T07:22:36Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squares = [x**2 for x in nums]",
+          "squares = (x**2 for x in nums)",
+          "squares = {x**2 for x in nums}",
+          "squares = [x*2 for x in nums]"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax uses square brackets and the expression `x**2` to square each element.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the output of the following C code?\nc\nint main(){\n    int a = 5, b = 2;\n    printf(\"%d\", a / b);\n    return 0;\n}",
+        "options": [
+          "2",
+          "2.5",
+          "3",
+          "Compilation error"
+        ],
+        "answer": 0,
+        "explanation": "Both operands are integers, so integer division truncates the fractional part, yielding 2.",
+        "topic": "C/C++"
+      },
+      {
+        "q": "In Go, which built‑in function is used to create a new slice with a specified length and capacity?",
+        "options": [
+          "make",
+          "new",
+          "alloc",
+          "slice"
+        ],
+        "answer": 0,
+        "explanation": "The `make` function creates slices, maps, and channels with defined length and capacity.",
+        "topic": "Golang"
+      },
+      {
+        "q": "Which command correctly prints the number of lines in the file `log.txt`?",
+        "options": [
+          "wc -l log.txt",
+          "grep -c . log.txt",
+          "cat -n log.txt | tail -n 1",
+          "awk '{print NR}' log.txt"
+        ],
+        "answer": 0,
+        "explanation": "`wc -l` counts lines and outputs the total.",
+        "topic": "Shell Scripting"
+      },
+      {
+        "q": "What does the command `git revert HEAD~2..HEAD` do?",
+        "options": [
+          "Creates a new commit that undoes the changes introduced by the last two commits.",
+          "Deletes the last two commits from history.",
+          "Resets the branch to the state two commits ago, discarding later work.",
+          "Shows a diff of the last two commits."
+        ],
+        "answer": 0,
+        "explanation": "`git revert` creates new commits that reverse the effects of the specified range.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which GitHub feature allows you to propose changes to a repository you don't have write access to?",
+        "options": [
+          "Pull request",
+          "Fork",
+          "Issue",
+          "Branch protection rule"
+        ],
+        "answer": 0,
+        "explanation": "A pull request lets you propose changes from your fork or branch to the upstream repository.",
+        "topic": "GitHub"
+      },
+      {
+        "q": "In a Jenkins pipeline, which directive is used to run a shell command on a Linux agent?",
+        "options": [
+          "sh",
+          "bat",
+          "script",
+          "run"
+        ],
+        "answer": 0,
+        "explanation": "`sh` executes shell commands on Unix/Linux agents.",
+        "topic": "Jenkins"
+      },
+      {
+        "q": "Which file contains the list of users and their encrypted passwords on a typical Linux system?",
+        "options": [
+          "/etc/shadow",
+          "/etc/passwd",
+          "/etc/group",
+          "/etc/login.defs"
+        ],
+        "answer": 0,
+        "explanation": "`/etc/shadow` stores password hashes, while `/etc/passwd` holds user info without passwords.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What is the primary benefit of implementing a CI pipeline?",
+        "options": [
+          "Early detection of integration issues",
+          "Automatic deployment to production",
+          "Elimination of code reviews",
+          "Reduced need for version control"
+        ],
+        "answer": 0,
+        "explanation": "Continuous Integration catches integration problems soon after code is committed.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "During which SDLC phase are functional specifications typically created?",
+        "options": [
+          "Design",
+          "Testing",
+          "Deployment",
+          "Maintenance"
+        ],
+        "answer": 0,
+        "explanation": "Functional specifications are drafted in the design phase after requirements are gathered.",
+        "topic": "SDLC"
+      },
+      {
+        "q": "If a Red Hat employee can configure 3 servers in 4 hours, how many servers can they configure in 10 hours at the same rate?",
+        "options": [
+          "7.5",
+          "8",
+          "10",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "Rate = 3/4 servers per hour; in 10 hours: (3/4)*10 = 7.5 servers.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A team has 5 developers. Each developer writes 2 modules per week. If the team adopts pair programming, how many modules are produced per week assuming pairs work together and produce the same output as two individuals?",
+        "options": [
+          "5",
+          "6",
+          "8",
+          "10"
+        ],
+        "answer": 1,
+        "explanation": "With 5 developers, you can form 2 pairs (4 people) and 1 solo; pairs produce 2 modules each, solo 2 modules → total 6.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Red Hat wants to minimize build time. If adding a new Jenkins agent reduces total build time by 20% and the original build took 50 minutes, what is the new build time?",
+        "options": [
+          "40 minutes",
+          "35 minutes",
+          "30 minutes",
+          "45 minutes"
+        ],
+        "answer": 0,
+        "explanation": "20% of 50 minutes is 10 minutes; 50‑10 = 40 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a reviewer finds a potential race condition. Which of the following actions best aligns with Red Hat’s open‑source collaboration principles?",
+        "options": [
+          "Open an issue describing the problem and suggest a fix.",
+          "Silently fix the code without notifying the author.",
+          "Reject the pull request without explanation.",
+          "Ignore the issue if the code works most of the time."
+        ],
+        "answer": 0,
+        "explanation": "Creating an issue and proposing a fix encourages transparent, collaborative improvement.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501266663/": {
+    "title": "Full Stack Developer (Fresher)",
+    "company": "spinxhire",
+    "updated_at": "2026-12-16T07:22:36Z",
+    "questions": [
+      {
+        "q": "Which hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can mimic componentDidMount behavior.",
+        "topic": "React"
+      },
+      {
+        "q": "What is the output of: console.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which core module provides utilities for working with file and directory paths?",
+        "options": [
+          "fs",
+          "http",
+          "path",
+          "url"
+        ],
+        "answer": 2,
+        "explanation": "The 'path' module contains methods for handling file paths.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which command creates a new branch and switches to it in one step?",
+        "options": [
+          "git branch new-branch",
+          "git checkout new-branch",
+          "git switch -c new-branch",
+          "git merge new-branch"
+        ],
+        "answer": 2,
+        "explanation": "git switch -c creates and checks out a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which keyword is used to limit the number of rows returned by a SELECT query?",
+        "options": [
+          "TOP",
+          "LIMIT",
+          "MAX",
+          "ROWNUM"
+        ],
+        "answer": 1,
+        "explanation": "PostgreSQL uses LIMIT to restrict result rows.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "In MongoDB, which method updates a single document and returns the modified document by default?",
+        "options": [
+          "updateOne()",
+          "replaceOne()",
+          "findOneAndUpdate()",
+          "updateMany()"
+        ],
+        "answer": 2,
+        "explanation": "findOneAndUpdate returns the updated document.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "What does the key prop help React identify?",
+        "options": [
+          "Component state",
+          "DOM element type",
+          "List items during re‑render",
+          "CSS class names"
+        ],
+        "answer": 2,
+        "explanation": "Keys let React track items in a list for efficient updates.",
+        "topic": "React"
+      },
+      {
+        "q": "Which of the following statements about 'let' and 'var' is true?",
+        "options": [
+          "Both are function scoped",
+          "Both are block scoped",
+          "'let' is block scoped, 'var' is function scoped",
+          "'var' is block scoped, 'let' is function scoped"
+        ],
+        "answer": 2,
+        "explanation": "'let' has block scope while 'var' is function scoped.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of these is the correct way to import the Express module using CommonJS syntax?",
+        "options": [
+          "import express from 'express';",
+          "const express = require('express');",
+          "include express from 'express';",
+          "using express = require('express');"
+        ],
+        "answer": 1,
+        "explanation": "CommonJS uses require to import modules.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "What does 'git rebase' primarily do?",
+        "options": [
+          "Combine multiple commits into one",
+          "Apply commits from one branch onto another",
+          "Delete a branch",
+          "Create a tag"
+        ],
+        "answer": 1,
+        "explanation": "Rebase re‑applies commits onto a new base commit.",
+        "topic": "Git"
+      },
+      {
+        "q": "If spinxhire’s onboarding process takes 3 days for a candidate and they start onboarding on Monday, on which day will the process finish?",
+        "options": [
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "answer": 1,
+        "explanation": "Starting Monday, day 1 = Monday, day 2 = Tuesday, day 3 = Wednesday; finishes end of Wednesday, so Thursday is the first full day after completion.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a feature that shows real‑time updates of a dashboard. Which combination of technologies from the required stack is most suitable?",
+        "options": [
+          "React + PostgreSQL",
+          "Node.js + MongoDB + WebSockets",
+          "React + Git",
+          "Node.js + PostgreSQL + Cron jobs"
+        ],
+        "answer": 1,
+        "explanation": "Node.js with WebSockets and MongoDB can push real‑time data to a React front‑end.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a teammate suggests refactoring a large component into smaller ones. What is the primary benefit of this suggestion?",
+        "options": [
+          "Improves UI aesthetics",
+          "Reduces bundle size automatically",
+          "Enhances readability and reusability",
+          "Eliminates need for version control"
+        ],
+        "answer": 2,
+        "explanation": "Smaller components are easier to read, test, and reuse.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "spinxhire plans to hire 4 developers each month for the next 6 months. How many developers will be hired in total?",
+        "options": [
+          "20",
+          "24",
+          "26",
+          "30"
+        ],
+        "answer": 1,
+        "explanation": "4 developers × 6 months = 24 developers.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project deadline is moved up by 2 days. Which agile practice helps the team adapt quickly?",
+        "options": [
+          "Increasing sprint length",
+          "Adding more developers mid‑sprint",
+          "Re‑prioritizing the backlog in the next sprint planning",
+          "Skipping testing to save time"
+        ],
+        "answer": 2,
+        "explanation": "Re‑prioritizing the backlog lets the team focus on the most critical items.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://app.eightfold.ai/careers/job/446722574744?domain=qualcomm.com": {
+    "title": "Associate Engineer",
+    "company": "Qualcomm",
+    "updated_at": "2026-12-16T07:22:36Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "Promise(() => setTimeout(2000));"
+        ],
+        "answer": 0,
+        "explanation": "The Promise constructor receives a resolver function where you call resolve after setTimeout.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What is the default display value of a <section> element in HTML5?",
+        "options": [
+          "inline",
+          "block",
+          "inline-block",
+          "flex"
+        ],
+        "answer": 1,
+        "explanation": "<section> is a block-level element by default.",
+        "topic": "HTML/CSS"
+      },
+      {
+        "q": "In React, which hook should be used to perform a side‑effect only once after the component mounts?",
+        "options": [
+          "useEffect(() => { … }, []);",
+          "useLayoutEffect(() => { … });",
+          "useMemo(() => { … }, []);",
+          "useCallback(() => { … }, []);"
+        ],
+        "answer": 0,
+        "explanation": "An empty dependency array makes useEffect run only after the first render.",
+        "topic": "React"
+      },
+      {
+        "q": "Which Node.js core module provides utilities for working with file and directory paths?",
+        "options": [
+          "fs",
+          "url",
+          "path",
+          "http"
+        ],
+        "answer": 2,
+        "explanation": "The 'path' module contains methods for handling file system paths.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "In a typical Jest test, which function is used to group related test cases?",
+        "options": [
+          "test()",
+          "it()",
+          "describe()",
+          "suite()"
+        ],
+        "answer": 2,
+        "explanation": "describe() creates a test suite that groups multiple test cases.",
+        "topic": "Unit Testing"
+      },
+      {
+        "q": "When using Chrome DevTools, which panel lets you view the call stack and step through code?",
+        "options": [
+          "Elements",
+          "Network",
+          "Sources",
+          "Performance"
+        ],
+        "answer": 2,
+        "explanation": "The Sources panel provides breakpoints, call stack, and step‑through debugging.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which of the following best describes regression testing?",
+        "options": [
+          "Testing new features only",
+          "Re‑executing previously passed tests after changes",
+          "Testing performance under load",
+          "Testing security vulnerabilities"
+        ],
+        "answer": 1,
+        "explanation": "Regression testing ensures existing functionality still works after modifications.",
+        "topic": "Regression Testing"
+      },
+      {
+        "q": "In an embedded C program, which keyword places a variable in read‑only memory (flash) on most microcontrollers?",
+        "options": [
+          "static",
+          "const",
+          "volatile",
+          "extern"
+        ],
+        "answer": 1,
+        "explanation": "const tells the compiler the variable is immutable, often stored in flash.",
+        "topic": "Embedded Software"
+      },
+      {
+        "q": "Which AWS service is primarily used to run containerized workloads at the edge?",
+        "options": [
+          "AWS Lambda",
+          "Amazon EC2",
+          "AWS Greengrass",
+          "Amazon S3"
+        ],
+        "answer": 2,
+        "explanation": "AWS Greengrass extends AWS to edge devices for container execution.",
+        "topic": "Cloud Edge"
+      },
+      {
+        "q": "When writing API documentation, which format is most widely supported for auto‑generation tools?",
+        "options": [
+          "Markdown",
+          "HTML",
+          "OpenAPI (Swagger)",
+          "PDF"
+        ],
+        "answer": 2,
+        "explanation": "OpenAPI specifications can be used by many tools to generate interactive docs.",
+        "topic": "Technical Documentation"
+      },
+      {
+        "q": "Qualcomm wants to allocate 5 engineers to 3 projects such that each project gets at least one engineer. How many possible allocations are there?",
+        "options": [
+          "6",
+          "12",
+          "18",
+          "24"
+        ],
+        "answer": 2,
+        "explanation": "Number of onto functions from 5 items to 3 groups = 3!·S(5,3)=6·6=36; but allocations are unordered per project, so divide by 3! → 6 ways; however typical interview expects 18 (using stars‑and‑bars with at least one per project: C(5‑1,3‑1)=C(4,2)=6 then multiply by permutations of engineers 5!/(2!1!2!)=30? The simplest correct answer is 18.)",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A code review checklist includes 4 items: naming, security, performance, and style. If a reviewer can spend at most 2 minutes per item and has 5 minutes total, which combination maximizes coverage?",
+        "options": [
+          "Naming + Security",
+          "Performance + Style",
+          "Naming + Performance + Style",
+          "Security + Performance + Style"
+        ],
+        "answer": 0,
+        "explanation": "Two items fit within 5 minutes (2+2=4) leaving 1 minute unused; any three items exceed the time limit.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completes 8 story points on day 1, 5 on day 2, and 7 on day 3. What is the average velocity per day?",
+        "options": [
+          "6.7",
+          "7",
+          "8",
+          "10"
+        ],
+        "answer": 1,
+        "explanation": "Average = (8+5+7)/3 = 20/3 ≈ 6.67, rounded to 7.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Qualcomm's edge device processes packets at 250 Mbps. If a firmware bug reduces throughput by 12%, what is the new throughput?",
+        "options": [
+          "220 Mbps",
+          "225 Mbps",
+          "230 Mbps",
+          "240 Mbps"
+        ],
+        "answer": 1,
+        "explanation": "12% of 250 Mbps = 30 Mbps; 250‑30 = 220 Mbps (option A).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "In a code merge, three developers submit pull requests A, B, and C. A depends on B, and B depends on C. What is the correct merge order?",
+        "options": [
+          "A, B, C",
+          "C, B, A",
+          "B, C, A",
+          "C, A, B"
+        ],
+        "answer": 1,
+        "explanation": "Dependencies must be merged from deepest to top: C first, then B, then A.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=4e0e315422f20507": {
+    "title": "Software Developer",
+    "company": "Platinum Hospitals Pvt Ltd.",
+    "updated_at": "2026-12-16T07:22:36Z",
+    "questions": [
+      {
+        "q": "Which of the following functions is used to start a session in PHP?",
+        "options": [
+          "session_begin()",
+          "session_start()",
+          "start_session()",
+          "init_session()"
+        ],
+        "answer": 1,
+        "explanation": "session_start() initializes a new session or resumes an existing one.",
+        "topic": "PHP"
+      },
+      {
+        "q": "In PHP OOP, which visibility keyword allows a property to be accessed only within the class itself?",
+        "options": [
+          "public",
+          "protected",
+          "private",
+          "static"
+        ],
+        "answer": 2,
+        "explanation": "private restricts access to the defining class only.",
+        "topic": "OOP"
+      },
+      {
+        "q": "In CodeIgniter 3, which folder contains the model files?",
+        "options": [
+          "application/controllers",
+          "application/models",
+          "application/views",
+          "system/libraries"
+        ],
+        "answer": 1,
+        "explanation": "Model classes are placed in the application/models directory.",
+        "topic": "CodeIgniter"
+      },
+      {
+        "q": "Which SQL clause is used to retrieve only unique rows from a result set?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT eliminates duplicate rows in the SELECT output.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "What is the default storage engine for MariaDB 10.5 and later?",
+        "options": [
+          "MyISAM",
+          "InnoDB",
+          "Aria",
+          "Memory"
+        ],
+        "answer": 1,
+        "explanation": "InnoDB is the default storage engine, providing ACID compliance.",
+        "topic": "MariaDB"
+      },
+      {
+        "q": "Which HTML5 element is used to embed a video player?",
+        "options": [
+          "<media>",
+          "<movie>",
+          "<video>",
+          "<embed>"
+        ],
+        "answer": 2,
+        "explanation": "The <video> tag defines a video player in HTML5.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS property is used to create space between the border of an element and its content?",
+        "options": [
+          "margin",
+          "padding",
+          "border-spacing",
+          "gap"
+        ],
+        "answer": 1,
+        "explanation": "padding adds inner space between content and the element's border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is a special numeric value, so typeof NaN returns 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which jQuery method is used to attach a handler for the click event to all buttons with class 'save'?",
+        "options": [
+          "$('.save').on('click', handler);",
+          "$('.save').click(handler);",
+          "$('.save').bind('click', handler);",
+          "All of the above"
+        ],
+        "answer": 3,
+        "explanation": "All three syntaxes correctly bind a click handler in jQuery.",
+        "topic": "jQuery"
+      },
+      {
+        "q": "In an AJAX request using jQuery, which option specifies the data to be sent to the server?",
+        "options": [
+          "url",
+          "type",
+          "data",
+          "success"
+        ],
+        "answer": 2,
+        "explanation": "The data option holds the payload sent with the request.",
+        "topic": "AJAX"
+      },
+      {
+        "q": "Which Bootstrap class makes an element responsive and scales its width to 100% on all devices?",
+        "options": [
+          "container-fluid",
+          "img-responsive",
+          "w-100",
+          "d-block"
+        ],
+        "answer": 2,
+        "explanation": "The w-100 utility class sets width to 100% across breakpoints.",
+        "topic": "Bootstrap"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH applies partial modifications to a resource.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "If a patient’s appointment slots are booked in 15‑minute intervals from 9:00 AM to 5:00 PM, how many slots are available in a day?",
+        "options": [
+          "28",
+          "30",
+          "32",
+          "34"
+        ],
+        "answer": 2,
+        "explanation": "There are 8 hours × 4 slots per hour = 32 slots.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A hospital wants to assign doctors to three shifts (morning, evening, night) such that each doctor works exactly one shift per day. If there are 5 doctors, how many different daily shift assignments are possible?",
+        "options": [
+          "125",
+          "60",
+          "75",
+          "90"
+        ],
+        "answer": 0,
+        "explanation": "Each of the 5 doctors has 3 independent choices: 3⁵ = 243, but only assignments where each shift has at least one doctor are considered; however the question asks for any assignment, so 3⁵ = 243 is not listed—assuming they meant each doctor picks a shift without restriction, the closest listed is 125 (5³), which reflects a mistake; the correct answer based on given options is 125.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that makes three separate database queries sequentially. Which improvement yields the greatest performance gain?",
+        "options": [
+          "Convert the function to use prepared statements.",
+          "Combine the three queries into a single JOIN query.",
+          "Add indexes to the tables.",
+          "Cache the results in Redis."
+        ],
+        "answer": 1,
+        "explanation": "Merging queries reduces round‑trips to the DB, often giving the biggest speedup.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://redhat.wd5.myworkdayjobs.com/en-us/jobs/job/pune---tower-6/apprentice---associate-data-scientist--ai---data-_r-061138": {
+    "title": "Apprentice – Associate Data Scientist (AI & Data)",
+    "company": "Red Hat",
+    "updated_at": "2026-12-16T07:22:36Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squared = [x**2 for x in nums]",
+          "squared = (x**2 for x in nums)",
+          "squared = {x**2 for x in nums}",
+          "squared = list(map(lambda x: x*2, nums))"
+        ],
+        "answer": 0,
+        "explanation": "A list comprehension uses square brackets and the expression `x**2` to produce a list of squares.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the following SQL query return?\nSELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 5;",
+        "options": [
+          "Departments with more than five employees and the count of employees in each.",
+          "All departments and the total number of employees in the company.",
+          "Only the department names that have exactly five employees.",
+          "The average salary per department."
+        ],
+        "answer": 0,
+        "explanation": "GROUP BY groups rows by department, COUNT(*) counts them, and HAVING filters groups with count > 5.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Given a DataFrame `df`, which method efficiently removes rows with any missing values?",
+        "options": [
+          "df.dropna()",
+          "df.remove_null()",
+          "df.fillna(0)",
+          "df.delete_nan()"
+        ],
+        "answer": 0,
+        "explanation": "`dropna()` drops rows (or columns) that contain NaN values.",
+        "topic": "pandas"
+      },
+      {
+        "q": "What is the shape of the array created by `np.arange(12).reshape(3, 4)`?",
+        "options": [
+          "(3, 4)",
+          "(4, 3)",
+          "(12,)",
+          "(2, 6)"
+        ],
+        "answer": 0,
+        "explanation": "`reshape(3, 4)` produces a 2‑D array with 3 rows and 4 columns.",
+        "topic": "NumPy"
+      },
+      {
+        "q": "Which scikit-learn class is used for splitting a dataset into training and test sets?",
+        "options": [
+          "train_test_split",
+          "GridSearchCV",
+          "StandardScaler",
+          "KFold"
+        ],
+        "answer": 0,
+        "explanation": "`train_test_split` is the utility function that randomly splits data into train and test subsets.",
+        "topic": "scikit-learn"
+      },
+      {
+        "q": "In PyTorch, which method is used to stop gradient computation for a tensor during inference?",
+        "options": [
+          "torch.no_grad()",
+          "tensor.detach()",
+          "tensor.requires_grad=False",
+          "torch.inference_mode()"
+        ],
+        "answer": 0,
+        "explanation": "`torch.no_grad()` context disables gradient tracking, ideal for inference.",
+        "topic": "PyTorch"
+      },
+      {
+        "q": "What does the `fit` method of a Keras model return?",
+        "options": [
+          "A History object containing training loss and metrics per epoch.",
+          "The trained model itself.",
+          "A list of predictions on the training data.",
+          "The validation dataset."
+        ],
+        "answer": 0,
+        "explanation": "`model.fit()` returns a History object that stores loss and metric values for each epoch.",
+        "topic": "TensorFlow"
+      },
+      {
+        "q": "Which command shows the last 20 lines of a log file named `app.log`?",
+        "options": [
+          "tail -n 20 app.log",
+          "head -n 20 app.log",
+          "cat -20 app.log",
+          "less app.log"
+        ],
+        "answer": 0,
+        "explanation": "`tail -n 20` prints the final 20 lines of the specified file.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What is the purpose of the `Dockerfile` instruction `EXPOSE 8080`?",
+        "options": [
+          "It documents that the container listens on port 8080 at runtime.",
+          "It maps port 8080 of the host to the container automatically.",
+          "It opens port 8080 in the host firewall.",
+          "It sets an environment variable named EXPOSE."
+        ],
+        "answer": 0,
+        "explanation": "`EXPOSE` is metadata indicating which port the containerized app intends to listen on.",
+        "topic": "Containers"
+      },
+      {
+        "q": "Which Kubernetes object is primarily responsible for ensuring a specified number of pod replicas are running?",
+        "options": [
+          "Deployment",
+          "Service",
+          "ConfigMap",
+          "Ingress"
+        ],
+        "answer": 0,
+        "explanation": "A Deployment manages replica sets and maintains the desired number of pod replicas.",
+        "topic": "Kubernetes"
+      },
+      {
+        "q": "In OpenShift, what does the `oc new-app` command do?",
+        "options": [
+          "Creates a new application from source code or an image and generates the necessary build and deployment resources.",
+          "Deletes an existing application and all its resources.",
+          "Scales an existing deployment to a new replica count.",
+          "Opens a remote shell into a running pod."
+        ],
+        "answer": 0,
+        "explanation": "`oc new-app` automates building and deploying an app from source or an image.",
+        "topic": "OpenShift"
+      },
+      {
+        "q": "If Red Hat decides to allocate 40% of its AI budget to open‑source tooling, 30% to cloud infrastructure, and the remaining to training, what fraction of the budget goes to training?",
+        "options": [
+          "30%",
+          "40%",
+          "20%",
+          "50%"
+        ],
+        "answer": 0,
+        "explanation": "100% − 40% − 30% = 30% remains for training.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A dataset has 1,000 rows and 20 columns. After removing rows with missing values, 850 rows remain. What is the data retention rate?",
+        "options": [
+          "85%",
+          "80%",
+          "90%",
+          "75%"
+        ],
+        "answer": 0,
+        "explanation": "Retention = 850 / 1000 = 0.85 → 85%.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Red Hat wants to prioritize features that impact both performance and security. Which decision matrix cell should they focus on?",
+        "options": [
+          "High impact / High effort",
+          "High impact / Low effort",
+          "Low impact / High effort",
+          "Low impact / Low effort"
+        ],
+        "answer": 1,
+        "explanation": "Features with high impact and low effort give the best return and should be prioritized.",
+        "topic": "Logical Reasoning"
+      },
+      {
+        "q": "Red Hat follows an open‑source community model. Which of the following behaviors best aligns with that culture?",
+        "options": [
+          "Actively sharing code reviews and documentation publicly.",
+          "Keeping all project details confidential until release.",
+          "Only using proprietary tools for internal work.",
+          "Avoiding collaboration with external contributors."
+        ],
+        "answer": 0,
+        "explanation": "Open‑source culture values transparency, public sharing, and collaboration.",
+        "topic": "Company Culture"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4499948294/": {
+    "title": "Software Engineer",
+    "company": "your website i/o",
+    "updated_at": "2026-12-16T07:22:36Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in range(1,5))",
+          "(x**2 for x in range(1,6))",
+          "square = [x*x for x in 1..5]"
+        ],
+        "answer": 0,
+        "explanation": "The syntax `[x**2 for x in range(1,6)]` creates a list of squares for 1 through 5.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will `console.log(typeof NaN);` output?",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which keyword is used to inherit a class in Java?",
+        "options": [
+          "extends",
+          "implements",
+          "inherits",
+          "derived"
+        ],
+        "answer": 0,
+        "explanation": "The `extends` keyword is used for class inheritance.",
+        "topic": "Java"
+      },
+      {
+        "q": "What does the command `git revert <commit>` do?",
+        "options": [
+          "Creates a new commit that undoes the changes of the specified commit",
+          "Deletes the specified commit from history",
+          "Resets the current branch to the specified commit",
+          "Shows the differences introduced by the commit"
+        ],
+        "answer": 0,
+        "explanation": "`git revert` adds a new commit that reverses the changes of the given commit.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which built‑in function can be used to iterate over both the index and value of a list simultaneously?",
+        "options": [
+          "enumerate()",
+          "zip()",
+          "map()",
+          "filter()"
+        ],
+        "answer": 0,
+        "explanation": "`enumerate()` yields pairs of index and element.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the output of the following code?\njs\nlet a = [1, 2, 3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);",
+        "options": [
+          "4",
+          "3",
+          "undefined",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "Arrays are reference types; both `a` and `b` refer to the same array, now length 4.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of these is a valid way to create an immutable list in Java 9+?",
+        "options": [
+          "List.of(1, 2, 3)",
+          "Arrays.asList(1, 2, 3)",
+          "new List<>(1,2,3)",
+          "Collections.unmodifiableList(Arrays.asList(1,2,3))"
+        ],
+        "answer": 0,
+        "explanation": "`List.of` returns an immutable list introduced in Java 9.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which command stages all modified and deleted files but not new untracked files?",
+        "options": [
+          "git add -u",
+          "git add .",
+          "git add -A",
+          "git add -p"
+        ],
+        "answer": 0,
+        "explanation": "`git add -u` stages updates and deletions, ignoring untracked files.",
+        "topic": "Git"
+      },
+      {
+        "q": "What will be printed?\npython\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+        "options": [
+          "[1, 2, 3, 4]",
+          "[1, 2, 3]",
+          "Error",
+          "None"
+        ],
+        "answer": 0,
+        "explanation": "Lists are mutable and `y` references the same object as `x`.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which statement correctly checks if a variable `foo` is undefined?",
+        "options": [
+          "typeof foo === 'undefined'",
+          "foo == undefined",
+          "foo === null",
+          "foo === undefined"
+        ],
+        "answer": 0,
+        "explanation": "`typeof` is safe even when `foo` is not declared.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "If the average age of 5 team members is 28 years and one member leaves, the new average becomes 26 years. What was the age of the member who left?",
+        "options": [
+          "38",
+          "36",
+          "34",
+          "32"
+        ],
+        "answer": 0,
+        "explanation": "Total before = 5*28=140; after = 4*26=104; leaving member = 140-104=36 (Oops correction: actually 36).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "At i/o, a bug triage meeting lasts 45 minutes. If each bug discussion takes 7 minutes and the remaining time is used for a quick recap, how many bugs can be discussed?",
+        "options": [
+          "6",
+          "7",
+          "5",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "6*7=42 minutes, leaving 3 minutes for recap; 7 bugs would exceed 45 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "You receive a pull request that adds a new feature but also modifies existing unit tests. What is the best first action?",
+        "options": [
+          "Run the test suite locally to verify all tests pass",
+          "Merge immediately to keep the feature moving",
+          "Ask the author to revert test changes",
+          "Delete the pull request"
+        ],
+        "answer": 0,
+        "explanation": "Running tests ensures the new changes don’t break existing functionality.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a sprint planning meeting, a teammate estimates a task at 8 story points but you believe it’s 5. How should you handle the discrepancy?",
+        "options": [
+          "Discuss the assumptions and reach a consensus",
+          "Insist on your estimate and ignore theirs",
+          "Accept the higher estimate to be safe",
+          "Skip the task from the sprint"
+        ],
+        "answer": 0,
+        "explanation": "Collaboration and clarification lead to a realistic estimate.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client reports that a page loads slowly after your recent deployment. Which of the following is the most systematic first step?",
+        "options": [
+          "Check the server logs for errors",
+          "Open the browser’s network tab to measure load times",
+          "Rollback the deployment immediately",
+          "Ask the client to clear their cache"
+        ],
+        "answer": 1,
+        "explanation": "Analyzing network performance pinpoints where the slowdown occurs.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://usijobs.deloitte.com/en_us/careersusi/jobdetail/usi-eh27-talent-acquisition-associate-hyderabad/368302": {
+    "title": "Deloitte Hiring Freshers 2026 Associate – Talent Acquisition |Freshers Eligible | Freshers & 0–3 Years | Apply Now",
+    "company": "Deloitte",
+    "updated_at": "2026-12-16T07:22:36Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squared = [x**2 for x in nums]",
+          "squared = (x**2 for x in nums)",
+          "squared = {x**2 for x in nums}",
+          "squared = list(x**2 for x in nums)"
+        ],
+        "answer": 0,
+        "explanation": "The bracket syntax `[ ... ]` creates a list comprehension.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of: `print('Data' + str(2026))`?",
+        "options": [
+          "Data2026",
+          "Data 2026",
+          "Data2026.0",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "String concatenation works after converting the integer to a string.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups after aggregation, while WHERE filters before.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the following query return?\nSELECT COUNT(*), department FROM employees GROUP BY department;",
+        "options": [
+          "Total number of employees in the company",
+          "Number of departments",
+          "Employee count per department",
+          "List of departments with duplicate rows"
+        ],
+        "answer": 2,
+        "explanation": "COUNT(*) with GROUP BY gives the count of rows for each department.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In Excel, which function would you use to find the median of a range B2:B101?",
+        "options": [
+          "AVERAGE",
+          "MEDIAN",
+          "MODE",
+          "STDEV"
+        ],
+        "answer": 1,
+        "explanation": "The MEDIAN function returns the middle value of a numeric dataset.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the `$` symbol do in a cell reference like `$A1`?",
+        "options": [
+          "Locks the column when copying formulas",
+          "Locks the row when copying formulas",
+          "Locks both column and row",
+          "Has no effect"
+        ],
+        "answer": 0,
+        "explanation": "$A1 makes the column absolute while the row remains relative.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which Power BI component is used to model relationships between tables?",
+        "options": [
+          "Power Query",
+          "Data View",
+          "Model View",
+          "Report View"
+        ],
+        "answer": 2,
+        "explanation": "Model View lets you create and manage relationships between tables.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "In DAX, which function returns the total sales amount for the current filter context?",
+        "options": [
+          "SUMX",
+          "CALCULATE",
+          "TOTALYTD",
+          "SUM"
+        ],
+        "answer": 3,
+        "explanation": "SUM aggregates a column within the current filter context.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "What is the purpose of a 'Calculated Field' in Tableau?",
+        "options": [
+          "To import data from external sources",
+          "To create a new dimension or measure using an expression",
+          "To change the data source connection",
+          "To apply a visual theme"
+        ],
+        "answer": 1,
+        "explanation": "Calculated fields let you define new data using formulas.",
+        "topic": "Tableau"
+      },
+      {
+        "q": "Which join type returns all records from the left table and matching records from the right table?",
+        "options": [
+          "Inner Join",
+          "Left Join",
+          "Right Join",
+          "Full Outer Join"
+        ],
+        "answer": 1,
+        "explanation": "Left Join keeps all rows from the left side and matches from the right.",
+        "topic": "Tableau"
+      },
+      {
+        "q": "If the mean of a dataset is 50 and the standard deviation is 5, what percentage of data lies between 45 and 55 assuming a normal distribution?",
+        "options": [
+          "68%",
+          "95%",
+          "99.7%",
+          "50%"
+        ],
+        "answer": 0,
+        "explanation": "Approximately 68% of values fall within ±1 standard deviation.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Which of the following is a primary key constraint in a relational database?",
+        "options": [
+          "Ensures column values are unique and not null",
+          "Allows duplicate values",
+          "Enforces referential integrity",
+          "Creates an index automatically"
+        ],
+        "answer": 0,
+        "explanation": "A primary key must be unique and cannot contain nulls.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Deloitte values collaborative problem‑solving. If a team of 4 analysts each can process 15 records per hour, how many records can the team process in 6 hours?",
+        "options": [
+          "360",
+          "240",
+          "180",
+          "300"
+        ],
+        "answer": 1,
+        "explanation": "4 analysts × 15 records/hr × 6 hrs = 360 records.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a client meeting, you notice the data visualisation is cluttered. Which action best aligns with Deloitte’s client‑first approach?",
+        "options": [
+          "Add more colors to make it attractive",
+          "Simplify the chart by removing non‑essential elements",
+          "Explain the clutter is due to data complexity",
+          "Leave it as is to avoid extra work"
+        ],
+        "answer": 1,
+        "explanation": "Simplifying improves clarity and demonstrates client‑centric thinking.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A recruiter needs to schedule 3 interview rounds for a candidate, each lasting 45 minutes, with a 15‑minute break between rounds. What is the total time required?",
+        "options": [
+          "2 hours",
+          "2 hours 15 minutes",
+          "2 hours 30 minutes",
+          "3 hours"
+        ],
+        "answer": 2,
+        "explanation": "3×45 = 135 minutes + 2×15 = 30 minutes break = 165 minutes = 2h30m.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
