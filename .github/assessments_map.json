@@ -8309,5 +8309,940 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=0bbd64136663a290": {
+    "title": "Full Stack Developer",
+    "company": "Clear Thermal Energy (OPC) Pvt Ltd",
+    "updated_at": "2026-12-17T11:22:56Z",
+    "questions": [
+      {
+        "q": "Which hook would you use to perform a side‑effect such as fetching data after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useMemo"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and is ideal for side‑effects like data fetching.",
+        "topic": "React"
+      },
+      {
+        "q": "In an Express route, which method is used to parse incoming JSON request bodies?",
+        "options": [
+          "app.use(bodyParser.urlencoded())",
+          "app.use(express.json())",
+          "app.use(cors())",
+          "app.use(morgan())"
+        ],
+        "answer": 1,
+        "explanation": "express.json() middleware parses JSON payloads.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "What is the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "type([]) returns <class 'list'>, which is the same object as list, so the comparison is True.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which PostgreSQL data type is best suited for storing a JSON document with indexing support?",
+        "options": [
+          "TEXT",
+          "JSON",
+          "JSONB",
+          "VARCHAR"
+        ],
+        "answer": 2,
+        "explanation": "JSONB stores binary JSON and allows indexing for efficient queries.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "In MongoDB, which operator is used to update a field by incrementing its numeric value?",
+        "options": [
+          "$set",
+          "$inc",
+          "$push",
+          "$rename"
+        ],
+        "answer": 1,
+        "explanation": "$inc increments a numeric field atomically.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "Which AWS service provides a fully managed relational database compatible with PostgreSQL?",
+        "options": [
+          "Amazon RDS",
+          "Amazon DynamoDB",
+          "Amazon Redshift",
+          "Amazon Aurora Serverless"
+        ],
+        "answer": 0,
+        "explanation": "Amazon RDS can run PostgreSQL as a managed relational database.",
+        "topic": "AWS"
+      },
+      {
+        "q": "Which Azure service would you choose to host a containerized Node.js API with automatic scaling?",
+        "options": [
+          "Azure Functions",
+          "Azure App Service",
+          "Azure Kubernetes Service (AKS)",
+          "Azure Blob Storage"
+        ],
+        "answer": 2,
+        "explanation": "AKS runs containers and provides built‑in scaling for microservices.",
+        "topic": "Azure"
+      },
+      {
+        "q": "What is the primary purpose of Google Cloud Pub/Sub in a full‑stack application?",
+        "options": [
+          "Store relational data",
+          "Serve static website files",
+          "Enable asynchronous messaging between services",
+          "Provide DNS management"
+        ],
+        "answer": 2,
+        "explanation": "Pub/Sub is a messaging service for decoupled, asynchronous communication.",
+        "topic": "GCP"
+      },
+      {
+        "q": "Which Git command creates a new branch and switches to it in a single step?",
+        "options": [
+          "git branch new-branch",
+          "git checkout new-branch",
+          "git switch -c new-branch",
+          "git merge new-branch"
+        ],
+        "answer": 2,
+        "explanation": "git switch -c creates and checks out a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals that a new resource has been successfully created.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "In GraphQL, what does the term 'resolver' refer to?",
+        "options": [
+          "A function that maps a query field to data",
+          "A tool for schema validation",
+          "A client‑side caching library",
+          "A way to encrypt responses"
+        ],
+        "answer": 0,
+        "explanation": "A resolver fetches or computes the data for a specific field in the schema.",
+        "topic": "GraphQL"
+      },
+      {
+        "q": "Clear Thermal Energy wants to schedule 3 maintenance tasks (A, B, C) over 3 consecutive days. Task B must be done before task A. How many valid schedules exist?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "answer": 2,
+        "explanation": "The possible orders respecting B before A are B‑A‑C, B‑C‑A, C‑B‑A, giving 3 schedules.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If the average response time of your Node.js API is 120 ms and you need to cut it by 25 % after moving to AWS Lambda, what should be the target average response time?",
+        "options": [
+          "90 ms",
+          "95 ms",
+          "100 ms",
+          "105 ms"
+        ],
+        "answer": 0,
+        "explanation": "25 % of 120 ms is 30 ms; 120 ms − 30 ms = 90 ms.",
+        "topic": "Analytical"
+      },
+      {
+        "q": "Clear Thermal Energy plans to store sensor data (timestamp, temperature, pressure) at high velocity. Which combination best balances write throughput and query flexibility?",
+        "options": [
+          "PostgreSQL only",
+          "MongoDB only",
+          "PostgreSQL for relational queries + MongoDB for raw logs",
+          "AWS S3 + Athena"
+        ],
+        "answer": 2,
+        "explanation": "Using PostgreSQL for structured analytics and MongoDB for high‑write, flexible logs gives a balanced solution.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, you notice a React component re‑renders unnecessarily because its props object is recreated on every parent render. Which technique can prevent this?",
+        "options": [
+          "Use useState instead of props",
+          "Wrap the component with React.memo and memoize the props with useMemo",
+          "Convert the component to a class component",
+          "Remove all props and use global variables"
+        ],
+        "answer": 1,
+        "explanation": "React.memo with useMemo prevents prop reference changes, avoiding extra renders.",
+        "topic": "Problem Solving"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-graduate-engineer-trainee-cambium-networks-bengaluru-0-to-1-years-171226917132": {
+    "title": "Graduate Engineer Trainee",
+    "company": "Cambium Networks",
+    "updated_at": "2026-12-17T11:22:56Z",
+    "questions": [
+      {
+        "q": "Which command displays the current working directory in a Linux shell?",
+        "options": [
+          "pwd",
+          "ls",
+          "cd",
+          "whoami"
+        ],
+        "answer": 0,
+        "explanation": "The 'pwd' command prints the present working directory.",
+        "topic": "Linux"
+      },
+      {
+        "q": "In the TCP three-way handshake, which packet is sent first?",
+        "options": [
+          "SYN",
+          "ACK",
+          "FIN",
+          "RST"
+        ],
+        "answer": 0,
+        "explanation": "The client initiates the connection by sending a SYN packet.",
+        "topic": "TCP/IP"
+      },
+      {
+        "q": "What is the default lease time for a DHCP lease on most Linux DHCP servers?",
+        "options": [
+          "24 hours",
+          "12 hours",
+          "8 days",
+          "1 hour"
+        ],
+        "answer": 2,
+        "explanation": "Many default configurations set the lease time to 8 days.",
+        "topic": "DHCP"
+      },
+      {
+        "q": "Which DNS record type is used to map a domain name to an IPv6 address?",
+        "options": [
+          "A",
+          "AAAA",
+          "CNAME",
+          "MX"
+        ],
+        "answer": 1,
+        "explanation": "The AAAA record holds IPv6 address mappings.",
+        "topic": "DNS"
+      },
+      {
+        "q": "What is the output of: print(type([]))",
+        "options": [
+          "<class 'list'>",
+          "<class 'dict'>",
+          "<class 'tuple'>",
+          "<class 'set'>"
+        ],
+        "answer": 0,
+        "explanation": "An empty square bracket creates a list, so its type is 'list'.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which keyword is used to create a new goroutine?",
+        "options": [
+          "go",
+          "thread",
+          "async",
+          "spawn"
+        ],
+        "answer": 0,
+        "explanation": "Prefixing a function call with 'go' starts it as a goroutine.",
+        "topic": "Go"
+      },
+      {
+        "q": "What will 'console.log(typeof NaN);' print?",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which file contains the list of static IP address assignments for network interfaces on most Linux distributions?",
+        "options": [
+          "/etc/hosts",
+          "/etc/resolv.conf",
+          "/etc/network/interfaces",
+          "/etc/fstab"
+        ],
+        "answer": 2,
+        "explanation": "/etc/network/interfaces defines static IP configurations.",
+        "topic": "Linux"
+      },
+      {
+        "q": "Which layer of the OSI model does the IP protocol belong to?",
+        "options": [
+          "Transport",
+          "Network",
+          "Data Link",
+          "Application"
+        ],
+        "answer": 1,
+        "explanation": "IP operates at the Network layer.",
+        "topic": "TCP/IP"
+      },
+      {
+        "q": "Which statement correctly opens a file for reading binary data?",
+        "options": [
+          "open('file.txt', 'rb')",
+          "open('file.txt', 'r')",
+          "open('file.txt', 'wb')",
+          "open('file.txt')"
+        ],
+        "answer": 0,
+        "explanation": "'rb' mode opens a file for reading binary data.",
+        "topic": "Python"
+      },
+      {
+        "q": "If Cambium Networks launches a new product every 6 months and released its 5th product in March 2025, in which month will the 8th product be released?",
+        "options": [
+          "September 2026",
+          "March 2026",
+          "September 2025",
+          "March 2027"
+        ],
+        "answer": 0,
+        "explanation": "Each product adds 6 months: 5th in Mar 2025, 6th Sep 2025, 7th Mar 2026, 8th Sep 2026.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Cambium Networks focuses on wireless broadband solutions. Which scenario best demonstrates a use‑case for a point‑to‑point (PtP) link?",
+        "options": [
+          "Connecting a home router to a laptop",
+          "Linking two campus buildings across a street",
+          "Providing Wi‑Fi to a coffee shop",
+          "Extending Ethernet within a single office floor"
+        ],
+        "answer": 1,
+        "explanation": "PtP links connect two separate locations, such as two campus buildings.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A junior engineer suggests using UDP for a file‑transfer protocol to improve speed. Which reason best explains why this is generally a poor choice?",
+        "options": [
+          "UDP does not guarantee packet order or delivery",
+          "UDP is slower than TCP",
+          "UDP cannot run over IPv4",
+          "UDP requires more bandwidth"
+        ],
+        "answer": 0,
+        "explanation": "UDP lacks reliability features like ordering and retransmission, making it unsuitable for file transfer.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a network outage, a Cambium field technician must prioritize troubleshooting steps. Which order is most logical?",
+        "options": [
+          "Check power → Verify backhaul link → Inspect antenna alignment → Test client connectivity",
+          "Test client connectivity → Check power → Verify backhaul link → Inspect antenna alignment",
+          "Inspect antenna alignment → Verify backhaul link → Check power → Test client connectivity",
+          "Verify backhaul link → Check power → Inspect antenna alignment → Test client connectivity"
+        ],
+        "answer": 0,
+        "explanation": "Ensuring power is available first, then backhaul, then antenna, and finally client connectivity follows a systematic approach.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "Which method creates a shallow copy of an array?",
+        "options": [
+          "slice()",
+          "splice()",
+          "concat()",
+          "push()"
+        ],
+        "answer": 0,
+        "explanation": "Array.slice() without arguments returns a shallow copy of the array.",
+        "topic": "JavaScript"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501680102": {
+    "title": "Associate AI/ML Engineer_107732",
+    "company": "MyCareernet",
+    "updated_at": "2026-12-17T11:22:56Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squared = [x**2 for x in nums]",
+          "squared = (x**2 for x in nums)",
+          "squared = {x**2 for x in nums}",
+          "squared = [x*2 for x in nums]"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax uses square brackets and the expression `x**2` to square each element.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the following MySQL query return?\nsql\nSELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 5;",
+        "options": [
+          "Departments with more than 5 employees and the count of employees in each.",
+          "All departments and the total number of employees in the company.",
+          "Only the department names that have exactly 5 employees.",
+          "The employee records whose department has more than 5 employees."
+        ],
+        "answer": 0,
+        "explanation": "GROUP BY groups rows by department, COUNT(*) counts them, and HAVING filters groups with count > 5.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What is the time complexity of searching for an element in a balanced binary search tree?",
+        "options": [
+          "O(log n)",
+          "O(n)",
+          "O(1)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "A balanced BST has height O(log n), so search follows a single path down the tree.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average‑case time complexity?",
+        "options": [
+          "Quick sort",
+          "Bubble sort",
+          "Insertion sort",
+          "Selection sort"
+        ],
+        "answer": 0,
+        "explanation": "Quick sort averages O(n log n) time, which is optimal among the listed algorithms.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "What will be the output of the following code?\npython\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+        "options": [
+          "[1, 2, 3, 4]",
+          "[1, 2, 3]",
+          "Error",
+          "[4]"
+        ],
+        "answer": 0,
+        "explanation": "`y` references the same list object as `x`, so the appended element appears in both.",
+        "topic": "Python"
+      },
+      {
+        "q": "In a binary classification problem, which metric is most appropriate when the classes are highly imbalanced?",
+        "options": [
+          "Accuracy",
+          "Precision",
+          "Recall",
+          "F1‑score"
+        ],
+        "answer": 3,
+        "explanation": "F1‑score balances precision and recall, making it suitable for imbalanced datasets.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "Which curve is used to evaluate the trade‑off between true positive rate and false positive rate?",
+        "options": [
+          "Precision‑Recall curve",
+          "ROC curve",
+          "Learning curve",
+          "Gain chart"
+        ],
+        "answer": 1,
+        "explanation": "The ROC (Receiver Operating Characteristic) curve plots TPR vs. FPR.",
+        "topic": "Model Evaluation"
+      },
+      {
+        "q": "Which MySQL statement is used to add a new column `age INT` to an existing table `users`?",
+        "options": [
+          "ALTER TABLE users ADD COLUMN age INT;",
+          "MODIFY TABLE users ADD age INT;",
+          "UPDATE users SET age = INT;",
+          "INSERT INTO users (age) VALUES (INT);"
+        ],
+        "answer": 0,
+        "explanation": "`ALTER TABLE … ADD COLUMN` adds a new column to an existing table.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What data structure is most efficient for implementing a FIFO queue?",
+        "options": [
+          "Stack",
+          "Linked list",
+          "Heap",
+          "Binary tree"
+        ],
+        "answer": 1,
+        "explanation": "A linked list allows O(1) insertion at the tail and O(1) removal from the head, matching FIFO behavior.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which of the following is a supervised learning algorithm?",
+        "options": [
+          "K‑means clustering",
+          "Principal Component Analysis",
+          "Decision Tree",
+          "Autoencoder"
+        ],
+        "answer": 2,
+        "explanation": "Decision trees are trained with labeled data, making them supervised.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "MyCareernet wants to prioritize feature development based on impact and effort. Which 2‑by‑2 matrix should they use?",
+        "options": [
+          "Boston Consulting Group (BCG) matrix",
+          "Eisenhower matrix",
+          "Impact‑Effort matrix",
+          "SWOT analysis"
+        ],
+        "answer": 2,
+        "explanation": "The Impact‑Effort matrix plots features by expected impact vs. implementation effort.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a patient’s data shows a sudden 30% drop in daily step count over a week, what is the most appropriate immediate action for MyCareernet’s health monitoring system?",
+        "options": [
+          "Send a generic health tip newsletter.",
+          "Flag the record for manual review and notify the user’s assigned caregiver.",
+          "Ignore it; weekly fluctuations are normal.",
+          "Automatically schedule a tele‑consultation without user consent."
+        ],
+        "answer": 1,
+        "explanation": "Flagging for review and notifying the caregiver ensures timely human intervention while respecting consent.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During a data migration, MyCareernet must ensure patient privacy. Which principle should be applied first?",
+        "options": [
+          "Data minimization",
+          "Data redundancy",
+          "Data duplication",
+          "Data archiving"
+        ],
+        "answer": 0,
+        "explanation": "Data minimization limits collection to only necessary information, protecting privacy.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A client requests a model that predicts disease risk but insists on using only open‑source tools. Which stack satisfies this requirement?",
+        "options": [
+          "Python, TensorFlow, MySQL",
+          "Python, PyTorch, PostgreSQL",
+          "Python, Scikit‑learn, SQLite",
+          "Python, MATLAB, Oracle"
+        ],
+        "answer": 2,
+        "explanation": "Scikit‑learn and SQLite are fully open‑source, meeting the client’s constraint.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "MyCareernet plans to launch a new feature that recommends diet plans based on user activity logs. Which evaluation metric best measures recommendation relevance?",
+        "options": [
+          "Mean Squared Error",
+          "Mean Absolute Error",
+          "Mean Reciprocal Rank (MRR)",
+          "R² score"
+        ],
+        "answer": 2,
+        "explanation": "MRR assesses the rank position of the first relevant recommendation, suitable for relevance evaluation.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503475272": {
+    "title": "Associate Software Engineer",
+    "company": "Iron Mountain",
+    "updated_at": "2026-12-17T11:22:56Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a virtual environment in Python?",
+        "options": [
+          "python -m venv env",
+          "python create env",
+          "pip install virtualenv",
+          "django-admin startenv"
+        ],
+        "answer": 0,
+        "explanation": "The -m venv module creates a virtual environment named 'env'.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Django, which file typically contains the URL patterns for an app?",
+        "options": [
+          "views.py",
+          "models.py",
+          "urls.py",
+          "admin.py"
+        ],
+        "answer": 2,
+        "explanation": "urls.py defines the routing of URLs to view functions.",
+        "topic": "Django"
+      },
+      {
+        "q": "What decorator is used in Flask to map a function to the URL '/'?",
+        "options": [
+          "@app.route('/')",
+          "@app.path('/')",
+          "@app.url('/')",
+          "@app.endpoint('/')"
+        ],
+        "answer": 0,
+        "explanation": "@app.route('/') registers the function for the root URL.",
+        "topic": "Flask"
+      },
+      {
+        "q": "Which annotation enables auto‑configuration in a Spring Boot application?",
+        "options": [
+          "@EnableAutoConfiguration",
+          "@SpringBootApplication",
+          "@AutoConfigure",
+          "@ComponentScan"
+        ],
+        "answer": 1,
+        "explanation": "@SpringBootApplication combines @EnableAutoConfiguration, @ComponentScan, and @Configuration.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "In Django ORM, which method retrieves a single object matching the given criteria or raises an exception if not found?",
+        "options": [
+          "filter()",
+          "get()",
+          "all()",
+          "exclude()"
+        ],
+        "answer": 1,
+        "explanation": "get() returns one object or raises DoesNotExist/MultipleObjectsReturned.",
+        "topic": "ORM"
+      },
+      {
+        "q": "Which SQL clause is used to limit the result set to 10 rows in PostgreSQL?",
+        "options": [
+          "LIMIT 10",
+          "TOP 10",
+          "ROWNUM = 10",
+          "FETCH FIRST 10 ROWS ONLY"
+        ],
+        "answer": 0,
+        "explanation": "PostgreSQL uses LIMIT to restrict the number of rows returned.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH applies partial modifications to a resource.",
+        "topic": "RESTful APIs"
+      },
+      {
+        "q": "What is the purpose of a Dockerfile instruction 'EXPOSE 8000'?",
+        "options": [
+          "Run the container on port 8000",
+          "Document that the container listens on port 8000",
+          "Map host port 8000 to container",
+          "Open firewall for port 8000"
+        ],
+        "answer": 1,
+        "explanation": "EXPOSE informs Docker that the container listens on that port; actual mapping is done at run time.",
+        "topic": "Docker"
+      },
+      {
+        "q": "In a typical CI pipeline, which step should occur first?",
+        "options": [
+          "Deploy to production",
+          "Run unit tests",
+          "Build the artifact",
+          "Code linting"
+        ],
+        "answer": 3,
+        "explanation": "Code linting validates style before building or testing.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "Which Git command creates a new branch named 'feature' and switches to it?",
+        "options": [
+          "git branch feature",
+          "git checkout -b feature",
+          "git switch feature",
+          "git merge feature"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which AWS service is primarily used for object storage?",
+        "options": [
+          "EC2",
+          "RDS",
+          "S3",
+          "Lambda"
+        ],
+        "answer": 2,
+        "explanation": "Amazon S3 provides scalable object storage.",
+        "topic": "AWS"
+      },
+      {
+        "q": "In Google Cloud, which service offers a fully managed relational database compatible with PostgreSQL?",
+        "options": [
+          "BigQuery",
+          "Cloud SQL",
+          "Firestore",
+          "Dataproc"
+        ],
+        "answer": 1,
+        "explanation": "Cloud SQL supports managed PostgreSQL instances.",
+        "topic": "GCP"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof null);",
+        "options": [
+          "'object'",
+          "'null'",
+          "'undefined'",
+          "'number'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, typeof null incorrectly returns 'object'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which HTML5 element is used to embed a video player?",
+        "options": [
+          "<media>",
+          "<movie>",
+          "<video>",
+          "<embed>"
+        ],
+        "answer": 2,
+        "explanation": "<video> is the semantic tag for video content.",
+        "topic": "HTML5"
+      },
+      {
+        "q": "Iron Mountain stores documents in a vault with 5 rows of shelves, each row having 8 shelves. If each shelf holds 12 boxes, how many boxes can the vault hold?",
+        "options": [
+          "480",
+          "560",
+          "600",
+          "720"
+        ],
+        "answer": 0,
+        "explanation": "5 × 8 × 12 = 480 boxes.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502153873": {
+    "title": "IND_Associate Software Engineer",
+    "company": "Lowe's India",
+    "updated_at": "2026-12-17T11:22:56Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the Java 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a variable to be reassigned",
+          "It can be used to overload methods",
+          "It makes a class abstract"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent further modification.",
+        "topic": "Java"
+      },
+      {
+        "q": "In Spring Boot, which annotation is used to enable automatic configuration of a Spring MVC application?",
+        "options": [
+          "@EnableAutoConfiguration",
+          "@SpringBootApplication",
+          "@ComponentScan",
+          "@Configuration"
+        ],
+        "answer": 1,
+        "explanation": "@SpringBootApplication combines @EnableAutoConfiguration, @ComponentScan, and @Configuration.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "What is the default visibility modifier for a top‑level function in Kotlin?",
+        "options": [
+          "private",
+          "protected",
+          "internal",
+          "public"
+        ],
+        "answer": 3,
+        "explanation": "Top‑level declarations are public by default in Kotlin.",
+        "topic": "Kotlin"
+      },
+      {
+        "q": "Which HTTP status code is most appropriate for a successful POST request that creates a new resource?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created indicates that a new resource has been successfully created.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "In a microservices architecture, the pattern that provides a fallback response when a service is unavailable is called:",
+        "options": [
+          "Circuit Breaker",
+          "Service Registry",
+          "API Gateway",
+          "Bulkhead"
+        ],
+        "answer": 0,
+        "explanation": "Circuit Breaker isolates failures and can return a fallback response.",
+        "topic": "Microservices"
+      },
+      {
+        "q": "What does the 'offset' represent in a Kafka consumer group?",
+        "options": [
+          "The size of the message payload",
+          "The position of a consumer within a partition",
+          "The number of partitions in a topic",
+          "The replication factor of a topic"
+        ],
+        "answer": 1,
+        "explanation": "Offset is the sequential position of a record within a partition that a consumer tracks.",
+        "topic": "Kafka"
+      },
+      {
+        "q": "Which MongoDB query operator is used to match documents where a field's value is greater than or equal to a specified value?",
+        "options": [
+          "$gt",
+          "$gte",
+          "$lt",
+          "$lte"
+        ],
+        "answer": 1,
+        "explanation": "$gte stands for 'greater than or equal to'.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "What command creates a new branch and switches to it in a single step?",
+        "options": [
+          "git branch -c <name>",
+          "git checkout -b <name>",
+          "git switch -c <name>",
+          "git merge -b <name>"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b creates and checks out a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a typical CI pipeline, which stage runs unit tests?",
+        "options": [
+          "Build",
+          "Test",
+          "Deploy",
+          "Release"
+        ],
+        "answer": 1,
+        "explanation": "The Test stage is where unit tests are executed.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "Which Kubernetes object is used to expose a set of Pods on a stable IP and DNS name within the cluster?",
+        "options": [
+          "Ingress",
+          "Service",
+          "Deployment",
+          "ConfigMap"
+        ],
+        "answer": 1,
+        "explanation": "A Service provides a stable network endpoint for Pods.",
+        "topic": "Kubernetes"
+      },
+      {
+        "q": "Which query type is best suited for full‑text search on analyzed fields?",
+        "options": [
+          "term query",
+          "range query",
+          "match query",
+          "exists query"
+        ],
+        "answer": 2,
+        "explanation": "match query analyzes the input and performs full‑text search.",
+        "topic": "Elasticsearch"
+      },
+      {
+        "q": "In Apache Airflow, what does the 'schedule_interval' parameter define?",
+        "options": [
+          "The maximum runtime of a task",
+          "The frequency at which a DAG is triggered",
+          "The number of retries for a failed task",
+          "The priority of a DAG"
+        ],
+        "answer": 1,
+        "explanation": "schedule_interval sets how often the DAG should be scheduled.",
+        "topic": "Airflow"
+      },
+      {
+        "q": "Which React hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useState",
+          "useContext",
+          "useEffect",
+          "useReducer"
+        ],
+        "answer": 2,
+        "explanation": "useEffect runs after render and can mimic componentDidMount behavior.",
+        "topic": "ReactJS"
+      },
+      {
+        "q": "Lowe's India plans to open 5 new stores. If each store requires 3 developers, 2 QA engineers, and 1 DevOps engineer, how many total staff members are needed?",
+        "options": [
+          "30",
+          "25",
+          "20",
+          "15"
+        ],
+        "answer": 2,
+        "explanation": "Each store needs 6 people; 5 stores × 6 = 30 staff.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A web request takes 120 ms to process. If caching reduces the processing time by 25 %, what is the new response time?",
+        "options": [
+          "90 ms",
+          "95 ms",
+          "100 ms",
+          "105 ms"
+        ],
+        "answer": 0,
+        "explanation": "25 % of 120 ms is 30 ms; 120 ms – 30 ms = 90 ms.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
