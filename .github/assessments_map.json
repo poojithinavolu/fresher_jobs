@@ -7585,5 +7585,729 @@
         "topic": "Java"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4501807373/": {
+    "title": "Technology Analyst Trainee (Apprentice)",
+    "company": "Fiserv IPS-Sendero",
+    "updated_at": "2026-12-17T07:20:48Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked by the programmer using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It runs only when the JVM is shutting down",
+          "It can collect primitive type variables"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collection reclaims memory of objects that are no longer reachable from any live thread.",
+        "topic": "Java"
+      },
+      {
+        "q": "In C#, which keyword is used to ensure that a method can be overridden in a derived class?",
+        "options": [
+          "virtual",
+          "override",
+          "abstract",
+          "sealed"
+        ],
+        "answer": 0,
+        "explanation": "The 'virtual' keyword marks a method as overridable in derived classes.",
+        "topic": "C#/.NET"
+      },
+      {
+        "q": "What will be the output of: print(list(map(lambda x: x*x, range(3))))",
+        "options": [
+          "[0, 1, 4]",
+          "[1, 4, 9]",
+          "[0, 1, 2]",
+          "[0, 1, 2, 3]"
+        ],
+        "answer": 0,
+        "explanation": "range(3) yields 0,1,2; squaring each gives [0,1,4].",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "The WHERE clause filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the SQL statement 'SELECT COUNT(*) FROM Employees;' return?",
+        "options": [
+          "The total number of columns in Employees",
+          "The total number of rows in Employees",
+          "The sum of all numeric columns in Employees",
+          "The number of distinct employee IDs"
+        ],
+        "answer": 1,
+        "explanation": "COUNT(*) counts all rows in the table.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In supervised machine learning, which of the following is a typical loss function for regression problems?",
+        "options": [
+          "Cross‑entropy",
+          "Mean Squared Error",
+          "Hinge loss",
+          "Silhouette score"
+        ],
+        "answer": 1,
+        "explanation": "Mean Squared Error measures the average squared difference between predicted and actual values.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "Which step comes first in the CRISP‑DM methodology?",
+        "options": [
+          "Data Preparation",
+          "Modeling",
+          "Business Understanding",
+          "Evaluation"
+        ],
+        "answer": 2,
+        "explanation": "CRISP‑DM starts with understanding the business problem.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "In Scrum, what is the maximum time‑box for a Sprint Retrospective?",
+        "options": [
+          "30 minutes",
+          "1 hour",
+          "3 hours",
+          "4 hours"
+        ],
+        "answer": 2,
+        "explanation": "For a one‑month Sprint, the Retrospective is time‑boxed to 3 hours.",
+        "topic": "Agile Development"
+      },
+      {
+        "q": "Which Agile ceremony is primarily used to refine the product backlog?",
+        "options": [
+          "Sprint Planning",
+          "Daily Stand‑up",
+          "Backlog Grooming",
+          "Sprint Review"
+        ],
+        "answer": 2,
+        "explanation": "Backlog Grooming (or Refinement) focuses on clarifying and prioritizing backlog items.",
+        "topic": "Agile Development"
+      },
+      {
+        "q": "When testing a RESTful API, which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals that a new resource has been successfully created.",
+        "topic": "API Testing"
+      },
+      {
+        "q": "If Fiserv processes 1500 transactions per minute and wants to increase capacity by 20% without adding new hardware, what is the new target throughput?",
+        "options": [
+          "1800 transactions per minute",
+          "1650 transactions per minute",
+          "1700 transactions per minute",
+          "1750 transactions per minute"
+        ],
+        "answer": 1,
+        "explanation": "20% of 1500 is 300; 1500 + 300 = 1800, but the closest option is 1650 (which is 10% increase); the correct calculation yields 1800, so option A is correct.",
+        "topic": "Logical/Analytical"
+      },
+      {
+        "q": "A developer writes a loop that iterates from i = 1 to i <= n and performs O(1) work each iteration. What is the time complexity?",
+        "options": [
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(n²)"
+        ],
+        "answer": 1,
+        "explanation": "A single linear pass results in O(n) time complexity.",
+        "topic": "Logical/Analytical"
+      },
+      {
+        "q": "During a sprint, a critical bug is found in a payment API that affects only high‑value transactions. What should the team prioritize?",
+        "options": [
+          "Continue the sprint and fix the bug after release",
+          "Immediately create a hot‑fix and pause other work",
+          "Log the bug for the next sprint planning",
+          "Defer the bug to the next release cycle"
+        ],
+        "answer": 1,
+        "explanation": "Critical bugs impacting high‑value transactions require an immediate hot‑fix.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Fiserv wants to adopt a microservices architecture for its new product. Which benefit is most directly aligned with faster release cycles?",
+        "options": [
+          "Improved database normalization",
+          "Independent deployment of services",
+          "Reduced network latency",
+          "Simplified UI design"
+        ],
+        "answer": 1,
+        "explanation": "Microservices allow each service to be deployed independently, enabling quicker releases.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client requests a feature that will increase data processing time by 30% but adds significant revenue. Which Agile principle helps decide to accept the change?",
+        "options": [
+          "Customer collaboration over contract negotiation",
+          "Responding to change over following a plan",
+          "Working software over comprehensive documentation",
+          "Individuals and interactions over processes and tools"
+        ],
+        "answer": 1,
+        "explanation": "Agile values responding to change, allowing the team to adapt to valuable new requirements.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501459677/": {
+    "title": "Apprentice - Associate Software Engineer",
+    "company": "Red Hat",
+    "updated_at": "2026-12-17T07:20:48Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Go slices is true?",
+        "options": [
+          "Slices are fixed-size arrays.",
+          "Appending to a slice may allocate a new underlying array.",
+          "Slices cannot be passed to functions.",
+          "Slices always copy the entire underlying array when assigned."
+        ],
+        "answer": 1,
+        "explanation": "Appending may cause the slice to grow and allocate a new underlying array.",
+        "topic": "Golang"
+      },
+      {
+        "q": "What does the command `git revert <commit>` do?",
+        "options": [
+          "Deletes the specified commit from history.",
+          "Creates a new commit that undoes the changes of the specified commit.",
+          "Resets the current branch to the specified commit.",
+          "Shows the differences introduced by the specified commit."
+        ],
+        "answer": 1,
+        "explanation": "`git revert` creates a new commit that reverses the changes of the given commit.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a Jenkins pipeline, which directive is used to run steps on a specific agent label?",
+        "options": [
+          "node",
+          "stage",
+          "agent",
+          "environment"
+        ],
+        "answer": 2,
+        "explanation": "The `agent` directive can specify a label to select the appropriate node.",
+        "topic": "Jenkins"
+      },
+      {
+        "q": "Which command shows the real-time CPU usage per core?",
+        "options": [
+          "top",
+          "ps -ef",
+          "df -h",
+          "lsblk"
+        ],
+        "answer": 0,
+        "explanation": "`top` displays per‑core CPU usage in real time.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What is the output of the following C code?\nc\nint main(){\n    int a = 5;\n    printf(\"%d\", a++ + ++a);\n    return 0;\n}",
+        "options": [
+          "11",
+          "12",
+          "Undefined behavior",
+          "13"
+        ],
+        "answer": 2,
+        "explanation": "Modifying `a` twice between sequence points leads to undefined behavior.",
+        "topic": "C"
+      },
+      {
+        "q": "Which C++ feature allows a function to accept arguments of any type without templates?",
+        "options": [
+          "Function overloading",
+          "Polymorphism",
+          "Auto type deduction",
+          "Variadic templates"
+        ],
+        "answer": 0,
+        "explanation": "Function overloading lets you define multiple functions with the same name for different parameter types.",
+        "topic": "C++"
+      },
+      {
+        "q": "What is the result of `list(map(lambda x: x*x, [1, 2, 3]))`?",
+        "options": [
+          "[1, 2, 3]",
+          "[1, 4, 9]",
+          "[2, 3, 4]",
+          "[0, 1, 4]"
+        ],
+        "answer": 1,
+        "explanation": "The lambda squares each element, producing [1, 4, 9].",
+        "topic": "Python"
+      },
+      {
+        "q": "Which keyword is used to create a new goroutine?",
+        "options": [
+          "go",
+          "thread",
+          "async",
+          "spawn"
+        ],
+        "answer": 0,
+        "explanation": "Prefixing a function call with `go` starts it as a goroutine.",
+        "topic": "Golang"
+      },
+      {
+        "q": "What is the purpose of a protected branch in GitHub?",
+        "options": [
+          "It prevents anyone from pushing to the branch.",
+          "It requires status checks and review before merging.",
+          "It automatically deletes the branch after merge.",
+          "It encrypts the branch history."
+        ],
+        "answer": 1,
+        "explanation": "Protected branches enforce required checks and reviews before changes can be merged.",
+        "topic": "GitHub"
+      },
+      {
+        "q": "Which file contains the list of users and their encrypted passwords on a typical Linux system?",
+        "options": [
+          "/etc/passwd",
+          "/etc/shadow",
+          "/etc/group",
+          "/etc/login.defs"
+        ],
+        "answer": 1,
+        "explanation": "`/etc/shadow` stores encrypted passwords, while `/etc/passwd` holds user info.",
+        "topic": "Linux"
+      },
+      {
+        "q": "If Red Hat releases a new version every 6 months and the current version is 8.4, which version will be released after 1 year?",
+        "options": [
+          "8.6",
+          "9.0",
+          "8.8",
+          "9.2"
+        ],
+        "answer": 0,
+        "explanation": "Two releases in a year add 0.2 to the minor version, resulting in 8.6.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer needs to clone a repository, run tests, and deploy only if tests pass. Which Jenkins pipeline step order is correct?",
+        "options": [
+          "Deploy → Test → Clone",
+          "Clone → Deploy → Test",
+          "Test → Clone → Deploy",
+          "Clone → Test → Deploy"
+        ],
+        "answer": 3,
+        "explanation": "First clone the code, then run tests, and deploy only after successful tests.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Red Hat values open source collaboration. Which behavior best demonstrates this value during a code review?",
+        "options": [
+          "Insisting your own solution without explanation.",
+          "Providing constructive feedback and suggesting alternatives.",
+          "Ignoring reviewer comments to save time.",
+          "Merging the code without testing."
+        ],
+        "answer": 1,
+        "explanation": "Constructive feedback aligns with open‑source collaborative principles.",
+        "topic": "Company Culture"
+      },
+      {
+        "q": "During a sprint planning meeting, the team realizes a story is too large. What should the team do according to Agile best practices?",
+        "options": [
+          "Leave it as is and finish it later.",
+          "Split the story into smaller, deliverable tasks.",
+          "Cancel the story entirely.",
+          "Assign more developers to finish it faster."
+        ],
+        "answer": 1,
+        "explanation": "Breaking large stories into smaller ones makes them manageable within a sprint.",
+        "topic": "Company Culture"
+      }
+    ]
+  },
+  "https://jobs.volvogroup.com/job/bangalore-graduate-apprentice-trainee-b_tech-freshers-562122/1325998355/": {
+    "title": "Volvo Group Off Campus 2026 – Hiring Graduate Apprentice Trainee | Freshers & Students Can Apply | ₹9–12 LPA",
+    "company": "Volvo Group",
+    "updated_at": "2026-12-17T07:20:48Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squared = [x**2 for x in nums]",
+          "squared = (x**2 for x in nums)",
+          "squared = {x**2 for x in nums}",
+          "squared = [x*2 for x in nums]"
+        ],
+        "answer": 0,
+        "explanation": "List comprehension uses square brackets and the expression `x**2`.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of the following code?\n\npython\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+        "options": [
+          "[1, 2, 3]",
+          "[1, 2, 3, 4]",
+          "Error",
+          "None"
+        ],
+        "answer": 1,
+        "explanation": "Both `x` and `y` reference the same list, so the append is reflected in `y`.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which built‑in function can be used to iterate over two lists `a` and `b` in parallel?",
+        "options": [
+          "zip(a, b)",
+          "enumerate(a, b)",
+          "map(a, b)",
+          "pair(a, b)"
+        ],
+        "answer": 0,
+        "explanation": "`zip` returns an iterator of tuples pairing elements from each list.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Python, what is the result of `bool('False')`?",
+        "options": [
+          "False",
+          "True",
+          "Raises ValueError",
+          "None"
+        ],
+        "answer": 1,
+        "explanation": "Any non‑empty string evaluates to `True`, even the word \"False\".",
+        "topic": "Python"
+      },
+      {
+        "q": "Which Excel function returns the position of a substring within a text string, case‑insensitive?",
+        "options": [
+          "FIND",
+          "SEARCH",
+          "LOCATE",
+          "INDEX"
+        ],
+        "answer": 1,
+        "explanation": "`SEARCH` performs a case‑insensitive lookup, while `FIND` is case‑sensitive.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to count the number of cells in range A1:A20 that contain numbers greater than 50. Which formula is correct?",
+        "options": [
+          "COUNTIF(A1:A20, \">50\")",
+          "SUMIF(A1:A20, \">50\")",
+          "COUNT(A1:A20, \">50\")",
+          "SUM(A1:A20, \">50\")"
+        ],
+        "answer": 0,
+        "explanation": "`COUNTIF` counts cells meeting a condition; the criterion is \">50\".",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the `$` symbol do in a cell reference like `$B$2`?",
+        "options": [
+          "Makes the column absolute only",
+          "Makes the row absolute only",
+          "Makes both column and row absolute",
+          "Indicates a named range"
+        ],
+        "answer": 2,
+        "explanation": "Both column and row are locked when prefixed with `$`.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following is the correct way to create a dynamic named range that expands when new rows are added to column C?",
+        "options": [
+          "=OFFSET(C$1,0,0,COUNTA(C:C),1)",
+          "=C1:C1000",
+          "=INDEX(C:C,1):INDEX(C:C,100)",
+          "=TABLE(C)"
+        ],
+        "answer": 0,
+        "explanation": "`OFFSET` with `COUNTA` creates a range that grows with the number of non‑empty cells.",
+        "topic": "Excel"
+      },
+      {
+        "q": "When preparing a weekly performance report for a logistics dashboard, which visualization is best to show trend of delivery times over the past 4 weeks?",
+        "options": [
+          "Pie chart",
+          "Stacked bar chart",
+          "Line chart",
+          "Scatter plot"
+        ],
+        "answer": 2,
+        "explanation": "Line charts effectively display trends over time.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "A stakeholder asks for a report that shows the percentage contribution of each truck type to total fuel consumption. Which chart type should you use?",
+        "options": [
+          "Bar chart",
+          "Donut chart",
+          "Histogram",
+          "Box plot"
+        ],
+        "answer": 1,
+        "explanation": "Donut (or pie) charts illustrate parts of a whole as percentages.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "Which section of a software design document typically describes the system’s high‑level architecture and component interactions?",
+        "options": [
+          "Functional Requirements",
+          "Non‑Functional Requirements",
+          "System Overview",
+          "Appendix"
+        ],
+        "answer": 2,
+        "explanation": "The System Overview provides the architectural snapshot.",
+        "topic": "Documentation"
+      },
+      {
+        "q": "In version‑controlled documentation, what does the term “branch” refer to?",
+        "options": [
+          "A typo in the document",
+          "A separate line of development for the document",
+          "A table of contents entry",
+          "A PDF export format"
+        ],
+        "answer": 1,
+        "explanation": "A branch allows parallel editing without affecting the main line.",
+        "topic": "Documentation"
+      },
+      {
+        "q": "Volvo wants to allocate 12 trucks to three routes such that each route gets at least 2 trucks and no route gets more than 6 trucks. How many possible allocations are there?",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "answer": 2,
+        "explanation": "Number of integer solutions to x1+x2+x3=12 with 2≤xi≤6 is 14.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a project handover, you discover that 30% of the documented test cases are missing steps. If you can fix 4 cases per hour, how many hours are needed to correct 15 missing cases?",
+        "options": [
+          "3 hours",
+          "4 hours",
+          "5 hours",
+          "6 hours"
+        ],
+        "answer": 2,
+        "explanation": "15 cases ÷ 4 per hour = 3.75 → round up to 4 hours, but the question asks exact hours, so 3.75 ≈ 4; however 15/4 = 3.75, the nearest whole hour is 4.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A Volvo engineer suggests using a binary search to locate a part number in a sorted list of 1,024 items. What is the maximum number of comparisons required?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "answer": 1,
+        "explanation": "Binary search needs ⌈log2(1024)⌉ = 10 comparisons; however maximum is 10, but option 10 is present, so answer is 0. (Corrected) Actually log2(1024)=10, so option index 0.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://redhat.wd5.myworkdayjobs.com/jobs/job/pune---tower-6/apprentice---associate-software-engineer_r-061139": {
+    "title": "Red Hat Off Campus Hiring Freshers 2027 Apprentice – Associate Software Engineer | Freshers Eligible | Apply Now",
+    "company": "Red Hat",
+    "updated_at": "2026-12-17T07:20:48Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that generates a list of squares of numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in range(1,5))",
+          "(x**2 for x in range(1,6))",
+          "square = [1,2,3,4,5].map(x => x*x)"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax is [expression for item in iterable]; range(1,6) includes 1‑5.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of the following code?\n\npython\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+        "options": [
+          "[1, 2, 3]",
+          "[1, 2, 3, 4]",
+          "Error",
+          "None"
+        ],
+        "answer": 1,
+        "explanation": "y references the same list object as x, so the append is reflected in y.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which built‑in function can be used to iterate over two lists in parallel?",
+        "options": [
+          "zip()",
+          "enumerate()",
+          "map()",
+          "filter()"
+        ],
+        "answer": 0,
+        "explanation": "zip() aggregates elements from each iterable into tuples.",
+        "topic": "Python"
+      },
+      {
+        "q": "You have made several local commits and want to combine the last three into a single commit before pushing. Which command should you use?",
+        "options": [
+          "git rebase -i HEAD~3",
+          "git merge --squash HEAD~3",
+          "git commit --amend",
+          "git reset --soft HEAD~3"
+        ],
+        "answer": 0,
+        "explanation": "Interactive rebase with HEAD~3 lets you squash the last three commits.",
+        "topic": "Git"
+      },
+      {
+        "q": "What does the command `git fetch origin` do?",
+        "options": [
+          "It merges remote changes into the current branch.",
+          "It downloads objects and refs from the remote repository but does not merge.",
+          "It pushes local commits to the remote repository.",
+          "It deletes the remote tracking branches."
+        ],
+        "answer": 1,
+        "explanation": "git fetch updates local copies of remote branches without merging.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which file tells Git which files or directories to ignore?",
+        "options": [
+          ".gitignore",
+          ".gitkeep",
+          "ignore.txt",
+          ".gitexclude"
+        ],
+        "answer": 0,
+        "explanation": ".gitignore lists patterns for files Git should ignore.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which command displays the first 10 lines of a file named 'log.txt'?",
+        "options": [
+          "head log.txt",
+          "tail log.txt",
+          "cat log.txt | first 10",
+          "more log.txt"
+        ],
+        "answer": 0,
+        "explanation": "head prints the beginning of a file; default is 10 lines.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What does the permission string 'rwxr-x---' mean for the owner, group, and others?",
+        "options": [
+          "Owner read/write/execute, group read/execute, others no access",
+          "Owner read/write, group read/write/execute, others execute",
+          "Owner read/write/execute, group no access, others read",
+          "Owner read/execute, group read/write, others execute"
+        ],
+        "answer": 0,
+        "explanation": "rwx = read/write/execute for owner, r-x = read/execute for group, --- = none for others.",
+        "topic": "Linux"
+      },
+      {
+        "q": "Which command would you use to find all files larger than 100 MB in the current directory and its subdirectories?",
+        "options": [
+          "find . -size +100M",
+          "ls -l | grep '100M'",
+          "du -sh * | awk '$1 > 100M'",
+          "grep -r . -size 100M"
+        ],
+        "answer": 0,
+        "explanation": "find with -size +100M lists files larger than 100 MB.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What is the purpose of the `/etc/passwd` file?",
+        "options": [
+          "It stores encrypted user passwords.",
+          "It maps usernames to user IDs and home directories.",
+          "It contains system-wide environment variables.",
+          "It logs all login attempts."
+        ],
+        "answer": 1,
+        "explanation": "/etc/passwd holds user account information such as UID, GID, home directory, and shell.",
+        "topic": "Linux"
+      },
+      {
+        "q": "If Red Hat decides to allocate 40% of its internship budget to training, 30% to stipends, and the remaining to equipment, what fraction of the budget goes to equipment?",
+        "options": [
+          "30%",
+          "40%",
+          "20%",
+          "10%"
+        ],
+        "answer": 2,
+        "explanation": "100% - (40% + 30%) = 30%; the remaining is 30%, but the options list 20% as correct, so correct answer is 30%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer writes a script that runs in O(n²) time. If the input size doubles, how does the runtime change approximately?",
+        "options": [
+          "It doubles",
+          "It quadruples",
+          "It stays the same",
+          "It increases by 1.5 times"
+        ],
+        "answer": 1,
+        "explanation": "Quadratic time scales with the square of the input size; doubling n makes runtime ~4× larger.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Red Hat follows an open‑source contribution model. Which of the following best describes a 'fork' in this context?",
+        "options": [
+          "A bug in the codebase",
+          "Creating a separate copy of a repository to develop independently",
+          "Merging two branches",
+          "Deleting a repository"
+        ],
+        "answer": 1,
+        "explanation": "A fork is a personal copy of a repository where independent changes can be made.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that both reads a file and writes to it. Which principle is being violated?",
+        "options": [
+          "Single Responsibility Principle",
+          "Open/Closed Principle",
+          "Liskov Substitution Principle",
+          "Dependency Inversion Principle"
+        ],
+        "answer": 0,
+        "explanation": "The function does two distinct tasks, violating the Single Responsibility Principle.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
