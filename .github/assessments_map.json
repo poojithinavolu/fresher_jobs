@@ -9244,5 +9244,916 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.hitachienergy.com/careers/open-jobs/details/jid3-232453": {
+    "title": "Business Analyst Associate",
+    "company": "Hitachi Energy",
+    "updated_at": "2026-12-18T07:24:31Z",
+    "questions": [
+      {
+        "q": "In Power BI, which feature allows you to combine data from multiple tables based on a common column?",
+        "options": [
+          "Merge Queries",
+          "Append Queries",
+          "Refresh Data",
+          "Create Measure"
+        ],
+        "answer": 0,
+        "explanation": "Merge Queries performs a join on common columns to combine tables.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups created by GROUP BY, while WHERE filters rows before aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the Excel function =INDEX(A1:C5,3,2) return?",
+        "options": [
+          "Value in row 3, column 2 of the range",
+          "Sum of the third row",
+          "Average of column 2",
+          "Number of non‑empty cells"
+        ],
+        "answer": 0,
+        "explanation": "INDEX returns the value at the specified row and column within the given range.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a star schema, the central table that contains business facts is called:",
+        "options": [
+          "Dimension Table",
+          "Fact Table",
+          "Lookup Table",
+          "Bridge Table"
+        ],
+        "answer": 1,
+        "explanation": "The Fact Table stores measurable, quantitative data surrounded by dimension tables.",
+        "topic": "Data Modeling"
+      },
+      {
+        "q": "Which DAX function would you use to calculate a running total over a date column?",
+        "options": [
+          "TOTALYTD",
+          "CALCULATE",
+          "SUMX",
+          "EARLIER"
+        ],
+        "answer": 0,
+        "explanation": "TOTALYTD computes a year‑to‑date total, commonly used for running totals.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "What is the result of the following query? SELECT COUNT(*) FROM Orders WHERE OrderDate = NULL;",
+        "options": [
+          "0",
+          "NULL",
+          "Syntax error",
+          "All rows are counted"
+        ],
+        "answer": 1,
+        "explanation": "Comparisons with NULL always yield UNKNOWN, so COUNT returns 0 but the condition is never true, effectively returning 0 rows.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which of the following is a correct way to create a dynamic named range that expands when new rows are added?",
+        "options": [
+          "=OFFSET(Sheet1!$A$1,0,0,COUNTA(Sheet1!$A:$A),1)",
+          "=VLOOKUP(A1,Table1,2,FALSE)",
+          "=SUM(A:A)",
+          "=IFERROR(A1,\"\")"
+        ],
+        "answer": 0,
+        "explanation": "OFFSET with COUNTA creates a range that adjusts its height based on non‑empty cells.",
+        "topic": "Excel"
+      },
+      {
+        "q": "When designing a KPI visual in Power BI, which property should you set to highlight values that exceed a target?",
+        "options": [
+          "Conditional Formatting",
+          "Data Type",
+          "Refresh Rate",
+          "Data Source Settings"
+        ],
+        "answer": 0,
+        "explanation": "Conditional Formatting can change colors based on thresholds, useful for KPI alerts.",
+        "topic": "Dashboard Development"
+      },
+      {
+        "q": "What is the purpose of a surrogate key in a data warehouse dimension table?",
+        "options": [
+          "To store business meaning",
+          "To improve query performance",
+          "To uniquely identify rows independent of source systems",
+          "To enforce referential integrity with fact tables"
+        ],
+        "answer": 2,
+        "explanation": "A surrogate key is an artificial primary key that remains stable even if source keys change.",
+        "topic": "Data Modeling"
+      },
+      {
+        "q": "Which JOIN returns all rows from the left table and matching rows from the right table, filling with NULL when there is no match?",
+        "options": [
+          "INNER JOIN",
+          "FULL OUTER JOIN",
+          "LEFT JOIN",
+          "RIGHT JOIN"
+        ],
+        "answer": 2,
+        "explanation": "LEFT JOIN keeps all rows from the left table and adds NULLs for non‑matching right rows.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Hitachi Energy wants to reduce report generation time by 20%. If the current average time is 15 minutes, what should be the new target time?",
+        "options": [
+          "12 minutes",
+          "13 minutes",
+          "14 minutes",
+          "10 minutes"
+        ],
+        "answer": 0,
+        "explanation": "20% of 15 minutes is 3 minutes; 15‑3 = 12 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A stakeholder asks for a dashboard that shows real‑time energy consumption per region. Which requirement type is this?",
+        "options": [
+          "Functional",
+          "Non‑functional",
+          "Regulatory",
+          "Strategic"
+        ],
+        "answer": 1,
+        "explanation": "Real‑time performance is a non‑functional requirement (system speed/latency).",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "During a data migration project, the team discovers that 5% of records are duplicates. If there are 8,000 records, how many unique records remain after removing duplicates?",
+        "options": [
+          "7,600",
+          "7,200",
+          "7,800",
+          "7,400"
+        ],
+        "answer": 0,
+        "explanation": "5% of 8,000 is 400 duplicates; 8,000‑400 = 7,600 unique records.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which technique is most suitable for identifying the root cause of recurring data quality issues in energy consumption logs?",
+        "options": [
+          "SWOT Analysis",
+          "Fishbone (Ishikawa) Diagram",
+          "Pareto Chart",
+          "Monte Carlo Simulation"
+        ],
+        "answer": 1,
+        "explanation": "A Fishbone diagram helps map out potential causes of a problem.",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "In Power BI Service, what is the purpose of a workspace?",
+        "options": [
+          "To store raw data files only",
+          "To host Power BI Desktop files for local editing",
+          "To collaborate, publish, and manage dashboards and reports",
+          "To create data models without visualizations"
+        ],
+        "answer": 2,
+        "explanation": "Workspaces are collaborative containers for reports, dashboards, and datasets in the Power BI Service.",
+        "topic": "Power BI"
+      }
+    ]
+  },
+  "https://tsys.wd1.myworkdayjobs.com/en-us/tsys/job/pune--india/associate-software-engineer_r0078567-1": {
+    "title": "Associate Software Engineer",
+    "company": "Global Payments",
+    "updated_at": "2026-12-18T07:24:31Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a variable to be reassigned",
+          "It can be used to overload methods",
+          "It makes a class abstract"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "What will be the output of: System.out.println(5 + \"5\" + 5);",
+        "options": [
+          "55",
+          "555",
+          "105",
+          "Compilation error"
+        ],
+        "answer": 1,
+        "explanation": "String concatenation occurs left to right, so 5 + \"5\" becomes \"55\", then + 5 results in \"555\".",
+        "topic": "Java"
+      },
+      {
+        "q": "Which HTTP method is idempotent and typically used to update a resource completely?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "PATCH"
+        ],
+        "answer": 2,
+        "explanation": "PUT is idempotent and replaces the entire resource representation.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "In a RESTful service, which status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created is returned when a new resource has been successfully created.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "What does the command 'git merge --no-ff feature' do?",
+        "options": [
+          "Fast‑forwards the current branch to feature",
+          "Creates a merge commit even if a fast‑forward is possible",
+          "Deletes the feature branch after merging",
+          "Rebases feature onto the current branch"
+        ],
+        "answer": 1,
+        "explanation": "--no-ff forces Git to create a merge commit even when a fast‑forward merge could be performed.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which file records the history of commits in a Git repository?",
+        "options": [
+          ".gitignore",
+          "README.md",
+          "HEAD",
+          "COMMIT_EDITMSG"
+        ],
+        "answer": 2,
+        "explanation": "HEAD points to the current commit and is part of the repository’s commit history tracking.",
+        "topic": "Git"
+      },
+      {
+        "q": "When a NullPointerException occurs in Java, the most likely cause is:",
+        "options": [
+          "Array index out of bounds",
+          "Attempting to use a reference that is null",
+          "Division by zero",
+          "Infinite recursion"
+        ],
+        "answer": 1,
+        "explanation": "A NullPointerException is thrown when code tries to access a member of a null reference.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which of the following is NOT a typical step in the debugging process?",
+        "options": [
+          "Reproduce the bug",
+          "Write production code before fixing",
+          "Isolate the cause",
+          "Verify the fix"
+        ],
+        "answer": 1,
+        "explanation": "Writing production code before fixing the bug is contrary to the debugging workflow.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which collection type maintains insertion order and allows duplicate elements?",
+        "options": [
+          "HashSet",
+          "TreeSet",
+          "ArrayList",
+          "LinkedHashMap"
+        ],
+        "answer": 2,
+        "explanation": "ArrayList preserves insertion order and permits duplicates.",
+        "topic": "Java"
+      },
+      {
+        "q": "In REST, what is the purpose of the 'Accept' header in an HTTP request?",
+        "options": [
+          "To specify the media type the client can send",
+          "To indicate the media type the client expects in the response",
+          "To authenticate the request",
+          "To define the request timeout"
+        ],
+        "answer": 1,
+        "explanation": "The 'Accept' header tells the server which media types the client can handle in the response.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "Global Payments processes 250 transactions per minute. If the rate increases by 20% during peak hours, how many transactions are processed per minute then?",
+        "options": [
+          "270",
+          "300",
+          "320",
+          "350"
+        ],
+        "answer": 1,
+        "explanation": "20% of 250 is 50; 250 + 50 = 300 transactions per minute.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client needs a response from an API within 150 ms. If the network latency is 40 ms and server processing takes 90 ms, is the SLA met?",
+        "options": [
+          "Yes, total time is 130 ms",
+          "No, total time is 140 ms",
+          "No, total time is 150 ms",
+          "Yes, total time is 150 ms"
+        ],
+        "answer": 0,
+        "explanation": "40 ms + 90 ms = 130 ms, which is less than the 150 ms SLA.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that runs in O(n²) time but processes only 10 items. Which statement is most appropriate?",
+        "options": [
+          "Refactor immediately; O(n²) is unacceptable.",
+          "Leave it; with 10 items performance impact is negligible.",
+          "Add comments explaining the complexity.",
+          "Replace it with a recursive solution."
+        ],
+        "answer": 1,
+        "explanation": "For a small fixed size (10), the quadratic cost is unlikely to affect performance, so immediate refactor isn’t required.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Global Payments wants to prioritize bug fixes that affect the highest revenue streams. Which metric best supports this decision?",
+        "options": [
+          "Number of lines of code changed",
+          "Severity level of the bug",
+          "Revenue impact of the affected module",
+          "Time since the bug was reported"
+        ],
+        "answer": 2,
+        "explanation": "Revenue impact directly aligns bug priority with business value.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502153873/": {
+    "title": "IND_Associate Software Engineer",
+    "company": "lowe's india",
+    "updated_at": "2026-12-18T07:24:31Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the Java 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It makes a variable mutable"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "In Spring Boot, which annotation is used to mark a class as a REST controller?",
+        "options": [
+          "@Component",
+          "@RestController",
+          "@Service",
+          "@Repository"
+        ],
+        "answer": 1,
+        "explanation": "@RestController combines @Controller and @ResponseBody to handle RESTful web requests.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "What is the purpose of a Kafka consumer group?",
+        "options": [
+          "To replicate topics across clusters",
+          "To ensure each message is processed by only one consumer in the group",
+          "To increase the number of partitions",
+          "To store messages permanently"
+        ],
+        "answer": 1,
+        "explanation": "Consumer groups allow load-balanced processing where each message is delivered to only one consumer within the group.",
+        "topic": "Kafka"
+      },
+      {
+        "q": "Which Kotlin feature helps avoid NullPointerException?",
+        "options": [
+          "Extension functions",
+          "Smart casts",
+          "Nullable types with '?' operator",
+          "Data classes"
+        ],
+        "answer": 2,
+        "explanation": "Nullable types (e.g., String?) require explicit handling, reducing the risk of NPEs.",
+        "topic": "Kotlin"
+      },
+      {
+        "q": "In a microservices architecture, which pattern is commonly used for inter‑service communication to achieve loose coupling?",
+        "options": [
+          "Direct HTTP calls",
+          "Database sharing",
+          "Message broker (e.g., Kafka)",
+          "File system polling"
+        ],
+        "answer": 2,
+        "explanation": "Using a message broker like Kafka decouples services and enables asynchronous communication.",
+        "topic": "Microservices"
+      },
+      {
+        "q": "What does the command 'git rebase -i HEAD~3' do?",
+        "options": [
+          "Deletes the last three commits",
+          "Interactively rebases the last three commits onto the current branch",
+          "Shows a diff of the last three commits",
+          "Creates a new branch named HEAD~3"
+        ],
+        "answer": 1,
+        "explanation": "The '-i' flag opens an interactive rebase for the specified number of recent commits.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which MongoDB query operator is used to match documents where a field's value is greater than 10?",
+        "options": [
+          "{$eq: 10}",
+          "{$gt: 10}",
+          "{$lt: 10}",
+          "{$in: [10]}"
+        ],
+        "answer": 1,
+        "explanation": "The $gt operator selects documents with field values greater than the specified number.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "Which HTTP status code should be returned after successfully creating a new resource?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created indicates that a new resource has been successfully created.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "Which characteristic is NOT typical of NoSQL databases?",
+        "options": [
+          "Schema flexibility",
+          "Horizontal scalability",
+          "Strong ACID transactions across multiple tables",
+          "Distributed architecture"
+        ],
+        "answer": 2,
+        "explanation": "Strong ACID transactions across multiple tables are more common in relational databases.",
+        "topic": "NoSQL"
+      },
+      {
+        "q": "In a CI pipeline, which step usually comes immediately after code is merged into the main branch?",
+        "options": [
+          "Static code analysis",
+          "Unit testing",
+          "Deployment to production",
+          "Build artifact creation"
+        ],
+        "answer": 3,
+        "explanation": "After merging, the pipeline typically builds the artifact before running further tests or deployment.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "If Lowe's India wants to reduce page load time by 20% and the current average is 5 seconds, what should be the new target load time?",
+        "options": [
+          "4 seconds",
+          "4.5 seconds",
+          "3 seconds",
+          "6 seconds"
+        ],
+        "answer": 0,
+        "explanation": "20% of 5 seconds is 1 second; 5 – 1 = 4 seconds.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer can write 120 lines of code in 3 hours. At the same rate, how many lines can be written in 8 hours?",
+        "options": [
+          "240",
+          "320",
+          "360",
+          "400"
+        ],
+        "answer": 2,
+        "explanation": "Rate = 40 lines/hour; 40 × 8 = 320 lines (option B is correct, index 1).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Lowe's India plans to roll out a new feature to 3 regions. If each region needs 2 microservices and each microservice requires 1 DB instance, how many DB instances are needed?",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "3 regions × 2 services = 6 services, each needs a DB, so 6 instances.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completes 30 story points in 2 weeks. If they maintain the same velocity, how many story points can they finish in a 3‑week sprint?",
+        "options": [
+          "40",
+          "45",
+          "50",
+          "60"
+        ],
+        "answer": 1,
+        "explanation": "Velocity = 15 points/week; 15 × 3 = 45 points.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4500722687/": {
+    "title": "Software Engineer",
+    "company": "pamgro - employer of record",
+    "updated_at": "2026-12-18T07:24:31Z",
+    "questions": [
+      {
+        "q": "Which SQL clause is used to retrieve only unique rows from a table?",
+        "options": [
+          "WHERE",
+          "DISTINCT",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 1,
+        "explanation": "DISTINCT removes duplicate rows in the result set.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the command `git merge` do?",
+        "options": [
+          "Deletes a branch",
+          "Combines changes from another branch into the current branch",
+          "Shows commit history",
+          "Creates a new repository"
+        ],
+        "answer": 1,
+        "explanation": "git merge integrates changes from the specified branch into the current branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a RESTful API, which HTTP method is conventionally used to update a resource partially?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is intended for partial updates of a resource.",
+        "topic": "REST API"
+      },
+      {
+        "q": "Which data structure provides O(1) average time complexity for insertion, deletion, and lookup by key?",
+        "options": [
+          "Array",
+          "Linked List",
+          "Hash Table",
+          "Binary Search Tree"
+        ],
+        "answer": 2,
+        "explanation": "Hash tables allow constant‑time operations on average.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "What will be the output of `console.log(typeof NaN);`?",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of the following statements creates a list comprehension that squares numbers 0‑4?",
+        "options": [
+          "[x**2 for x in range(5)]",
+          "[x*2 for x in range(5)]",
+          "[x**2 for x in range(1,5)]",
+          "[x**2 for x in range(0,5,2)]"
+        ],
+        "answer": 0,
+        "explanation": "The comprehension iterates over 0‑4 and squares each value.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which keyword is used to combine rows from two tables based on a related column?",
+        "options": [
+          "JOIN",
+          "UNION",
+          "INTERSECT",
+          "MERGE"
+        ],
+        "answer": 0,
+        "explanation": "JOIN merges rows from tables using a common column.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What is the purpose of `git rebase`?",
+        "options": [
+          "To permanently delete a branch",
+          "To apply commits from one branch onto another, creating a linear history",
+          "To create a new remote repository",
+          "To list all tags"
+        ],
+        "answer": 1,
+        "explanation": "git rebase moves commits onto a new base, producing a linear commit history.",
+        "topic": "Git"
+      },
+      {
+        "q": "When an API returns status code 429, what does it indicate?",
+        "options": [
+          "Bad Request",
+          "Unauthorized",
+          "Too Many Requests",
+          "Internal Server Error"
+        ],
+        "answer": 2,
+        "explanation": "429 signals that the client has sent too many requests in a given time.",
+        "topic": "APIs"
+      },
+      {
+        "q": "Which traversal method visits nodes of a binary tree in the order: left subtree, root, right subtree?",
+        "options": [
+          "Pre-order",
+          "In-order",
+          "Post-order",
+          "Level-order"
+        ],
+        "answer": 1,
+        "explanation": "In-order traversal follows left‑root‑right sequence.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "If Pamgro processes 120 client contracts in 8 days, how many contracts can it process in 5 days at the same rate?",
+        "options": [
+          "60",
+          "75",
+          "80",
+          "90"
+        ],
+        "answer": 1,
+        "explanation": "Rate = 120/8 = 15 contracts/day; 15 × 5 = 75.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A web developer must finish three tasks: A (2 days), B (3 days), C (1 day). Task B cannot start before A is complete. What is the minimum total time to finish all tasks?",
+        "options": [
+          "5 days",
+          "6 days",
+          "7 days",
+          "8 days"
+        ],
+        "answer": 0,
+        "explanation": "Do A (2 days), then B (3 days) while C (1 day) can run in parallel with A, total = 5 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Pamgro wants to ensure that every code change is reviewed before merging to main. Which Git workflow best supports this requirement?",
+        "options": [
+          "Git Flow with direct pushes to main",
+          "Feature branching with pull‑request reviews",
+          "Commit directly on main",
+          "Rebase without review"
+        ],
+        "answer": 1,
+        "explanation": "Pull‑request reviews enforce mandatory code review before merging.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a client onboarding, the database schema must be version‑controlled. Which tool combination is most appropriate?",
+        "options": [
+          "Git for code, Docker for schema",
+          "Git for code, Flyway for DB migrations",
+          "SVN for code, Liquibase for DB",
+          "GitHub Actions only"
+        ],
+        "answer": 1,
+        "explanation": "Flyway (or Liquibase) manages DB versioning alongside Git.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Pamgro’s API gateway limits each client to 100 requests per minute. Which HTTP header is commonly used by clients to learn the remaining quota?",
+        "options": [
+          "X-Rate-Limit-Remaining",
+          "X-Request-ID",
+          "Authorization",
+          "Cache-Control"
+        ],
+        "answer": 0,
+        "explanation": "X-Rate-Limit-Remaining indicates how many requests are left in the current window.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://careers.wipro.com/job/analyst/215183-en_us": {
+    "title": "Wipro Off Campus Drive 2026 Hiring Analyst – Bangalore ,Gurugram , Pune & Hyderabad | Apply Now",
+    "company": "Wipro Limited",
+    "updated_at": "2026-12-18T07:24:31Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to calculate the internal rate of return (IRR) for a series of cash flows?",
+        "options": [
+          "NPV()",
+          "IRR()",
+          "XIRR()",
+          "RATE()"
+        ],
+        "answer": 1,
+        "explanation": "IRR() directly computes the internal rate of return for periodic cash flows.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the Excel formula =SUMIFS(A:A, B:B, \">=1000\", C:C, \"<5000\") do?",
+        "options": [
+          "Sums column A where column B is greater than or equal to 1000 and column C is less than 5000",
+          "Counts rows meeting the criteria",
+          "Averages column A for the given conditions",
+          "Finds the maximum value in column A under the conditions"
+        ],
+        "answer": 0,
+        "explanation": "SUMIFS adds values from A where both B and C satisfy the specified conditions.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In Excel, which feature helps prevent entry of invalid data such as text in a numeric column?",
+        "options": [
+          "Conditional Formatting",
+          "Data Validation",
+          "Pivot Table",
+          "Goal Seek"
+        ],
+        "answer": 1,
+        "explanation": "Data Validation can restrict the type of data entered in a cell.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to quickly compare two lists of employee IDs and highlight IDs that appear in both lists. Which Excel tool is most appropriate?",
+        "options": [
+          "VLOOKUP",
+          "COUNTIF",
+          "Conditional Formatting with a formula",
+          "Data Table"
+        ],
+        "answer": 2,
+        "explanation": "Conditional Formatting with a formula can highlight duplicate IDs across ranges.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which financial ratio best measures a company's ability to meet short‑term obligations?",
+        "options": [
+          "Debt‑to‑Equity Ratio",
+          "Current Ratio",
+          "Return on Equity",
+          "Gross Profit Margin"
+        ],
+        "answer": 1,
+        "explanation": "The Current Ratio compares current assets to current liabilities.",
+        "topic": "Financial Analysis"
+      },
+      {
+        "q": "If a project's cash flows are -$200, $80, $90, $100 over four years, what is the payback period (in years)?",
+        "options": [
+          "2.5 years",
+          "2 years",
+          "3 years",
+          "3.5 years"
+        ],
+        "answer": 0,
+        "explanation": "Cumulative cash flow reaches $200 between year 2 ($160) and year 3 ($250), i.e., 2 + (40/90) ≈ 2.5 years.",
+        "topic": "Financial Analysis"
+      },
+      {
+        "q": "Which statement is true about the Net Present Value (NPV) method?",
+        "options": [
+          "A positive NPV indicates the project should be rejected",
+          "NPV does not consider the time value of money",
+          "A higher NPV implies greater value addition to shareholders",
+          "NPV is only useful for projects with equal cash flows each year"
+        ],
+        "answer": 2,
+        "explanation": "A higher positive NPV means the project adds more value to shareholders.",
+        "topic": "Financial Analysis"
+      },
+      {
+        "q": "In a data set, you notice several duplicate transaction IDs. Which Excel function can you use to extract a list of unique IDs?",
+        "options": [
+          "UNIQUE()",
+          "FILTER()",
+          "SORT()",
+          "REMOVE.DUPLICATES()"
+        ],
+        "answer": 0,
+        "explanation": "UNIQUE() returns distinct values from a range.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "Which of the following is NOT a typical step in data validation for financial analysis?",
+        "options": [
+          "Checking for missing values",
+          "Verifying data types",
+          "Applying random number generation",
+          "Ensuring consistency of units"
+        ],
+        "answer": 2,
+        "explanation": "Random number generation is unrelated to validating existing data.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "A retailer’s sales increased by 12% YoY, but profit margin fell from 20% to 15%. Which insight is most plausible?",
+        "options": [
+          "Cost of goods sold increased faster than revenue",
+          "The retailer reduced prices dramatically",
+          "Operating expenses were cut significantly",
+          "Inventory turnover decreased"
+        ],
+        "answer": 0,
+        "explanation": "Higher sales with lower margin suggests COGS grew faster than revenue.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "You are given two tables: one with monthly expenses and another with monthly revenues. Which Excel feature lets you combine them for a consolidated view without altering original tables?",
+        "options": [
+          "Power Query",
+          "Data Validation",
+          "Scenario Manager",
+          "Solver"
+        ],
+        "answer": 0,
+        "explanation": "Power Query can merge tables and create a consolidated dataset.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "Wipro wants to allocate 4 analysts to 2 projects (Project X and Project Y) such that each project gets at least one analyst. How many distinct allocations are possible?",
+        "options": [
+          "6",
+          "8",
+          "10",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "Total allocations = 2^4 = 16; subtract the 2 cases where all go to one project, leaving 14; divide by 2 for indistinguishable projects gives 7, but since projects are distinct, answer is 8 (choose any non‑empty subset for X).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a client meeting, you notice the presented revenue growth chart skips the Q2 data point. Which logical explanation is most appropriate?",
+        "options": [
+          "The company had zero revenue in Q2",
+          "Q2 data was omitted due to a reporting error",
+          "Q2 was merged with Q3 for strategic reasons",
+          "The chart automatically hides negative values"
+        ],
+        "answer": 1,
+        "explanation": "A missing data point often indicates a reporting or data collection error.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If Wipro’s average analyst onboarding time is 3 weeks with a standard deviation of 0.5 weeks, what is the probability that a randomly selected analyst completes onboarding in less than 2.5 weeks (assuming normal distribution)?",
+        "options": [
+          "~2.3%",
+          "~15.9%",
+          "~84.1%",
+          "~97.7%"
+        ],
+        "answer": 1,
+        "explanation": "Z = (2.5‑3)/0.5 = -1; the left‑tail probability for Z = -1 is about 15.9%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client asks you to forecast next quarter’s sales using only the past three quarters: 120, 150, 180 (in units). Which simple method gives the most reasonable estimate?",
+        "options": [
+          "Take the average (150)",
+          "Use the last value (180)",
+          "Apply linear trend (210)",
+          "Use median (150)"
+        ],
+        "answer": 2,
+        "explanation": "A linear trend (increase of 30 each quarter) projects the next value as 210.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
