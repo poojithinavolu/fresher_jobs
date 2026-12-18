@@ -10155,5 +10155,379 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=d625194a0fa57f46": {
+    "title": "We’re Hiring Freshers! | Flutter Developer | React Developer | Next.js Developer",
+    "company": "Solution Cone",
+    "updated_at": "2026-12-18T11:21:25Z",
+    "questions": [
+      {
+        "q": "Which widget is used in Flutter to create a scrollable list of items that are built lazily as they scroll into view?",
+        "options": [
+          "ListView",
+          "GridView",
+          "ListView.builder",
+          "SingleChildScrollView"
+        ],
+        "answer": 2,
+        "explanation": "ListView.builder builds its children lazily, rendering only visible items.",
+        "topic": "Flutter"
+      },
+      {
+        "q": "In Flutter, which method is called when the state of a StatefulWidget changes and the widget needs to be rebuilt?",
+        "options": [
+          "initState()",
+          "build()",
+          "setState()",
+          "dispose()"
+        ],
+        "answer": 2,
+        "explanation": "setState() notifies the framework that the internal state has changed and triggers a rebuild.",
+        "topic": "Flutter"
+      },
+      {
+        "q": "What is the purpose of the 'pubspec.yaml' file in a Flutter project?",
+        "options": [
+          "Define UI layout",
+          "Configure Android permissions",
+          "List dependencies and assets",
+          "Set up CI/CD pipelines"
+        ],
+        "answer": 2,
+        "explanation": "pubspec.yaml declares package dependencies, assets, and other project metadata.",
+        "topic": "Flutter"
+      },
+      {
+        "q": "Which hook would you use to perform a side‑effect such as fetching data after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can be configured to run only on mount.",
+        "topic": "React"
+      },
+      {
+        "q": "What does the 'key' prop help React identify when rendering lists?",
+        "options": [
+          "Component type",
+          "DOM element ID",
+          "Unique identity of each list item",
+          "CSS class name"
+        ],
+        "answer": 2,
+        "explanation": "Keys give React a stable identity for each item to efficiently update the list.",
+        "topic": "React"
+      },
+      {
+        "q": "Which of the following is a correct way to create a context with a default value of 0?",
+        "options": [
+          "React.createContext(0)",
+          "new Context(0)",
+          "Context.create(0)",
+          "React.context(0)"
+        ],
+        "answer": 0,
+        "explanation": "React.createContext accepts a default value as its argument.",
+        "topic": "React"
+      },
+      {
+        "q": "In Next.js, which folder is used for defining API routes that run on the server?",
+        "options": [
+          "pages/api",
+          "src/api",
+          "components/api",
+          "public/api"
+        ],
+        "answer": 0,
+        "explanation": "Files inside pages/api become serverless API endpoints.",
+        "topic": "Next.js"
+      },
+      {
+        "q": "What does the 'getStaticProps' function enable in a Next.js page?",
+        "options": [
+          "Client‑side data fetching",
+          "Server‑side rendering on each request",
+          "Static generation at build time",
+          "Routing between pages"
+        ],
+        "answer": 2,
+        "explanation": "getStaticProps fetches data at build time for static generation.",
+        "topic": "Next.js"
+      },
+      {
+        "q": "Which command builds a production‑ready version of a Next.js app?",
+        "options": [
+          "next start",
+          "next dev",
+          "next build",
+          "next export"
+        ],
+        "answer": 2,
+        "explanation": "next build compiles the app and prepares optimized assets for production.",
+        "topic": "Next.js"
+      },
+      {
+        "q": "Which of the following statements about JSX is true?",
+        "options": [
+          "JSX is a separate language that must be compiled to JavaScript",
+          "JSX can only return a single root element",
+          "JSX can contain HTML comments",
+          "JSX expressions must be wrapped in parentheses"
+        ],
+        "answer": 1,
+        "explanation": "JSX must have one root element; otherwise it results in a compilation error.",
+        "topic": "React"
+      },
+      {
+        "q": "Solution Cone has 3 development teams (Flutter, React, Next.js). If each team has 4 members and 2 members are shared between Flutter and React, how many distinct individuals are there?",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "answer": 0,
+        "explanation": "Total = 4+4+4 - 2 (shared) = 10 distinct individuals.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a feature that can be implemented in both Flutter and React. Which factor should you prioritize when deciding the technology?",
+        "options": [
+          "Team's favorite language",
+          "Existing codebase and reuse potential",
+          "Color of the UI",
+          "Time of day"
+        ],
+        "answer": 1,
+        "explanation": "Reusing existing code and minimizing effort is the logical priority.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Solution Cone values rapid prototyping. Which development approach aligns best with this value?",
+        "options": [
+          "Waterfall with extensive documentation",
+          "Iterative development with MVP releases",
+          "Only writing unit tests before any code",
+          "Deploying directly to production without testing"
+        ],
+        "answer": 1,
+        "explanation": "Iterative MVP releases enable quick feedback and fast prototyping.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a junior developer's pull request fails the linting rule for unused imports. What is the best immediate action?",
+        "options": [
+          "Merge anyway to save time",
+          "Ask the developer to fix the lint errors",
+          "Ignore the rule for this file",
+          "Delete the entire pull request"
+        ],
+        "answer": 1,
+        "explanation": "Fixing lint errors maintains code quality and teaches best practices.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "If a Next.js page takes 200 ms to render on the server and 150 ms on the client, what is the total perceived load time for a first‑time visitor?",
+        "options": [
+          "200 ms",
+          "150 ms",
+          "350 ms",
+          "Depends on network latency"
+        ],
+        "answer": 2,
+        "explanation": "First‑time load includes both server rendering (200 ms) and client hydration (150 ms).",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://egug.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1/job/26017779/?keyword=analyst&mode=location": {
+    "title": "American Express Hiring Freshers 2026: Analyst –  Data Analytics & Data Science| Freshers Eligible | Apply Now",
+    "company": "American Express",
+    "updated_at": "2026-12-18T11:21:25Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells with numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) set to FALSE ensure?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following is a measure of central tendency?",
+        "options": [
+          "Standard deviation",
+          "Variance",
+          "Mean",
+          "Range"
+        ],
+        "answer": 2,
+        "explanation": "Mean is a common measure of central tendency.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In a dataset, outliers are best identified using which statistical technique?",
+        "options": [
+          "Z‑score",
+          "Linear regression",
+          "Correlation matrix",
+          "Pivot table"
+        ],
+        "answer": 0,
+        "explanation": "Z‑score shows how many standard deviations a value is from the mean.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In Excel, which feature prevents users from entering dates earlier than 01‑Jan‑2020 in a column?",
+        "options": [
+          "Conditional Formatting",
+          "Data Validation with Custom formula",
+          "Protect Sheet",
+          "Filter"
+        ],
+        "answer": 1,
+        "explanation": "Data Validation with a custom rule can restrict date entries.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "Which of the following is NOT a typical step in data validation?",
+        "options": [
+          "Checking for missing values",
+          "Normalizing data types",
+          "Running a macro to delete rows",
+          "Verifying referential integrity"
+        ],
+        "answer": 2,
+        "explanation": "Deleting rows via a macro is a cleaning action, not validation.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "A merchant’s transaction volume dropped 15% month‑over‑month. Which first analysis would you perform?",
+        "options": [
+          "Build a predictive model for next quarter",
+          "Check for data collection gaps",
+          "Create a dashboard of daily volumes",
+          "Run a hypothesis test on average spend"
+        ],
+        "answer": 1,
+        "explanation": "Ensuring the data is complete is the first step before deeper analysis.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "When faced with a large dataset that cannot fit into memory, which technique is most appropriate?",
+        "options": [
+          "Use Excel PivotTables",
+          "Sample a subset of rows",
+          "Apply chunk processing or streaming",
+          "Increase cell formatting"
+        ],
+        "answer": 2,
+        "explanation": "Chunk processing allows handling data larger than memory.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "Which chart type is best suited to show the trend of monthly transaction counts over a year?",
+        "options": [
+          "Pie chart",
+          "Stacked column chart",
+          "Line chart",
+          "Scatter plot"
+        ],
+        "answer": 2,
+        "explanation": "Line charts effectively display trends over time.",
+        "topic": "Excel"
+      },
+      {
+        "q": "If two variables have a Pearson correlation coefficient of -0.85, what does this indicate?",
+        "options": [
+          "Strong positive linear relationship",
+          "Weak negative linear relationship",
+          "Strong negative linear relationship",
+          "No linear relationship"
+        ],
+        "answer": 2,
+        "explanation": "A coefficient close to -1 indicates a strong negative linear relationship.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "American Express wants to prioritize high‑value customers for a new loyalty program. Which logical criterion is most appropriate?",
+        "options": [
+          "Customers with the most recent transactions",
+          "Customers with the highest average transaction amount",
+          "Customers with the longest account tenure",
+          "Customers who use the mobile app most often"
+        ],
+        "answer": 1,
+        "explanation": "High average transaction amount directly reflects high value.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a fraud detection model flags 2% of all transactions and catches 80% of fraudulent ones, what is the model’s recall?",
+        "options": [
+          "0.02",
+          "0.80",
+          "0.18",
+          "0.20"
+        ],
+        "answer": 1,
+        "explanation": "Recall is the proportion of actual frauds detected, given as 80%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a peak travel season, transaction latency spikes. As an analyst, what is your first action?",
+        "options": [
+          "Recommend increasing server capacity",
+          "Gather latency logs and compare with baseline",
+          "Notify customers about delays",
+          "Change the payment gateway provider"
+        ],
+        "answer": 1,
+        "explanation": "Collecting and analyzing logs identifies the root cause before any changes.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A partner merchant reports a discrepancy between their sales report and Amex’s settlement data. Which step should you take first?",
+        "options": [
+          "Adjust the settlement amount immediately",
+          "Request the merchant’s raw transaction logs",
+          "Escalate to legal team",
+          "Run a data reconciliation script"
+        ],
+        "answer": 3,
+        "explanation": "Running a reconciliation script quickly checks where the mismatch occurs.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Which metric would best help evaluate the success of a new data‑driven credit scoring model?",
+        "options": [
+          "Number of credit applications received",
+          "Average processing time per application",
+          "Model’s AUC‑ROC score",
+          "Customer satisfaction survey rating"
+        ],
+        "answer": 2,
+        "explanation": "AUC‑ROC measures the discriminative ability of a classification model.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
