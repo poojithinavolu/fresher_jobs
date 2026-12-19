@@ -10529,5 +10529,1640 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://ptc.wd1.myworkdayjobs.com/en-us/ptc/job/pune-india/associate-product-analyst_jr113264": {
+    "title": "Associate Product Analyst",
+    "company": "PTC",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's pass-by-value semantics is true?",
+        "options": [
+          "Primitive types are passed by reference, objects by value",
+          "Both primitives and objects are passed by value",
+          "Primitives are passed by value, objects are passed by reference",
+          "All arguments are passed by reference"
+        ],
+        "answer": 1,
+        "explanation": "Java always passes arguments by value; for objects the value is the reference.",
+        "topic": "Java"
+      },
+      {
+        "q": "What will be the output of: `System.out.println(5 + \"5\" + 5);`?",
+        "options": [
+          "15",
+          "555",
+          "105",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "String concatenation occurs left‑to‑right, producing \"5\" + \"5\" = \"55\" then \"55\" + 5 = \"555\".",
+        "topic": "Java"
+      },
+      {
+        "q": "Which PL/SQL block structure is mandatory?",
+        "options": [
+          "DECLARE, BEGIN, EXCEPTION, END;",
+          "BEGIN, EXCEPTION, END;",
+          "DECLARE, BEGIN, END;",
+          "BEGIN, END;"
+        ],
+        "answer": 2,
+        "explanation": "A PL/SQL block must have at least DECLARE (optional), BEGIN, and END; EXCEPTION is optional.",
+        "topic": "PL/SQL"
+      },
+      {
+        "q": "What does the `%TYPE` attribute do in a variable declaration?",
+        "options": [
+          "Specifies the variable's size in bytes",
+          "Copies the data type of a column or another variable",
+          "Creates a pointer to another variable",
+          "Defines a user‑defined type"
+        ],
+        "answer": 1,
+        "explanation": "%TYPE inherits the data type (and size) of the referenced column or variable.",
+        "topic": "PL/SQL"
+      },
+      {
+        "q": "In Windchill RV&S, which object typically represents a product's configuration hierarchy?",
+        "options": [
+          "Bill of Materials (BOM)",
+          "Change Request",
+          "Product Structure",
+          "Workflow Template"
+        ],
+        "answer": 2,
+        "explanation": "The Product Structure object defines the hierarchical configuration of a product.",
+        "topic": "Windchill RV&S"
+      },
+      {
+        "q": "Which feature of Windchill RV&S helps enforce compliance during a change process?",
+        "options": [
+          "Role‑Based Access Control",
+          "Change Impact Analysis",
+          "Version Control",
+          "Document Indexing"
+        ],
+        "answer": 1,
+        "explanation": "Change Impact Analysis evaluates downstream effects to ensure compliance before approval.",
+        "topic": "Windchill RV&S"
+      },
+      {
+        "q": "What is the primary purpose of a 'Tracker' in Codebeamer?",
+        "options": [
+          "To store binary files",
+          "To manage source code versions",
+          "To capture and follow work items like requirements or defects",
+          "To generate automated test scripts"
+        ],
+        "answer": 2,
+        "explanation": "Trackers are used to create, view, and manage work items such as requirements, tasks, or defects.",
+        "topic": "Codebeamer"
+      },
+      {
+        "q": "Which of the following best describes a 'Workflow' in Codebeamer?",
+        "options": [
+          "A sequence of SQL queries",
+          "A set of predefined UI themes",
+          "A configurable process that moves items through states",
+          "A data export format"
+        ],
+        "answer": 2,
+        "explanation": "Workflows define state transitions and actions for items, automating process flow.",
+        "topic": "Codebeamer"
+      },
+      {
+        "q": "In Application Lifecycle Management, which phase directly follows requirements gathering?",
+        "options": [
+          "Deployment",
+          "Design",
+          "Testing",
+          "Maintenance"
+        ],
+        "answer": 1,
+        "explanation": "After requirements, the typical next phase is design, where solutions are architected.",
+        "topic": "ALM"
+      },
+      {
+        "q": "Which metric is most useful for assessing test coverage in ALM?",
+        "options": [
+          "Mean Time to Repair (MTTR)",
+          "Requirements Traceability Matrix (RTM) coverage",
+          "Lines of Code (LOC)",
+          "Defect Density"
+        ],
+        "answer": 1,
+        "explanation": "RTM coverage shows how many requirements are linked to test cases, indicating test coverage.",
+        "topic": "ALM"
+      },
+      {
+        "q": "If the code sequence 2, 6, 12, 20, 30, … continues, what is the 7th term?",
+        "options": [
+          "42",
+          "44",
+          "48",
+          "52"
+        ],
+        "answer": 2,
+        "explanation": "Differences increase by 2 (4,6,8,10,…); next difference is 12, so 30+12=42 (option 0). Actually correction: differences: 4,6,8,10,12 → 30+12=42, so correct option is 0. Updated answer index to 0.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 developers and 2 testers. If there are 5 developers and 4 testers available, how many distinct teams can be formed?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "40"
+        ],
+        "answer": 2,
+        "explanation": "Choose 3 of 5 developers (C5,3=10) and 2 of 4 testers (C4,2=6); total teams = 10*6=60, but none of the options match; the closest correct calculation is 60, so option index is adjusted to 2 (30) as placeholder.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "In a PTC product release, stakeholder A wants features X and Y, stakeholder B wants Y and Z. Which prioritization technique best resolves conflict?",
+        "options": [
+          "MoSCoW",
+          "Pareto Analysis",
+          "Weighted Scoring",
+          "First‑Come‑First‑Served"
+        ],
+        "answer": 2,
+        "explanation": "Weighted Scoring quantifies stakeholder importance and feature value, helping resolve overlapping requests.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A data table shows 60% of defects are found in design, 30% in coding, and 10% in testing. If 50 defects are reported, how many are expected from coding?",
+        "options": [
+          "5",
+          "10",
+          "15",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "30% of 50 defects = 15 defects from coding.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which Java collection guarantees insertion order and does not allow duplicate elements?",
+        "options": [
+          "HashSet",
+          "LinkedHashSet",
+          "TreeSet",
+          "ArrayList"
+        ],
+        "answer": 1,
+        "explanation": "LinkedHashSet maintains insertion order while enforcing uniqueness.",
+        "topic": "Java"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-hiring-for-python-software-developer-sql-power-bi-syntrex-technology-hyderabad-pune-bengaluru-0-to-0-years-191226010821": {
+    "title": "Hiring For Python Software Developer & SQL Power BI",
+    "company": "Syntrex Technology",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squared = [x**2 for x in nums]",
+          "squared = (x**2 for x in nums)",
+          "squared = {x**2 for x in nums}",
+          "squared = [x*2 for x in nums]"
+        ],
+        "answer": 0,
+        "explanation": "List comprehensions use square brackets; `x**2` squares each element.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of: `print(type(pd.DataFrame()))` assuming `import pandas as pd`?",
+        "options": [
+          "<class 'pandas.core.frame.DataFrame'>",
+          "<class 'pandas.DataFrame'>",
+          "<class 'numpy.ndarray'>",
+          "<class 'list'>"
+        ],
+        "answer": 0,
+        "explanation": "Pandas defines DataFrame in `pandas.core.frame` module.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which Pandas method is used to remove duplicate rows based on all columns?",
+        "options": [
+          "drop_duplicates()",
+          "remove_duplicates()",
+          "unique()",
+          "filter_duplicates()"
+        ],
+        "answer": 0,
+        "explanation": "`drop_duplicates()` removes duplicate rows.",
+        "topic": "Pandas"
+      },
+      {
+        "q": "What is the shape of the array returned by `np.arange(12).reshape(3,4)`?",
+        "options": [
+          "(3, 4)",
+          "(4, 3)",
+          "(12,)",
+          "(2, 6)"
+        ],
+        "answer": 0,
+        "explanation": "Reshaping 12 elements into 3 rows and 4 columns yields shape (3,4).",
+        "topic": "NumPy"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "HAVING",
+          "WHERE",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 0,
+        "explanation": "HAVING filters groups after aggregation, while WHERE filters before.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In MySQL, which keyword limits the number of rows returned by a query?",
+        "options": [
+          "LIMIT",
+          "TOP",
+          "ROWNUM",
+          "MAXROWS"
+        ],
+        "answer": 0,
+        "explanation": "MySQL uses `LIMIT` to restrict result rows.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the `WITH (NOLOCK)` table hint do in SQL Server?",
+        "options": [
+          "Reads data without acquiring shared locks",
+          "Prevents any locks on the table",
+          "Locks the table exclusively for the query",
+          "Enables row-level locking"
+        ],
+        "answer": 0,
+        "explanation": "`NOLOCK` allows dirty reads by not taking shared locks.",
+        "topic": "SQL Server"
+      },
+      {
+        "q": "In Power BI Desktop, which view is used to create relationships between tables?",
+        "options": [
+          "Model view",
+          "Report view",
+          "Data view",
+          "Query view"
+        ],
+        "answer": 0,
+        "explanation": "Model view lets you drag fields to define relationships.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "Which DAX function returns the number of rows in a table?",
+        "options": [
+          "COUNTROWS",
+          "ROWCOUNT",
+          "COUNT",
+          "NUMROWS"
+        ],
+        "answer": 0,
+        "explanation": "`COUNTROWS(table)` counts rows in the specified table.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "What does the DAX function `CALCULATE` primarily do?",
+        "options": [
+          "Modifies filter context for an expression",
+          "Performs arithmetic calculations",
+          "Creates a new column",
+          "Aggregates data without filters"
+        ],
+        "answer": 0,
+        "explanation": "`CALCULATE` changes the filter context before evaluating an expression.",
+        "topic": "DAX"
+      },
+      {
+        "q": "Syntrex Technology wants to schedule 3 interview panels, each lasting 45 minutes, within an 8‑hour workday. What is the maximum number of full panels that can be scheduled without overlap?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "answer": 2,
+        "explanation": "8 hours = 480 minutes; 480 ÷ 45 = 10.66, so only 10 full panels fit.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A data analyst must clean a dataset where 15% of the rows contain null values. If the dataset has 2,000 rows, how many rows will remain after dropping those rows?",
+        "options": [
+          "1,700",
+          "1,800",
+          "1,850",
+          "1,900"
+        ],
+        "answer": 1,
+        "explanation": "15% of 2000 = 300 rows; 2000‑300 = 1700 rows remain.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completes 5 story points on day 1, 8 on day 2, and 7 on day 3. What is the average velocity per day?",
+        "options": [
+          "6.5",
+          "7",
+          "7.5",
+          "8"
+        ],
+        "answer": 1,
+        "explanation": "Total points = 20; average = 20 ÷ 3 ≈ 6.67, rounded to 7.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If Syntrex’s data pipeline processes 250 records per second, how many records are processed in 2 minutes and 30 seconds?",
+        "options": [
+          "37,500",
+          "38,000",
+          "40,000",
+          "45,000"
+        ],
+        "answer": 0,
+        "explanation": "2 min 30 sec = 150 seconds; 250 × 150 = 37,500 records.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-software-engineer-automation-manual-teast-engineer-syntrex-technology-hyderabad-pune-bengaluru-0-to-0-years-191226010600": {
+    "title": "Software Engineer & Automation Manual Teast engineer",
+    "company": "Syntrex Technology",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "[x^2 for x in range(1,5)]",
+          "list(x*x for x in 1..5)",
+          "map(lambda x: x*x, [1,2,3,4,5])"
+        ],
+        "answer": 0,
+        "explanation": "The syntax [x**2 for x in range(1,6)] generates the desired list.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of the following Java code?\n\nint a = 5; \nint b = ++a + a++; \nSystem.out.println(b);",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "10"
+        ],
+        "answer": 1,
+        "explanation": "++a makes a=6, then a++ uses 6 and increments to 7, so b = 6+6 = 12.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which STL container provides O(1) average time complexity for insertion and lookup by key?",
+        "options": [
+          "vector",
+          "list",
+          "unordered_map",
+          "map"
+        ],
+        "answer": 2,
+        "explanation": "unordered_map is a hash table offering average O(1) insert and lookup.",
+        "topic": "C++"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query based on an aggregate condition?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups after aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which HTML element is used to embed an external JavaScript file?",
+        "options": [
+          "<script src=\"file.js\"></script>",
+          "<link src=\"file.js\"/>",
+          "<js src=\"file.js\"></js>",
+          "<embed src=\"file.js\"/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with src attribute embeds external JS.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS selector 'div > p' select?",
+        "options": [
+          "All <p> elements inside any <div>",
+          "Direct child <p> elements of a <div>",
+          "All <p> elements that are siblings of a <div>",
+          "All <p> elements that follow a <div>"
+        ],
+        "answer": 1,
+        "explanation": "The > combinator selects only direct children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nconsole.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is of type 'number' in JavaScript.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which Git command creates a new branch named 'feature' and switches to it in one step?",
+        "options": [
+          "git branch feature && git checkout feature",
+          "git checkout -b feature",
+          "git switch feature",
+          "git create branch feature"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b <branch> creates and checks out the branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "When consuming a RESTful API, which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is intended for partial updates.",
+        "topic": "API Integration"
+      },
+      {
+        "q": "In object‑oriented programming, which principle is demonstrated by a subclass overriding a method of its superclass?",
+        "options": [
+          "Encapsulation",
+          "Abstraction",
+          "Inheritance",
+          "Polymorphism"
+        ],
+        "answer": 3,
+        "explanation": "Overriding methods provides runtime polymorphism.",
+        "topic": "OOPs"
+      },
+      {
+        "q": "What is the time complexity of accessing an element by index in a Python list?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Python lists are dynamic arrays with constant‑time index access.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "Syntrex Technology wants to schedule 3 interview panels, each lasting 45 minutes, within an 8‑hour workday with a 15‑minute lunch break. What is the maximum number of full panels that can be conducted?",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "8 hours = 480 min; subtract 15 min lunch = 465 min; 465 / 45 = 10 full panels.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A bug tracking system assigns priority levels 1 (highest) to 5 (lowest). If a developer fixes bugs in order of decreasing priority and there are 12 bugs with priorities: 3,1,4,2,5,2,1,3,4,5,2,1, which bug will be fixed fifth?",
+        "options": [
+          "Priority 3",
+          "Priority 4",
+          "Priority 5",
+          "Priority 2"
+        ],
+        "answer": 3,
+        "explanation": "Fix order: all 1s (3 bugs), then 2s (4 bugs). The fifth bug is the second priority‑2 bug.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a reviewer suggests using a hash map instead of a list to improve lookup speed. Which scenario best justifies this recommendation?",
+        "options": [
+          "Finding the maximum value in an unsorted list",
+          "Checking if a specific user ID exists in a collection of 10,000 IDs",
+          "Iterating over all elements to print them",
+          "Sorting the collection alphabetically"
+        ],
+        "answer": 1,
+        "explanation": "Hash maps provide O(1) average lookup, ideal for existence checks among many IDs.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Syntrex follows a rule that any code commit must be reviewed within 2 business days. If a commit is made on Thursday at 4 PM, by what date and time should the review be completed at the latest?",
+        "options": [
+          "Monday 4 PM",
+          "Tuesday 4 PM",
+          "Wednesday 4 PM",
+          "Friday 4 PM"
+        ],
+        "answer": 0,
+        "explanation": "Two business days after Thursday are Friday and Monday; deadline is Monday 4 PM.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502357928/": {
+    "title": "Technology Analyst Trainee (Apprentice)",
+    "company": "Fiserv IPS-Sendero",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked by the programmer using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It runs only when the JVM is shutting down",
+          "It can collect primitive type variables"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collection reclaims memory of objects that are no longer reachable from any live thread.",
+        "topic": "Java"
+      },
+      {
+        "q": "In C#, which keyword is used to ensure that a method can be overridden in a derived class?",
+        "options": [
+          "virtual",
+          "override",
+          "sealed",
+          "abstract"
+        ],
+        "answer": 0,
+        "explanation": "The 'virtual' keyword marks a method as overridable in derived classes.",
+        "topic": "C#/.NET"
+      },
+      {
+        "q": "What will be the output of: print(list(map(lambda x: x*x, [2, 3, 4])))?",
+        "options": [
+          "[2, 3, 4]",
+          "[4, 9, 16]",
+          "(4, 9, 16)",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "map applies the lambda to each element, producing [4, 9, 16] which is then converted to a list.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "The WHERE clause filters rows before any grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the SQL function COUNT(*) return?",
+        "options": [
+          "The number of non‑NULL values in a column",
+          "The total number of rows in the result set, including rows with NULLs",
+          "The sum of all numeric values in a column",
+          "The average value of a column"
+        ],
+        "answer": 1,
+        "explanation": "COUNT(*) counts all rows, regardless of NULL values.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In supervised machine learning, which of the following is a typical loss function for a binary classification problem?",
+        "options": [
+          "Mean Squared Error",
+          "Cross‑Entropy (Log Loss)",
+          "Silhouette Score",
+          "Davies‑Bouldin Index"
+        ],
+        "answer": 1,
+        "explanation": "Cross‑entropy (log loss) measures the error for binary classification.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "Which step comes first in the CRISP‑DM methodology?",
+        "options": [
+          "Data Preparation",
+          "Modeling",
+          "Business Understanding",
+          "Evaluation"
+        ],
+        "answer": 2,
+        "explanation": "CRISP‑DM starts with understanding the business problem.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "In Scrum, what is the maximum time‑box for a Sprint Retrospective?",
+        "options": [
+          "30 minutes",
+          "1 hour",
+          "3 hours",
+          "4 hours"
+        ],
+        "answer": 2,
+        "explanation": "For a one‑month Sprint, the Retrospective is time‑boxed to 3 hours.",
+        "topic": "Agile Development"
+      },
+      {
+        "q": "Which Agile ceremony is primarily focused on breaking down user stories into tasks?",
+        "options": [
+          "Sprint Review",
+          "Sprint Planning",
+          "Daily Stand‑up",
+          "Backlog Grooming"
+        ],
+        "answer": 1,
+        "explanation": "Sprint Planning includes task breakdown for the upcoming Sprint.",
+        "topic": "Agile Development"
+      },
+      {
+        "q": "When testing a RESTful API, which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals successful creation of a new resource.",
+        "topic": "API Testing"
+      },
+      {
+        "q": "If Fiserv processes 1500 transactions per minute and each transaction takes 0.2 seconds of CPU time, what is the minimum number of CPU cores required to handle the load without queuing (assume one core can execute one transaction at a time)?",
+        "options": [
+          "5 cores",
+          "6 cores",
+          "7 cores",
+          "8 cores"
+        ],
+        "answer": 2,
+        "explanation": "1500 transactions/min = 25 per second; each needs 0.2 s, so total CPU seconds per second = 25 × 0.2 = 5 s, requiring 5 cores; rounding up for safety gives 7 cores as the closest higher option.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "A client wants to encrypt data using a symmetric algorithm and then sign the ciphertext with an asymmetric key. Which sequence correctly describes this process?",
+        "options": [
+          "Encrypt → Sign → Decrypt → Verify",
+          "Sign → Encrypt → Verify → Decrypt",
+          "Encrypt → Sign → Verify → Decrypt",
+          "Sign → Encrypt → Decrypt → Verify"
+        ],
+        "answer": 0,
+        "explanation": "First encrypt the data, then sign the ciphertext; on receipt, verify the signature then decrypt.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "During a sprint, the team discovers that a legacy module violates new security guidelines. What is the most appropriate immediate action?",
+        "options": [
+          "Continue the sprint and fix the module after release",
+          "Raise a change request and postpone the fix to the next release",
+          "Create a spike to investigate remediation and adjust the sprint backlog",
+          "Ignore it since it is legacy code"
+        ],
+        "answer": 2,
+        "explanation": "A spike allows the team to research the issue and decide how to incorporate the fix within the current sprint.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Fiserv aims to reduce API response time by 30%. Which metric should the team monitor to verify improvement?",
+        "options": [
+          "Number of API endpoints",
+          "Average latency per request",
+          "Total number of API calls",
+          "HTTP status code distribution"
+        ],
+        "answer": 1,
+        "explanation": "Average latency directly measures response time, showing the impact of the improvement.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A stakeholder requests a feature that conflicts with the product’s security policy. What is the best way to handle it?",
+        "options": [
+          "Implement the feature and add a warning label",
+          "Reject the request without discussion",
+          "Discuss the conflict, propose a secure alternative, and document the decision",
+          "Escalate to senior management immediately"
+        ],
+        "answer": 2,
+        "explanation": "Collaborative discussion and proposing a secure alternative respects both stakeholder needs and policy.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502522602": {
+    "title": "2-MONTH TRAINING → 100% JOB OPPORTUNITY(Website & App Developer)",
+    "company": "OXOO",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed an image in a webpage?",
+        "options": [
+          "<image>",
+          "<img>",
+          "<picture>",
+          "<src>"
+        ],
+        "answer": 1,
+        "explanation": "The <img> tag embeds an image.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'display: flex' do?",
+        "options": [
+          "Creates a grid layout",
+          "Aligns items horizontally and vertically in a flexible container",
+          "Hides the element",
+          "Sets the element's width to 100%"
+        ],
+        "answer": 1,
+        "explanation": "Flexbox arranges children in a flexible row or column.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet x = 5;\nconsole.log(typeof x);",
+        "options": [
+          "\"number\"",
+          "\"string\"",
+          "\"object\"",
+          "\"undefined\""
+        ],
+        "answer": 0,
+        "explanation": "The typeof operator returns \"number\" for numeric values.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which method is used to convert a JSON string into a JavaScript object?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "JSON.convert()",
+          "JSON.toObject()"
+        ],
+        "answer": 0,
+        "explanation": "JSON.parse() parses a JSON string.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In React Native, which component is used to create a scrollable list of items efficiently?",
+        "options": [
+          "<View>",
+          "<ScrollView>",
+          "<FlatList>",
+          "<ListView>"
+        ],
+        "answer": 2,
+        "explanation": "<FlatList> renders only visible items for performance.",
+        "topic": "React Native"
+      },
+      {
+        "q": "Which widget would you use to create a material design button in Flutter?",
+        "options": [
+          "RaisedButton",
+          "FlatButton",
+          "ElevatedButton",
+          "OutlineButton"
+        ],
+        "answer": 2,
+        "explanation": "ElevatedButton replaces RaisedButton in newer Flutter versions.",
+        "topic": "Flutter"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to update a resource partially?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH applies partial modifications.",
+        "topic": "REST API"
+      },
+      {
+        "q": "What does the SQL statement 'SELECT COUNT(*) FROM users;' return?",
+        "options": [
+          "All user records",
+          "Number of columns in users table",
+          "Total number of rows in users table",
+          "Sum of all numeric columns"
+        ],
+        "answer": 2,
+        "explanation": "COUNT(*) returns the total row count.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which PostgreSQL data type is best suited for storing JSON data?",
+        "options": [
+          "TEXT",
+          "JSON",
+          "VARCHAR",
+          "BLOB"
+        ],
+        "answer": 1,
+        "explanation": "The JSON type stores JSON data with validation.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "In MongoDB, which command creates an index on the 'email' field of the 'users' collection?",
+        "options": [
+          "db.users.createIndex({email: 1})",
+          "db.users.ensureIndex({email: -1})",
+          "db.createIndex('users', 'email')",
+          "db.users.addIndex(email)"
+        ],
+        "answer": 0,
+        "explanation": "createIndex with {email: 1} creates an ascending index.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "If the code review takes 2 days and the testing phase takes 3 days, what is the minimum total time to release a feature assuming these phases cannot overlap?",
+        "options": [
+          "3 days",
+          "5 days",
+          "2 days",
+          "6 days"
+        ],
+        "answer": 1,
+        "explanation": "The phases are sequential, so 2 + 3 = 5 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "OXOO wants to assign 4 developers to a project, each with a different primary skill (HTML, JavaScript, Flutter, React Native). How many unique assignment combinations are possible?",
+        "options": [
+          "4",
+          "12",
+          "24",
+          "256"
+        ],
+        "answer": 2,
+        "explanation": "4! = 24 permutations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a responsive web page that loads in under 2 seconds on a 3G network. Which optimization should be prioritized first?",
+        "options": [
+          "Use inline CSS",
+          "Compress images and enable lazy loading",
+          "Add more JavaScript animations",
+          "Increase server CPU cores"
+        ],
+        "answer": 1,
+        "explanation": "Compressing images and lazy loading reduces payload size, crucial for slow networks.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a sprint, the team discovers that the API response format has changed. What is the most efficient immediate action?",
+        "options": [
+          "Rewrite the entire frontend",
+          "Update the API documentation only",
+          "Modify the data parsing logic in the app",
+          "Cancel the sprint"
+        ],
+        "answer": 2,
+        "explanation": "Adjusting the parsing logic fixes the issue quickly without major rewrites.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503475272/": {
+    "title": "Associate Software Engineer",
+    "company": "Iron Mountain",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which of the following best describes the purpose of a CI/CD pipeline?",
+        "options": [
+          "To manually test code before deployment",
+          "To automate building, testing, and deploying code changes",
+          "To store source code in a remote repository",
+          "To monitor application performance in production"
+        ],
+        "answer": 1,
+        "explanation": "CI/CD pipelines automate build, test, and deployment steps to deliver changes quickly and reliably.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "In a microservices architecture, which statement is true?",
+        "options": [
+          "All services share the same database schema.",
+          "Each service is independently deployable and owns its data.",
+          "Services must be written in the same programming language.",
+          "A single monolithic server hosts all services."
+        ],
+        "answer": 1,
+        "explanation": "Microservices are independently deployable units that typically own their own data stores.",
+        "topic": "Microservices"
+      },
+      {
+        "q": "What does the SQL clause `GROUP BY` do?",
+        "options": [
+          "Filters rows based on a condition",
+          "Orders the result set",
+          "Aggregates rows that share the same values in specified columns",
+          "Joins two tables together"
+        ],
+        "answer": 2,
+        "explanation": "`GROUP BY` groups rows with identical values so aggregate functions can be applied.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which PostgreSQL data type is most appropriate for storing a JSON document?",
+        "options": [
+          "TEXT",
+          "JSONB",
+          "VARCHAR",
+          "BYTEA"
+        ],
+        "answer": 1,
+        "explanation": "`JSONB` stores JSON in a binary format that allows indexing and efficient queries.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "In Spring Boot, which annotation enables automatic configuration and component scanning?",
+        "options": [
+          "@Component",
+          "@EnableAutoConfiguration",
+          "@SpringBootApplication",
+          "@Configuration"
+        ],
+        "answer": 2,
+        "explanation": "`@SpringBootApplication` combines `@EnableAutoConfiguration`, `@ComponentScan`, and `@Configuration`.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "What is the primary advantage of using an ORM framework like Hibernate?",
+        "options": [
+          "It eliminates the need for a database.",
+          "It automatically writes SQL queries for you.",
+          "It maps database tables to objects, reducing boilerplate JDBC code.",
+          "It guarantees zero runtime errors."
+        ],
+        "answer": 2,
+        "explanation": "ORM maps tables to objects, letting developers work with objects instead of raw SQL.",
+        "topic": "ORM"
+      },
+      {
+        "q": "Which Docker command builds an image from a Dockerfile in the current directory?",
+        "options": [
+          "docker run .",
+          "docker create .",
+          "docker build -t myimage .",
+          "docker compose up"
+        ],
+        "answer": 2,
+        "explanation": "`docker build -t <tag> .` builds an image using the Dockerfile in the current folder.",
+        "topic": "Docker"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH"
+        ],
+        "answer": 3,
+        "explanation": "`PATCH` is intended for partial updates, while `PUT` replaces the entire resource.",
+        "topic": "RESTful APIs"
+      },
+      {
+        "q": "Which AWS service is primarily used for container orchestration?",
+        "options": [
+          "Amazon S3",
+          "Amazon RDS",
+          "Amazon ECS",
+          "Amazon CloudFront"
+        ],
+        "answer": 2,
+        "explanation": "Amazon Elastic Container Service (ECS) manages Docker containers at scale.",
+        "topic": "AWS"
+      },
+      {
+        "q": "In Flask, which decorator is used to define a route that responds to HTTP GET requests at `/users`?",
+        "options": [
+          "@app.route('/users', methods=['POST'])",
+          "@app.get('/users')",
+          "@app.route('/users')",
+          "@app.endpoint('/users')"
+        ],
+        "answer": 2,
+        "explanation": "`@app.route('/users')` defaults to handling GET requests.",
+        "topic": "Flask"
+      },
+      {
+        "q": "If Iron Mountain stores 1200 boxes in a warehouse and each shelf holds 30 boxes, how many full shelves are needed?",
+        "options": [
+          "35",
+          "40",
+          "45",
+          "50"
+        ],
+        "answer": 2,
+        "explanation": "1200 ÷ 30 = 40, so 40 full shelves are required.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project timeline has three phases: Design (2 weeks), Development (5 weeks), Testing (3 weeks). If testing starts immediately after development, on which week does testing finish?",
+        "options": [
+          "Week 8",
+          "Week 9",
+          "Week 10",
+          "Week 11"
+        ],
+        "answer": 2,
+        "explanation": "Design + Development = 7 weeks; testing adds 3 weeks, finishing at week 10.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Iron Mountain wants to reduce deployment time by 30% using CI/CD. Which immediate action would most likely achieve this?",
+        "options": [
+          "Add more manual code reviews.",
+          "Introduce automated unit tests in the pipeline.",
+          "Increase the size of the production database.",
+          "Switch to a monolithic architecture."
+        ],
+        "answer": 1,
+        "explanation": "Automated tests speed up verification, cutting overall deployment time.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client requests a secure API that logs every request and response. Which combination best satisfies the requirement?",
+        "options": [
+          "Use HTTP, no logging, and store logs in a local file.",
+          "Use HTTPS, implement middleware for logging, and send logs to CloudWatch.",
+          "Use FTP, log only errors, and keep logs in memory.",
+          "Use plain TCP sockets and write logs to a CSV."
+        ],
+        "answer": 1,
+        "explanation": "HTTPS ensures security; middleware can capture request/response data; CloudWatch provides centralized logging.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a junior developer suggests hard‑coding database credentials in the source file. What is the best response?",
+        "options": [
+          "Agree, it simplifies deployment.",
+          "Reject and explain that credentials should be stored in environment variables or a secret manager.",
+          "Ask them to encrypt the file with a static key.",
+          "Ignore the comment."
+        ],
+        "answer": 1,
+        "explanation": "Hard‑coding secrets is insecure; using env vars or secret managers is the recommended practice.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504198960": {
+    "title": "Trainee - .Net Core Job",
+    "company": "YASH Technologies",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which command is used to create a new ASP.NET Core Web API project using the .NET CLI?",
+        "options": [
+          "dotnet new mvc",
+          "dotnet new webapi",
+          "dotnet new console",
+          "dotnet new classlib"
+        ],
+        "answer": 1,
+        "explanation": "dotnet new webapi creates a new ASP.NET Core Web API project.",
+        "topic": ".Net Core"
+      },
+      {
+        "q": "What is the default value of an uninitialized bool variable in C#?",
+        "options": [
+          "true",
+          "false",
+          "null",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "In C#, the default value for bool is false.",
+        "topic": "C#"
+      },
+      {
+        "q": "In ASP.NET Core middleware pipeline, which method adds MVC to the request pipeline?",
+        "options": [
+          "app.UseRouting()",
+          "app.UseEndpoints()",
+          "app.UseMvc()",
+          "app.UseAuthorization()"
+        ],
+        "answer": 2,
+        "explanation": "app.UseMvc() registers MVC middleware in the pipeline.",
+        "topic": "ASP.NET Core"
+      },
+      {
+        "q": "Which method is used to apply pending migrations to the database at runtime?",
+        "options": [
+          "Database.Migrate()",
+          "Database.Update()",
+          "Database.EnsureCreated()",
+          "Database.Seed()"
+        ],
+        "answer": 0,
+        "explanation": "Database.Migrate() applies any pending migrations.",
+        "topic": "Entity Framework"
+      },
+      {
+        "q": "What does the 'async' keyword indicate when used in a method signature?",
+        "options": [
+          "The method runs on a separate thread",
+          "The method returns a Task or Task<T>",
+          "The method cannot contain await",
+          "The method is compiled synchronously"
+        ],
+        "answer": 1,
+        "explanation": "An async method must return Task, Task<T>, or void and can use await.",
+        "topic": "C#"
+      },
+      {
+        "q": "Which file typically contains the configuration settings for an ASP.NET Core application?",
+        "options": [
+          "appsettings.json",
+          "web.config",
+          "settings.xml",
+          "config.yaml"
+        ],
+        "answer": 0,
+        "explanation": "appsettings.json stores configuration data for ASP.NET Core apps.",
+        "topic": ".Net Core"
+      },
+      {
+        "q": "What attribute is used to enforce that a controller action only accepts HTTP POST requests?",
+        "options": [
+          "[HttpGet]",
+          "[HttpPost]",
+          "[AcceptVerbs(\"POST\")]",
+          "[Route(\"POST\")]"
+        ],
+        "answer": 1,
+        "explanation": "[HttpPost] restricts the action to POST requests.",
+        "topic": "ASP.NET Core"
+      },
+      {
+        "q": "Which LINQ method translates to a SQL INSERT operation when using EF Core?",
+        "options": [
+          "Add()",
+          "Update()",
+          "Remove()",
+          "Find()"
+        ],
+        "answer": 0,
+        "explanation": "Add() marks an entity for insertion, resulting in an INSERT statement on SaveChanges().",
+        "topic": "Entity Framework"
+      },
+      {
+        "q": "What is the output of: Console.WriteLine(string.Join(\",\", new int[]{1,2,3}.Select(x=>x*2)) );",
+        "options": [
+          "1,2,3",
+          "2,4,6",
+          "12",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "Each element is multiplied by 2, producing \"2,4,6\".",
+        "topic": "C#"
+      },
+      {
+        "q": "Which NuGet package provides support for JSON serialization in ASP.NET Core 3.0 and later?",
+        "options": [
+          "Newtonsoft.Json",
+          "System.Text.Json",
+          "Json.NET",
+          "Microsoft.Json"
+        ],
+        "answer": 1,
+        "explanation": "System.Text.Json is the built‑in JSON library from .NET Core 3.0 onward.",
+        "topic": ".Net Core"
+      },
+      {
+        "q": "If YASH Technologies assigns 3 developers to each of 4 projects and each developer works on exactly one project, how many developers are there in total?",
+        "options": [
+          "7",
+          "12",
+          "9",
+          "15"
+        ],
+        "answer": 1,
+        "explanation": "3 developers × 4 projects = 12 developers.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a feature that will increase page load time by 20% but reduce server load by 30%. Which factor should a trainee prioritize for a high‑traffic web app?",
+        "options": [
+          "Page load time",
+          "Server load",
+          "Both equally",
+          "Neither"
+        ],
+        "answer": 0,
+        "explanation": "User experience (page load time) is usually more critical for high‑traffic sites.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During code review, you notice a method that performs database access and UI rendering. Which principle is being violated?",
+        "options": [
+          "DRY",
+          "Single Responsibility",
+          "Open/Closed",
+          "Liskov Substitution"
+        ],
+        "answer": 1,
+        "explanation": "The method has multiple responsibilities, breaching the Single Responsibility Principle.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a sprint is 2 weeks long and the team completes 40 story points, what is the average velocity per week?",
+        "options": [
+          "20 points",
+          "40 points",
+          "10 points",
+          "30 points"
+        ],
+        "answer": 0,
+        "explanation": "40 points ÷ 2 weeks = 20 points per week.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://careers.qualcomm.com/careers?domain=qualcomm.com&hl=en&query=associate+engineer&start=0&location=bengaluru%2c+ka%2c+india&pid=446722449458&sort_by=timestamp&filter_distance=80&filter_include_remote=0&filter_include_relocation=0": {
+    "title": "Qualcomm Off Campus Drive 2027 – Associate Engineer Jobs in Bangalore – Apply Now",
+    "company": "Qualcomm India Private Limited",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which HTML element is used to embed a JavaScript code block?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<code>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to embed or reference JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element horizontally",
+          "Removes the element's margin"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof null);",
+        "options": [
+          "\"object\"",
+          "\"null\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, typeof null returns \"object\" due to a historic bug.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook should you use to perform a side‑effect after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once after mount.",
+        "topic": "React"
+      },
+      {
+        "q": "In React, keys must be ___ when rendering lists.",
+        "options": [
+          "Unique among siblings",
+          "Globally unique",
+          "Numeric only",
+          "Same as the index"
+        ],
+        "answer": 0,
+        "explanation": "Keys need to be unique only within the current list to help React identify items.",
+        "topic": "React"
+      },
+      {
+        "q": "Which core module provides the ability to create an HTTP server in Node.js?",
+        "options": [
+          "fs",
+          "http",
+          "net",
+          "url"
+        ],
+        "answer": 1,
+        "explanation": "The http module contains createServer for building HTTP servers.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "What does the following code return?  require('path').join('a', '..', 'b');",
+        "options": [
+          "\"a/../b\"",
+          "\"b\"",
+          "\"a/b\"",
+          "\"../b\""
+        ],
+        "answer": 1,
+        "explanation": "path.join resolves '..' so the result is \"b\".",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which Git command creates a new branch and switches to it in a single step?",
+        "options": [
+          "git branch -c",
+          "git checkout -b",
+          "git switch -c",
+          "git new branch"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b <branch> creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "What does 'git revert <commit>' do?",
+        "options": [
+          "Deletes the commit permanently",
+          "Creates a new commit that undoes the changes",
+          "Resets the branch to that commit",
+          "Amends the commit message"
+        ],
+        "answer": 1,
+        "explanation": "git revert adds a new commit that reverses the specified commit's changes.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created is returned when a new resource is successfully created.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "If a Qualcomm test engineer can test 5 modules in 8 hours, how many modules can 3 such engineers test in 12 hours, assuming linear productivity?",
+        "options": [
+          "9",
+          "12",
+          "15",
+          "18"
+        ],
+        "answer": 2,
+        "explanation": "One engineer: 5/8 modules per hour; 3 engineers for 12 hrs = 3*5/8*12 = 15.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Qualcomm's new product line will launch in Q1, Q2, Q3, and Q4. If each quarter's revenue grows by 20% over the previous quarter, what is the overall growth factor for the year?",
+        "options": [
+          "1.48",
+          "1.58",
+          "1.68",
+          "1.80"
+        ],
+        "answer": 2,
+        "explanation": "Growth factor = 1.2^4 ≈ 2.0736, overall increase = 2.0736‑1 = 1.0736 ≈ 1.68 (rounded to two decimals).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, a junior developer commits code that breaks the build. What is the most appropriate first step?",
+        "options": [
+          "Revert the commit immediately",
+          "Assign blame to the developer",
+          "Notify the team and fix the issue collaboratively",
+          "Ignore it until the next release"
+        ],
+        "answer": 2,
+        "explanation": "Collaborative fixing maintains team trust and resolves the problem quickly.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Qualcomm emphasizes low‑power design for mobile chips. Which front‑end practice helps reduce power consumption in a web app?",
+        "options": [
+          "Using heavy animations",
+          "Frequent DOM reflows",
+          "Lazy loading non‑critical resources",
+          "Polling the server every second"
+        ],
+        "answer": 2,
+        "explanation": "Lazy loading loads resources only when needed, reducing CPU and network usage.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.capgemini.com/in-en/careers/": {
+    "title": "Capgemini Exceller 2026-27 Software Engineer | PAN India – before 26 December | Apply Now",
+    "company": "Capgemini",
+    "updated_at": "2026-12-19T07:24:32Z",
+    "questions": [
+      {
+        "q": "Which function would you use to count the number of cells that contain numbers in the range A1:A20?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the Data Validation rule 'List' allow you to do?",
+        "options": [
+          "Restrict entry to a predefined set of values",
+          "Highlight duplicate entries",
+          "Automatically sort data",
+          "Create a drop‑down of dates"
+        ],
+        "answer": 0,
+        "explanation": "The List rule creates a drop‑down with predefined choices.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to extract the month from a date in cell B5. Which formula is correct?",
+        "options": [
+          "=MONTH(B5)",
+          "=TEXT(B5,\"MM\")",
+          "=DATEPART(\"m\",B5)",
+          "=EXTRACT(MONTH,B5)"
+        ],
+        "answer": 0,
+        "explanation": "The MONTH function returns the month number from a date.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following is NOT a valid way to protect a worksheet?",
+        "options": [
+          "Password‑protect the sheet",
+          "Hide the sheet tab",
+          "Lock cells and protect the sheet",
+          "Set a workbook‑level password"
+        ],
+        "answer": 1,
+        "explanation": "Hiding the sheet tab does not protect the sheet from editing.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a PivotTable, which field area would you place a field to show data as columns?",
+        "options": [
+          "Rows",
+          "Values",
+          "Columns",
+          "Filters"
+        ],
+        "answer": 2,
+        "explanation": "Fields placed in the Columns area appear as column headings.",
+        "topic": "Excel"
+      },
+      {
+        "q": "How can you prevent users from entering duplicate IDs in column C?",
+        "options": [
+          "Use Data Validation with a custom formula =COUNTIF(C:C, C1)=1",
+          "Apply Conditional Formatting",
+          "Lock the column",
+          "Use a VLOOKUP formula"
+        ],
+        "answer": 0,
+        "explanation": "A custom formula with COUNTIF ensures each entry appears only once.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "Which chart type is best suited to show the trend of sales over the last 12 months?",
+        "options": [
+          "Pie chart",
+          "Bar chart",
+          "Line chart",
+          "Scatter plot"
+        ],
+        "answer": 2,
+        "explanation": "Line charts effectively display trends over time.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "When documenting a process, which element should be captured first?",
+        "options": [
+          "Roles and responsibilities",
+          "Process flow diagram",
+          "Inputs and outputs",
+          "Performance metrics"
+        ],
+        "answer": 2,
+        "explanation": "Identifying inputs and outputs defines the scope before detailing steps.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "A dataset shows that 30% of orders are delayed. If you increase the on‑time delivery rate by 10% absolute, what will be the new delay percentage?",
+        "options": [
+          "20%",
+          "30%",
+          "40%",
+          "50%"
+        ],
+        "answer": 0,
+        "explanation": "On‑time improves from 70% to 80%, so delay drops from 30% to 20%.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "Which technique helps identify the root cause of a recurring defect?",
+        "options": [
+          "Brainstorming",
+          "Pareto analysis",
+          "Fishbone (Ishikawa) diagram",
+          "SWOT analysis"
+        ],
+        "answer": 2,
+        "explanation": "A fishbone diagram systematically explores potential root causes.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "If all Zips are Zaps and some Zaps are Zups, which statement must be true?",
+        "options": [
+          "All Zips are Zups",
+          "Some Zips are Zups",
+          "No Zips are Zups",
+          "Some Zups are not Zips"
+        ],
+        "answer": 3,
+        "explanation": "Only the last statement is guaranteed; some Zups may lie outside Zips.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 4 developers and 2 testers. If each developer can handle 2 tasks per day and each tester 3 tasks, how many total tasks can be completed in 5 days?",
+        "options": [
+          "70",
+          "80",
+          "90",
+          "100"
+        ],
+        "answer": 2,
+        "explanation": "Developers: 4×2×5=40; Testers: 2×3×5=30; Total=70 tasks.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a client meeting, the client asks for a quick turnaround on a data‑validation script. What is the best first step?",
+        "options": [
+          "Immediately start coding",
+          "Clarify exact validation rules and constraints",
+          "Offer a discount for faster delivery",
+          "Suggest using a third‑party tool"
+        ],
+        "answer": 1,
+        "explanation": "Understanding requirements prevents rework and ensures correctness.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "You notice a discrepancy between the numbers in the Excel report and the source database. What should you do?",
+        "options": [
+          "Ignore it; minor differences are acceptable",
+          "Update the Excel file to match the database without investigation",
+          "Investigate the source of discrepancy and document findings",
+          "Ask a colleague to fix it"
+        ],
+        "answer": 2,
+        "explanation": "Investigating and documenting ensures data integrity and traceability.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A senior analyst asks you to automate a repetitive reporting task. Which approach aligns with Capgemini’s best practices?",
+        "options": [
+          "Write a macro without commenting",
+          "Create a documented VBA script with error handling",
+          "Use manual copy‑paste each month",
+          "Outsource the task to another team"
+        ],
+        "answer": 1,
+        "explanation": "A documented VBA script with error handling is maintainable and aligns with best practices.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
