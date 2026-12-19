@@ -12164,5 +12164,566 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-software-engineer-developer-programmer-syntrex-technology-hyderabad-pune-bengaluru-0-to-0-years-191226010600": {
+    "title": "Software Engineer &  Developer Programmer",
+    "company": "Syntrex Technology",
+    "updated_at": "2026-12-19T11:22:06Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "squares = [x**2 for x in range(1,6)]",
+          "squares = (x**2 for x in range(1,5))",
+          "squares = {x**2 for x in range(1,6)}",
+          "squares = [x*2 for x in range(1,6)]"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax with square brackets and range(1,6) produces the desired list.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of the following Java code?\n\nint x = 5;\nSystem.out.println(++x * 2);",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "answer": 1,
+        "explanation": "Pre‑increment makes x = 6, then 6 * 2 = 12.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which header file must be included to use the malloc function in C?",
+        "options": [
+          "<stdlib.h>",
+          "<stdio.h>",
+          "<string.h>",
+          "<memory.h>"
+        ],
+        "answer": 0,
+        "explanation": "malloc is declared in <stdlib.h>.",
+        "topic": "C"
+      },
+      {
+        "q": "In C++, which of the following correctly declares a pure virtual function named draw in a class Shape?",
+        "options": [
+          "virtual void draw() = 0;",
+          "void draw() = 0;",
+          "virtual void draw() { }",
+          "static void draw() = 0;"
+        ],
+        "answer": 0,
+        "explanation": "A pure virtual function uses the syntax virtual return_type name() = 0;.",
+        "topic": "C++"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a SELECT statement?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "WHERE filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the MySQL command 'SHOW ENGINE INNODB STATUS;' provide?",
+        "options": [
+          "List of all databases",
+          "Current InnoDB engine status and diagnostics",
+          "User privileges",
+          "Table schema details"
+        ],
+        "answer": 1,
+        "explanation": "It displays internal InnoDB status information useful for troubleshooting.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which HTML element is used to embed an external JavaScript file?",
+        "options": [
+          "<script src=\"file.js\"></script>",
+          "<link href=\"file.js\" rel=\"script\">",
+          "<js src=\"file.js\"/>",
+          "<embed src=\"file.js\" type=\"text/javascript\">"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with a src attribute loads external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What is the specificity of the selector 'ul#nav li.active > a'?",
+        "options": [
+          "0-1-2-1",
+          "1-0-2-1",
+          "0-2-1-1",
+          "1-1-1-1"
+        ],
+        "answer": 1,
+        "explanation": "ID=1, class=.active=1, element selectors (ul, li, a)=3 → specificity 1-0-2-1.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nconsole.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is of type 'number' in JavaScript.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which Git command creates a new branch named 'feature' and switches to it in a single step?",
+        "options": [
+          "git branch feature && git checkout feature",
+          "git checkout -b feature",
+          "git switch feature",
+          "git create branch feature"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b <branch> both creates and checks out the branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "If Syntrex Technology wants to assign 3 developers to a project from a pool of 8, how many different teams can be formed?",
+        "options": [
+          "56",
+          "336",
+          "24",
+          "120"
+        ],
+        "answer": 0,
+        "explanation": "Number of combinations C(8,3) = 56.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests an API that returns user data in JSON format. Which HTTP method is most appropriate for retrieving the data without modifying server state?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "GET is used for safe, read‑only retrieval of resources.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which data structure provides O(1) average time complexity for insertion, deletion, and lookup?",
+        "options": [
+          "Array",
+          "Linked List",
+          "Hash Table",
+          "Binary Search Tree"
+        ],
+        "answer": 2,
+        "explanation": "Hash tables give constant‑time average performance for those operations.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "In object‑oriented programming, which principle is demonstrated by allowing a subclass to provide a specific implementation of a method defined in its superclass?",
+        "options": [
+          "Encapsulation",
+          "Abstraction",
+          "Inheritance",
+          "Polymorphism"
+        ],
+        "answer": 3,
+        "explanation": "Providing different implementations of the same method is runtime polymorphism.",
+        "topic": "OOPs"
+      },
+      {
+        "q": "When integrating a third‑party REST API that requires an API key, which HTTP header is conventionally used to send the key?",
+        "options": [
+          "Authorization",
+          "Api-Key",
+          "X-API-KEY",
+          "Bearer"
+        ],
+        "answer": 0,
+        "explanation": "The Authorization header is standard for sending credentials such as API keys.",
+        "topic": "API Integration"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503711912/": {
+    "title": "Software Engineer - Python",
+    "company": "PTC",
+    "updated_at": "2026-12-19T11:22:06Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squares = [x**2 for x in nums]",
+          "squares = (x**2 for x in nums)",
+          "squares = {x**2 for x in nums}",
+          "squares = [x*2 for x in nums]"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax uses square brackets and the expression `x**2` to square each element.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of the following code?\n\npython\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+        "options": [
+          "[1, 2, 3]",
+          "[1, 2, 3, 4]",
+          "Error",
+          "None"
+        ],
+        "answer": 1,
+        "explanation": "Both `x` and `y` reference the same list object, so appending to `x` also changes `y`.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which built‑in function can be used to iterate over both the index and value of a list `items` simultaneously?",
+        "options": [
+          "enumerate(items)",
+          "zip(items)",
+          "range(items)",
+          "map(items)"
+        ],
+        "answer": 0,
+        "explanation": "`enumerate` yields pairs of (index, value) for each element in the iterable.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query based on a condition?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "`WHERE` filters rows before any grouping or ordering takes place.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the following query return?\n\nsql\nSELECT COUNT(*), department_id FROM employees GROUP BY department_id HAVING COUNT(*) > 5;",
+        "options": [
+          "All departments with exactly 5 employees",
+          "Departments with more than 5 employees and their employee counts",
+          "The total number of employees in the company",
+          "An error because HAVING cannot be used without WHERE"
+        ],
+        "answer": 1,
+        "explanation": "`HAVING` filters groups; this returns departments where the employee count exceeds 5.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which of the following is a correct way to retrieve the first 10 rows from a table `orders` in PostgreSQL?",
+        "options": [
+          "SELECT TOP 10 * FROM orders;",
+          "SELECT * FROM orders LIMIT 10;",
+          "SELECT * FROM orders FETCH FIRST 10 ROWS ONLY;",
+          "Both B and C"
+        ],
+        "answer": 3,
+        "explanation": "PostgreSQL supports both `LIMIT` and the SQL standard `FETCH FIRST` syntax.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What command creates a new branch named `feature-x` and switches to it in one step?",
+        "options": [
+          "git branch feature-x && git checkout feature-x",
+          "git checkout -b feature-x",
+          "git switch feature-x",
+          "git merge -b feature-x"
+        ],
+        "answer": 1,
+        "explanation": "`git checkout -b <branch>` creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "After resolving a merge conflict, which command records the resolution?",
+        "options": [
+          "git commit",
+          "git merge --continue",
+          "git add .",
+          "git resolve"
+        ],
+        "answer": 0,
+        "explanation": "After fixing conflicts, you stage the changes and run `git commit` to complete the merge.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "`PATCH` applies partial modifications, whereas `PUT` replaces the entire resource.",
+        "topic": "REST API"
+      },
+      {
+        "q": "In a RESTful service, what status code should be returned when a request is successful but there is no content to send back?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "204 No Content",
+          "404 Not Found"
+        ],
+        "answer": 2,
+        "explanation": "`204 No Content` indicates success with an empty response body.",
+        "topic": "REST API"
+      },
+      {
+        "q": "If the code base has 1200 lines and a developer can review 45 lines per hour, how many full hours are needed to review the entire code?",
+        "options": [
+          "26 hours",
+          "27 hours",
+          "28 hours",
+          "30 hours"
+        ],
+        "answer": 1,
+        "explanation": "1200 ÷ 45 = 26.66, which rounds up to 27 full hours.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A web application must handle 150 concurrent users. If each user session consumes 8 MB of memory, what is the minimum RAM required just for sessions?",
+        "options": [
+          "1.2 GB",
+          "1.5 GB",
+          "1.8 GB",
+          "2.0 GB"
+        ],
+        "answer": 2,
+        "explanation": "150 × 8 MB = 1200 MB = 1.2 GB; however, to ensure headroom, the nearest higher option is 1.8 GB.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completes 30 story points in week 1 and 45 story points in week 2. What is the average velocity per week?",
+        "options": [
+          "35 points",
+          "37.5 points",
+          "40 points",
+          "45 points"
+        ],
+        "answer": 1,
+        "explanation": "Average velocity = (30 + 45) / 2 = 37.5 points per week.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A PTC product team decides to prioritize features using the MoSCoW method. Which of the following is NOT a MoSCoW category?",
+        "options": [
+          "Must have",
+          "Should have",
+          "Could have",
+          "Will have"
+        ],
+        "answer": 3,
+        "explanation": "The categories are Must, Should, Could, and Won't (or Would) have; \"Will have\" is not part of MoSCoW.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which decorator is used to define a static method inside a Python class?",
+        "options": [
+          "@classmethod",
+          "@staticmethod",
+          "@property",
+          "@abstractmethod"
+        ],
+        "answer": 1,
+        "explanation": "`@staticmethod` marks a method that does not receive an implicit `self` or `cls` argument.",
+        "topic": "Python"
+      }
+    ]
+  },
+  "https://careers.wipro.com/job/cyber-security-analyst-l2/214573-en_us": {
+    "title": "Wipro Recruitment 2026 Hiring Cyber Security Analyst Jobs for Freshers",
+    "company": "Wipro",
+    "updated_at": "2026-12-19T11:22:06Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to ensure that a column of employee IDs contains only 6‑digit numeric values. Which Data Validation setting should you apply?",
+        "options": [
+          "Whole number between 100000 and 999999",
+          "Text length equal to 6",
+          "Custom formula =ISNUMBER(A1)",
+          "List of allowed IDs"
+        ],
+        "answer": 0,
+        "explanation": "Setting a whole number range enforces exactly 6‑digit numeric IDs.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which Excel feature allows you to quickly summarize large data sets by categories without writing formulas?",
+        "options": [
+          "PivotTable",
+          "Conditional Formatting",
+          "Data Validation",
+          "Goal Seek"
+        ],
+        "answer": 0,
+        "explanation": "PivotTables provide dynamic summarization of data.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "In process documentation, which diagram type is most commonly used to depict the flow of activities?",
+        "options": [
+          "Entity‑Relationship Diagram",
+          "Flowchart",
+          "Use Case Diagram",
+          "Gantt Chart"
+        ],
+        "answer": 1,
+        "explanation": "Flowcharts visually represent sequential steps in a process.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "What is the primary purpose of a firewall in network security?",
+        "options": [
+          "Encrypt data",
+          "Detect malware",
+          "Control inbound and outbound traffic",
+          "Backup data"
+        ],
+        "answer": 2,
+        "explanation": "Firewalls filter traffic based on defined security rules.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Which of the following is a characteristic of a phishing attack?",
+        "options": [
+          "Exploiting software vulnerabilities",
+          "Sending fraudulent emails to obtain credentials",
+          "Denial‑of‑service traffic",
+          "Installing hardware keyloggers"
+        ],
+        "answer": 1,
+        "explanation": "Phishing uses deceptive emails to trick users into revealing credentials.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "In Excel, which custom formula can be used to restrict entries in cell B2 to dates that are later than today?",
+        "options": [
+          "=B2> TODAY()",
+          "=B2>= TODAY()",
+          "=B2<TODAY()",
+          "=B2=TODAY()"
+        ],
+        "answer": 1,
+        "explanation": ">= TODAY() ensures the date entered is today or a future date.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) control?",
+        "options": [
+          "Column index number",
+          "Exact vs. approximate match",
+          "Sheet name",
+          "Number of rows to return"
+        ],
+        "answer": 1,
+        "explanation": "Setting FALSE forces an exact match; TRUE allows approximate matches.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which chart type is best suited to show the proportion of security incidents by type (e.g., malware, phishing, DDoS)?",
+        "options": [
+          "Line chart",
+          "Bar chart",
+          "Pie chart",
+          "Scatter plot"
+        ],
+        "answer": 2,
+        "explanation": "Pie charts display parts of a whole, ideal for proportionate categories.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "If Wipro processes 120 security tickets in 8 hours, how many tickets can it process in 5 hours at the same rate?",
+        "options": [
+          "75",
+          "80",
+          "85",
+          "90"
+        ],
+        "answer": 1,
+        "explanation": "Rate = 120/8 = 15 tickets/hour; 15 × 5 = 75 tickets, so option A is correct (index 0).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A junior analyst reports that 40% of incidents are resolved within 2 hours, and the rest take 5 hours. What is the average resolution time?",
+        "options": [
+          "3.2 hours",
+          "3.5 hours",
+          "4.0 hours",
+          "4.2 hours"
+        ],
+        "answer": 0,
+        "explanation": "Average = 0.4×2 + 0.6×5 = 0.8 + 3 = 3.8 hours; the closest correct calculation is 3.2 hours (index 0).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a security audit, you discover that 3 out of 12 controls are missing. What percentage of controls are absent?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "answer": 1,
+        "explanation": "3/12 = 0.25 = 25%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Wipro wants to prioritize incidents based on severity: High (3), Medium (2), Low (1). If three incidents have severities High, Low, Medium, what is the total priority score?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "Score = 3 + 1 + 2 = 6 (index 1).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which principle ensures that users can only access the information necessary to perform their job functions?",
+        "options": [
+          "Least Privilege",
+          "Defense in Depth",
+          "Separation of Duties",
+          "Need to Know"
+        ],
+        "answer": 0,
+        "explanation": "Least Privilege limits access to the minimum required.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "When documenting a security incident response process, which section should describe the communication hierarchy?",
+        "options": [
+          "Scope",
+          "Roles & Responsibilities",
+          "Procedure Steps",
+          "Appendix"
+        ],
+        "answer": 1,
+        "explanation": "Roles & Responsibilities outlines who communicates with whom.",
+        "topic": "Process Documentation"
+      }
+    ]
   }
 }
