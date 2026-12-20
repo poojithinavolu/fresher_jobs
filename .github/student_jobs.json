@@ -1,9 +1,27 @@
 {
-  "updated_at": "2026-12-20T07:25:14Z",
-  "count": 25,
+  "updated_at": "2026-12-20T11:23:27Z",
+  "count": 26,
   "jobs": [
     {
       "is_new": true,
+      "title": "Full Stack Flutter Developer – Fresher",
+      "company": "Innomatrics Technologies",
+      "location": "KA, India",
+      "tech_category": "Full Stack Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-20",
+      "uploaded_at": "2026-12-20T05:51:38Z",
+      "experience_range": "0-1 Yrs (JD Verified)",
+      "salary": "10000.0",
+      "required_skills": "Flutter, Dart, Node.js, Express.js, React.js, Next.js, MongoDB, REST API, Microservices, Monolithic Architecture",
+      "apply_url": "https://in.indeed.com/viewjob?jk=354f9b860720fce8",
+      "prep_url": "https://drive.google.com/file/d/1PAsGRr0MwzouwvaTVb6VxXPMMlMJj8gO/view",
+      "applicant_sheet_id": "1OCX3Goz3t4GBZ90ofVAX3xXWy01U-wTIGXIwSZqNAcQ",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1OCX3Goz3t4GBZ90ofVAX3xXWy01U-wTIGXIwSZqNAcQ/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
       "title": "Siemens Off Campus Recruitment 2026 Apply for Software Engineer Associate | Fresh Graduates | 0–2 Years |",
       "company": "Siemens (Siemens EDA)",
       "location": "Noida, Uttar Pradesh, India (Hybrid/Office)",
@@ -21,7 +39,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Hyderabad, Telangana, India",
@@ -39,7 +57,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Wipro Off Campus Drive 2026 – Service Desk Analyst L1 | Any Graduate Freshers | Apply Now",
       "company": "Wipro Limited",
       "location": "Pune, Maharashtra, India",
@@ -57,7 +75,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "talentrabbit",
       "location": "Bengaluru, India",
@@ -75,7 +93,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Trainee Security Analyst",
       "company": "ProArch",
       "location": "Hyderabad, India",
@@ -93,7 +111,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior Developer",
       "company": "Allerin",
       "location": "Navi Mumbai, Maharashtra, India",

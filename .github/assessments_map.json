@@ -13811,5 +13811,192 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=354f9b860720fce8": {
+    "title": "Full Stack Flutter Developer – Fresher",
+    "company": "Innomatrics Technologies",
+    "updated_at": "2026-12-20T11:23:06Z",
+    "questions": [
+      {
+        "q": "Which widget should you use to create a scrollable list of items that are built lazily as they scroll into view?",
+        "options": [
+          "ListView",
+          "Column",
+          "SingleChildScrollView",
+          "GridView"
+        ],
+        "answer": 0,
+        "explanation": "ListView.builder builds its children lazily while scrolling.",
+        "topic": "Flutter"
+      },
+      {
+        "q": "What is the output of the following Dart code?\n\ndart\nvar list = [1, 2, 3];\nlist.addAll([4, 5]);\nprint(list.length);",
+        "options": [
+          "5",
+          "6",
+          "4",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "addAll adds two elements, making the list length 5.",
+        "topic": "Dart"
+      },
+      {
+        "q": "In a Node.js Express app, which method is used to parse incoming JSON request bodies?",
+        "options": [
+          "app.use(express.json())",
+          "app.use(bodyParser.urlencoded())",
+          "app.use(cors())",
+          "app.use(express.static())"
+        ],
+        "answer": 0,
+        "explanation": "express.json() middleware parses JSON payloads.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which HTTP status code is conventionally returned by Express when a requested resource is not found?",
+        "options": [
+          "200",
+          "301",
+          "404",
+          "500"
+        ],
+        "answer": 2,
+        "explanation": "404 indicates the resource could not be found.",
+        "topic": "Express.js"
+      },
+      {
+        "q": "What hook would you use to fetch data when a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect with an empty dependency array runs once after mount.",
+        "topic": "React.js"
+      },
+      {
+        "q": "Which function is used in Next.js to fetch data at request time for server‑side rendering?",
+        "options": [
+          "getStaticProps",
+          "getServerSideProps",
+          "getInitialProps",
+          "useSWR"
+        ],
+        "answer": 1,
+        "explanation": "getServerSideProps runs on each request for SSR.",
+        "topic": "Next.js"
+      },
+      {
+        "q": "Which MongoDB command creates an index on the field \"email\" in the collection \"users\"?",
+        "options": [
+          "db.users.createIndex({email: 1})",
+          "db.users.ensureIndex({email: -1})",
+          "db.createIndex('users', 'email')",
+          "db.users.addIndex(email)"
+        ],
+        "answer": 0,
+        "explanation": "createIndex with {email: 1} creates an ascending index on email.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "Which HTTP method is idempotent and typically used to update a resource partially?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH applies partial modifications and is idempotent when designed correctly.",
+        "topic": "REST API"
+      },
+      {
+        "q": "In a microservices architecture, which pattern helps avoid cascading failures when a service becomes unresponsive?",
+        "options": [
+          "Circuit Breaker",
+          "Singleton",
+          "Facade",
+          "Adapter"
+        ],
+        "answer": 0,
+        "explanation": "Circuit Breaker isolates failures and prevents propagation.",
+        "topic": "Microservices"
+      },
+      {
+        "q": "Which of the following is a typical disadvantage of a monolithic application?",
+        "options": [
+          "Easy horizontal scaling",
+          "Independent deployment of modules",
+          "Tight coupling of components",
+          "Technology heterogeneity"
+        ],
+        "answer": 2,
+        "explanation": "Monoliths often have tightly coupled components, making changes harder.",
+        "topic": "Monolithic Architecture"
+      },
+      {
+        "q": "If the code review time for a feature is reduced by 20% and the testing time increases by 10%, what is the net change in total time assuming original review = 5 hrs and testing = 3 hrs?",
+        "options": [
+          "-0.5 hrs",
+          "0 hrs",
+          "+0.5 hrs",
+          "+1 hr"
+        ],
+        "answer": 2,
+        "explanation": "New review = 4 hrs, new testing = 3.3 hrs; total change = +0.5 hrs.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "In Innomatrics' agile sprint, the team completes 30 story points in 2 weeks. If velocity stays constant, how many story points can be expected in a 3‑week sprint?",
+        "options": [
+          "40",
+          "45",
+          "50",
+          "60"
+        ],
+        "answer": 1,
+        "explanation": "Velocity = 15 points/week; 3 weeks → 45 points.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client wants a real‑time chat feature in a Flutter app. Which combination best satisfies low latency and scalability?",
+        "options": [
+          "REST API + MySQL",
+          "WebSocket + Firebase Realtime Database",
+          "GraphQL + PostgreSQL",
+          "Polling + MongoDB"
+        ],
+        "answer": 1,
+        "explanation": "WebSocket provides real‑time communication; Firebase handles scaling effortlessly.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code merge, two developers edited the same function in different branches. What is the most appropriate first step?",
+        "options": [
+          "Force push one branch over the other",
+          "Run automated tests",
+          "Perform a manual code review to resolve conflicts",
+          "Delete one branch"
+        ],
+        "answer": 2,
+        "explanation": "Manual review resolves merge conflicts while preserving both contributions.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "In Innomatrics' CI/CD pipeline, which stage should run unit tests for both Dart and Node.js code?",
+        "options": [
+          "Build",
+          "Deploy",
+          "Test",
+          "Release"
+        ],
+        "answer": 2,
+        "explanation": "The Test stage is designated for executing unit tests before deployment.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
