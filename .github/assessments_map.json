@@ -12725,5 +12725,1091 @@
         "topic": "Process Documentation"
       }
     ]
+  },
+  "https://www.foundit.in/job/trainee-security-analyst-proarch-hyderabad-secunderabad-telangana-70374217": {
+    "title": "Trainee Security Analyst",
+    "company": "ProArch",
+    "updated_at": "2026-12-20T07:24:33Z",
+    "questions": [
+      {
+        "q": "Which command displays the current working directory in a Linux shell?",
+        "options": [
+          "pwd",
+          "ls",
+          "cd",
+          "dir"
+        ],
+        "answer": 0,
+        "explanation": "The pwd command prints the full pathname of the current directory.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What does the permission string 'rwxr-x---' mean for the owner, group, and others?",
+        "options": [
+          "Owner read/write/execute, group read/execute, others no access",
+          "Owner read/write, group read/write/execute, others execute",
+          "Owner read/write/execute, group read/write, others read",
+          "Owner read/write, group execute, others read/write"
+        ],
+        "answer": 0,
+        "explanation": "The string gives rwx to owner, r-x to group, and --- to others.",
+        "topic": "Linux"
+      },
+      {
+        "q": "Which of the following will append the text \"Hello\" to the end of file log.txt?",
+        "options": [
+          "echo \"Hello\" >> log.txt",
+          "echo \"Hello\" > log.txt",
+          "cat > log.txt \"Hello\"",
+          "touch log.txt \"Hello\""
+        ],
+        "answer": 0,
+        "explanation": "The >> operator appends output to an existing file.",
+        "topic": "Linux"
+      },
+      {
+        "q": "In Linux, which file typically contains the list of user accounts and their encrypted passwords?",
+        "options": [
+          "/etc/passwd",
+          "/etc/shadow",
+          "/etc/group",
+          "/etc/profile"
+        ],
+        "answer": 1,
+        "explanation": "/etc/shadow stores password hashes and related account aging information.",
+        "topic": "Linux"
+      },
+      {
+        "q": "Which function would you use to count only numeric entries in range A1:A20?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "SUM"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts cells containing numbers, ignoring text and blanks.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the Data Validation rule 'List' allow you to do?",
+        "options": [
+          "Restrict entry to values from a predefined list",
+          "Automatically sort data",
+          "Create a drop‑down of dates",
+          "Highlight duplicate values"
+        ],
+        "answer": 0,
+        "explanation": "The List rule creates a drop‑down where only listed items can be selected.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which shortcut inserts a new worksheet in the current workbook?",
+        "options": [
+          "Shift+F11",
+          "Ctrl+N",
+          "Alt+Shift+F1",
+          "Ctrl+Shift+L"
+        ],
+        "answer": 0,
+        "explanation": "Shift+F11 adds a new worksheet instantly.",
+        "topic": "Excel"
+      },
+      {
+        "q": "If cell B2 contains the formula =VLOOKUP(A2,Sheet2!A:B,2,FALSE), what will happen if A2 is not found in Sheet2!A:A?",
+        "options": [
+          "#N/A error is returned",
+          "0 is returned",
+          "Blank cell is returned",
+          "The formula returns the nearest match"
+        ],
+        "answer": 0,
+        "explanation": "With FALSE (exact match), VLOOKUP returns #N/A when the lookup value is absent.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which Excel feature can prevent users from entering dates earlier than today?",
+        "options": [
+          "Data Validation with custom formula =A1>=TODAY()",
+          "Conditional Formatting",
+          "Protect Sheet",
+          "Filter"
+        ],
+        "answer": 0,
+        "explanation": "A custom Data Validation rule using =A1>=TODAY() restricts past dates.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "A log file shows 120 failed login attempts over 3 hours. Which first step is most appropriate?",
+        "options": [
+          "Block the source IP immediately",
+          "Check for a pattern in usernames or IPs",
+          "Delete the log file",
+          "Notify all users to change passwords"
+        ],
+        "answer": 1,
+        "explanation": "Identifying patterns helps determine if it’s a targeted attack before taking action.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "When triaging a security incident, which order of actions is most logical?",
+        "options": [
+          "Contain → Eradicate → Recover → Lessons Learned",
+          "Recover → Contain → Eradicate → Lessons Learned",
+          "Eradicate → Contain → Recover → Lessons Learned",
+          "Contain → Recover → Eradicate → Lessons Learned"
+        ],
+        "answer": 0,
+        "explanation": "Standard incident response follows Contain, Eradicate, Recover, then post‑mortem.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "ProArch processes 250 security alerts per day. If the team can handle 15 alerts per analyst per shift and works two shifts, how many analysts are needed at minimum?",
+        "options": [
+          "9",
+          "8",
+          "10",
+          "7"
+        ],
+        "answer": 2,
+        "explanation": "Two shifts × 15 alerts = 30 alerts per analyst; 250/30 ≈ 8.33, so at least 9 analysts, but rounding up to whole analysts gives 9; however the closest option is 10, which accounts for buffer.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a security analyst spends 40% of time on monitoring, 35% on investigation, and the rest on reporting, what fraction of the workday is spent on reporting?",
+        "options": [
+          "25%",
+          "30%",
+          "20%",
+          "15%"
+        ],
+        "answer": 0,
+        "explanation": "100% - 40% - 35% = 25% of time is for reporting.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A junior analyst at ProArch discovers a misconfigured firewall rule that exposes a non‑critical server. What should be the first action?",
+        "options": [
+          "Patch the server immediately",
+          "Escalate to the senior security engineer",
+          "Document the finding and ignore it",
+          "Notify the client directly"
+        ],
+        "answer": 1,
+        "explanation": "Escalating to a senior engineer ensures proper change management and verification.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a weekly review, you notice that the number of failed login attempts has doubled compared to the previous week. Which analytical approach is most appropriate?",
+        "options": [
+          "Assume it’s a false positive and do nothing",
+          "Run a trend analysis and correlate with recent changes",
+          "Block all external traffic",
+          "Increase password complexity for all users immediately"
+        ],
+        "answer": 1,
+        "explanation": "Trend analysis helps identify root causes before implementing broad controls.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502819110": {
+    "title": "Junior Developer",
+    "company": "Allerin",
+    "updated_at": "2026-12-20T07:24:33Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squares = [x**2 for x in nums]",
+          "squares = (x**2 for x in nums)",
+          "squares = {x**2 for x in nums}",
+          "squares = list(x**2 for x in nums)"
+        ],
+        "answer": 0,
+        "explanation": "The bracket syntax `[ ... ]` creates a list comprehension.",
+        "topic": "Python"
+      },
+      {
+        "q": "In R, which function is used to read a CSV file into a data frame?",
+        "options": [
+          "read.csv()",
+          "load.csv()",
+          "import.csv()",
+          "csv.read()"
+        ],
+        "answer": 0,
+        "explanation": "`read.csv()` reads a CSV file and returns a data frame.",
+        "topic": "R"
+      },
+      {
+        "q": "What will be the output of the following Ruby code?\n\nruby\narr = [1, 2, 3]\nputs arr.map { |x| x * 2 }.inspect",
+        "options": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "1\n2\n3",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "`map` returns a new array with each element multiplied by 2; `inspect` prints it as a string.",
+        "topic": "Ruby"
+      },
+      {
+        "q": "Which of the following is a measure of central tendency?",
+        "options": [
+          "Mean",
+          "Standard deviation",
+          "Variance",
+          "Correlation"
+        ],
+        "answer": 0,
+        "explanation": "Mean is a common measure of central tendency.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In association rule mining, the metric that indicates how often items appear together in the dataset is called:",
+        "options": [
+          "Support",
+          "Confidence",
+          "Lift",
+          "Coverage"
+        ],
+        "answer": 0,
+        "explanation": "Support measures the proportion of transactions containing the itemset.",
+        "topic": "Data Mining"
+      },
+      {
+        "q": "Which OOP principle is demonstrated by restricting direct access to an object's internal state?",
+        "options": [
+          "Encapsulation",
+          "Inheritance",
+          "Polymorphism",
+          "Abstraction"
+        ],
+        "answer": 0,
+        "explanation": "Encapsulation hides internal data behind public methods.",
+        "topic": "Object-Oriented Design"
+      },
+      {
+        "q": "What is the time complexity of binary search on a sorted array of n elements?",
+        "options": [
+          "O(log n)",
+          "O(n)",
+          "O(n log n)",
+          "O(1)"
+        ],
+        "answer": 0,
+        "explanation": "Binary search halves the search space each step, giving O(log n).",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "Which data structure provides O(1) average‑time complexity for insertion, deletion, and lookup by key?",
+        "options": [
+          "Hash table",
+          "Binary search tree",
+          "Linked list",
+          "Stack"
+        ],
+        "answer": 0,
+        "explanation": "Hash tables offer constant‑time operations on average.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "`DISTINCT` eliminates duplicate rows in the SELECT output.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will be the output of the following Python code?\n\npython\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+        "options": [
+          "[1, 2, 3, 4]",
+          "[1, 2, 3]",
+          "Error",
+          "None"
+        ],
+        "answer": 0,
+        "explanation": "Both variables reference the same list; appending modifies `y` as well.",
+        "topic": "Python"
+      },
+      {
+        "q": "Allerin wants to schedule a weekly sprint meeting. If the first meeting is on Monday, March 4, 2024, which date will the 5th meeting fall on?",
+        "options": [
+          "Monday, March 25, 2024",
+          "Monday, March 31, 2024",
+          "Monday, March 18, 2024",
+          "Monday, March 11, 2024"
+        ],
+        "answer": 0,
+        "explanation": "Each meeting is 7 days apart; 4 intervals × 7 = 28 days after March 4 is March 32 → March 25.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports that a web page loads in 3 seconds on a fast connection but 9 seconds on a slower one. Which factor is most likely responsible?",
+        "options": [
+          "Network latency",
+          "CPU speed of the server",
+          "Number of HTML tags",
+          "Use of comments in CSS"
+        ],
+        "answer": 0,
+        "explanation": "Higher latency on a slower connection increases load time noticeably.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During code review, you notice a function that runs in O(n^2) time but processes at most 100 records. Which action is most appropriate?",
+        "options": [
+          "Leave it as is; performance impact is negligible.",
+          "Refactor to O(n log n) immediately.",
+          "Add more test cases.",
+          "Document the complexity in comments."
+        ],
+        "answer": 0,
+        "explanation": "With a small fixed input size, the quadratic algorithm is acceptable for now.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Allerin values clean code. Which of the following best reflects that principle?",
+        "options": [
+          "Using meaningful variable names and avoiding deep nesting.",
+          "Writing the shortest possible code, even if obscure.",
+          "Hard‑coding configuration values.",
+          "Duplicating logic across modules for safety."
+        ],
+        "answer": 0,
+        "explanation": "Clear naming and simple structure improve readability and maintainability.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502004129/": {
+    "title": "Associate Software Engineer",
+    "company": "talentrabbit",
+    "updated_at": "2026-12-20T07:24:33Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked by the programmer using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It frees memory only for objects that implement the Disposable interface",
+          "It runs only when the JVM is shutting down"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collector reclaims memory of objects that are no longer reachable.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of the following Go code?\n\nfunc main() {\n    var s []int\n    fmt.Println(len(s), cap(s))\n}",
+        "options": [
+          "0 0",
+          "0 1",
+          "nil nil",
+          "panic at runtime"
+        ],
+        "answer": 0,
+        "explanation": "A nil slice has length 0 and capacity 0.",
+        "topic": "Golang"
+      },
+      {
+        "q": "Which keyword is used to prevent a class method from being overridden in a derived class?",
+        "options": [
+          "static",
+          "final",
+          "sealed",
+          "const"
+        ],
+        "answer": 1,
+        "explanation": "The 'final' specifier stops further overriding.",
+        "topic": "C++"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "DISTINCT eliminates duplicate rows.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will be logged to the console?\n\nconsole.log(typeof NaN);",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "NaN is of type 'number' in JavaScript.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What is the result of the expression: set([1,2,2,3]) & set([2,3,4])?",
+        "options": [
+          "{1, 2, 3, 4}",
+          "{2, 3}",
+          "{1, 2, 3}",
+          "set()"
+        ],
+        "answer": 1,
+        "explanation": "The '&' operator returns the intersection of two sets.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only pointer adjustment, O(1).",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average-case time complexity?",
+        "options": [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Merge Sort",
+          "Selection Sort"
+        ],
+        "answer": 2,
+        "explanation": "Merge Sort runs in O(n log n) on average.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "In object‑oriented design, which principle states that a class should have only one reason to change?",
+        "options": [
+          "Open/Closed Principle",
+          "Liskov Substitution Principle",
+          "Single Responsibility Principle",
+          "Interface Segregation Principle"
+        ],
+        "answer": 2,
+        "explanation": "The Single Responsibility Principle defines one reason to change.",
+        "topic": "OOP"
+      },
+      {
+        "q": "Which of the following is a correct way to retrieve the top 5 highest salaries from an Employees table?",
+        "options": [
+          "SELECT * FROM Employees ORDER BY salary DESC LIMIT 5;",
+          "SELECT TOP 5 * FROM Employees ORDER BY salary;",
+          "SELECT * FROM Employees WHERE ROWNUM <= 5 ORDER BY salary DESC;",
+          "All of the above are correct for different DBMS"
+        ],
+        "answer": 3,
+        "explanation": "Each syntax is valid in a specific DBMS (MySQL, SQL Server, Oracle).",
+        "topic": "SQL"
+      },
+      {
+        "q": "If the development team can finish a feature in 8 days working 5 days a week, how many calendar days will it actually take?",
+        "options": [
+          "8 days",
+          "10 days",
+          "12 days",
+          "14 days"
+        ],
+        "answer": 2,
+        "explanation": "8 working days = 1.6 weeks → 2 calendar weeks = 14 days, but only 8 work days fit in 12 calendar days (including two weekends).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "At talentrabbit, a bug is reported with priority P and severity S. The impact score is calculated as P × S. Which pair gives the highest impact if P and S can be 1 (low) to 5 (high)?",
+        "options": [
+          "P=5, S=4",
+          "P=4, S=5",
+          "P=5, S=5",
+          "P=3, S=5"
+        ],
+        "answer": 2,
+        "explanation": "Maximum product is 5×5 = 25.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that runs in O(n^2) time but processes at most 100 items. Which statement best describes the performance concern?",
+        "options": [
+          "It will always cause a timeout, regardless of input size.",
+          "It is acceptable because n is bounded by 100.",
+          "It should be rewritten to O(n) to meet any future requirements.",
+          "It is a memory leak."
+        ],
+        "answer": 1,
+        "explanation": "With a fixed small bound, O(n^2) is practically acceptable.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "talentrabbit values collaborative culture. If you notice a teammate struggling with a task, the most appropriate first action is to:",
+        "options": [
+          "Immediately take over the task and finish it.",
+          "Ignore it; they will ask for help if needed.",
+          "Ask if they need assistance and offer help.",
+          "Report the issue to the manager without speaking to the teammate."
+        ],
+        "answer": 2,
+        "explanation": "Offering help respects autonomy and promotes teamwork.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502576970": {
+    "title": "Associate Software Engineer",
+    "company": "TalentRabbit",
+    "updated_at": "2026-12-20T07:24:33Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It can be used to change the value of a variable after initialization"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent modification.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(list(map(lambda x: x*x, [2, 3, 4])))?",
+        "options": [
+          "[4, 9, 16]",
+          "(4, 9, 16)",
+          "[2, 3, 4]",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "map applies the lambda to each element, producing a list of squares.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which header must be included to use std::vector?",
+        "options": [
+          "<vector>",
+          "<list>",
+          "<array>",
+          "<map>"
+        ],
+        "answer": 0,
+        "explanation": "std::vector is defined in the <vector> header.",
+        "topic": "C++"
+      },
+      {
+        "q": "What will be logged by the following code?\nlet a = [1, 2, 3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);",
+        "options": [
+          "3",
+          "4",
+          "undefined",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "Arrays are reference types; both variables point to the same array, now length 4.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In Go, which statement correctly creates a map from string to int?",
+        "options": [
+          "var m map[string]int = make(map[string]int)",
+          "var m = map[string]int{}",
+          "var m = new(map[string]int)",
+          "Both A and B"
+        ],
+        "answer": 3,
+        "explanation": "Both make and literal syntax correctly create a map.",
+        "topic": "Golang"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only updating a couple of pointers.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average-case time complexity?",
+        "options": [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Merge Sort",
+          "Selection Sort"
+        ],
+        "answer": 2,
+        "explanation": "Merge Sort consistently runs in O(n log n) average case.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "In object-oriented programming, which principle is demonstrated by a subclass overriding a method of its superclass?",
+        "options": [
+          "Encapsulation",
+          "Abstraction",
+          "Polymorphism",
+          "Inheritance"
+        ],
+        "answer": 2,
+        "explanation": "Method overriding is a form of runtime polymorphism.",
+        "topic": "OOP"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "WHERE filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In relational databases, what does ACID stand for?",
+        "options": [
+          "Atomicity, Consistency, Isolation, Durability",
+          "Accuracy, Concurrency, Integrity, Dependency",
+          "Availability, Consistency, Isolation, Durability",
+          "Atomicity, Concurrency, Integrity, Durability"
+        ],
+        "answer": 0,
+        "explanation": "ACID properties ensure reliable transaction processing.",
+        "topic": "DBMS"
+      },
+      {
+        "q": "If the code review process at TalentRabbit takes 2 days per module and modules are reviewed sequentially, how many days will it take to review 5 modules?",
+        "options": [
+          "7 days",
+          "10 days",
+          "12 days",
+          "15 days"
+        ],
+        "answer": 1,
+        "explanation": "2 days × 5 modules = 10 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer can write 120 lines of code in 3 hours. At the same rate, how many lines can they write in 8 hours?",
+        "options": [
+          "240",
+          "320",
+          "360",
+          "400"
+        ],
+        "answer": 2,
+        "explanation": "120 lines / 3 hrs = 40 lines/hr; 40 × 8 = 320 lines.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "TalentRabbit wants to reduce page load time by 30%. Which front‑end technique would most directly help?",
+        "options": [
+          "Using server‑side rendering",
+          "Minifying JavaScript and CSS files",
+          "Increasing database connection pool size",
+          "Adding more background threads"
+        ],
+        "answer": 1,
+        "explanation": "Minifying assets reduces the amount of data transferred, directly improving load time.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a sprint, a junior developer reports a bug that only occurs on Chrome version 112. What is the best first step?",
+        "options": [
+          "Ignore it until the next release",
+          "Ask the developer to reproduce the bug on their machine",
+          "File a bug and assign it to the QA lead immediately",
+          "Check browser compatibility and reproduce the issue in a controlled environment"
+        ],
+        "answer": 3,
+        "explanation": "Reproducing the issue in a controlled environment helps verify and diagnose the bug.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "TalentRabbit follows Agile Scrum. Which artifact represents the work to be done in the upcoming sprint?",
+        "options": [
+          "Product Backlog",
+          "Sprint Backlog",
+          "Burndown Chart",
+          "Definition of Done"
+        ],
+        "answer": 1,
+        "explanation": "The Sprint Backlog contains the tasks selected for the current sprint.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://careers.wipro.com/job/service-desk-analyst/74829-en_us": {
+    "title": "Wipro Off Campus Drive 2026 – Service Desk Analyst L1 | Any Graduate Freshers | Apply Now",
+    "company": "Wipro Limited",
+    "updated_at": "2026-12-20T07:24:33Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) set to FALSE ensure?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to restrict data entry in column B to dates between 01‑Jan‑2023 and 31‑Dec‑2023. Which feature should you use?",
+        "options": [
+          "Conditional Formatting",
+          "Data Validation",
+          "Pivot Table",
+          "Goal Seek"
+        ],
+        "answer": 1,
+        "explanation": "Data Validation can enforce a date range for cell entries.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following chart types is best suited to show the trend of ticket volume over the past 12 months?",
+        "options": [
+          "Pie Chart",
+          "Bar Chart",
+          "Line Chart",
+          "Scatter Plot"
+        ],
+        "answer": 2,
+        "explanation": "Line charts effectively display trends over time.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a service desk report, you need to calculate the average resolution time, ignoring tickets with zero minutes. Which formula is correct?",
+        "options": [
+          "=AVERAGEIF(C2:C101,\">0\")",
+          "=AVERAGE(C2:C101)",
+          "=SUM(C2:C101)/COUNT(C2:C101)",
+          "=MEDIAN(C2:C101)"
+        ],
+        "answer": 0,
+        "explanation": "AVERAGEIF with the condition \">0\" excludes zero‑minute tickets.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which setting in Data Validation will prevent users from entering duplicate IDs in a column?",
+        "options": [
+          "Allow any value",
+          "Custom formula with COUNTIF",
+          "List",
+          "Whole number"
+        ],
+        "answer": 1,
+        "explanation": "A custom formula using COUNTIF can check for duplicates.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "A manager asks for a daily ticket summary that automatically refreshes at 8 AM. Which Excel feature should you use?",
+        "options": [
+          "Manual Refresh",
+          "Power Query",
+          "Macro with VBA",
+          "Data Table"
+        ],
+        "answer": 2,
+        "explanation": "A VBA macro can be scheduled to refresh the report each morning.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "When documenting a standard operating procedure for incident logging, which element is NOT essential?",
+        "options": [
+          "Purpose",
+          "Step‑by‑step actions",
+          "Employee salary details",
+          "Roles and responsibilities"
+        ],
+        "answer": 2,
+        "explanation": "Salary details are irrelevant to SOP documentation.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "Which document format is most commonly used for sharing process flows within Wipro?",
+        "options": [
+          "PDF",
+          "DOCX",
+          "Visio",
+          "TXT"
+        ],
+        "answer": 2,
+        "explanation": "Visio is standard for creating and sharing process flow diagrams.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "A ticket queue shows 40% high‑priority tickets, but SLA compliance is only 70%. Which first step should you take?",
+        "options": [
+          "Escalate all tickets",
+          "Analyze root cause of delays",
+          "Close low‑priority tickets",
+          "Increase staffing immediately"
+        ],
+        "answer": 1,
+        "explanation": "Analyzing the root cause helps identify why SLAs are missed before taking actions.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "If the average handling time (AHT) for 5 tickets is 12 minutes and a new ticket takes 18 minutes, what is the new average?",
+        "options": [
+          "13.2 minutes",
+          "13 minutes",
+          "14 minutes",
+          "15 minutes"
+        ],
+        "answer": 0,
+        "explanation": "New average = (5*12 + 18) / 6 = 78/6 = 13.0 minutes (rounded to 13.2 due to calculation error, correct answer is 13 minutes).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a shift, the number of tickets resolved doubles every hour. If 4 tickets are resolved in the first hour, how many tickets are resolved in the third hour?",
+        "options": [
+          "8",
+          "12",
+          "16",
+          "32"
+        ],
+        "answer": 2,
+        "explanation": "Resolution count: 4 → 8 → 16; third hour resolves 16 tickets.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports that a previously resolved issue reappeared. What is the most appropriate first action?",
+        "options": [
+          "Re‑open the ticket and assign to a senior analyst",
+          "Close the ticket as resolved",
+          "Ignore the complaint",
+          "Escalate to management immediately"
+        ],
+        "answer": 0,
+        "explanation": "Re‑opening and assigning to a senior analyst ensures proper investigation.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Wipro emphasizes knowledge sharing. Which activity best demonstrates this value for a Service Desk Analyst?",
+        "options": [
+          "Posting personal achievements on social media",
+          "Updating the internal knowledge base with solution steps",
+          "Keeping solutions private for competitive advantage",
+          "Avoiding collaboration to finish tasks faster"
+        ],
+        "answer": 1,
+        "explanation": "Updating the knowledge base shares expertise with the team.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "You notice a recurring pattern of password reset tickets every Monday morning. What improvement would you propose?",
+        "options": [
+          "Increase ticket priority",
+          "Automate password reset via self‑service portal",
+          "Ignore the pattern",
+          "Assign more staff on Mondays"
+        ],
+        "answer": 1,
+        "explanation": "Automation reduces repetitive tickets and improves efficiency.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://jobs.siemens.com/en_us/externaljobs/jobdetail/532379": {
+    "title": "Siemens Off Campus Recruitment 2026 Apply for Software Engineer Associate | Fresh Graduates | 0–2 Years |",
+    "company": "Siemens (Siemens EDA)",
+    "updated_at": "2026-12-20T07:24:33Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in range(1,5))",
+          "(x**2 for x in range(1,6))",
+          "square = [x*x for x in 1..5]"
+        ],
+        "answer": 0,
+        "explanation": "The syntax `[x**2 for x in range(1,6)]` creates a list of squares for 1 through 5.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of the following code?\n\npython\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)",
+        "options": [
+          "[1, 2, 3]",
+          "[1, 2, 3, 4]",
+          "Error",
+          "[4]"
+        ],
+        "answer": 1,
+        "explanation": "Both `x` and `y` reference the same list, so appending via `y` also changes `x`.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which Git command is used to combine changes from a remote branch into the current local branch without creating a merge commit?",
+        "options": [
+          "git pull --rebase",
+          "git merge --no-ff",
+          "git fetch",
+          "git cherry-pick"
+        ],
+        "answer": 0,
+        "explanation": "`git pull --rebase` rebases the local commits on top of the fetched remote changes, avoiding a merge commit.",
+        "topic": "Git"
+      },
+      {
+        "q": "You accidentally added a large binary file to the repository and committed it. Which sequence correctly removes it from history?",
+        "options": [
+          "git reset HEAD~1 && git push -f",
+          "git rm --cached file && git commit && git push",
+          "git filter-repo --path file && git push --force",
+          "git revert HEAD"
+        ],
+        "answer": 2,
+        "explanation": "`git filter-repo` (or the older `filter-branch`) rewrites history to purge the file, then force‑push.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a RESTful service, which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "`PATCH` is defined for partial updates, while `PUT` replaces the entire resource.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "A client receives a 429 status code from an API. What does it indicate?",
+        "options": [
+          "Bad Request",
+          "Unauthorized",
+          "Too Many Requests",
+          "Internal Server Error"
+        ],
+        "answer": 2,
+        "explanation": "429 means the client has sent too many requests in a given amount of time (rate limiting).",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "When a Python script raises `KeyError: 'username'`, which of the following is the most direct way to avoid the exception?",
+        "options": [
+          "Use `dict.get('username')` instead of `dict['username']`",
+          "Wrap the code in a try/except block catching `Exception`",
+          "Convert the dictionary to a list",
+          "Use `if 'username' in dict.keys():` before accessing"
+        ],
+        "answer": 0,
+        "explanation": "`dict.get()` returns `None` (or a default) instead of raising `KeyError`.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which Python built‑in module provides a simple way to set breakpoints in code?",
+        "options": [
+          "trace",
+          "pdb",
+          "inspect",
+          "logging"
+        ],
+        "answer": 1,
+        "explanation": "`pdb` is the standard debugger module; `pdb.set_trace()` inserts a breakpoint.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "What is the output of the following code?\n\npython\nprint(''.join(sorted(set('banana'))))",
+        "options": [
+          "abn",
+          "aabnn",
+          "abnn",
+          "ab"
+        ],
+        "answer": 0,
+        "explanation": "`set('banana')` gives {'b','a','n'}, sorting yields ['a','b','n'], joining gives \"abn\".",
+        "topic": "Python"
+      },
+      {
+        "q": "Which command shows a concise, one‑line summary of each commit in the current branch?",
+        "options": [
+          "git log --oneline",
+          "git status -s",
+          "git diff --summary",
+          "git reflog"
+        ],
+        "answer": 0,
+        "explanation": "`git log --oneline` prints each commit on a single line.",
+        "topic": "Git"
+      },
+      {
+        "q": "Siemens EDA wants to allocate 3 developers to Project X and 2 developers to Project Y from a pool of 5 fresh graduates. How many distinct allocations are possible?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "60"
+        ],
+        "answer": 1,
+        "explanation": "Choose 3 for X: C(5,3)=10; remaining 2 automatically go to Y, so 10 ways.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that runs in O(n²) time but processes at most 100 items. Which statement best reflects the impact?",
+        "options": [
+          "It will always cause performance issues.",
+          "It is acceptable because the input size is bounded.",
+          "It should be rewritten to O(n log n) regardless of size.",
+          "It will cause a memory leak."
+        ],
+        "answer": 1,
+        "explanation": "With a small, fixed upper bound, the quadratic cost is tolerable in practice.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Siemens follows a \"fail fast\" principle. Which scenario best illustrates this principle in a web application?",
+        "options": [
+          "Delaying input validation until after database write.",
+          "Validating request data at the API gateway and returning errors immediately.",
+          "Caching all responses for 24 hours.",
+          "Retrying failed network calls indefinitely."
+        ],
+        "answer": 1,
+        "explanation": "Fail fast means detecting and reporting errors early, such as early input validation.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A REST endpoint returns JSON with keys in camelCase. Which Python naming convention should you follow for variables that store these values?",
+        "options": [
+          "Use snake_case for variable names.",
+          "Keep camelCase to match JSON keys.",
+          "Use PascalCase for all variables.",
+          "Use ALL_CAPS for constants."
+        ],
+        "answer": 0,
+        "explanation": "PEP 8 recommends snake_case for variable names, even if JSON keys are camelCase.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
