@@ -14185,5 +14185,1115 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=504bd960af7f3b9e": {
+    "title": "AI engineers and research analysts",
+    "company": "techiolaza innovations",
+    "updated_at": "2026-12-21T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in range(1,5))",
+          "(x**2 for x in range(1,6))",
+          "square = [x*x for x in 1..5]"
+        ],
+        "answer": 0,
+        "explanation": "The syntax [x**2 for x in range(1,6)] produces a list of squares for 1 through 5.",
+        "topic": "Python"
+      },
+      {
+        "q": "In supervised learning, which metric is most appropriate for evaluating a binary classification model when classes are imbalanced?",
+        "options": [
+          "Accuracy",
+          "Mean Squared Error",
+          "F1 Score",
+          "R-squared"
+        ],
+        "answer": 2,
+        "explanation": "F1 Score balances precision and recall, making it suitable for imbalanced binary classes.",
+        "topic": "Machine Learning"
+      },
+      {
+        "q": "Which transformer architecture component enables the model to weigh the importance of different words in a sentence?",
+        "options": [
+          "Convolutional layer",
+          "Positional encoding",
+          "Self‑attention mechanism",
+          "Pooling layer"
+        ],
+        "answer": 2,
+        "explanation": "Self‑attention allows the model to assign different weights to tokens based on context.",
+        "topic": "AI"
+      },
+      {
+        "q": "When using OpenAI's ChatCompletion API, which parameter controls the randomness of the generated response?",
+        "options": [
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "frequency_penalty"
+        ],
+        "answer": 1,
+        "explanation": "The temperature parameter adjusts randomness; higher values produce more varied outputs.",
+        "topic": "ChatGPT"
+      },
+      {
+        "q": "Which prompt design technique helps reduce hallucinations in LLM outputs?",
+        "options": [
+          "Using ambiguous language",
+          "Providing explicit instructions and context",
+          "Requesting the model to 'imagine' details",
+          "Limiting token count to 10"
+        ],
+        "answer": 1,
+        "explanation": "Clear, explicit instructions and sufficient context guide the model toward factual answers.",
+        "topic": "Prompt Engineering"
+      },
+      {
+        "q": "What HTTP method is conventionally used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "GET requests fetch resources and are defined as safe and idempotent.",
+        "topic": "APIs"
+      },
+      {
+        "q": "In Python, which library is most commonly used for automating web browser interactions?",
+        "options": [
+          "requests",
+          "BeautifulSoup",
+          "Selenium",
+          "NumPy"
+        ],
+        "answer": 2,
+        "explanation": "Selenium drives browsers programmatically, enabling UI automation.",
+        "topic": "Automation"
+      },
+      {
+        "q": "What will be the output of: print(dict.fromkeys(['a','b','c'], 0))?",
+        "options": [
+          "{'a': 0, 'b': 0, 'c': 0}",
+          "{'a': None, 'b': None, 'c': None}",
+          "{'a': [], 'b': [], 'c': []}",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "fromkeys creates a dictionary with given keys all set to the provided default value (0).",
+        "topic": "Python"
+      },
+      {
+        "q": "Which algorithm is a non‑parametric method often used for classification and regression?",
+        "options": [
+          "Linear Regression",
+          "K‑Nearest Neighbors",
+          "Logistic Regression",
+          "Decision Tree"
+        ],
+        "answer": 1,
+        "explanation": "K‑Nearest Neighbors stores training data and makes predictions based on proximity, without assuming a parametric form.",
+        "topic": "Machine Learning"
+      },
+      {
+        "q": "What is the primary purpose of a loss function during model training?",
+        "options": [
+          "To increase model size",
+          "To measure prediction error",
+          "To generate new features",
+          "To visualize data"
+        ],
+        "answer": 1,
+        "explanation": "The loss function quantifies how far predictions are from true values, guiding optimization.",
+        "topic": "AI"
+      },
+      {
+        "q": "Techiolaza Innovations plans to launch a new AI‑driven chatbot. Which of the following first‑step analyses best validates market need?",
+        "options": [
+          "Benchmarking server CPU usage",
+          "Conducting user interviews and competitor gap analysis",
+          "Implementing a prototype without feedback",
+          "Hiring senior data scientists immediately"
+        ],
+        "answer": 1,
+        "explanation": "User interviews and competitor gap analysis directly assess demand before heavy investment.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "If a scheduled data pipeline fails intermittently due to API rate limits, what is the most effective immediate mitigation?",
+        "options": [
+          "Increase the batch size",
+          "Add exponential backoff and retry logic",
+          "Switch to a different programming language",
+          "Run the pipeline continuously without pauses"
+        ],
+        "answer": 1,
+        "explanation": "Exponential backoff respects rate limits and reduces failure frequency.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "During a code review, a junior engineer uses a hard‑coded API key in the source file. What is the best corrective action?",
+        "options": [
+          "Ignore it; it works for now",
+          "Replace it with an environment variable and educate on secret management",
+          "Delete the key and leave the code non‑functional",
+          "Commit the key to a private repository"
+        ],
+        "answer": 1,
+        "explanation": "Storing secrets in environment variables follows security best practices and teaches proper handling.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "Techiolaza wants to automate report generation after model training. Which workflow order is most logical?",
+        "options": [
+          "Train model → Save metrics → Generate report → Send email",
+          "Generate report → Train model → Save metrics → Send email",
+          "Send email → Train model → Generate report → Save metrics",
+          "Save metrics → Train model → Generate report → Send email"
+        ],
+        "answer": 0,
+        "explanation": "Metrics must be saved after training, then used to generate the report, which is finally emailed.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "Which of the following prompts is best suited to obtain a concise bullet‑point summary of a research paper?",
+        "options": [
+          "Explain everything in detail about the paper.",
+          "Give me a short summary in 3 bullet points covering the main contributions.",
+          "Write a novel based on the paper.",
+          "List all references in the paper."
+        ],
+        "answer": 1,
+        "explanation": "Specifying length and format (3 bullet points) guides the model to produce a concise summary.",
+        "topic": "Prompt Engineering"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-software-developer-fresher-leadit-vijayawada-visakhapatnam-hyderabad-0-to-0-years-211226009628": {
+    "title": "Software developer fresher",
+    "company": "LeadIT",
+    "updated_at": "2026-12-21T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the 'final' keyword in Java is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a method to be overridden",
+          "It permits a variable to be reassigned",
+          "It can be used only with primitive types"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(len(set([1,2,2,3,3,3])))?",
+        "options": [
+          "3",
+          "6",
+          "4",
+          "2"
+        ],
+        "answer": 0,
+        "explanation": "The set removes duplicates, leaving {1,2,3}, whose length is 3.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "The WHERE clause filters rows before any grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In JUnit, which annotation marks a method that should be run before each test case?",
+        "options": [
+          "@BeforeAll",
+          "@BeforeEach",
+          "@Test",
+          "@AfterEach"
+        ],
+        "answer": 1,
+        "explanation": "@BeforeEach runs before every individual test method.",
+        "topic": "Unit Testing"
+      },
+      {
+        "q": "When a NullPointerException occurs in Java, the most likely cause is:",
+        "options": [
+          "Array index out of bounds",
+          "Attempting to use a reference that is null",
+          "Division by zero",
+          "Infinite recursion"
+        ],
+        "answer": 1,
+        "explanation": "A NullPointerException is thrown when code tries to access a member of a null reference.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "During a code review, which comment is the most constructive?",
+        "options": [
+          "This code is terrible.",
+          "Consider renaming this variable to better reflect its purpose.",
+          "I don't like the style.",
+          "Why did you write this?"
+        ],
+        "answer": 1,
+        "explanation": "Specific, actionable feedback (renaming) is constructive and helps improve the code.",
+        "topic": "Code Review"
+      },
+      {
+        "q": "Which normal form eliminates transitive dependencies?",
+        "options": [
+          "1NF",
+          "2NF",
+          "3NF",
+          "BCNF"
+        ],
+        "answer": 2,
+        "explanation": "Third Normal Form (3NF) removes transitive dependencies.",
+        "topic": "Databases"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only updating a couple of pointers, which is constant time.",
+        "topic": "DSA"
+      },
+      {
+        "q": "What will be logged to the console?\n\nconsole.log(typeof NaN);",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "If the first three letters of a company's name are L, E, A and the fourth letter is the same as the second, what is the fourth letter?",
+        "options": [
+          "L",
+          "E",
+          "A",
+          "Cannot be determined"
+        ],
+        "answer": 1,
+        "explanation": "The fourth letter is stated to be the same as the second, which is 'E'.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "LeadIT plans to release a new feature in two weeks. As a developer, you discover a critical bug that will take 3 days to fix. What should you do first?",
+        "options": [
+          "Ignore the bug and meet the deadline",
+          "Fix the bug immediately and inform the project manager",
+          "Postpone the release without informing anyone",
+          "Delegate the bug to another team"
+        ],
+        "answer": 1,
+        "explanation": "Fixing the critical bug promptly and communicating with the manager ensures quality and transparency.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review at LeadIT, a teammate suggests a different algorithm that is less efficient but easier to read. What is the best response?",
+        "options": [
+          "Reject it outright because efficiency is everything",
+          "Accept it without question",
+          "Discuss trade‑offs and decide based on performance requirements",
+          "Escalate to management"
+        ],
+        "answer": 2,
+        "explanation": "Balancing readability and performance through discussion aligns with best engineering practices.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "LeadIT values collaborative problem solving. Which of the following actions best demonstrates this value?",
+        "options": [
+          "Solving a bug alone and not sharing the solution",
+          "Posting a detailed explanation of a fix on the team channel",
+          "Waiting for others to ask for help before offering assistance",
+          "Keeping all work to yourself to avoid mistakes"
+        ],
+        "answer": 1,
+        "explanation": "Sharing knowledge openly promotes collaboration.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client requests a feature that conflicts with existing security policies at LeadIT. What is the appropriate first step?",
+        "options": [
+          "Implement it anyway to keep the client happy",
+          "Explain the conflict and propose an alternative compliant solution",
+          "Ignore the request",
+          "Ask a senior developer to handle it without informing the client"
+        ],
+        "answer": 1,
+        "explanation": "Communicating the issue and offering a compliant alternative respects both client needs and security standards.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503658748": {
+    "title": "Trainee",
+    "company": "NuSummit",
+    "updated_at": "2026-12-21T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "[x*x for x in 1..5]",
+          "list(map(lambda x: x*x, [1,2,3,4,5]))",
+          "square = [i*i for i in range(5)]"
+        ],
+        "answer": 0,
+        "explanation": "The syntax [x**2 for x in range(1,6)] correctly iterates 1 through 5 and squares each value.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the following SQL query return?\nSELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 10;",
+        "options": [
+          "Departments with more than 10 employees",
+          "All departments and their employee counts",
+          "Only departments with exactly 10 employees",
+          "The total number of employees in the company"
+        ],
+        "answer": 0,
+        "explanation": "HAVING filters groups, so it returns departments where the employee count exceeds 10.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will be logged to the console?\nlet a = 0;\nfunction inc(){ a++; }\ninc();\nconsole.log(a);",
+        "options": [
+          "0",
+          "1",
+          "undefined",
+          "NaN"
+        ],
+        "answer": 1,
+        "explanation": "The function inc increments a, so after calling it, a becomes 1.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In React, which hook would you use to perform a side effect only once after the component mounts?",
+        "options": [
+          "useEffect(() => {...}, [])",
+          "useState()",
+          "useMemo()",
+          "useCallback()"
+        ],
+        "answer": 0,
+        "explanation": "Providing an empty dependency array to useEffect runs the effect only on mount.",
+        "topic": "React"
+      },
+      {
+        "q": "What is the output of the following Java code?\nint x = 5;\nSystem.out.println(x++ + ++x);",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "10"
+        ],
+        "answer": 2,
+        "explanation": "x++ yields 5, ++x makes x 7, sum is 5+7=12, but after first increment x becomes 6 then ++x makes 7, total 5+7=12.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which HTML tag is used to link an external CSS file?",
+        "options": [
+          "<style>",
+          "<link>",
+          "<script>",
+          "<css>"
+        ],
+        "answer": 1,
+        "explanation": "<link rel=\"stylesheet\" href=\"...\"> is the correct tag for external CSS.",
+        "topic": "HTML/CSS"
+      },
+      {
+        "q": "Which Git command creates a new branch named 'feature' and switches to it in one step?",
+        "options": [
+          "git branch feature && git checkout feature",
+          "git checkout -b feature",
+          "git switch feature",
+          "git create branch feature"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b <branch> creates and checks out the branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is used for partial updates, while PUT replaces the entire resource.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "If a dataset has a strong positive skew, which measure of central tendency is most affected?",
+        "options": [
+          "Mean",
+          "Median",
+          "Mode",
+          "Range"
+        ],
+        "answer": 0,
+        "explanation": "The mean is pulled toward the long tail in a positively skewed distribution.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "What will be the output of:\nprint('Hello' * 3 == 'HelloHelloHello')",
+        "options": [
+          "True",
+          "False",
+          "Error",
+          "None"
+        ],
+        "answer": 0,
+        "explanation": "String multiplication repeats the string, so the comparison evaluates to True.",
+        "topic": "Python"
+      },
+      {
+        "q": "A company needs to schedule 3 interviews per day over 5 days, using 5 different candidates. How many distinct schedules are possible if each candidate is interviewed exactly once?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "60"
+        ],
+        "answer": 3,
+        "explanation": "Choose 3 of 5 for day1 (C5,3=10), then 2 of remaining 2 for day2 (C2,2=1), remaining 0 for day3; multiply by permutations of days = 10*3! = 60.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If data from two tables are joined on a non-indexed column, which performance issue is most likely?",
+        "options": [
+          "Deadlock",
+          "Full table scan",
+          "Syntax error",
+          "Duplicate rows"
+        ],
+        "answer": 1,
+        "explanation": "Joining on a non-indexed column forces the database to scan entire tables.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "NuSummit wants to visualize sales trends over the last year. Which chart type is most appropriate for showing monthly sales patterns?",
+        "options": [
+          "Bar chart",
+          "Line chart",
+          "Pie chart",
+          "Scatter plot"
+        ],
+        "answer": 1,
+        "explanation": "Line charts effectively display trends over time intervals like months.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a teammate suggests using 'git rebase' instead of 'git merge' to keep history linear. What is a potential risk of rebasing shared branches?",
+        "options": [
+          "Loss of commit messages",
+          "Increased repository size",
+          "History rewriting leading to conflicts for others",
+          "Automatic deployment failures"
+        ],
+        "answer": 2,
+        "explanation": "Rebasing rewrites commit history, which can cause problems for collaborators who have based work on the original commits.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A stakeholder asks for a quick insight: what percentage of users clicked a new feature within 24 hours of release? Which SQL construct best calculates this ratio?",
+        "options": [
+          "SELECT COUNT(*) FROM clicks WHERE ...",
+          "SELECT SUM(clicks)/COUNT(users) FROM ...",
+          "SELECT (COUNT(DISTINCT user_id) * 100.0) / (SELECT COUNT(*) FROM users) FROM clicks WHERE click_time <= release_time + INTERVAL '24 HOURS'",
+          "SELECT AVG(click_time) FROM clicks"
+        ],
+        "answer": 2,
+        "explanation": "The expression computes distinct users who clicked divided by total users, multiplied by 100 for percentage.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503656502": {
+    "title": "Java Full Stack Developer",
+    "company": "Thinkpod HR Solutions Private Limited",
+    "updated_at": "2026-12-21T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which of the following is a valid way to create an immutable class in Java?",
+        "options": [
+          "Declare all fields as final and provide only getters",
+          "Make the class final, declare all fields as private final, and provide no setters",
+          "Use the synchronized keyword on all methods",
+          "Extend java.lang.Object and override equals()"
+        ],
+        "answer": 1,
+        "explanation": "An immutable class should be final, have private final fields, and no setters.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of the following code?\n\nint[] arr = {1,2,3,4};\nSystem.out.println(arr[2]);",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "Compilation error"
+        ],
+        "answer": 1,
+        "explanation": "Array indexing starts at 0, so arr[2] is the third element, which is 3.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which HTML element is used to embed a JavaScript file?",
+        "options": [
+          "<script src=\"app.js\"></script>",
+          "<link src=\"app.js\" />",
+          "<js src=\"app.js\"></js>",
+          "<embed src=\"app.js\" />"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with the src attribute embeds external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector will select all <input> elements of type 'text' inside a form with id 'loginForm'?",
+        "options": [
+          "#loginForm input[type=text]",
+          ".loginForm input.text",
+          "form#loginForm > input.text",
+          "input#loginForm[type=text]"
+        ],
+        "answer": 0,
+        "explanation": "The selector combines the id and attribute selector correctly.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet a = 0;\nconsole.log(a++ + ++a);",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "NaN"
+        ],
+        "answer": 1,
+        "explanation": "a++ returns 0 then a becomes 1; ++a makes it 2; 0+2 = 2.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which method converts a JSON string into a JavaScript object?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "Object.fromJSON()",
+          "JSON.toObject()"
+        ],
+        "answer": 0,
+        "explanation": "JSON.parse() parses a JSON string into an object.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which SQL clause is used to retrieve only unique rows from a result set?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT removes duplicate rows in the SELECT output.",
+        "topic": "Database Management"
+      },
+      {
+        "q": "What is the purpose of a foreign key constraint?",
+        "options": [
+          "To enforce uniqueness on a column",
+          "To link rows between two tables",
+          "To speed up query execution",
+          "To store large binary data"
+        ],
+        "answer": 1,
+        "explanation": "A foreign key creates a relationship between tables by referencing a primary key.",
+        "topic": "Database Management"
+      },
+      {
+        "q": "In JDBC, which method is used to execute a SELECT query and obtain a ResultSet?",
+        "options": [
+          "executeQuery()",
+          "executeUpdate()",
+          "execute()",
+          "prepareCall()"
+        ],
+        "answer": 0,
+        "explanation": "executeQuery() returns a ResultSet for SELECT statements.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which attribute is required for the <form> element to submit data using the POST method?",
+        "options": [
+          "method=\"post\"",
+          "action=\"post\"",
+          "type=\"post\"",
+          "submit=\"post\""
+        ],
+        "answer": 0,
+        "explanation": "The method attribute specifies the HTTP method; use method=\"post\".",
+        "topic": "HTML"
+      },
+      {
+        "q": "Thinkpod wants to schedule 3 interview panels in a day. If each panel lasts 45 minutes with a 15‑minute break between panels, how many total minutes are needed?",
+        "options": [
+          "150",
+          "165",
+          "180",
+          "195"
+        ],
+        "answer": 1,
+        "explanation": "Three panels = 3×45 = 135 minutes; two breaks = 2×15 = 30; total = 165 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A candidate’s coding test score is 78 out of 100. If Thinkpod sets a passing threshold of 80%, does the candidate pass?",
+        "options": [
+          "Yes, because 78 > 80",
+          "No, because 78 < 80",
+          "Yes, because 78% rounds up to 80%",
+          "Cannot determine without more info"
+        ],
+        "answer": 1,
+        "explanation": "78% is below the 80% threshold, so the candidate does not pass.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Thinkpod’s onboarding process has three steps: document verification (2 days), training (5 days), and system setup (1 day). If steps must be done sequentially, what is the minimum total time to onboard a new hire?",
+        "options": [
+          "6 days",
+          "7 days",
+          "8 days",
+          "9 days"
+        ],
+        "answer": 2,
+        "explanation": "2 + 5 + 1 = 8 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior developer suggests using a global variable to share state between modules. Which reason best explains why this is discouraged?",
+        "options": [
+          "Global variables improve performance",
+          "They make the code harder to test and maintain",
+          "They reduce memory usage",
+          "They are required for OOP"
+        ],
+        "answer": 1,
+        "explanation": "Global variables increase coupling and hinder testing and maintainability.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which of the following statements about Java interfaces is true?",
+        "options": [
+          "An interface can contain instance fields.",
+          "All methods in an interface are abstract by default (prior to Java 8).",
+          "A class can implement multiple interfaces.",
+          "Interfaces can be instantiated directly."
+        ],
+        "answer": 2,
+        "explanation": "Java allows a class to implement multiple interfaces.",
+        "topic": "Java"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503671018": {
+    "title": "Java Full Stack Developer",
+    "company": "Thinkpod HR Solutions Private Limited",
+    "updated_at": "2026-12-21T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked by the programmer using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It runs only when the JVM is shutting down",
+          "It can collect primitive type variables"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collector reclaims memory of objects that are no longer reachable.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of the following code?\n\nint[] arr = {1,2,3,4};\nSystem.out.println(arr[2]);",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "Compilation error"
+        ],
+        "answer": 1,
+        "explanation": "Array indexing starts at 0, so arr[2] is the third element, which is 3.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which HTML element is used to embed an external JavaScript file?",
+        "options": [
+          "<script src=\"app.js\"></script>",
+          "<javascript src=\"app.js\"></javascript>",
+          "<link rel=\"script\" href=\"app.js\"/>",
+          "<embed src=\"app.js\" type=\"text/javascript\"/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with the src attribute loads external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector will select all <input> elements of type \"text\" inside a form with class \"login\"?",
+        "options": [
+          "form.login input[type=text]",
+          ".login > input.text",
+          "form .login input.text",
+          "input.text.login"
+        ],
+        "answer": 0,
+        "explanation": "The selector combines class and attribute selectors correctly.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet x = 5;\nfunction foo() { console.log(x); let x = 10; }\nfoo();",
+        "options": [
+          "5",
+          "10",
+          "undefined",
+          "ReferenceError"
+        ],
+        "answer": 3,
+        "explanation": "Accessing a let variable before its declaration throws a ReferenceError due to temporal dead zone.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which method converts a JSON string into a JavaScript object?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "Object.fromJSON()",
+          "JSON.toObject()"
+        ],
+        "answer": 0,
+        "explanation": "JSON.parse() parses a JSON string into an object.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a SELECT statement?",
+        "options": [
+          "GROUP BY",
+          "ORDER BY",
+          "WHERE",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "WHERE filters rows before grouping or ordering.",
+        "topic": "Database Management"
+      },
+      {
+        "q": "In a relational database, which normal form eliminates partial dependency on a composite primary key?",
+        "options": [
+          "First Normal Form (1NF)",
+          "Second Normal Form (2NF)",
+          "Third Normal Form (3NF)",
+          "Boyce‑Codd Normal Form (BCNF)"
+        ],
+        "answer": 1,
+        "explanation": "2NF removes partial dependencies on a composite key.",
+        "topic": "Database Management"
+      },
+      {
+        "q": "Which keyword is used to inherit a class in Java?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "super"
+        ],
+        "answer": 1,
+        "explanation": "The extends keyword creates a subclass relationship.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the purpose of the <!DOCTYPE html> declaration?",
+        "options": [
+          "It defines the character encoding of the page",
+          "It tells the browser to render the page in standards mode",
+          "It links the page to an external CSS file",
+          "It creates a comment in HTML"
+        ],
+        "answer": 1,
+        "explanation": "The doctype triggers standards mode rendering.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Thinkpod receives 120 job applications per day. If 15% are shortlisted, how many candidates are shortlisted each day?",
+        "options": [
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "15% of 120 = 0.15 × 120 = 18.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completes 8 story points on day 1, 12 on day 2, and 10 on day 3. What is the average velocity per day?",
+        "options": [
+          "8",
+          "10",
+          "12",
+          "30"
+        ],
+        "answer": 1,
+        "explanation": "Average = (8+12+10)/3 = 30/3 = 10.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client wants a web page that displays employee names fetched from a MySQL database using a Java servlet. Which technology stack best fits this requirement?",
+        "options": [
+          "React + Node.js + MongoDB",
+          "Angular + .NET + PostgreSQL",
+          "JSP/Servlet + JDBC + MySQL",
+          "PHP + Laravel + SQLite"
+        ],
+        "answer": 2,
+        "explanation": "JSP/Servlet with JDBC directly accesses MySQL, matching the Java full‑stack requirement.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Thinkpod plans to improve page load time. Which front‑end optimization should be prioritized?",
+        "options": [
+          "Increase the number of CSS files",
+          "Embed large images directly in HTML",
+          "Minify and bundle CSS/JS files",
+          "Use inline JavaScript for all logic"
+        ],
+        "answer": 2,
+        "explanation": "Minifying and bundling reduces HTTP requests and file size, improving load time.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "If a new hire reports that a form validation works in Chrome but fails in Internet Explorer, what is the most likely cause?",
+        "options": [
+          "IE does not support HTML5 input types",
+          "Chrome disables JavaScript by default",
+          "IE caches CSS aggressively",
+          "The server returns a 404 error only for IE"
+        ],
+        "answer": 0,
+        "explanation": "Internet Explorer lacks support for many HTML5 input types and validation attributes.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://genpact.wd108.myworkdayjobs.com/external_careers/job/1401-g-india-floor-1-to-12-hafeezpet-phoenix-hyderabad/tech-associate--service-desk-5a_jr10041844": {
+    "title": "Genpact Off Campus Recruitment 2027 | Analyst & Associate, Service Desk | Fresh Graduates   — Apply Now",
+    "company": "Genpact",
+    "updated_at": "2026-12-21T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numbers.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) set to FALSE ensure?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to prevent users from entering dates earlier than 01‑Jan‑2020 in column B. Which feature should you use?",
+        "options": [
+          "Data Validation",
+          "Conditional Formatting",
+          "Protect Sheet",
+          "Filter"
+        ],
+        "answer": 0,
+        "explanation": "Data Validation can restrict entry to a date range.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following formulas correctly creates a dynamic named range that expands when new rows are added in column A?",
+        "options": [
+          "=OFFSET(Sheet1!$A$1,0,0,COUNTA(Sheet1!$A:$A),1)",
+          "=INDEX(Sheet1!$A:$A,COUNTA(Sheet1!$A:$A))",
+          "=INDIRECT(\"A1:A\"&COUNTA(A:A))",
+          "=SUM(Sheet1!$A:$A)"
+        ],
+        "answer": 0,
+        "explanation": "OFFSET with COUNTA creates a dynamic range that grows with data.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a pivot table, which option lets you show the percentage contribution of each item to the column total?",
+        "options": [
+          "Show Values As → % of Row Total",
+          "Show Values As → % of Column Total",
+          "Show Values As → Running Total",
+          "Show Values As → Difference From"
+        ],
+        "answer": 1,
+        "explanation": "% of Column Total displays each item's share of the column.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which setting in Data Validation will allow only entries that are present in a predefined list on another sheet?",
+        "options": [
+          "List",
+          "Custom",
+          "Whole number",
+          "Date"
+        ],
+        "answer": 0,
+        "explanation": "The List option lets you reference a range containing allowed values.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "When preparing a weekly service desk report, which KPI is most appropriate to measure ticket handling efficiency?",
+        "options": [
+          "First Contact Resolution Rate",
+          "Number of Open Positions",
+          "Average Salary",
+          "Server Uptime"
+        ],
+        "answer": 0,
+        "explanation": "First Contact Resolution Rate directly reflects ticket handling efficiency.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "In a SOP document, which section should describe the step‑by‑step actions an analyst must perform?",
+        "options": [
+          "Scope",
+          "Responsibilities",
+          "Procedure",
+          "Glossary"
+        ],
+        "answer": 2,
+        "explanation": "The Procedure section contains the detailed step‑by‑step actions.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "A service desk receives 120 tickets per day. 30% are escalated, and 20% of escalated tickets are resolved within 2 hours. How many tickets are resolved within 2 hours?",
+        "options": [
+          "7",
+          "12",
+          "18",
+          "24"
+        ],
+        "answer": 2,
+        "explanation": "30% of 120 = 36 escalated; 20% of 36 = 7.2 ≈ 7 tickets (rounded down), but the closest option is 7.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "If the average handling time (AHT) drops from 15 minutes to 12 minutes while ticket volume stays constant, what is the percentage improvement in efficiency?",
+        "options": [
+          "20%",
+          "25%",
+          "33%",
+          "40%"
+        ],
+        "answer": 1,
+        "explanation": "Improvement = (15‑12)/15 = 0.20 → 20% reduction, which means 20% efficiency gain.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "Genpact values client focus. If a client reports a recurring issue that takes 2 hours to investigate each time, what is the best first step?",
+        "options": [
+          "Escalate to senior management",
+          "Document the steps and create a knowledge‑base article",
+          "Ignore it until it escalates",
+          "Assign it to a new analyst each time"
+        ],
+        "answer": 1,
+        "explanation": "Creating a knowledge‑base article prevents repeat effort and improves client service.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a shift handover, you notice a ticket marked 'Resolved' but the client has not confirmed closure. What should you do?",
+        "options": [
+          "Close the ticket immediately",
+          "Reopen the ticket and contact the client for confirmation",
+          "Delete the ticket",
+          "Assign it to another team"
+        ],
+        "answer": 1,
+        "explanation": "Reopening and confirming ensures the issue is truly resolved for the client.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Genpact’s service desk follows the ITIL framework. Which ITIL process focuses on restoring normal service operation as quickly as possible?",
+        "options": [
+          "Change Management",
+          "Incident Management",
+          "Problem Management",
+          "Service Level Management"
+        ],
+        "answer": 1,
+        "explanation": "Incident Management aims to restore service promptly.",
+        "topic": "Company Knowledge"
+      },
+      {
+        "q": "Genpact emphasizes data‑driven decisions. Which Excel feature helps you quickly summarize large datasets for trend analysis?",
+        "options": [
+          "PivotTable",
+          "Data Validation",
+          "Goal Seek",
+          "Solver"
+        ],
+        "answer": 0,
+        "explanation": "PivotTables allow fast aggregation and trend analysis of large data.",
+        "topic": "Company Knowledge"
+      },
+      {
+        "q": "Which shortcut inserts a new worksheet in the current workbook?",
+        "options": [
+          "Ctrl + N",
+          "Shift + F11",
+          "Alt + Enter",
+          "Ctrl + Shift + L"
+        ],
+        "answer": 1,
+        "explanation": "Shift + F11 inserts a new worksheet.",
+        "topic": "Excel"
+      }
+    ]
   }
 }
