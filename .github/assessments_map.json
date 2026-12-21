@@ -13998,5 +13998,192 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=f2a77c564f31ebdc": {
+    "title": "PHP Developer",
+    "company": "ComUnus Technologies Pvt Ltd",
+    "updated_at": "2026-12-21T07:17:55Z",
+    "questions": [
+      {
+        "q": "Which of the following functions is used to include and evaluate a PHP file only once?",
+        "options": [
+          "include()",
+          "require()",
+          "include_once()",
+          "require_once()"
+        ],
+        "answer": 2,
+        "explanation": "include_once() ensures the file is included only once during script execution.",
+        "topic": "PHP"
+      },
+      {
+        "q": "What does the SQL statement \"SELECT COUNT(*) FROM users;\" return?",
+        "options": [
+          "All column names",
+          "Number of rows in the users table",
+          "All user records",
+          "Sum of user IDs"
+        ],
+        "answer": 1,
+        "explanation": "COUNT(*) returns the total number of rows in the specified table.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for embedding a video?",
+        "options": [
+          "<media>",
+          "<movie>",
+          "<video>",
+          "<embed>"
+        ],
+        "answer": 2,
+        "explanation": "The <video> element is specifically designed for embedding video content.",
+        "topic": "HTML5"
+      },
+      {
+        "q": "Which CSS property is used to create a flexible layout that can grow or shrink to fill available space?",
+        "options": [
+          "float",
+          "display: grid",
+          "flex-grow",
+          "position"
+        ],
+        "answer": 2,
+        "explanation": "flex-grow defines how a flex item expands to fill remaining space.",
+        "topic": "CSS3"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof NaN);",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type \"number\".",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which Bootstrap class adds a responsive fixed-width container?",
+        "options": [
+          "container-fluid",
+          "container",
+          "row",
+          "col-md-12"
+        ],
+        "answer": 1,
+        "explanation": "The .container class creates a responsive fixed-width container.",
+        "topic": "Bootstrap"
+      },
+      {
+        "q": "Which command creates a new branch named 'feature' and switches to it?",
+        "options": [
+          "git branch feature",
+          "git checkout -b feature",
+          "git switch feature",
+          "git merge feature"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b <branch> creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "In Laravel, which file typically defines the web routes for the application?",
+        "options": [
+          "app/Http/Controllers/RouteController.php",
+          "routes/web.php",
+          "config/routes.php",
+          "resources/views/routes.blade.php"
+        ],
+        "answer": 1,
+        "explanation": "routes/web.php is the default file for defining web routes.",
+        "topic": "Laravel"
+      },
+      {
+        "q": "In CodeIgniter, which folder contains the model classes?",
+        "options": [
+          "application/views",
+          "application/controllers",
+          "application/models",
+          "system/libraries"
+        ],
+        "answer": 2,
+        "explanation": "Model classes are stored in the application/models directory.",
+        "topic": "CodeIgniter"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is used for partial updates, while PUT replaces the entire resource.",
+        "topic": "REST API"
+      },
+      {
+        "q": "Which file is the main entry point for a WordPress theme?",
+        "options": [
+          "functions.php",
+          "style.css",
+          "index.php",
+          "header.php"
+        ],
+        "answer": 2,
+        "explanation": "index.php is the fallback template and main entry point for a theme.",
+        "topic": "WordPress"
+      },
+      {
+        "q": "If a project deadline is moved 20% earlier and the original time was 50 days, how many days are now available?",
+        "options": [
+          "40 days",
+          "45 days",
+          "60 days",
+          "55 days"
+        ],
+        "answer": 0,
+        "explanation": "20% of 50 days is 10 days; 50 - 10 = 40 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer can write 120 lines of code in 3 hours. At the same rate, how many lines can be written in 7 hours?",
+        "options": [
+          "280",
+          "300",
+          "320",
+          "350"
+        ],
+        "answer": 2,
+        "explanation": "Rate = 40 lines/hour; 40 × 7 = 280 lines.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that directly echoes HTML inside a controller. What is the best practice for a Laravel project?",
+        "options": [
+          "Leave it as is; it works",
+          "Move the HTML to a Blade view and return it from the controller",
+          "Convert the function to a JavaScript file",
+          "Delete the function entirely"
+        ],
+        "answer": 1,
+        "explanation": "Laravel encourages separating logic from presentation by using Blade views.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "ComUnus Technologies wants to reduce page load time. Which combination would most effectively improve front‑end performance?",
+        "options": [
+          "Use inline CSS, avoid caching, and load all scripts synchronously",
+          "Minify CSS/JS, enable browser caching, and load scripts asynchronously",
+          "Increase image resolution, use large fonts, and disable compression",
+          "Add more third‑party libraries and avoid CDNs"
+        ],
+        "answer": 1,
+        "explanation": "Minification, caching, and async loading are standard techniques to speed up page loads.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
