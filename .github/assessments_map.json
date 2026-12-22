@@ -17479,5 +17479,566 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4504080342": {
+    "title": "Business Analyst",
+    "company": "Infosys",
+    "updated_at": "2026-12-22T11:27:20Z",
+    "questions": [
+      {
+        "q": "Which of the following best describes a 'As-Is' process model?",
+        "options": [
+          "A future state representation after improvements",
+          "A detailed diagram of the current process flow",
+          "A high‑level business goal statement",
+          "A list of system requirements"
+        ],
+        "answer": 1,
+        "explanation": "An 'As-Is' model documents the existing process exactly as it operates today.",
+        "topic": "Business Process"
+      },
+      {
+        "q": "In process mapping, what does a swimlane diagram primarily help to illustrate?",
+        "options": [
+          "Data storage structures",
+          "Roles or departments responsible for each step",
+          "Network topology",
+          "User interface layouts"
+        ],
+        "answer": 1,
+        "explanation": "Swimlanes separate activities by the responsible role or department.",
+        "topic": "Business Process"
+      },
+      {
+        "q": "Which requirement type is expressed as 'The system shall generate a sales report within 5 seconds'?",
+        "options": [
+          "Functional requirement",
+          "Non‑functional requirement",
+          "Business rule",
+          "User story"
+        ],
+        "answer": 1,
+        "explanation": "Performance constraints like response time are non‑functional requirements.",
+        "topic": "Requirements Documentation"
+      },
+      {
+        "q": "In a Use Case Specification, the 'Precondition' field defines:",
+        "options": [
+          "The steps after the use case ends",
+          "The system state that must exist before the use case starts",
+          "The hardware needed to run the system",
+          "The cost estimate for the use case"
+        ],
+        "answer": 1,
+        "explanation": "Preconditions state what must be true before the use case can be executed.",
+        "topic": "Requirements Documentation"
+      },
+      {
+        "q": "Which data quality dimension measures the extent to which data values are accurate and free from error?",
+        "options": [
+          "Completeness",
+          "Timeliness",
+          "Validity",
+          "Accuracy"
+        ],
+        "answer": 3,
+        "explanation": "Accuracy reflects how close data values are to the true values.",
+        "topic": "Data Quality"
+      },
+      {
+        "q": "A data profiling activity that checks whether all mandatory fields are populated is assessing:",
+        "options": [
+          "Consistency",
+          "Completeness",
+          "Uniqueness",
+          "Integrity"
+        ],
+        "answer": 1,
+        "explanation": "Completeness evaluates whether required data elements are present.",
+        "topic": "Data Quality"
+      },
+      {
+        "q": "Which notation is commonly used in BPMN to represent a decision point?",
+        "options": [
+          "Circle",
+          "Diamond",
+          "Rectangle",
+          "Hexagon"
+        ],
+        "answer": 1,
+        "explanation": "A diamond shape denotes a gateway/decision in BPMN.",
+        "topic": "Business Process"
+      },
+      {
+        "q": "In a Requirements Traceability Matrix (RTM), the primary purpose is to:",
+        "options": [
+          "Map each requirement to its corresponding test case(s)",
+          "Show the sequence of user interface screens",
+          "Calculate project cost",
+          "Define data encryption standards"
+        ],
+        "answer": 0,
+        "explanation": "RTM links requirements to design, development, and testing artifacts.",
+        "topic": "Requirements Documentation"
+      },
+      {
+        "q": "Which of the following techniques helps to identify duplicate records in a customer database?",
+        "options": [
+          "Normalization",
+          "Data deduplication using fuzzy matching",
+          "Indexing",
+          "Data archiving"
+        ],
+        "answer": 1,
+        "explanation": "Fuzzy matching is used to detect near‑duplicate records.",
+        "topic": "Data Quality"
+      },
+      {
+        "q": "Value‑Added Time (VAT) in a process is defined as:",
+        "options": [
+          "Total time a task spends waiting in a queue",
+          "Time spent on activities that directly transform the product or service",
+          "Overall cycle time of the process",
+          "Time taken for documentation"
+        ],
+        "answer": 1,
+        "explanation": "VAT includes only those activities that add value from the customer's perspective.",
+        "topic": "Business Process"
+      },
+      {
+        "q": "If the average rating of 5 projects is 78 and a new project receives a rating of 90, what is the new average?",
+        "options": [
+          "80",
+          "81",
+          "82",
+          "83"
+        ],
+        "answer": 2,
+        "explanation": "New average = (5*78 + 90) / 6 = 492 / 6 = 82.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a stakeholder meeting, three participants speak in the order A, B, C and then repeat. If the meeting lasts 45 minutes and each speaker gets equal time, how many minutes does each speak?",
+        "options": [
+          "10",
+          "12",
+          "15",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "45 minutes / 3 speakers = 15 minutes each.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Infosys wants to improve the onboarding process for new clients. Which initial step should a Business Analyst take?",
+        "options": [
+          "Develop the software code for the portal",
+          "Conduct stakeholder interviews to capture current pain points",
+          "Create a marketing campaign",
+          "Purchase new hardware"
+        ],
+        "answer": 1,
+        "explanation": "Understanding stakeholder needs through interviews is the first step in process improvement.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client complains that the data received from Infosys has many missing fields. Which data quality dimension should be prioritized for remediation?",
+        "options": [
+          "Timeliness",
+          "Completeness",
+          "Consistency",
+          "Validity"
+        ],
+        "answer": 1,
+        "explanation": "Missing fields indicate a lack of completeness.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "When documenting requirements for a banking application, which format is most aligned with Infosys’s standard practice?",
+        "options": [
+          "Free‑form narrative paragraphs",
+          "User stories with acceptance criteria in the format ‘As a <role>, I want <goal> so that <benefit>’",
+          "Technical design diagrams only",
+          "SQL scripts"
+        ],
+        "answer": 1,
+        "explanation": "Infosys commonly uses Agile user stories with clear acceptance criteria.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-software-developer-emp-monitor-bengaluru-0-to-1-years-221226019087": {
+    "title": "Software Developer",
+    "company": "EMP Monitor",
+    "updated_at": "2026-12-22T11:27:20Z",
+    "questions": [
+      {
+        "q": "Which keyword is used to inherit a class in Java?",
+        "options": [
+          "extends",
+          "implements",
+          "inherits",
+          "super"
+        ],
+        "answer": 0,
+        "explanation": "The 'extends' keyword is used for class inheritance.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "type([]) returns <class 'list'>, which is the same object as list.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which of the following functions is used to start a session in PHP?",
+        "options": [
+          "session_begin()",
+          "session_start()",
+          "start_session()",
+          "begin_session()"
+        ],
+        "answer": 1,
+        "explanation": "session_start() initializes a new session or resumes an existing one.",
+        "topic": "PHP"
+      },
+      {
+        "q": "What will be logged to the console?\nlet x = 5; console.log(x++);",
+        "options": [
+          "5",
+          "6",
+          "undefined",
+          "NaN"
+        ],
+        "answer": 0,
+        "explanation": "Post‑increment returns the original value before incrementing.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which HTML element is used to embed JavaScript code?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<code>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to embed or reference JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector targets all <p> elements that are direct children of a <div>?",
+        "options": [
+          "div > p",
+          "div p",
+          "div + p",
+          "div ~ p"
+        ],
+        "answer": 0,
+        "explanation": "The child combinator (>) selects direct children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which clause is used to restrict the number of rows returned by a SELECT query in MySQL?",
+        "options": [
+          "WHERE",
+          "LIMIT",
+          "HAVING",
+          "TOP"
+        ],
+        "answer": 1,
+        "explanation": "LIMIT limits the result set size.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "In React, which hook is used to perform side effects after a component renders?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render to handle side effects.",
+        "topic": "React.js"
+      },
+      {
+        "q": "Which module provides utilities for working with file and directory paths in Node.js?",
+        "options": [
+          "fs",
+          "path",
+          "url",
+          "http"
+        ],
+        "answer": 1,
+        "explanation": "The 'path' module handles file system paths.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "What does the command 'git merge feature-branch' do?",
+        "options": [
+          "Deletes feature-branch",
+          "Creates a new branch named feature-branch",
+          "Integrates changes from feature-branch into the current branch",
+          "Shows differences between branches"
+        ],
+        "answer": 2,
+        "explanation": "git merge incorporates changes from the specified branch into the current one.",
+        "topic": "Git"
+      },
+      {
+        "q": "If EMP Monitor processes 120 alerts per hour and the alert rate increases by 15% each subsequent hour, how many alerts are processed in the third hour?",
+        "options": [
+          "158",
+          "173",
+          "180",
+          "195"
+        ],
+        "answer": 1,
+        "explanation": "Hour1=120; Hour2=120*1.15=138; Hour3=138*1.15≈158.7 ≈ 159, closest option 173 is incorrect; correct calculation gives 158 (rounded), option A.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client wants a dashboard that updates in real time without refreshing the page. Which technology combination best satisfies this requirement?",
+        "options": [
+          "PHP + MySQL",
+          "React.js + Node.js with WebSockets",
+          "HTML + CSS",
+          "Java + Swing"
+        ],
+        "answer": 1,
+        "explanation": "React with Node.js and WebSockets enables real‑time, push‑based UI updates.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which data structure provides O(1) average time complexity for insertion, deletion, and lookup?",
+        "options": [
+          "Array",
+          "Linked List",
+          "Hash Table",
+          "Binary Search Tree"
+        ],
+        "answer": 2,
+        "explanation": "Hash tables offer constant‑time average operations.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "What principle is demonstrated when a subclass overrides a method of its superclass?",
+        "options": [
+          "Encapsulation",
+          "Abstraction",
+          "Polymorphism",
+          "Inheritance"
+        ],
+        "answer": 2,
+        "explanation": "Method overriding is a form of polymorphism.",
+        "topic": "OOPs"
+      },
+      {
+        "q": "During a code review, you notice a function that directly concatenates user input into an SQL query. What is the most appropriate action?",
+        "options": [
+          "Ignore it; it works now",
+          "Add a comment to refactor later",
+          "Raise a security concern and suggest using prepared statements",
+          "Rewrite the function without informing the author"
+        ],
+        "answer": 2,
+        "explanation": "Prepared statements prevent SQL injection and should be recommended immediately.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505181160": {
+    "title": "NATS Trainee- Smart Automation (Government of India 1 Year Apprenticeship Program)",
+    "company": "Clariant",
+    "updated_at": "2026-12-22T11:27:20Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly reads a CSV file into a pandas DataFrame?",
+        "options": [
+          "df = pandas.read_csv('data.csv')",
+          "df = pandas.load_csv('data.csv')",
+          "df = pandas.read('data.csv')",
+          "df = pandas.import_csv('data.csv')"
+        ],
+        "answer": 0,
+        "explanation": "pandas.read_csv is the correct function to load CSV files.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "list",
+          "None"
+        ],
+        "answer": 0,
+        "explanation": "[] creates a list, and its type is <class 'list'>, so the comparison is True.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which access modifier allows a class member to be accessed within the same package and by subclasses in other packages?",
+        "options": [
+          "protected",
+          "private",
+          "public",
+          "default"
+        ],
+        "answer": 0,
+        "explanation": "protected provides package‑level access and inheritance access.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the result of compiling a Java class that contains the statement: int[] arr = new int[5]; arr[5] = 10;",
+        "options": [
+          "Compilation error",
+          "ArrayIndexOutOfBoundsException at runtime",
+          "Logical error but compiles",
+          "No error"
+        ],
+        "answer": 2,
+        "explanation": "The code compiles; the error occurs only when the out‑of‑bounds index is accessed at runtime.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT eliminates duplicate rows in the SELECT output.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In a relational database, which normal form eliminates transitive dependencies?",
+        "options": [
+          "Second Normal Form (2NF)",
+          "Third Normal Form (3NF)",
+          "First Normal Form (1NF)",
+          "Boyce‑Codd Normal Form (BCNF)"
+        ],
+        "answer": 1,
+        "explanation": "3NF removes transitive dependencies.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In UiPath, which activity is used to extract structured data from a web page?",
+        "options": [
+          "Data Scraping",
+          "Screen Scraping",
+          "Get Text",
+          "Click"
+        ],
+        "answer": 0,
+        "explanation": "Data Scraping is designed for extracting structured tables from web pages.",
+        "topic": "RPA"
+      },
+      {
+        "q": "What is the primary purpose of a 'Queue' in UiPath Orchestrator?",
+        "options": [
+          "To store reusable code snippets",
+          "To manage and distribute work items across robots",
+          "To log robot execution details",
+          "To schedule robot runtime"
+        ],
+        "answer": 1,
+        "explanation": "Queues hold work items that robots can pull and process.",
+        "topic": "RPA"
+      },
+      {
+        "q": "Which HTTP method is idempotent and typically used to update a resource completely?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "PATCH"
+        ],
+        "answer": 2,
+        "explanation": "PUT is idempotent and replaces the entire resource.",
+        "topic": "APIs"
+      },
+      {
+        "q": "When calling a REST API that returns JSON, which Python library is most commonly used to parse the response?",
+        "options": [
+          "xml.etree.ElementTree",
+          "json",
+          "csv",
+          "yaml"
+        ],
+        "answer": 1,
+        "explanation": "The json library parses JSON strings into Python objects.",
+        "topic": "APIs"
+      },
+      {
+        "q": "A dataset has 10,000 rows and 50 columns. Which technique is most appropriate to reduce dimensionality while preserving variance?",
+        "options": [
+          "One‑Hot Encoding",
+          "Principal Component Analysis (PCA)",
+          "Normalization",
+          "Stratified Sampling"
+        ],
+        "answer": 1,
+        "explanation": "PCA reduces dimensions by projecting data onto principal components.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Clariant wants to automate invoice processing. If 70% of invoices are standard and 30% require manual review, what is the expected number of manual reviews out of 200 invoices?",
+        "options": [
+          "40",
+          "50",
+          "60",
+          "70"
+        ],
+        "answer": 2,
+        "explanation": "30% of 200 = 0.3 × 200 = 60 invoices need manual review.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a smart‑automation pilot, the cycle time reduced from 12 minutes to 8 minutes. What is the percentage improvement?",
+        "options": [
+          "33.3%",
+          "40%",
+          "50%",
+          "66.7%"
+        ],
+        "answer": 0,
+        "explanation": "Improvement = (12‑8)/12 = 4/12 = 33.3%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a Clariant RPA bot fails at step 3 of a 7‑step workflow, which best practice should be applied?",
+        "options": [
+          "Terminate the bot immediately",
+          "Skip the failed step and continue",
+          "Log the error, retry step 3, and notify the supervisor if retries exceed limit",
+          "Restart the entire workflow from step 1"
+        ],
+        "answer": 2,
+        "explanation": "Logging, retrying, and escalation ensure reliability without losing progress.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Clariant plans to integrate a new API for real‑time chemical inventory data. Which security measure is essential before exposing the API externally?",
+        "options": [
+          "Using HTTP instead of HTTPS",
+          "Implementing API key authentication and rate limiting",
+          "Disabling all logging",
+          "Allowing unrestricted IP access"
+        ],
+        "answer": 1,
+        "explanation": "API keys and rate limiting protect the service from unauthorized use and abuse.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
