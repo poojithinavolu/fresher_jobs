@@ -18975,5 +18975,355 @@
         "topic": "API Integration"
       }
     ]
+  },
+  "https://careers.avaya.com//job/bangalore-applications-analyst-i/1468458333/": {
+    "title": "Applications Analyst I",
+    "company": "Avaya",
+    "updated_at": "2026-12-23T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which of the following is a primary benefit of using a cloud-based platform for deploying AI solutions?",
+        "options": [
+          "Fixed hardware costs",
+          "Unlimited on‑premise storage",
+          "Scalable compute resources",
+          "Mandatory vendor lock‑in"
+        ],
+        "answer": 2,
+        "explanation": "Cloud platforms provide scalable compute resources that can be adjusted as workload demands change.",
+        "topic": "Cloud Computing"
+      },
+      {
+        "q": "In AWS, which service is most appropriate for orchestrating ETL workflows?",
+        "options": [
+          "Amazon S3",
+          "AWS Glue",
+          "Amazon EC2",
+          "Amazon RDS"
+        ],
+        "answer": 1,
+        "explanation": "AWS Glue is a managed ETL service designed to discover, catalog, and transform data.",
+        "topic": "AWS"
+      },
+      {
+        "q": "What is the output of: `print(len([i for i in range(5) if i % 2 == 0]))`?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 1,
+        "explanation": "The list comprehension yields [0,2,4], which has length 3.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "The DISTINCT clause eliminates duplicate rows in the query output.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In a typical ELT pipeline, where does the transformation step occur?",
+        "options": [
+          "Before loading data into the warehouse",
+          "Inside the source system",
+          "After loading data into the warehouse",
+          "During data extraction"
+        ],
+        "answer": 2,
+        "explanation": "ELT loads raw data first, then performs transformations inside the data warehouse.",
+        "topic": "Data Engineering"
+      },
+      {
+        "q": "Which metric is most suitable for evaluating a binary classification model when classes are imbalanced?",
+        "options": [
+          "Accuracy",
+          "Mean Squared Error",
+          "Precision‑Recall AUC",
+          "R² Score"
+        ],
+        "answer": 2,
+        "explanation": "Precision‑Recall AUC focuses on the performance of the minority class and is preferred for imbalanced data.",
+        "topic": "Machine Learning"
+      },
+      {
+        "q": "What HTTP method is conventionally used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "GET requests are safe and idempotent, used solely for data retrieval.",
+        "topic": "APIs"
+      },
+      {
+        "q": "Avaya's MCP (Media Control Platform) primarily handles which type of traffic?",
+        "options": [
+          "Database queries",
+          "Voice and video media streams",
+          "File storage",
+          "Email routing"
+        ],
+        "answer": 1,
+        "explanation": "MCP is designed to process and route real‑time voice and video media.",
+        "topic": "MCP Servers"
+      },
+      {
+        "q": "Which practice helps ensure AI chat responses comply with corporate policy?",
+        "options": [
+          "Hard‑coding all possible replies",
+          "Using a post‑processing filter to flag prohibited content",
+          "Disabling logging",
+          "Allowing unrestricted third‑party plugins"
+        ],
+        "answer": 1,
+        "explanation": "A post‑processing filter can automatically detect and block responses that violate policies.",
+        "topic": "AI Chat Governance"
+      },
+      {
+        "q": "During the 'Transform' phase, which operation is commonly performed?",
+        "options": [
+          "Extracting data from source systems",
+          "Loading data into the target database",
+          "Data cleansing and aggregation",
+          "Backing up raw files"
+        ],
+        "answer": 2,
+        "explanation": "Transformation includes cleansing, normalizing, and aggregating data before loading.",
+        "topic": "ETL"
+      },
+      {
+        "q": "If a project requires 3 developers and 2 testers and Avaya has 12 developers and 8 testers, how many complete project teams can be formed?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "12/3 = 4 teams from developers, 8/2 = 4 teams from testers; the limiting factor is 4.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports intermittent latency spikes in a cloud‑hosted AI service. Which first step is most logical?",
+        "options": [
+          "Re‑write the entire application code",
+          "Check recent scaling events and resource utilization metrics",
+          "Upgrade all network hardware",
+          "Ignore the issue until it recurs"
+        ],
+        "answer": 1,
+        "explanation": "Reviewing scaling events and metrics quickly identifies if resource limits caused the spikes.",
+        "topic": "Analytical Thinking"
+      },
+      {
+        "q": "During a data migration, you notice that a column expected to contain integers now has some null values. What is the best immediate action?",
+        "options": [
+          "Delete the entire column",
+          "Replace nulls with zero without investigation",
+          "Investigate the source of nulls and decide on an appropriate default or cleaning rule",
+          "Convert the column to a string type"
+        ],
+        "answer": 2,
+        "explanation": "Understanding why nulls appear ensures the correct cleaning strategy is applied.",
+        "topic": "Problem Solving"
+      },
+      {
+        "q": "Avaya wants to launch a new AI‑driven contact‑center feature that must comply with GDPR. Which design principle should be prioritized?",
+        "options": [
+          "Data minimization",
+          "Maximum data retention",
+          "Open data sharing",
+          "Collecting all possible user attributes"
+        ],
+        "answer": 0,
+        "explanation": "GDPR emphasizes collecting only the data necessary for the purpose (data minimization).",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=bb46bb997a20597f": {
+    "title": "Full Stack Web Developer",
+    "company": "EazyTech Software",
+    "updated_at": "2026-12-23T11:24:19Z",
+    "questions": [
+      {
+        "q": "Which hook would you use to fetch data when a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can be configured to run only once on mount.",
+        "topic": "React"
+      },
+      {
+        "q": "What is the output of: console.log(typeof null);",
+        "options": [
+          "\"object\"",
+          "\"null\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, typeof null incorrectly returns \"object\".",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which module is used to create an HTTP server in Node.js?",
+        "options": [
+          "fs",
+          "http",
+          "url",
+          "path"
+        ],
+        "answer": 1,
+        "explanation": "The http module provides methods to create an HTTP server.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "In Express, which method adds a middleware that runs for every request path?",
+        "options": [
+          "app.get()",
+          "app.use()",
+          "app.post()",
+          "app.route()"
+        ],
+        "answer": 1,
+        "explanation": "app.use() registers middleware for all HTTP methods and paths.",
+        "topic": "Express.js"
+      },
+      {
+        "q": "Which of the following is a correct way to create an index on the \"email\" field in a collection called users?",
+        "options": [
+          "db.users.createIndex({email: 1})",
+          "db.users.ensureIndex(email)",
+          "db.users.index({email: 'asc'})",
+          "db.users.addIndex({email: true})"
+        ],
+        "answer": 0,
+        "explanation": "createIndex({field: 1}) creates an ascending index on the specified field.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "Which SQL statement correctly retrieves the first 10 rows from a PostgreSQL table named orders?",
+        "options": [
+          "SELECT TOP 10 * FROM orders;",
+          "SELECT * FROM orders LIMIT 10;",
+          "SELECT * FROM orders FETCH FIRST 10 ROWS ONLY;",
+          "Both B and C are correct"
+        ],
+        "answer": 3,
+        "explanation": "PostgreSQL supports both LIMIT and FETCH FIRST syntax.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the Dockerfile instruction 'EXPOSE 3000' do?",
+        "options": [
+          "Runs the container on port 3000",
+          "Opens port 3000 on the host machine",
+          "Documents that the container listens on port 3000",
+          "Maps container port 3000 to a random host port"
+        ],
+        "answer": 2,
+        "explanation": "EXPOSE only informs Docker that the container will listen on that port; it does not publish it.",
+        "topic": "Docker"
+      },
+      {
+        "q": "Which AWS service is most appropriate for storing static website assets like images, CSS, and JavaScript?",
+        "options": [
+          "Amazon RDS",
+          "Amazon EC2",
+          "Amazon S3",
+          "Amazon DynamoDB"
+        ],
+        "answer": 2,
+        "explanation": "Amazon S3 provides object storage ideal for static assets.",
+        "topic": "AWS"
+      },
+      {
+        "q": "Which HTML element is used to embed a JavaScript file?",
+        "options": [
+          "<script src=\"app.js\"></script>",
+          "<link src=\"app.js\"/>",
+          "<js src=\"app.js\"></js>",
+          "<embed src=\"app.js\"/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with a src attribute includes external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS rule 'display: flex;' primarily affect?",
+        "options": [
+          "Changes the element's background color",
+          "Enables flexbox layout for its children",
+          "Centers the element horizontally",
+          "Adds a border to the element"
+        ],
+        "answer": 1,
+        "explanation": "display: flex activates the flexbox layout model for child elements.",
+        "topic": "CSS"
+      },
+      {
+        "q": "If the development team can finish a feature in 5 days working 8 hours per day, how many total man‑hours are required?",
+        "options": [
+          "40",
+          "35",
+          "45",
+          "50"
+        ],
+        "answer": 0,
+        "explanation": "5 days × 8 hours = 40 man‑hours.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "EazyTech wants to reduce page load time by 20% from 5 seconds. What is the target load time?",
+        "options": [
+          "4 seconds",
+          "4.5 seconds",
+          "3.8 seconds",
+          "3 seconds"
+        ],
+        "answer": 2,
+        "explanation": "20% reduction of 5 seconds results in 5 × 0.8 = 4 seconds.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completed 30 story points in 2 weeks. Assuming the same velocity, how many story points can they complete in a 3‑week sprint?",
+        "options": [
+          "45",
+          "40",
+          "35",
+          "50"
+        ],
+        "answer": 0,
+        "explanation": "Velocity is 15 points per week; 15 × 3 = 45 points.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a feature that will increase API response time by 150 ms, but the SLA allows only 100 ms latency. Which approach best aligns with the SLA?",
+        "options": [
+          "Implement the feature as requested",
+          "Refactor the API to improve performance",
+          "Ignore the SLA",
+          "Charge extra for SLA breach"
+        ],
+        "answer": 1,
+        "explanation": "Refactoring to meet the SLA while delivering the feature is the correct approach.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
