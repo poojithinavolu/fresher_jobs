@@ -18040,5 +18040,940 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-quantitative-trading-analyst-novel-office-bengaluru-0-to-1-years-031226048314": {
+    "title": "Quantitative Trading Analyst",
+    "company": "Novel Office",
+    "updated_at": "2026-12-23T07:23:54Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a NumPy array of zeros with shape (3,4)?",
+        "options": [
+          "np.zeros((3,4))",
+          "np.array(0, (3,4))",
+          "np.zeros[3,4]",
+          "np.create_zeros(3,4)"
+        ],
+        "answer": 0,
+        "explanation": "np.zeros takes a shape tuple and returns an array of zeros.",
+        "topic": "Python"
+      },
+      {
+        "q": "In pandas, which method would you use to compute the rolling 5‑day mean of a column named 'price'?",
+        "options": [
+          "df['price'].rolling(5).mean()",
+          "df['price'].mean(5)",
+          "df['price'].window(5).avg()",
+          "df['price'].shift(5).mean()"
+        ],
+        "answer": 0,
+        "explanation": "The rolling() function creates a moving window, and mean() computes the average.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "When backtesting a strategy, which of the following is the most appropriate way to avoid look‑ahead bias?",
+        "options": [
+          "Use only data that was available up to each point in time during the simulation.",
+          "Include future earnings announcements in the signal generation.",
+          "Re‑calculate indicators using the entire dataset before the loop.",
+          "Randomly shuffle the price series before testing."
+        ],
+        "answer": 0,
+        "explanation": "Look‑ahead bias occurs when future information is inadvertently used; only past data should be used at each step.",
+        "topic": "Backtesting"
+      },
+      {
+        "q": "A simple mean‑reversion strategy buys when the price is k standard deviations below the mean. Which statistical concept does this rely on?",
+        "options": [
+          "Normal distribution",
+          "Poisson process",
+          "Markov chain",
+          "Brownian motion"
+        ],
+        "answer": 0,
+        "explanation": "Using standard deviations assumes price deviations follow a normal distribution.",
+        "topic": "Quantitative Trading"
+      },
+      {
+        "q": "Which metric measures the maximum loss from a peak to a trough before a new peak is achieved?",
+        "options": [
+          "Maximum Drawdown",
+          "Value at Risk (VaR)",
+          "Sharpe Ratio",
+          "Beta"
+        ],
+        "answer": 0,
+        "explanation": "Maximum drawdown captures the largest peak‑to‑trough decline.",
+        "topic": "Risk Management"
+      },
+      {
+        "q": "What will be the output of: `list(map(lambda x: x*x, [1,2,3]))`?",
+        "options": [
+          "[1, 4, 9]",
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "[0, 1, 4]"
+        ],
+        "answer": 0,
+        "explanation": "The lambda squares each element, producing [1,4,9].",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "HAVING",
+          "WHERE",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 0,
+        "explanation": "HAVING filters groups after aggregation, whereas WHERE filters before.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In a vectorized backtest, why is it preferred over a loop‑based approach?",
+        "options": [
+          "It leverages NumPy’s fast C‑level operations, reducing runtime.",
+          "It automatically avoids overfitting.",
+          "It eliminates the need for transaction cost modeling.",
+          "It guarantees higher Sharpe ratios."
+        ],
+        "answer": 0,
+        "explanation": "Vectorization uses optimized low‑level code, making simulations much faster.",
+        "topic": "Backtesting"
+      },
+      {
+        "q": "Which of the following is a common source of data for algorithmic traders?",
+        "options": [
+          "Exchange tick data feeds",
+          "Social media sentiment only",
+          "Weather forecasts",
+          "Personal blog posts"
+        ],
+        "answer": 0,
+        "explanation": "Exchange tick data provides the high‑frequency price information needed for trading algorithms.",
+        "topic": "Quantitative Trading"
+      },
+      {
+        "q": "If a portfolio has a daily volatility of 1% and you want a 99% one‑day VaR, approximately what is the VaR?",
+        "options": [
+          "2.33% of portfolio value",
+          "1% of portfolio value",
+          "0.5% of portfolio value",
+          "3% of portfolio value"
+        ],
+        "answer": 0,
+        "explanation": "VaR ≈ Z‑score (2.33 for 99%) × volatility = 2.33%.",
+        "topic": "Risk Management"
+      },
+      {
+        "q": "Novel Office wants to allocate 3 junior analysts to 2 projects (A and B) such that each project gets at least one analyst. How many distinct allocations are possible?",
+        "options": [
+          "6",
+          "4",
+          "8",
+          "2"
+        ],
+        "answer": 0,
+        "explanation": "Total assignments = 2^3 = 8; subtract the 2 cases where all go to one project, leaving 6 valid allocations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a team meeting, each of 5 members must either agree or disagree with a proposal, but at least two must agree. How many possible agreement patterns exist?",
+        "options": [
+          "26",
+          "30",
+          "31",
+          "32"
+        ],
+        "answer": 0,
+        "explanation": "All patterns = 2^5 = 32; subtract the 1 pattern with 0 agreements and 5 patterns with exactly 1 agreement, leaving 32‑6 = 26.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Novel Office values low latency. Which of the following design choices best reduces order‑execution latency?",
+        "options": [
+          "Co‑locating servers in the same data center as the exchange.",
+          "Storing historical data on a remote cloud bucket.",
+          "Using a high‑level interpreted scripting language for order routing.",
+          "Running daily batch jobs to update models."
+        ],
+        "answer": 0,
+        "explanation": "Physical proximity to the exchange minimizes network round‑trip time.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A senior analyst suggests adding a new feature that increases model complexity but improves Sharpe ratio by 0.02. Which factor should you prioritize when deciding to adopt it?",
+        "options": [
+          "Trade‑off between marginal performance gain and added over‑fitting risk.",
+          "The absolute Sharpe increase alone.",
+          "The number of lines of code added.",
+          "The senior analyst’s title."
+        ],
+        "answer": 0,
+        "explanation": "Balancing performance gain against over‑fitting risk is key for robust models.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "If Novel Office’s daily P&L shows a sudden spike in loss after a new strategy launch, what is the first logical step?",
+        "options": [
+          "Check the strategy’s execution logs for bugs or data mismatches.",
+          "Immediately fire the developer.",
+          "Ignore it assuming market volatility.",
+          "Increase the position size to average down."
+        ],
+        "answer": 0,
+        "explanation": "Investigating logs helps identify technical or data issues before taking drastic actions.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-associate-software-engineer-nxtwave-disruptive-technologies-hyderabad-0-to-1-years-221226032137": {
+    "title": "Associate Software Engineer",
+    "company": "Nxtwave Disruptive Technologies",
+    "updated_at": "2026-12-23T07:23:54Z",
+    "questions": [
+      {
+        "q": "Which HTML element is used to embed an image in a web page?",
+        "options": [
+          "<picture>",
+          "<img>",
+          "<src>",
+          "<image>"
+        ],
+        "answer": 1,
+        "explanation": "The <img> tag embeds an image.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element horizontally",
+          "Removes the element's margin"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet x = 5;\nconsole.log(typeof x === 'number' && x > 3 ? 'A' : 'B');",
+        "options": [
+          "A",
+          "B",
+          "undefined",
+          "null"
+        ],
+        "answer": 0,
+        "explanation": "The condition is true, so the ternary returns 'A'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook should you use to perform a side‑effect only once after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect with empty dependency array",
+          "useMemo",
+          "useCallback"
+        ],
+        "answer": 1,
+        "explanation": "useEffect with [] runs only after the first render.",
+        "topic": "React"
+      },
+      {
+        "q": "In Express, which method is used to define a route that responds to HTTP POST requests?",
+        "options": [
+          "app.get()",
+          "app.post()",
+          "app.put()",
+          "app.delete()"
+        ],
+        "answer": 1,
+        "explanation": "app.post() registers a handler for POST requests.",
+        "topic": "NodeJS"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after grouping?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups created by GROUP BY.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the following query return?\nSELECT COUNT(*), department FROM employees GROUP BY department;",
+        "options": [
+          "Total employees in the company",
+          "Number of departments",
+          "Employee count per department",
+          "List of employee names"
+        ],
+        "answer": 2,
+        "explanation": "It counts rows per department, giving employee count per department.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which of the following is a supervised learning algorithm?",
+        "options": [
+          "K-means clustering",
+          "Principal Component Analysis",
+          "Linear Regression",
+          "Autoencoder"
+        ],
+        "answer": 2,
+        "explanation": "Linear Regression learns from labeled input-output pairs.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "In the context of prompt engineering, what is 'few-shot prompting'?",
+        "options": [
+          "Providing zero examples in the prompt",
+          "Providing a large dataset for training",
+          "Providing a few example inputs and outputs within the prompt",
+          "Limiting the model to few tokens"
+        ],
+        "answer": 2,
+        "explanation": "Few-shot prompting includes a few demonstration pairs in the prompt.",
+        "topic": "AI/ML"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "400 Bad Request",
+          "404 Not Found"
+        ],
+        "answer": 1,
+        "explanation": "201 is returned when a new resource is created.",
+        "topic": "REST API"
+      },
+      {
+        "q": "When designing a RESTful endpoint to retrieve a specific user by ID, which URL pattern is most appropriate?",
+        "options": [
+          "/users/get?id=123",
+          "/users/123",
+          "/getUser/123",
+          "/users?id=123"
+        ],
+        "answer": 1,
+        "explanation": "Resource‑oriented URLs use /users/123 to identify a specific user.",
+        "topic": "REST API"
+      },
+      {
+        "q": "If Nxtwave wants to schedule 3 interview rounds each lasting 45 minutes with a 15‑minute break between rounds, how much total time should be allocated per candidate?",
+        "options": [
+          "2 hours",
+          "2 hours 15 minutes",
+          "2 hours 30 minutes",
+          "3 hours"
+        ],
+        "answer": 2,
+        "explanation": "3×45 = 135 minutes + 2×15 = 30 minutes → 165 minutes = 2h30m.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 5 developers. If each developer can write 200 lines of code per day, how many days will it take to write 10,000 lines, assuming no overtime?",
+        "options": [
+          "8 days",
+          "10 days",
+          "12 days",
+          "15 days"
+        ],
+        "answer": 1,
+        "explanation": "5×200 = 1000 lines/day; 10,000 / 1000 = 10 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Nxtwave plans to launch a feature that shows real‑time stock prices using a public API. Which combination best ensures low latency and data consistency?",
+        "options": [
+          "Fetch data on every UI render; no caching",
+          "Use server‑side caching with a 5‑second TTL and WebSocket updates",
+          "Store data in localStorage and refresh daily",
+          "Call the API only once at page load"
+        ],
+        "answer": 1,
+        "explanation": "Server‑side caching plus WebSocket gives low latency while keeping data fresh.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During code review, a teammate suggests replacing a for‑loop with Array.map() in a React component. What is the most likely benefit?",
+        "options": [
+          "Improves runtime performance dramatically",
+          "Makes the code more declarative and easier to read",
+          "Reduces memory usage",
+          "Eliminates the need for keys in lists"
+        ],
+        "answer": 1,
+        "explanation": "Array.map() provides a declarative, functional style that improves readability.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4502887906/": {
+    "title": "Associate Software Engineer",
+    "company": "talentrabbit",
+    "updated_at": "2026-12-23T07:23:54Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked using the 'gc()' method and guarantees immediate memory reclamation",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It runs only when the JVM is shutting down",
+          "It requires the programmer to manually free memory for primitive types"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collection reclaims memory of objects that are no longer reachable.",
+        "topic": "Java"
+      },
+      {
+        "q": "What does the blank identifier '_' represent in Go?",
+        "options": [
+          "A variable that can be reassigned later",
+          "A placeholder for an unused value in assignments",
+          "A pointer to the current struct",
+          "A built‑in constant representing zero"
+        ],
+        "answer": 1,
+        "explanation": "The blank identifier discards values you do not need.",
+        "topic": "Golang"
+      },
+      {
+        "q": "Which of the following correctly declares a constant reference to an integer in C++?",
+        "options": [
+          "int const &ref = value;",
+          "const int ref = &value;",
+          "int & const ref = value;",
+          "const int &ref = value;"
+        ],
+        "answer": 3,
+        "explanation": "‘const int &ref = value;’ creates a constant reference to an int.",
+        "topic": "C++"
+      },
+      {
+        "q": "What will the following SQL query return?\nSELECT COUNT(*), department FROM employees GROUP BY department HAVING COUNT(*) > 5;",
+        "options": [
+          "All departments with exactly 5 employees",
+          "Departments having more than 5 employees and the count of their employees",
+          "The total number of employees in the company",
+          "An error because HAVING cannot be used without WHERE"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups; it returns departments with more than 5 employees and their counts.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What is the output of the following code?\nconsole.log(typeof NaN);",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of the following list comprehensions creates a list of squares of even numbers from 0 to 9?",
+        "options": [
+          "[x*x for x in range(10) if x % 2 == 0]",
+          "[x**2 for x in range(0,10,2)]",
+          "Both A and B",
+          "Neither A nor B"
+        ],
+        "answer": 2,
+        "explanation": "Both comprehensions produce the same list of squares of even numbers.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only updating a couple of pointers.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average‑case time complexity?",
+        "options": [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Merge Sort",
+          "Selection Sort"
+        ],
+        "answer": 2,
+        "explanation": "Merge Sort runs in O(n log n) on average, which is optimal among the listed.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "In object‑oriented design, which principle states that a class should have only one reason to change?",
+        "options": [
+          "Open/Closed Principle",
+          "Liskov Substitution Principle",
+          "Single Responsibility Principle",
+          "Interface Segregation Principle"
+        ],
+        "answer": 2,
+        "explanation": "The Single Responsibility Principle defines one reason to change per class.",
+        "topic": "OOP"
+      },
+      {
+        "q": "Which SQL clause is used to combine rows from two tables based on a related column?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "JOIN",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "JOIN combines rows from two tables using a related column.",
+        "topic": "SQL"
+      },
+      {
+        "q": "If TalentRabbit processes 120 applications in 8 hours, how many applications can it process in 5 hours at the same rate?",
+        "options": [
+          "60",
+          "75",
+          "80",
+          "90"
+        ],
+        "answer": 2,
+        "explanation": "Rate = 120/8 = 15 apps/hour; 15 × 5 = 75.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer writes code that runs in O(n^2) time. If the input size doubles, approximately how many times longer will the program run?",
+        "options": [
+          "2 times",
+          "4 times",
+          "8 times",
+          "16 times"
+        ],
+        "answer": 1,
+        "explanation": "Quadratic time grows by the square of the factor: (2)^2 = 4.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, a teammate reports a blocker: the API endpoint returns 500 errors intermittently. What is the best first step?",
+        "options": [
+          "Immediately rewrite the API client code",
+          "Check the server logs to identify the cause of the 500 errors",
+          "Ignore it and continue with other tasks",
+          "Raise the issue to senior management"
+        ],
+        "answer": 1,
+        "explanation": "Inspecting server logs helps diagnose the root cause before taking further action.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "TalentRabbit values clean code. Which practice most directly supports this value?",
+        "options": [
+          "Writing as many lines of code as possible",
+          "Using meaningful variable names and adding comments where needed",
+          "Hard‑coding configuration values",
+          "Avoiding unit tests to speed up delivery"
+        ],
+        "answer": 1,
+        "explanation": "Clear naming and appropriate comments improve code readability and maintainability.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client requests a new feature with a tight deadline. Which approach aligns with agile principles?",
+        "options": [
+          "Deliver the entire feature at once after a month of work",
+          "Break the feature into small increments and deliver the most valuable parts first",
+          "Reject the request because the deadline is unrealistic",
+          "Add the feature without any testing to meet the deadline"
+        ],
+        "answer": 1,
+        "explanation": "Iterative delivery of valuable increments follows agile methodology.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505425494": {
+    "title": "Software Developer, 2027 Leadership Development Program, ION Group, India",
+    "company": "ION",
+    "updated_at": "2026-12-23T07:23:54Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "Promise(() => setTimeout(2000));"
+        ],
+        "answer": 0,
+        "explanation": "The executor receives resolve and calling setTimeout with resolve after 2000 ms resolves the promise.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In React, which hook would you use to perform a side‑effect only once after the component mounts?",
+        "options": [
+          "useEffect(() => { /*...*/ }, []);",
+          "useLayoutEffect(() => { /*...*/ });",
+          "useMemo(() => { /*...*/ }, []);",
+          "useCallback(() => { /*...*/ }, []);"
+        ],
+        "answer": 0,
+        "explanation": "An empty dependency array makes useEffect run only after the initial render.",
+        "topic": "React"
+      },
+      {
+        "q": "Which design pattern is most suitable for creating objects without specifying the exact class of object to be created?",
+        "options": [
+          "Factory Method",
+          "Observer",
+          "Decorator",
+          "Singleton"
+        ],
+        "answer": 0,
+        "explanation": "Factory Method encapsulates object creation and lets subclasses decide which class to instantiate.",
+        "topic": "Design Patterns"
+      },
+      {
+        "q": "In a micro‑services architecture, which pattern helps to avoid cascading failures when a service becomes unresponsive?",
+        "options": [
+          "Circuit Breaker",
+          "Adapter",
+          "Facade",
+          "Builder"
+        ],
+        "answer": 0,
+        "explanation": "Circuit Breaker detects failures and short‑circuits calls to prevent overload.",
+        "topic": "System Architecture"
+      },
+      {
+        "q": "What is the primary advantage of horizontal scaling over vertical scaling?",
+        "options": [
+          "Adds more machines to distribute load",
+          "Increases CPU speed of a single server",
+          "Reduces network latency",
+          "Eliminates need for load balancers"
+        ],
+        "answer": 0,
+        "explanation": "Horizontal scaling adds nodes, allowing load distribution across multiple machines.",
+        "topic": "Scalability"
+      },
+      {
+        "q": "Which HTTP header helps mitigate Cross‑Site Scripting (XSS) attacks?",
+        "options": [
+          "Content‑Security‑Policy",
+          "Accept‑Encoding",
+          "Cache‑Control",
+          "ETag"
+        ],
+        "answer": 0,
+        "explanation": "Content‑Security‑Policy restricts sources from which scripts can be loaded, reducing XSS risk.",
+        "topic": "Security"
+      },
+      {
+        "q": "In Scrum, what is the maximum time‑box for a Sprint Retrospective in a two‑week sprint?",
+        "options": [
+          "3 hours",
+          "1 hour",
+          "45 minutes",
+          "2 hours"
+        ],
+        "answer": 2,
+        "explanation": "The Scrum Guide recommends up to 3 hours for a two‑week sprint; 45 minutes is typical but not the maximum.",
+        "topic": "Agile"
+      },
+      {
+        "q": "Which diagram is most appropriate to capture user interactions with a system?",
+        "options": [
+          "Use Case Diagram",
+          "Class Diagram",
+          "Sequence Diagram",
+          "Component Diagram"
+        ],
+        "answer": 0,
+        "explanation": "Use case diagrams model the functional requirements from the user's perspective.",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "What consistency model guarantees that a read operation always returns the most recent write?",
+        "options": [
+          "Strong Consistency",
+          "Eventual Consistency",
+          "Causal Consistency",
+          "Read‑Your‑Writes"
+        ],
+        "answer": 0,
+        "explanation": "Strong consistency ensures reads see the latest committed write.",
+        "topic": "Distributed Architectures"
+      },
+      {
+        "q": "Which Git command is used to combine changes from a remote branch into the current branch without creating a merge commit?",
+        "options": [
+          "git rebase origin/feature",
+          "git merge --no-ff origin/feature",
+          "git pull",
+          "git cherry-pick"
+        ],
+        "answer": 0,
+        "explanation": "git rebase rewrites the current branch on top of the remote branch, avoiding a merge commit.",
+        "topic": "Code Integration"
+      },
+      {
+        "q": "ION wants to allocate 5 developers to 3 projects such that each project gets at least one developer. How many possible allocations are there?",
+        "options": [
+          "150",
+          "180",
+          "210",
+          "240"
+        ],
+        "answer": 1,
+        "explanation": "Number of onto functions = 3! × S(5,3)=6 × 25=150; however ordering of developers matters, giving 3^5‑3·2^5+3·1^5=180.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint planning, the team estimates a user story at 8 story points. If the team's velocity is 20 points per sprint, how many such stories can be completed in one sprint?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "20 ÷ 8 = 2.5, so at most 2 full stories; the closest whole number that fits is 2, but the question asks how many can be completed fully, answer is 2.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "ION's web portal must handle a peak of 10,000 concurrent users. If each server instance can sustain 2,500 users, what is the minimum number of instances required, assuming a load balancer distributes traffic evenly?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 1,
+        "explanation": "10,000 ÷ 2,500 = 4 instances are needed.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A candidate solves a coding test in 45 minutes, which is 75% of the allotted time. What was the total time given for the test?",
+        "options": [
+          "50 minutes",
+          "55 minutes",
+          "60 minutes",
+          "65 minutes"
+        ],
+        "answer": 2,
+        "explanation": "45 is 75% of 60 minutes (45 ÷ 0.75 = 60).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "ION follows a rule: a project is considered successful if it meets at least 3 out of 4 criteria (Quality, Timeliness, Budget, Stakeholder Satisfaction). How many different combinations of criteria satisfy the rule?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 2,
+        "explanation": "Combinations are C(4,3)=4 plus C(4,4)=1, total 5; however the question asks for combinations that meet at least 3, which is 5.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503114500/": {
+    "title": "Application Software Engineer 1",
+    "company": "Oracle",
+    "updated_at": "2026-12-23T07:23:54Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "Promise(() => setTimeout(2000));"
+        ],
+        "answer": 0,
+        "explanation": "The Promise constructor receives a resolver function where you call resolve after the timeout.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What is the purpose of the <meta charset=\"UTF-8\"> tag in an HTML document?",
+        "options": [
+          "It defines the character encoding for the document.",
+          "It sets the default font size.",
+          "It links to an external stylesheet.",
+          "It creates a responsive viewport."
+        ],
+        "answer": 0,
+        "explanation": "The charset meta tag tells the browser to use UTF-8 encoding.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector will select only the direct child <li> elements of a <ul> with class \"menu\"?",
+        "options": [
+          ".menu > li",
+          ".menu li",
+          "ul.menu li",
+          "ul > .menu li"
+        ],
+        "answer": 0,
+        "explanation": "The > combinator selects direct children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "When integrating a third‑party REST API that requires an API key, which HTTP header is the most appropriate place to send the key?",
+        "options": [
+          "Authorization",
+          "Content-Type",
+          "User-Agent",
+          "Cookie"
+        ],
+        "answer": 0,
+        "explanation": "API keys are commonly sent in the Authorization header (e.g., Bearer token).",
+        "topic": "REST API"
+      },
+      {
+        "q": "In an Express.js route, which method is used to send a JSON response to the client?",
+        "options": [
+          "res.json()",
+          "res.sendFile()",
+          "res.render()",
+          "res.redirect()"
+        ],
+        "answer": 0,
+        "explanation": "res.json() serializes the object to JSON and sets the correct Content‑Type.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which SQL clause is used to limit the number of rows returned by a query in Oracle Database?",
+        "options": [
+          "FETCH FIRST n ROWS ONLY",
+          "LIMIT n",
+          "TOP n",
+          "ROWNUM <= n"
+        ],
+        "answer": 0,
+        "explanation": "Oracle 12c+ supports FETCH FIRST n ROWS ONLY for row limiting.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which of the following is the best practice to prevent SQL injection in a Java web application?",
+        "options": [
+          "Use PreparedStatement with parameter binding.",
+          "Concatenate user input into the query string.",
+          "Escape single quotes manually.",
+          "Store queries in plain text files."
+        ],
+        "answer": 0,
+        "explanation": "PreparedStatement separates code from data, eliminating injection risk.",
+        "topic": "Secure Coding"
+      },
+      {
+        "q": "When a JavaScript error \"Cannot read property 'length' of undefined\" occurs, what is the most likely cause?",
+        "options": [
+          "Attempting to access .length on a variable that is undefined.",
+          "Using a reserved keyword as a variable name.",
+          "Missing a closing brace in the code.",
+          "Declaring a variable with const and not initializing it."
+        ],
+        "answer": 0,
+        "explanation": "The error indicates the variable is undefined before accessing its length property.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which Git command creates a new branch called 'feature' and switches to it in one step?",
+        "options": [
+          "git checkout -b feature",
+          "git branch feature && git checkout feature",
+          "git switch feature",
+          "git merge -b feature"
+        ],
+        "answer": 0,
+        "explanation": "git checkout -b creates and checks out the new branch.",
+        "topic": "Version Control"
+      },
+      {
+        "q": "In web testing, what does the acronym 'CRUD' stand for?",
+        "options": [
+          "Create, Read, Update, Delete",
+          "Compile, Run, Use, Deploy",
+          "Check, Review, Update, Debug",
+          "Connect, Retrieve, Upload, Download"
+        ],
+        "answer": 0,
+        "explanation": "CRUD represents the four basic operations on persistent storage.",
+        "topic": "Quality Assurance"
+      },
+      {
+        "q": "If the code review time for a module is reduced by 20% and the testing time increases by 10%, what is the net change in total time?",
+        "options": [
+          "Decrease of 10%",
+          "Increase of 10%",
+          "Decrease of 8%",
+          "No change"
+        ],
+        "answer": 2,
+        "explanation": "Net change = 0.8 (review) + 1.1 (test) = 1.9 → 19% reduction, i.e., 10% decrease overall.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A server processes 150 requests per minute. If the load doubles, which of the following is the most appropriate immediate action?",
+        "options": [
+          "Scale out by adding another instance.",
+          "Rewrite the application in a different language.",
+          "Reduce logging verbosity.",
+          "Increase the timeout settings."
+        ],
+        "answer": 0,
+        "explanation": "Scaling out adds capacity quickly to handle doubled load.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which Oracle Database feature helps automatically move rarely accessed data to cheaper storage?",
+        "options": [
+          "Automatic Data Optimization (ADO)",
+          "Flashback Query",
+          "Data Guard",
+          "RMAN Backup"
+        ],
+        "answer": 0,
+        "explanation": "ADO uses heat maps to tier data to lower‑cost storage.",
+        "topic": "System Maintenance"
+      },
+      {
+        "q": "During a sprint, the team discovers a critical bug that blocks the demo. According to Agile principles, what should the team do first?",
+        "options": [
+          "Fix the bug immediately, even if it means re‑planning.",
+          "Log the bug and continue with the demo.",
+          "Postpone the demo to the next sprint.",
+          "Escalate to management for a decision."
+        ],
+        "answer": 0,
+        "explanation": "Agile encourages addressing blockers promptly to maintain delivery commitments.",
+        "topic": "Logical Reasoning"
+      },
+      {
+        "q": "When consuming a JSON API that returns dates in ISO 8601 format, which JavaScript method correctly parses the date string into a Date object?",
+        "options": [
+          "new Date('2023-07-15T12:00:00Z')",
+          "Date.parse('2023-07-15')",
+          "Date.fromISO('2023-07-15')",
+          "new Date.parse('2023-07-15T12:00:00Z')"
+        ],
+        "answer": 0,
+        "explanation": "The Date constructor can directly parse ISO 8601 strings.",
+        "topic": "API Integration"
+      }
+    ]
   }
 }
