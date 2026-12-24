@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a558c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="QL Portal" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <title>Quantum Learnings — Placement, Training &amp; Assessment Portal</title>
+  <link rel="stylesheet" href="/styles.css?v=13" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================
+       LOGIN / SIGNUP PORTAL (4 ROLES)
+       ========================================================= -->
+  <div id="loginView" class="login-shell">
+    <div class="login-box">
+      <div class="login-top-bar"></div>
+      <div class="login-inner">
+        <div class="login-brand">
+          <img src="/logo.png" alt="Quantum Learnings" />
+          <div class="login-tagline">Placement, Training &amp; Career Launch Portal</div>
+        </div>
+
+        <div class="role-tabs">
+          <button type="button" id="tabStudent" class="role-tab active" onclick="setLoginMode('student')">🎓 Student</button>
+          <button type="button" id="tabFaculty" class="role-tab" onclick="setLoginMode('faculty')">👨‍🏫 Faculty</button>
+          <button type="button" id="tabHr" class="role-tab" onclick="setLoginMode('hr')">💼 HR Team</button>
+          <button type="button" id="tabAdmin" class="role-tab" onclick="setLoginMode('admin')">🛡️ Admin</button>
+        </div>
+
+        <!-- STUDENT AUTH -->
+        <div id="studentAuthWrap">
+          <div class="sub-tabs">
+            <button type="button" id="stuModeLoginBtn" class="sub-tab-btn active" onclick="setStudentAuthMode('login')">Sign In</button>
+            <button type="button" id="stuModeSignupBtn" class="sub-tab-btn" onclick="setStudentAuthMode('signup')">Create Account</button>
+          </div>
+
+          <form id="studentLoginForm">
+            <div class="field">
+              <label>Email or 10-Digit Phone Number</label>
+              <input id="stuLoginIdentifier" type="text" placeholder="you@example.com or 9876543210" autocomplete="username" />
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <div class="pw-wrap">
+                <input id="stuLoginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
+                <button type="button" class="pw-toggle" onclick="togglePass('stuLoginPassword', this)">👁</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-brand">Sign In to Student Portal</button>
+            <div style="text-align:center;margin-top:10px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleStuPasscodeFallback()">Use Shared Student Passcode</button>
+            </div>
+            <div id="stuPasscodeFallback" class="hidden" style="margin-top:10px;">
+              <div class="field">
+                <label>Shared Student Passcode</label>
+                <input id="stuSharedPasscode" type="password" placeholder="Shared student passcode" />
+              </div>
+              <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginWithSharedStudentPasscode()">Unlock Job Board</button>
+            </div>
+          </form>
+
+          <form id="studentRegisterForm" class="hidden">
+            <div class="grid-2">
+              <div class="field"><label>Full Name *</label><input id="regName" type="text" required /></div>
+              <div class="field"><label>Phone Number *</label><input id="regPhone" type="text" placeholder="10-digit mobile" required /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Email *</label><input id="regEmail" type="email" required /></div>
+              <div class="field">
+                <label>Password *</label>
+                <div class="pw-wrap">
+                  <input id="regPassword" type="password" placeholder="Min 6 chars" required />
+                  <button type="button" class="pw-toggle" onclick="togglePass('regPassword', this)">👁</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Project Enrolled In (Donor) *</label><select id="regProject" required></select></div>
+              <div class="field"><label>College *</label><input id="regCollege" type="text" required /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Skills *</label><input id="regSkills" type="text" placeholder="Python, SQL, Excel..." required /></div>
+              <div class="field"><label>Graduation Stream *</label><input id="regStream" type="text" placeholder="B.Tech CSE, MCA..." required /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Graduation Year *</label><select id="regGradYear" required></select></div>
+              <div class="field">
+                <label>Experience Type *</label>
+                <div class="radio-cards">
+                  <label class="radio-card"><input type="radio" name="regExpType" value="Fresher" checked /> Fresher</label>
+                  <label class="radio-card"><input type="radio" name="regExpType" value="Experienced" /> Experienced</label>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Location *</label><input id="regLocation" type="text" placeholder="City" required /></div>
+              <div class="field"><label>Trainer Reporting To *</label><input id="regTrainer" type="text" required /></div>
+            </div>
+            <button type="submit" class="btn-brand">Create Student Account</button>
+          </form>
+        </div>
+
+        <!-- FACULTY AUTH -->
+        <form id="facultyLoginForm" class="hidden">
+          <div class="field">
+            <label>Faculty Email</label>
+            <input id="facEmailInput" type="email" placeholder="trainer@quantumlearnings.in" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input id="facPasswordInput" type="password" placeholder="Enter faculty password" />
+              <button type="button" class="pw-toggle" onclick="togglePass('facPasswordInput', this)">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#1e1b4b,#0d9488);">Sign In to Faculty Portal</button>
+          <div style="text-align:center;margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('facPassFallback').classList.toggle('hidden')">Use Faculty Passcode</button>
+          </div>
+          <div id="facPassFallback" class="hidden" style="margin-top:10px;">
+            <div class="field"><label>Faculty Passcode</label><input id="facPasscodeInput" type="password" placeholder="Faculty passcode" /></div>
+            <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginWithPasscode('faculty','facPasscodeInput')">Unlock Faculty Portal</button>
+          </div>
+        </form>
+
+        <!-- HR AUTH -->
+        <form id="hrLoginForm" class="hidden">
+          <div class="field">
+            <label>HR Team Passcode</label>
+            <div class="pw-wrap">
+              <input id="hrPasscodeInput" type="password" placeholder="Enter HR passcode" />
+              <button type="button" class="pw-toggle" onclick="togglePass('hrPasscodeInput', this)">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#0f172a,#1d4ed8);">Unlock HR Dashboard</button>
+        </form>
+
+        <!-- ADMIN AUTH -->
+        <form id="adminLoginForm" class="hidden">
+          <div class="field">
+            <label>Admin Master Passcode</label>
+            <div class="pw-wrap">
+              <input id="admPasscodeInput" type="password" placeholder="Enter Admin passcode" />
+              <button type="button" class="pw-toggle" onclick="togglePass('admPasscodeInput', this)">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#111827,#6d28d9);">Unlock Admin Console</button>
+        </form>
+
+        <div id="loginError" class="alert alert-err"></div>
+        <div id="loginSuccess" class="alert alert-ok"></div>
+        <div id="pwaLoginInstallWrap" style="margin-top:14px;text-align:center;">
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="triggerPwaInstall()">📲 Install App on Mobile Home Screen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. STUDENT PORTAL (Ocean & Emerald Theme)
+       ========================================================= -->
+  <div id="studentView" class="portal-shell theme-student hidden">
+    <aside class="portal-sidebar">
+      <div class="sidebar-brand">
+        <img src="/logo.png" alt="QL" />
+        <div>
+          <div class="sidebar-brand-title">Quantum Learnings</div>
+          <div class="sidebar-brand-role">Student Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-stu-tab="dashboard" onclick="switchPortalTab('student','dashboard')">📊 Dashboard</button>
+        <button type="button" class="nav-item" data-stu-tab="jobs" onclick="switchPortalTab('student','jobs')">💼 Job Board</button>
+        <button type="button" class="nav-item" data-stu-tab="assessments" onclick="switchPortalTab('student','assessments')">📝 Topic Assessments</button>
+        <button type="button" class="nav-item" data-stu-tab="applications" onclick="switchPortalTab('student','applications')">🏆 Scores &amp; Apps</button>
+        <button type="button" class="nav-item" data-stu-tab="profile" onclick="switchPortalTab('student','profile')">👤 My Profile</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="btn-install pwa-install-btn hidden" onclick="triggerPwaInstall()">📲 Install App</button>
+        <div id="stuSidebarUser" class="sidebar-user">Student</div>
+        <button type="button" class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <!-- CONCEPT 2 MOBILE CURVED HEADER (Student) -->
+      <div class="mobile-app-header">
+        <div class="mob-head-row">
+          <div class="mob-head-left">
+            <img src="/logo.png" alt="QL" class="mob-logo-badge" />
+            <div style="min-width:0;">
+              <div id="stuMobGreeting" class="mob-greeting">Hi, Student 👋</div>
+              <div id="stuMobSubtitle" class="mob-subtitle">Quantum Learnings · Student</div>
+            </div>
+          </div>
+          <div class="mob-head-actions">
+            <button type="button" class="mob-icon-btn pwa-install-btn hidden" title="Install App" onclick="triggerPwaInstall()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="mob-icon-btn" title="Refresh" onclick="refreshStudentAll()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button type="button" class="mob-icon-btn" title="Logout" onclick="logout()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="stuMobStatusStrip" class="mobile-status-strip">
+          <span class="strip-dot warn"></span>
+          <span>Today: Checking status...</span>
+        </div>
+      </div>
+
+      <header class="portal-topbar">
+        <div>
+          <h1 id="stuTopTitle">Student Dashboard</h1>
+          <p id="stuTopSub">Your placements, pending topic tests, and latest 72h openings</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="refreshStudentAll()">↻ Refresh Data</button>
+      </header>
+
+      <div class="portal-content">
+        <!-- TAB: DASHBOARD -->
+        <section id="stu-tab-dashboard">
+          <div id="stuDashResultBanner" class="alert" style="margin-top:0;margin-bottom:14px;"></div>
+          <div id="stuGeoCard" class="panel-card geo-card">
+            <div class="panel-header" style="margin-bottom:8px;">
+              <h2>Location Attendance</h2>
+              <span id="stuGeoServerTime" style="font-size:0.78rem;color:var(--muted);">Loading schedule...</span>
+            </div>
+            <div id="stuGeoFeedback" class="alert" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="stuGeoBody"><p style="color:var(--muted);margin:0;">Checking your assigned batch geofence...</p></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+              <div class="kpi-text-wrap">
+                <div class="kpi-value" id="stuKpiJobs">0</div>
+                <div class="kpi-label">Active Jobs</div>
+                <div class="kpi-sub">Fresh verified openings</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="12" cy="15" r="2"/></svg></span>
+              <div class="kpi-text-wrap">
+                <div class="kpi-value" id="stuKpiPendingTests">0</div>
+                <div class="kpi-label">Pending Tests</div>
+                <div class="kpi-sub">Pending from your trainer</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-indigo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="9 15 11 17 15 13"/></svg></span>
+              <div class="kpi-text-wrap">
+                <div class="kpi-value" id="stuKpiApplied">0</div>
+                <div class="kpi-label">Applied</div>
+                <div class="kpi-sub">Tracked applications</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+              <div class="kpi-text-wrap">
+                <div class="kpi-value" id="stuKpiAvgScore">—</div>
+                <div class="kpi-label">Avg Score</div>
+                <div class="kpi-sub">Across completed tests</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Pending Topic Assessments</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchPortalTab('student','assessments')">View All →</button>
+            </div>
+            <div id="stuDashAssessments"><p style="color:var(--muted);">Loading assessments...</p></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>🔥 Latest Verified Openings</h2>
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchPortalTab('student','jobs')">Browse All Jobs →</button>
+            </div>
+            <div id="stuDashJobsPreview" class="job-mini-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB: JOB BOARD -->
+        <section id="stu-tab-jobs" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>💼 Active Openings (Last 72 Hours) <span id="studentCountBadge" class="badge badge-success">0</span></h2>
+              <span id="studentUpdatedAt" style="font-size:0.8rem;color:var(--muted);"></span>
+            </div>
+            <div class="filter-bar">
+              <input id="stuSearchInput" type="text" placeholder="Search job title or company..." oninput="renderStudentCards()" />
+              <select id="stuCityFilter" onchange="renderStudentCards()"><option value="">All Cities</option></select>
+              <select id="stuRoleFilter" onchange="renderStudentCards()"><option value="">All Roles</option></select>
+            </div>
+          </div>
+          <div id="studentCardsGrid" class="cards-grid"></div>
+        </section>
+
+        <!-- TAB: TOPIC ASSESSMENTS -->
+        <section id="stu-tab-assessments" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>📝 Trainer-Assigned Topic Assessments</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentAssessments()">↻ Refresh</button>
+            </div>
+            <div id="stuAssessmentsList">Loading...</div>
+          </div>
+        </section>
+
+        <!-- TAB: SCORES & APPLICATIONS -->
+        <section id="stu-tab-applications" class="hidden">
+          <div id="stuAppsResultBanner" class="alert" style="margin-top:0;margin-bottom:14px;"></div>
+          <div id="stuTopicPieCard" class="panel-card">
+            <div class="panel-header" style="margin-bottom:10px;">
+              <h2>📊 Topic Assessments Overview</h2>
+              <span style="font-size:0.78rem;color:var(--muted);">Topics only (excludes job tests)</span>
+            </div>
+            <div id="stuTopicPieBody"><p style="color:var(--muted);margin:0;">Loading topic performance...</p></div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>📚 Topic Assessments &amp; Scores <span id="stuTopicScoresCount" class="badge badge-purple">0</span></h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Submitted</th><th>Title</th><th>Subject / Topic</th><th>Score</th><th>Result</th></tr></thead>
+                <tbody id="stuTopicScoresBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>💼 Job Assessments &amp; Scores <span id="stuJobScoresCount" class="badge badge-info">0</span></h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Submitted</th><th>Title</th><th>Company</th><th>Score</th><th>Result</th></tr></thead>
+                <tbody id="stuJobScoresBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>✅ Job Applications &amp; Uploaded Proofs</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Date</th><th>Job Title</th><th>Company</th><th>Status</th><th>Proof</th></tr></thead>
+                <tbody id="stuAppsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: MY PROFILE -->
+        <section id="stu-tab-profile" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>👤 My Profile</h2>
+              <span id="profBatchBadge" class="badge badge-info">Batch: Not Assigned</span>
+            </div>
+            <form id="stuProfileForm">
+              <div class="grid-2">
+                <div class="field"><label>Full Name *</label><input id="profName" type="text" required /></div>
+                <div class="field"><label>Email (Login ID)</label><input id="profEmail" type="email" disabled style="background:#f1f5f9;color:#64748b;" /></div>
+                <div class="field"><label>Phone Number *</label><input id="profPhone" type="text" required /></div>
+                <div class="field"><label>Donor / Project Enrolled In</label><select id="profProject"></select></div>
+                <div class="field"><label>College</label><input id="profCollege" type="text" /></div>
+                <div class="field"><label>Skills</label><input id="profSkills" type="text" placeholder="Python, SQL, React..." /></div>
+                <div class="field"><label>Graduation Stream</label><input id="profStream" type="text" /></div>
+                <div class="field"><label>Graduation Year</label><select id="profGradYear"></select></div>
+                <div class="field"><label>Experience Type</label><select id="profExpType"></select></div>
+                <div class="field"><label>Location</label><input id="profLocation" type="text" /></div>
+                <div class="field"><label>Trainer Reporting To</label><input id="profTrainer" type="text" /></div>
+                <div class="field">
+                  <label>New Password (optional)</label>
+                  <div class="pw-wrap">
+                    <input id="profNewPassword" type="password" placeholder="Leave blank to keep current" />
+                    <button type="button" class="pw-toggle" onclick="togglePass('profNewPassword', this)">👁</button>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:6px;">
+                <button id="profSaveBtn" type="submit" class="btn btn-primary">💾 Save Profile Changes</button>
+              </div>
+              <div id="stuProfileFeedback" class="alert"></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- CONCEPT 2 FLOATING PILL BOTTOM NAV (Student) -->
+    <nav class="mobile-bottom-nav" aria-label="Student Navigation">
+      <button type="button" class="mob-nav-btn active" data-mob-stu-tab="dashboard" onclick="switchPortalTab('student','dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-stu-tab="jobs" onclick="switchPortalTab('student','jobs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Jobs</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-stu-tab="assessments" onclick="switchPortalTab('student','assessments')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="11" y2="11"/></svg>
+        <span>Tests</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-stu-tab="applications" onclick="switchPortalTab('student','applications')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <span>Scores</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-stu-tab="profile" onclick="switchPortalTab('student','profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       2. FACULTY / TRAINER PORTAL (Indigo & Teal Theme)
+       ========================================================= -->
+  <div id="facultyView" class="portal-shell theme-faculty hidden">
+    <aside class="portal-sidebar">
+      <div class="sidebar-brand">
+        <img src="/logo.png" alt="QL" />
+        <div>
+          <div class="sidebar-brand-title">Quantum Learnings</div>
+          <div class="sidebar-brand-role">Faculty Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-fac-tab="dashboard" onclick="switchPortalTab('faculty','dashboard')">📊 Dashboard</button>
+        <button type="button" class="nav-item" data-fac-tab="attendance" onclick="switchPortalTab('faculty','attendance')">📋 Mark Attendance</button>
+        <button type="button" class="nav-item" data-fac-tab="topics" onclick="switchPortalTab('faculty','topics')">📚 Topics &amp; Auto-Test</button>
+        <button type="button" class="nav-item" data-fac-tab="results" onclick="switchPortalTab('faculty','results')">🏆 Student Marks</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="btn-install pwa-install-btn hidden" onclick="triggerPwaInstall()">📲 Install App</button>
+        <div id="facSidebarUser" class="sidebar-user">Faculty</div>
+        <button type="button" class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <!-- CONCEPT 2 MOBILE CURVED HEADER (Faculty) -->
+      <div class="mobile-app-header">
+        <div class="mob-head-row">
+          <div class="mob-head-left">
+            <img src="/logo.png" alt="QL" class="mob-logo-badge" />
+            <div style="min-width:0;">
+              <div id="facMobGreeting" class="mob-greeting">Hi, Trainer 👋</div>
+              <div id="facMobSubtitle" class="mob-subtitle">Faculty · Quantum Learnings</div>
+            </div>
+          </div>
+          <div class="mob-head-actions">
+            <button type="button" class="mob-icon-btn pwa-install-btn hidden" title="Install App" onclick="triggerPwaInstall()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="mob-icon-btn" title="Refresh" onclick="loadFacultyDashboard();loadGeofenceStatus('faculty',false)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button type="button" class="mob-icon-btn" title="Logout" onclick="logout()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="facMobStatusStrip" class="mobile-status-strip">
+          <span class="strip-dot warn"></span>
+          <span>Today: Checking status...</span>
+        </div>
+      </div>
+
+      <header class="portal-topbar">
+        <div>
+          <h1 id="facTopTitle">Faculty Dashboard</h1>
+          <p>Manage batch attendance, mark topics covered, and track student test scores</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyDashboard()">↻ Refresh</button>
+      </header>
+
+      <div class="portal-content">
+        <!-- TAB: DASHBOARD -->
+        <section id="fac-tab-dashboard">
+          <div id="facGeoCard" class="panel-card geo-card">
+            <div class="panel-header" style="margin-bottom:8px;">
+              <h2>My Location Attendance</h2>
+              <span id="facGeoServerTime" style="font-size:0.78rem;color:var(--muted);">Loading schedule...</span>
+            </div>
+            <div id="facGeoFeedback" class="alert" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="facGeoBody"><p style="color:var(--muted);margin:0;">Checking your assigned batch geofences...</p></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="facKpiBatches">0</div><div class="kpi-label">Batches</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="facKpiStudents">0</div><div class="kpi-label">Students</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-indigo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="facKpiTopics">0 / 0</div><div class="kpi-label">Topics</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="facKpiAssessments">0</div><div class="kpi-label">Tests Sent</div></div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>👥 Your Assigned Batches</h2></div>
+            <div id="facBatchesList">Loading...</div>
+          </div>
+        </section>
+
+        <!-- TAB: ATTENDANCE -->
+        <section id="fac-tab-attendance" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>📋 Mark Batch Attendance</h2>
+              <span id="facAttCountBadge" class="badge badge-info">Present: 0 / 0</span>
+            </div>
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="field"><label>Select Batch</label><select id="facAttBatch" onchange="loadAttendanceRoster()"></select></div>
+              <div class="field"><label>Date</label><input id="facAttDate" type="date" onchange="loadAttendanceRoster()" /></div>
+              <div class="field" style="display:flex;align-items:flex-end;gap:10px;">
+                <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:0.84rem;font-weight:700;">
+                  <input id="facAttSelectAll" type="checkbox" style="width:auto;" onchange="toggleAllAttendance(this.checked)" />
+                  Select All Present
+                </label>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveAttendance()">💾 Save Override</button>
+              </div>
+            </div>
+            <div id="facAttGeoSummary" class="alert alert-info" style="margin-top:0;margin-bottom:12px;"></div>
+            <div id="facLivePinCard" class="live-pin-card hidden">
+              <div>
+                <div style="font-size:0.74rem;font-weight:800;color:#0f766e;text-transform:uppercase;letter-spacing:0.05em;">🔐 Live Anti-Fake-GPS Classroom Code</div>
+                <div id="facLivePinDigits" class="live-pin-digits">------</div>
+                <div id="facLivePinTimer" style="font-size:0.8rem;color:#475569;font-weight:600;">Refreshes every 60s</div>
+              </div>
+              <div style="text-align:center;">
+                <img id="facLivePinQr" class="live-pin-qr" alt="Classroom Check-In QR" />
+                <div style="font-size:0.7rem;color:#64748b;margin-top:3px;">Students scan or type code</div>
+              </div>
+            </div>
+            <div id="facAttFeedback" class="alert"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width:80px;">Present</th><th>Student Name</th><th>Check-In (GPS)</th><th>Check-Out (GPS)</th><th>Status &amp; Source</th></tr></thead>
+                <tbody id="facAttBody"><tr><td colspan="5">Select a batch to load students.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: TOPICS & AUTO-ASSESSMENT -->
+        <section id="fac-tab-topics" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>➕ Add New Topic / Subject</h2></div>
+            <form id="facAddTopicForm" class="grid-2">
+              <div class="field"><label>Subject *</label><input id="facTopicSubject" type="text" placeholder="e.g. Python, SQL, C Programming" required /></div>
+              <div class="field"><label>Topic Name *</label><input id="facTopicName" type="text" placeholder="e.g. Functions & Loops" required /></div>
+              <div class="field"><label>Donor</label><select id="facTopicDonor"></select></div>
+              <div class="field"><label>Batch</label><select id="facTopicBatch"></select></div>
+              <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary">Add Topic</button></div>
+            </form>
+            <div id="facTopicFeedback" class="alert"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>📚 Topics &amp; Auto-Assessment Generator</h2>
+              <span style="font-size:0.8rem;color:var(--muted);">Clicking "Mark Covered" pulls 18 MCQs from the Central Repo &amp; emails students.</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Subject</th><th>Topic</th><th>Donor / Batch</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="facTopicsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: RESULTS -->
+        <section id="fac-tab-results" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>🏆 Topic Assessment Analytics &amp; Student Marks</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyResults()">↻ Refresh</button>
+            </div>
+            <div class="fac-subtabs">
+              <button type="button" class="fac-subtab active" data-fac-res-tab="weak" onclick="switchFacResultsTab('weak')">🔥 Weak Topics (Extra Sessions)</button>
+              <button type="button" class="fac-subtab" data-fac-res-tab="students" onclick="switchFacResultsTab('students')">👤 Student-Wise</button>
+              <button type="button" class="fac-subtab" data-fac-res-tab="assessments" onclick="switchFacResultsTab('assessments')">📋 By Assessment</button>
+            </div>
+            <div id="facResWeakView">Loading...</div>
+            <div id="facResStudentsView" class="hidden"></div>
+            <div id="facResultsContainer" class="hidden"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- CONCEPT 2 FLOATING PILL BOTTOM NAV (Faculty) -->
+    <nav class="mobile-bottom-nav" aria-label="Faculty Navigation">
+      <button type="button" class="mob-nav-btn active" data-mob-fac-tab="dashboard" onclick="switchPortalTab('faculty','dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-fac-tab="attendance" onclick="switchPortalTab('faculty','attendance')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Attend.</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-fac-tab="topics" onclick="switchPortalTab('faculty','topics')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Topics</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-fac-tab="results" onclick="switchPortalTab('faculty','results')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <span>Marks</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       3. HR TEAM PORTAL (Executive Navy & Amber Theme)
+       ========================================================= -->
+  <div id="hrView" class="portal-shell theme-hr hidden">
+    <aside class="portal-sidebar">
+      <div class="sidebar-brand">
+        <img src="/logo.png" alt="QL" />
+        <div>
+          <div class="sidebar-brand-title">Quantum Learnings</div>
+          <div class="sidebar-brand-role">HR Team Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-hr-tab="scraper" onclick="switchPortalTab('hr','scraper')">🚀 Run Scraper</button>
+        <button type="button" class="nav-item" data-hr-tab="runs" onclick="switchPortalTab('hr','runs')">⏱️ Scrape Runs</button>
+        <button type="button" class="nav-item" data-hr-tab="jobs" onclick="switchPortalTab('hr','jobs')">📊 Jobs &amp; HR Contacts</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">HR Placement Team</div>
+        <button type="button" class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <!-- CONCEPT 2 MOBILE CURVED HEADER (HR) -->
+      <div class="mobile-app-header">
+        <div class="mob-head-row">
+          <div class="mob-head-left">
+            <img src="/logo.png" alt="QL" class="mob-logo-badge" />
+            <div style="min-width:0;">
+              <div class="mob-greeting">HR Team Portal</div>
+              <div class="mob-subtitle">Scraper &amp; Contacts</div>
+            </div>
+          </div>
+          <div class="mob-head-actions">
+            <button type="button" class="mob-icon-btn" title="Refresh" onclick="loadHrJobs();loadStatus()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button type="button" class="mob-icon-btn" title="Logout" onclick="logout()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="hrMobStatusStrip" class="mobile-status-strip">
+          <span class="strip-dot"></span>
+          <span>Loading job counts...</span>
+        </div>
+      </div>
+
+      <header class="portal-topbar">
+        <div>
+          <h1 id="hrTopTitle">Run Job Scraper</h1>
+          <p>Trigger cloud scrapers, monitor runs, and export jobs with HR contacts</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-outline btn-sm" target="_blank" href="https://docs.google.com/spreadsheets/d/1IBCiTIkwGt351_Wl69vwylqKySIpNxCiDdr808VmRok/edit">📊 Jobs Sheet</a>
+          <a class="btn btn-outline btn-sm" target="_blank" href="https://drive.google.com/drive/folders/1iboJxI4iJTbOTVYSny3p-7x6hvjD2jCg">📁 Prep PDFs</a>
+          <a class="btn btn-outline btn-sm" target="_blank" href="https://drive.google.com/drive/folders/1qBpngxIRDA-hOL2i6QVIBiBRSHe_l7dP">📸 Proofs</a>
+        </div>
+      </header>
+
+      <div class="portal-content">
+        <!-- TAB: SCRAPER -->
+        <section id="hr-tab-scraper">
+          <form id="scrapeForm" class="panel-card">
+            <div class="panel-header"><h2>Configure Job Scrape</h2></div>
+            <div class="field">
+              <label>1. Target Cities (<button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',true)">All</button> <button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',false)">Clear</button>)</label>
+              <div id="cityPills" class="pill-grid"></div>
+              <input id="customCities" type="text" style="margin-top:8px;" placeholder="+ Add additional cities (comma-separated, e.g. Chennai, Noida)" />
+            </div>
+            <div class="field">
+              <label>2. Role Categories (<button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('roles',true)">All</button> <button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('roles',false)">Clear</button>)</label>
+              <div id="rolePills" class="pill-grid"></div>
+            </div>
+            <div class="field">
+              <label>3. + Additional Job Roles / Technologies</label>
+              <input id="keywordsInput" type="text" placeholder="e.g. Python, Power BI, SQL, React" />
+              <div>
+                <span class="chip-add" onclick="addKeyword('Python')">+ Python</span>
+                <span class="chip-add" onclick="addKeyword('Power BI')">+ Power BI</span>
+                <span class="chip-add" onclick="addKeyword('SQL')">+ SQL</span>
+                <span class="chip-add" onclick="addKeyword('Java')">+ Java</span>
+                <span class="chip-add" onclick="addKeyword('React')">+ React</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>4. Job Portals (<button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('sites',true)">All</button> <button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('sites',false)">Clear</button>)</label>
+              <div id="sitePills" class="pill-grid"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>5. Posted Within</label>
+                <select id="hoursSelect">
+                  <option value="">-- Select Lookback --</option>
+                  <option value="24">Last 24 Hours</option>
+                  <option value="48">Last 48 Hours</option>
+                  <option value="72">Last 72 Hours</option>
+                </select>
+              </div>
+              <div class="field"><label>6. Max Results Per Query</label><input id="limitInput" type="number" min="5" max="100" placeholder="25" /></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:14px;">
+              <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;"><input id="sendAlertsCheck" type="checkbox" style="width:auto;" /> Send Student &amp; HR Alerts</label>
+              <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;"><input id="interviewDocsCheck" type="checkbox" style="width:auto;" /> Generate Interview Prep PDFs</label>
+            </div>
+            <button id="submitBtn" type="submit" class="btn btn-primary">🚀 Start Job Scrape</button>
+            <div id="formFeedback" class="alert"></div>
+          </form>
+        </section>
+
+        <!-- TAB: RUNS -->
+        <section id="hr-tab-runs" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>⏱️ Recent Scrape Runs</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadStatus()">↻ Refresh</button>
+            </div>
+            <div id="activeWarning" class="alert alert-warn">A scrape is currently running.</div>
+            <div id="runsList">Loading...</div>
+          </div>
+        </section>
+
+        <!-- TAB: JOBS & HR CONTACTS -->
+        <section id="hr-tab-jobs" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>📊 Scraped Jobs &amp; HR Contacts <span id="jobsCountBadge" class="badge badge-info">0</span></h2>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span id="jobsUpdatedAt" style="font-size:0.78rem;color:var(--muted);"></span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadHrJobs()">↻ Refresh</button>
+                <button id="downloadExcelBtn" type="button" class="btn btn-success btn-sm" onclick="downloadExcel()" disabled>📥 Download Excel</button>
+              </div>
+            </div>
+            <div class="filter-bar" style="margin-bottom:14px;">
+              <input id="jobSearchInput" type="text" placeholder="Search title, company, skills, HR..." oninput="renderHrJobsTable()" />
+              <select id="jobCityFilter" onchange="renderHrJobsTable()"><option value="">All Cities</option></select>
+              <select id="jobRoleFilter" onchange="renderHrJobsTable()"><option value="">All Categories</option></select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Role &amp; Company</th><th>Location</th><th>HR Contact</th><th>Links</th></tr></thead>
+                <tbody id="hrJobsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- CONCEPT 2 FLOATING PILL BOTTOM NAV (HR) -->
+    <nav class="mobile-bottom-nav" aria-label="HR Navigation">
+      <button type="button" class="mob-nav-btn active" data-mob-hr-tab="scraper" onclick="switchPortalTab('hr','scraper')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Scrape</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-hr-tab="runs" onclick="switchPortalTab('hr','runs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Runs</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-hr-tab="jobs" onclick="switchPortalTab('hr','jobs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Jobs</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       4. ADMIN CONSOLE (Charcoal & Violet Theme)
+       ========================================================= -->
+  <div id="adminView" class="portal-shell theme-admin hidden">
+    <aside class="portal-sidebar">
+      <div class="sidebar-brand">
+        <img src="/logo.png" alt="QL" />
+        <div>
+          <div class="sidebar-brand-title">Quantum Learnings</div>
+          <div class="sidebar-brand-role">Admin Console</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-adm-tab="overview" onclick="switchPortalTab('admin','overview')">📊 Overview</button>
+        <button type="button" class="nav-item" data-adm-tab="topics" onclick="switchPortalTab('admin','topics')">🏢 Donors &amp; Topics</button>
+        <button type="button" class="nav-item" data-adm-tab="batches" onclick="switchPortalTab('admin','batches')">👥 Batches &amp; Students</button>
+        <button type="button" class="nav-item" data-adm-tab="faculty" onclick="switchPortalTab('admin','faculty')">👨‍🏫 Faculty Directory</button>
+        <button type="button" class="nav-item" data-adm-tab="settings" onclick="switchPortalTab('admin','settings')">⚙️ Portal Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">System Administrator</div>
+        <button type="button" class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <!-- CONCEPT 2 MOBILE CURVED HEADER (Admin) -->
+      <div class="mobile-app-header">
+        <div class="mob-head-row">
+          <div class="mob-head-left">
+            <img src="/logo.png" alt="QL" class="mob-logo-badge" />
+            <div style="min-width:0;">
+              <div class="mob-greeting">Admin Console</div>
+              <div class="mob-subtitle">Donors, Batches &amp; Geofences</div>
+            </div>
+          </div>
+          <div class="mob-head-actions">
+            <button type="button" class="mob-icon-btn" title="Refresh" onclick="loadAdminAll()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button type="button" class="mob-icon-btn" title="Logout" onclick="logout()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="admMobStatusStrip" class="mobile-status-strip">
+          <span class="strip-dot"></span>
+          <span>Loading overview...</span>
+        </div>
+      </div>
+
+      <header class="portal-topbar">
+        <div>
+          <h1 id="admTopTitle">Admin Overview</h1>
+          <p>Manage Donors, Subject-to-Faculty Mappings, Batches, and Batch-wise Student Uploads</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminAll()">↻ Refresh All</button>
+      </header>
+
+      <div class="portal-content">
+        <!-- TAB: OVERVIEW -->
+        <section id="adm-tab-overview">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="admKpiStudents">0</div><div class="kpi-label">Students</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="admKpiBatches">0</div><div class="kpi-label">Batches</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="admKpiFaculty">0</div><div class="kpi-label">Faculty</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon-badge kpi-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <div class="kpi-text-wrap"><div class="kpi-value" id="admKpiTopics">0 / 0</div><div class="kpi-label">Topics</div></div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>⚡ Quick Actions</h2></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="switchPortalTab('admin','batches')">+ Add Batch / Upload Students</button>
+              <button type="button" class="btn btn-outline" onclick="switchPortalTab('admin','topics')">+ Upload Subject Topics</button>
+              <button type="button" class="btn btn-outline" onclick="switchPortalTab('admin','faculty')">+ Add Faculty Member</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: DONORS & TOPICS -->
+        <section id="adm-tab-topics" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>📚 Upload Subject Topics &amp; Map to Donor / Faculty / Batch</h2></div>
+            <form id="admTopicForm" class="grid-2">
+              <div class="field"><label>Subject *</label><input id="admTopicSubject" type="text" placeholder="e.g. C Programming, Python, SQL" required /></div>
+              <div class="field"><label>Donor (Project) *</label><select id="admTopicDonor" required></select></div>
+              <div class="field"><label>Assign Faculty</label><select id="admTopicFaculty"></select></div>
+              <div class="field"><label>Assign Batch (Optional)</label><select id="admTopicBatch"></select></div>
+              <div class="field" style="grid-column:1/-1;">
+                <label>Topics (one per line or comma-separated) *</label>
+                <textarea id="admTopicList" rows="3" placeholder="Pointers &amp; Arrays&#10;Functions &amp; Recursion&#10;File Handling" required></textarea>
+              </div>
+              <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary">Upload Topics</button></div>
+            </form>
+            <div id="admTopicFeedback" class="alert"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>📋 Mapped Topics</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Subject</th><th>Topic</th><th>Donor</th><th>Batch</th><th>Faculty</th><th>Status</th></tr></thead>
+                <tbody id="admTopicsBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: BATCHES & STUDENTS -->
+        <section id="adm-tab-batches" class="hidden">
+          <div class="grid-2">
+            <div class="panel-card">
+              <div class="panel-header"><h2>🏷️ Create New Batch</h2></div>
+              <form id="admBatchForm">
+                <div class="field"><label>Batch Name *</label><input id="admBatchName" type="text" placeholder="e.g. BNP-Batch-01" required /></div>
+                <div class="field"><label>Donor (Project) *</label><select id="admBatchDonor" required></select></div>
+                <div class="field"><label>Assigned Faculty</label><select id="admBatchFaculty"></select></div>
+                <div class="field"><label>Start Date</label><input id="admBatchStart" type="date" /></div>
+                <button type="submit" class="btn btn-primary">Create Batch</button>
+              </form>
+              <div id="admBatchFeedback" class="alert"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header"><h2>📥 Add / Bulk-Upload Students Batch-Wise</h2></div>
+              <form id="admStudentUploadForm">
+                <div class="grid-2">
+                  <div class="field"><label>Target Batch *</label><select id="admStuBatch" required></select></div>
+                  <div class="field"><label>Donor (Project) *</label><select id="admStuDonor" required></select></div>
+                </div>
+                <div class="field">
+                  <label>Paste Student Rows (Name, Email, Phone, College, Skills, Location — one per line)</label>
+                  <textarea id="admStuBulkCsv" rows="4" placeholder="Aarav Sharma, aarav@example.com, 9876543210, NIT Trichy, Python SQL, Bangalore&#10;Priya Nair, priya@example.com, 9123456780, VIT, Java React, Pune"></textarea>
+                </div>
+                <div class="field"><label>Default Login Password for Uploaded Students</label><input id="admStuDefaultPw" type="text" value="Quantum@123" /></div>
+                <button type="submit" class="btn btn-primary">Upload Students to Batch</button>
+              </form>
+              <div id="admStuFeedback" class="alert"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>🏷️ Batches &amp; Trainer Mapping <span id="admBatchCount" class="badge badge-purple">0</span></h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Batch Name</th><th>Donor</th><th>Assigned Faculty</th><th>Students</th><th>GPS Attendance</th><th>Actions</th></tr></thead>
+                <tbody id="admBatchesBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>👥 Registered Students <span id="admStuCount" class="badge badge-purple">0</span></h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Batch</th><th>Donor</th><th>Trainer</th></tr></thead>
+                <tbody id="admStudentsBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: FACULTY DIRECTORY -->
+        <section id="adm-tab-faculty" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>➕ Add Faculty / Trainer Account</h2></div>
+            <form id="admFacultyForm" class="grid-3">
+              <div class="field"><label>Full Name *</label><input id="admFacName" type="text" required /></div>
+              <div class="field"><label>Email *</label><input id="admFacEmail" type="email" required /></div>
+              <div class="field"><label>Password *</label><input id="admFacPass" type="text" placeholder="Initial password" required /></div>
+              <div class="field"><label>Phone</label><input id="admFacPhone" type="text" /></div>
+              <div class="field"><label>Subjects</label><input id="admFacSubjects" type="text" placeholder="C Programming, Python" /></div>
+              <div class="field"><label>Donors</label><input id="admFacDonors" type="text" placeholder="BNP Paribas, ITC Infotech" /></div>
+              <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary">Create Faculty Login</button></div>
+            </form>
+            <div id="admFacFeedback" class="alert"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><h2>👨‍🏫 Faculty Directory</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Subjects</th><th>Donors</th><th>Batches</th><th>Students</th><th>Status</th></tr></thead>
+                <tbody id="admFacultyBody"><tr><td colspan="7">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PORTAL SETTINGS -->
+        <section id="adm-tab-settings" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header"><h2>⚙️ Donor &amp; Student Registration Dropdowns</h2></div>
+            <form id="admConfigForm">
+              <div class="field"><label>Donors / Projects Enrolled In (comma-separated)</label><input id="admCfgProjects" type="text" /></div>
+              <div class="field"><label>Graduation Years (comma-separated)</label><input id="admCfgYears" type="text" /></div>
+              <div class="field"><label>Experience Types (comma-separated)</label><input id="admCfgExp" type="text" /></div>
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </form>
+            <div id="admCfgFeedback" class="alert"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- CONCEPT 2 FLOATING PILL BOTTOM NAV (Admin) -->
+    <nav class="mobile-bottom-nav" aria-label="Admin Navigation">
+      <button type="button" class="mob-nav-btn active" data-mob-adm-tab="overview" onclick="switchPortalTab('admin','overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-adm-tab="topics" onclick="switchPortalTab('admin','topics')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Topics</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-adm-tab="batches" onclick="switchPortalTab('admin','batches')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Batches</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-adm-tab="faculty" onclick="switchPortalTab('admin','faculty')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span>Faculty</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-adm-tab="settings" onclick="switchPortalTab('admin','settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Config</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       SHARED ASSESSMENT MODAL (Job & Topic MCQs)
+       ========================================================= -->
+  <div id="assessmentModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAssessmentModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2 id="assessTitle" style="margin:0;font-size:1.15rem;">Assessment</h2>
+          <p id="assessSubtitle" style="margin:3px 0 0;font-size:0.84rem;color:var(--muted);"></p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAssessmentModal()">✕ Close</button>
+      </div>
+      <div id="assessScoreBanner" class="alert" style="margin-top:0;margin-bottom:14px;"></div>
+      <div id="assessBody"></div>
+      <div id="assessFooter" class="hidden" style="display:flex;gap:10px;margin-top:16px;">
+        <button id="assessSubmitBtn" type="button" class="btn btn-primary" onclick="submitAssessment()">Submit Assessment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN GEOFENCE LOCATION PICKER MODAL (OpenStreetMap / Leaflet)
+       ========================================================= -->
+  <div id="geofenceModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGeofenceModal()">
+    <div class="modal-card" style="max-width:780px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <h2 id="geoModalTitle" style="margin:0;font-size:1.15rem;">Configure Batch Geofence</h2>
+          <p style="margin:3px 0 0;font-size:0.82rem;color:var(--muted);">Click or drag the pin on the map, paste a Google Maps URL, or use your current location.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeGeofenceModal()">✕ Close</button>
+      </div>
+
+      <div id="geoPickerMap"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <input id="geoMapsUrlInput" type="text" style="flex:1;min-width:220px;" placeholder="Paste ANY Google Maps URL (short maps.app.goo.gl or full link)" />
+        <button type="button" class="btn btn-outline btn-sm" onclick="parseGoogleMapsUrl()">📌 Extract Pin</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="useAdminCurrentLocation()">🎯 Use My Location</button>
+      </div>
+
+      <form id="geoConfigForm">
+        <input type="hidden" id="geoBatchName" />
+        <input type="hidden" id="geoBatchId" />
+        <input type="hidden" id="geoBatchDonor" />
+        <div class="grid-2">
+          <div class="field"><label>Location Label</label><input id="geoLocationLabel" type="text" placeholder="e.g. HSR Campus — Room 302" /></div>
+          <div class="field" style="display:flex;align-items:flex-end;padding-bottom:10px;">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:0.88rem;font-weight:700;">
+              <input id="geoEnabledToggle" type="checkbox" style="width:auto;transform:scale(1.2);" />
+              Enable GPS Attendance for this Batch
+            </label>
+          </div>
+          <div class="field"><label>Latitude</label><input id="geoLatInput" type="number" step="any" placeholder="12.9141" oninput="syncMapFromInputs()" /></div>
+          <div class="field"><label>Longitude</label><input id="geoLngInput" type="number" step="any" placeholder="77.6387" oninput="syncMapFromInputs()" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Radius (meters)</label><input id="geoRadiusInput" type="number" min="30" max="2000" value="150" oninput="syncMapFromInputs()" /></div>
+          <div class="field"><label>Class Start (IST)</label><input id="geoStartTime" type="time" value="10:00" onchange="updateGeoWindowPreview()" /></div>
+          <div class="field"><label>Class End (IST)</label><input id="geoEndTime" type="time" value="17:00" onchange="updateGeoWindowPreview()" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Check-In / Out Window Length (min)</label><input id="geoWindowMin" type="number" min="10" max="180" value="60" oninput="updateGeoWindowPreview()" /></div>
+          <div class="field"><label>Google Sheet Link (Optional)</label><input id="geoSheetUrl" type="text" placeholder="https://docs.google.com/spreadsheets/..." /></div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.86rem;font-weight:700;color:#4c1d95;">
+            <input id="geoRequirePinToggle" type="checkbox" style="width:auto;transform:scale(1.15);" />
+            🔐 Require 60-sec Classroom Code / QR (Blocks Fake GPS from home)
+          </label>
+        </div>
+        <div id="geoWindowPreview" style="font-size:0.82rem;font-weight:700;color:var(--accent);margin-bottom:10px;"></div>
+        <div class="field">
+          <label>Active Class Days (IST)</label>
+          <div class="geo-days-row" id="geoDaysRow">
+            <label class="geo-day-chip"><input type="checkbox" value="Mon" style="width:auto;" checked />Mon</label>
+            <label class="geo-day-chip"><input type="checkbox" value="Tue" style="width:auto;" checked />Tue</label>
+            <label class="geo-day-chip"><input type="checkbox" value="Wed" style="width:auto;" checked />Wed</label>
+            <label class="geo-day-chip"><input type="checkbox" value="Thu" style="width:auto;" checked />Thu</label>
+            <label class="geo-day-chip"><input type="checkbox" value="Fri" style="width:auto;" checked />Fri</label>
+            <label class="geo-day-chip"><input type="checkbox" value="Sat" style="width:auto;" checked />Sat</label>
+            <label class="geo-day-chip"><input type="checkbox" value="Sun" style="width:auto;" />Sun</label>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeGeofenceModal()">Cancel</button>
+          <button type="submit" id="geoSaveBtn" class="btn btn-primary">💾 Save Geofence</button>
+        </div>
+        <div id="geoModalFeedback" class="alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN SIDE-BY-SIDE ATTENDANCE VIEWER MODAL
+       ========================================================= -->
+  <div id="geoAttViewModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGeoAttViewModal()">
+    <div class="modal-card" style="max-width:860px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <h2 id="geoAttViewTitle" style="margin:0;font-size:1.15rem;">Batch GPS Attendance</h2>
+          <p id="geoAttViewSub" style="margin:3px 0 0;font-size:0.82rem;color:var(--muted);">Faculty &amp; Students side-by-side</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="geoAttViewDate" type="date" style="width:auto;" onchange="refreshGeoAttViewModal()" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeGeoAttViewModal()">✕ Close</button>
+        </div>
+      </div>
+      <div id="geoAttViewBody">Loading...</div>
+    </div>
+  </div>
+
+  <script src="/js/core.js?v=15"></script>
+  <script src="/js/auth.js?v=15"></script>
+  <script src="/js/student.js?v=15"></script>
+  <script src="/js/faculty.js?v=15"></script>
+  <script src="/js/hr.js?v=15"></script>
+  <script src="/js/admin.js?v=15"></script>
+  <script src="/js/pwa_geo.js?v=15"></script>
+  <script src="/js/boot.js?v=15"></script>
+</body>
+</html>

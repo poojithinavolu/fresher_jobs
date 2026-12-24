@@ -1,0 +1,378 @@
+// =========================================================
+// 2. FACULTY PORTAL
+// =========================================================
+async function initFacultyPortal() {
+  const user = getUser() || {};
+  const firstName = String(user.name || "Trainer").trim().split(/\s+/)[0];
+  document.getElementById("facSidebarUser").textContent = user.name || user.email || "Faculty";
+  const greetEl = document.getElementById("facMobGreeting");
+  if (greetEl) greetEl.textContent = `Hi, ${firstName} 👋`;
+  document.getElementById("facAttDate").value = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  await Promise.all([loadGeofenceStatus("faculty", true), loadFacultyDashboard(), loadFacultyTopics()]);
+}
+
+async function loadFacultyDashboard() {
+  try {
+    const data = await apiFetch("/api/faculty/dashboard");
+    facultyBatchesCache = data.batches || [];
+    const s = data.stats || {};
+    document.getElementById("facKpiBatches").textContent = s.batches || 0;
+    document.getElementById("facKpiStudents").textContent = s.students || 0;
+    document.getElementById("facKpiTopics").textContent = `${s.topics_covered || 0} / ${s.topics_total || 0}`;
+    document.getElementById("facKpiAssessments").textContent = s.assessments || 0;
+
+    const batchOpts = `<option value="">-- Select Batch --</option>` + facultyBatchesCache.map((b) => `<option value="${esc(b.name)}" data-donor="${esc(b.donor)}">${esc(b.name)} (${esc(b.donor)})</option>`).join("");
+    document.getElementById("facAttBatch").innerHTML = batchOpts;
+    document.getElementById("facTopicBatch").innerHTML = batchOpts;
+    document.getElementById("facTopicDonor").innerHTML = portalConfig.projects.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+
+    document.getElementById("facBatchesList").innerHTML = facultyBatchesCache.length
+      ? facultyBatchesCache.map((b) => `<span class="badge badge-info" style="margin:4px;font-size:0.82rem;padding:6px 12px;">${esc(b.name)} · ${esc(b.donor)} (${b.student_count || 0} students)</span>`).join("")
+      : `<p style="color:var(--muted);">No batches assigned yet. Ask Admin to assign batches.</p>`;
+  } catch (err) {
+    document.getElementById("facBatchesList").innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
+  }
+}
+
+async function loadAttendanceRoster() {
+  const batch = document.getElementById("facAttBatch").value;
+  const dateVal = document.getElementById("facAttDate").value || new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  const selectAll = document.getElementById("facAttSelectAll");
+  const summaryEl = document.getElementById("facAttGeoSummary");
+  if (selectAll) selectAll.checked = false;
+  if (!batch) {
+    document.getElementById("facAttBody").innerHTML = `<tr><td colspan="5">Select a batch to load students.</td></tr>`;
+    document.getElementById("facAttCountBadge").textContent = "Present: 0 / 0";
+    if (summaryEl) summaryEl.className = "alert alert-info";
+    stopFacultyLivePin();
+    return;
+  }
+  refreshFacultyLivePin(batch);
+  try {
+    const data = await apiFetch(`/api/faculty/attendance?batch=${encodeURIComponent(batch)}&date=${encodeURIComponent(dateVal)}`);
+    const students = data.students || [];
+    const fg = data.faculty_geo;
+    const cfg = data.geofence;
+    if (summaryEl) {
+      const cfgTxt = cfg && cfg.geo_enabled
+        ? `Geofence: ${esc(cfg.location_label || "Pinned")} (${cfg.radius_m}m) · In: ${esc(cfg.class_start_time)} (+${cfg.window_min}m) · Out: ends ${esc(cfg.class_end_time)}`
+        : "Geofence: Not enabled for this batch yet";
+      const facTxt = fg
+        ? `Your GPS Status (${esc(dateVal)}): ${fg.status} ${fg.check_in_at ? `· In ${fg.check_in_at.slice(11,16)}` : ""} ${fg.check_out_at ? `· Out ${fg.check_out_at.slice(11,16)}` : ""}`
+        : `Your GPS Status (${esc(dateVal)}): Not checked in yet`;
+      summaryEl.innerHTML = `${cfgTxt}<br/><strong>${esc(facTxt)}</strong>`;
+      summaryEl.className = "alert alert-info show";
+    }
+    document.getElementById("facAttBody").innerHTML = students.length
+      ? students
+          .map((s) => {
+            const g = s.geo;
+            const st = g?.status || "Absent";
+            const isChecked = st === "Present";
+            const badgeCls = st === "Present" ? "badge-success" : st === "Half Day" ? "badge-info" : "badge-warn";
+            const inTxt = g?.check_in_at ? `${esc(g.check_in_at.slice(11, 16))} IST${g.check_in_dist_m !== null ? ` (${g.check_in_dist_m}m)` : ""}` : "—";
+            const outTxt = g?.check_out_at ? `${esc(g.check_out_at.slice(11, 16))} IST${g.check_out_dist_m !== null ? ` (${g.check_out_dist_m}m)` : ""}` : "—";
+            const srcBadge = g?.source ? `<span class="badge badge-neutral" style="margin-left:4px;">${esc(g.source)}</span>` : "";
+            const devHtml = s.device_bound
+              ? ` <button type="button" class="btn btn-outline btn-sm" style="padding:2px 6px;font-size:0.7rem;margin-left:4px;" title="Reset bound phone (${esc(s.device_label || "device")})" onclick="resetStudentDevice('${esc(s.email)}','${esc(batch)}','faculty')">🔄 Reset Device</button>`
+              : "";
+            return `
+        <tr data-att-email="${esc(s.email)}" data-att-name="${esc(s.name)}" data-orig-status="${esc(st)}" data-touched="0">
+          <td><input type="checkbox" class="att-check" ${isChecked ? "checked" : ""} style="width:auto;transform:scale(1.2);cursor:pointer;" onchange="updateAttendanceRow(this)" /></td>
+          <td><strong>${esc(s.name)}</strong><div style="font-size:0.75rem;color:var(--muted);">${esc(s.email)}${devHtml}</div></td>
+          <td>${inTxt}</td>
+          <td>${outTxt}</td>
+          <td><span class="badge ${badgeCls} att-status-badge">${esc(st)}</span>${srcBadge}</td>
+        </tr>`;
+          })
+          .join("")
+      : `<tr><td colspan="5" style="color:var(--muted);">No students found in batch "${esc(batch)}".</td></tr>`;
+    const blocked = data.blocked_attempts || [];
+    if (blocked.length && summaryEl) {
+      summaryEl.innerHTML += `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:0.8rem;"><strong>⚠️ ${blocked.length} Blocked Proxy Attempt(s):</strong> ${blocked.slice(0, 4).map((b) => `${esc(b.user_email)} (${esc(b.reason)})`).join(" · ")}</div>`;
+    }
+    updateAttendanceSummary();
+  } catch (err) {
+    showAlert("facAttFeedback", err.message, true);
+  }
+}
+
+function updateAttendanceRow(cb) {
+  const tr = cb.closest("tr");
+  if (tr) tr.setAttribute("data-touched", "1");
+  const badge = tr?.querySelector(".att-status-badge");
+  if (badge) {
+    badge.textContent = cb.checked ? "Present" : "Absent";
+    badge.className = `badge ${cb.checked ? "badge-success" : "badge-warn"} att-status-badge`;
+  }
+  updateAttendanceSummary();
+}
+
+function updateAttendanceSummary() {
+  const checks = [...document.querySelectorAll(".att-check")];
+  const present = checks.filter((c) => c.checked).length;
+  document.getElementById("facAttCountBadge").textContent = `Present: ${present} / ${checks.length}`;
+  const selectAll = document.getElementById("facAttSelectAll");
+  if (selectAll) selectAll.checked = checks.length > 0 && present === checks.length;
+}
+
+function toggleAllAttendance(checked) {
+  document.querySelectorAll(".att-check").forEach((cb) => {
+    cb.checked = checked;
+    const tr = cb.closest("tr");
+    if (tr) tr.setAttribute("data-touched", "1");
+    const badge = tr?.querySelector(".att-status-badge");
+    if (badge) {
+      badge.textContent = checked ? "Present" : "Absent";
+      badge.className = `badge ${checked ? "badge-success" : "badge-warn"} att-status-badge`;
+    }
+  });
+  updateAttendanceSummary();
+}
+
+async function saveAttendance() {
+  const sel = document.getElementById("facAttBatch");
+  const batch = sel.value;
+  const donor = sel.selectedOptions[0]?.getAttribute("data-donor") || "";
+  const date = document.getElementById("facAttDate").value;
+  const allRows = [...document.querySelectorAll("#facAttBody tr[data-att-email]")];
+  const modifiedRows = allRows.filter((tr) => tr.getAttribute("data-touched") === "1");
+  if (!batch || !allRows.length) return showAlert("facAttFeedback", "Select a batch with students first.", true);
+  if (!modifiedRows.length) {
+    return showAlert("facAttFeedback", "No attendance checkboxes were changed — existing GPS statuses (including Half Day) are untouched.");
+  }
+  const records = modifiedRows.map((tr) => ({
+    email: tr.getAttribute("data-att-email"),
+    name: tr.getAttribute("data-att-name"),
+    status: tr.querySelector(".att-check")?.checked ? "Present" : "Absent",
+  }));
+  try {
+    const data = await apiFetch("/api/faculty/attendance", {
+      method: "POST",
+      body: JSON.stringify({ batch, donor, date, records }),
+    });
+    showAlert("facAttFeedback", data.message || "Attendance override saved!");
+    await loadAttendanceRoster();
+  } catch (err) {
+    showAlert("facAttFeedback", err.message, true);
+  }
+}
+
+async function loadFacultyTopics() {
+  try {
+    const data = await apiFetch("/api/faculty/topics");
+    const topics = data.topics || [];
+    document.getElementById("facTopicsBody").innerHTML = topics.length
+      ? topics
+          .map(
+            (t) => `
+        <tr>
+          <td><strong>${esc(t.subject)}</strong></td>
+          <td>${esc(t.topic)}</td>
+          <td>${esc(t.donor)} ${t.batch ? `· ${esc(t.batch)}` : ""}</td>
+          <td><span class="badge ${t.status === "Covered" ? "badge-success" : "badge-warn"}">${esc(t.status)}</span></td>
+          <td>
+            ${
+              t.status === "Covered"
+                ? `<span style="font-size:0.78rem;color:var(--muted);">Sent (${esc(t.covered_at)})</span>`
+                : `<button type="button" class="btn btn-primary btn-sm" onclick="markTopicCovered('${esc(t.id)}', this)">✓ Mark Covered &amp; Send Test</button>`
+            }
+          </td>
+        </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="5" style="color:var(--muted);">No topics yet. Add one above!</td></tr>`;
+  } catch (err) {
+    document.getElementById("facTopicsBody").innerHTML = `<tr><td colspan="5">${esc(err.message)}</td></tr>`;
+  }
+}
+
+document.getElementById("facAddTopicForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const user = getUser() || {};
+    const data = await apiFetch("/api/faculty/topics", {
+      method: "POST",
+      body: JSON.stringify({
+        subject: document.getElementById("facTopicSubject").value.trim(),
+        topic: document.getElementById("facTopicName").value.trim(),
+        donor: document.getElementById("facTopicDonor").value,
+        batch: document.getElementById("facTopicBatch").value,
+        faculty_name: user.name || "Faculty",
+      }),
+    });
+    showAlert("facTopicFeedback", data.message);
+    document.getElementById("facTopicName").value = "";
+    loadFacultyTopics();
+  } catch (err) {
+    showAlert("facTopicFeedback", err.message, true);
+  }
+});
+
+async function markTopicCovered(topicId, btn) {
+  if (!confirm("Mark this topic as Covered? System will pick 18 MCQs from the Central Repository and email all students in the batch.")) return;
+  btn.disabled = true;
+  btn.textContent = "Generating & Emailing...";
+  try {
+    const data = await apiFetch("/api/faculty/mark-covered", {
+      method: "POST",
+      body: JSON.stringify({ topic_id: topicId, question_count: 18 }),
+    });
+    showAlert("facTopicFeedback", data.message);
+    loadFacultyTopics();
+    loadFacultyDashboard();
+  } catch (err) {
+    showAlert("facTopicFeedback", err.message, true);
+    btn.disabled = false;
+    btn.textContent = "✓ Mark Covered & Send Test";
+  }
+}
+
+function switchFacResultsTab(sub) {
+  document.querySelectorAll("[data-fac-res-tab]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-fac-res-tab") === sub);
+  });
+  document.getElementById("facResWeakView")?.classList.toggle("hidden", sub !== "weak");
+  document.getElementById("facResStudentsView")?.classList.toggle("hidden", sub !== "students");
+  document.getElementById("facResultsContainer")?.classList.toggle("hidden", sub !== "assessments");
+}
+
+async function loadFacultyResults() {
+  const weakEl = document.getElementById("facResWeakView");
+  const stuEl = document.getElementById("facResStudentsView");
+  const asmEl = document.getElementById("facResultsContainer");
+  try {
+    const data = await apiFetch("/api/faculty/results");
+    const list = data.assessments || [];
+
+    // 1. Consolidated Weak Topics View (across ALL students' topic assessments)
+    const topicStats = list
+      .map((a) => {
+        const subs = Array.isArray(a.submissions) ? a.submissions : [];
+        const weakSubs = subs.filter((s) => Number(s.percentage || 0) < 60);
+        const passSubs = subs.filter((s) => Number(s.percentage || 0) >= 60);
+        const avg = subs.length
+          ? Math.round(subs.reduce((acc, s) => acc + Number(s.percentage || 0), 0) / subs.length)
+          : null;
+        return { ...a, totalSubs: subs.length, weakSubs, passSubs, avg };
+      })
+      .sort((a, b) => {
+        if (b.weakSubs.length !== a.weakSubs.length) return b.weakSubs.length - a.weakSubs.length;
+        const aAvg = a.avg === null ? 999 : a.avg;
+        const bAvg = b.avg === null ? 999 : b.avg;
+        return aAvg - bAvg;
+      });
+
+    if (weakEl) {
+      weakEl.innerHTML = topicStats.length
+        ? topicStats
+            .map((t) => {
+              const weakPct = t.totalSubs ? Math.round((t.weakSubs.length / t.totalSubs) * 100) : 0;
+              const passPct = t.totalSubs ? 100 - weakPct : 0;
+              const needsSession = t.weakSubs.length > 0;
+              const weakNames = t.weakSubs.map((s) => `${esc(s.name)} (${s.percentage}%)`).join(", ");
+              return `
+                <div class="weak-topic-card ${needsSession ? "needs-session" : ""}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                    <div>
+                      <strong>${esc(t.title)}</strong>
+                      <div style="font-size:0.78rem;color:var(--muted);">${esc(t.subject || "")} · ${esc(t.donor || "")} ${t.batch ? `· ${esc(t.batch)}` : ""}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      ${needsSession ? `<span class="badge badge-danger">Extra Session Suggested</span>` : t.totalSubs ? `<span class="badge badge-success">Strong Topic</span>` : `<span class="badge badge-neutral">No Submissions</span>`}
+                      <span class="badge ${t.avg !== null && t.avg < 60 ? "badge-danger" : "badge-info"}">${t.avg !== null ? `Avg ${t.avg}%` : "Avg —"}</span>
+                    </div>
+                  </div>
+                  <div class="weak-bar-track">
+                    <div class="weak-bar-fill-red" style="width:${weakPct}%"></div>
+                    <div class="weak-bar-fill-green" style="width:${passPct}%"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;gap:8px;font-size:0.8rem;flex-wrap:wrap;">
+                    <span><strong style="color:#b91c1c;">${t.weakSubs.length} weak</strong> · <strong style="color:#166534;">${t.passSubs.length} passed</strong> (${t.totalSubs}/${t.expected_students || t.totalSubs} attended)</span>
+                  </div>
+                  ${needsSession ? `<div style="margin-top:6px;font-size:0.78rem;color:#7f1d1d;"><strong>Weak students:</strong> ${weakNames}</div>` : ""}
+                </div>`;
+            })
+            .join("")
+        : `<p style="color:var(--muted);margin:0;">No topic assessments sent yet.</p>`;
+    }
+
+    // 2. Student-Wise Topic Breakdown View
+    const stuMap = new Map();
+    for (const a of list) {
+      for (const s of a.submissions || []) {
+        const key = String(s.email || "").toLowerCase();
+        if (!key) continue;
+        if (!stuMap.has(key)) {
+          stuMap.set(key, { name: s.name || key, email: s.email, passed: [], weak: [], totalPct: 0, count: 0 });
+        }
+        const entry = stuMap.get(key);
+        const pct = Number(s.percentage || 0);
+        entry.totalPct += pct;
+        entry.count++;
+        if (pct < 60) entry.weak.push({ label: a.topic || a.title, pct });
+        else entry.passed.push({ label: a.topic || a.title, pct });
+      }
+    }
+    const stuList = [...stuMap.values()].sort((a, b) => {
+      if (b.weak.length !== a.weak.length) return b.weak.length - a.weak.length;
+      return a.totalPct / Math.max(1, a.count) - b.totalPct / Math.max(1, b.count);
+    });
+    if (stuEl) {
+      stuEl.innerHTML = stuList.length
+        ? stuList
+            .map((st) => {
+              const avg = Math.round(st.totalPct / Math.max(1, st.count));
+              return `
+                <div class="weak-topic-card ${st.weak.length ? "needs-session" : ""}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <div>
+                      <strong>${esc(st.name)}</strong>
+                      <div style="font-size:0.76rem;color:var(--muted);">${esc(st.email)}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <span class="badge badge-danger">Weak: ${st.weak.length}</span>
+                      <span class="badge badge-success">Passed: ${st.passed.length}</span>
+                      <span class="badge badge-info">Avg: ${avg}%</span>
+                    </div>
+                  </div>
+                  <div class="topic-slice-list">
+                    ${st.weak.map((w) => `<span class="topic-pill weak">🔴 ${esc(w.label)} (${w.pct}%)</span>`).join("")}
+                    ${st.passed.map((p) => `<span class="topic-pill passed">🟢 ${esc(p.label)} (${p.pct}%)</span>`).join("")}
+                  </div>
+                </div>`;
+            })
+            .join("")
+        : `<p style="color:var(--muted);margin:0;">No student submissions yet.</p>`;
+    }
+
+    // 3. Existing By-Assessment Table
+    asmEl.innerHTML = list.length
+      ? list
+          .map(
+            (a) => `
+        <div class="panel-card" style="margin-bottom:14px;">
+          <div class="panel-header">
+            <div>
+              <strong>${esc(a.title)}</strong>
+              <div style="font-size:0.8rem;color:var(--muted);">${esc(a.donor)} · ${esc(a.batch || "All")} · Created ${esc(a.created_at)}</div>
+            </div>
+            <span class="badge badge-info">Attended: ${a.attended_count} / ${a.expected_students || a.attended_count}</span>
+          </div>
+          ${
+            a.submissions.length
+              ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Email</th><th>Score</th><th>Percentage</th><th>Status</th><th>Submitted</th></tr></thead><tbody>
+                ${a.submissions.map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.email)}</td><td>${s.score}/${s.total}</td><td>${s.percentage}%</td><td><span class="badge ${s.percentage >= 60 ? "badge-success" : "badge-warn"}">${esc(s.status)}</span></td><td>${esc(s.submitted_at)}</td></tr>`).join("")}
+              </tbody></table></div>`
+              : `<p style="color:var(--muted);margin:0;">No student submissions yet.</p>`
+          }
+        </div>`
+          )
+          .join("")
+      : `<p style="color:var(--muted);">No assessments sent yet.</p>`;
+  } catch (err) {
+    if (weakEl) weakEl.innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
+  }
+}
+
+

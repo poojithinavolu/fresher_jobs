@@ -1,0 +1,196 @@
+// =========================================================
+// LOGIN & ROLE ROUTING
+// =========================================================
+function setLoginMode(mode) {
+  clearAlert("loginError");
+  clearAlert("loginSuccess");
+  ["Student", "Faculty", "Hr", "Admin"].forEach((r) => {
+    const btn = document.getElementById(`tab${r}`);
+    if (btn) btn.classList.toggle("active", r.toLowerCase() === mode);
+  });
+  document.getElementById("studentAuthWrap").classList.toggle("hidden", mode !== "student");
+  document.getElementById("facultyLoginForm").classList.toggle("hidden", mode !== "faculty");
+  document.getElementById("hrLoginForm").classList.toggle("hidden", mode !== "hr");
+  document.getElementById("adminLoginForm").classList.toggle("hidden", mode !== "admin");
+}
+
+function setStudentAuthMode(sub) {
+  clearAlert("loginError");
+  clearAlert("loginSuccess");
+  document.getElementById("stuModeLoginBtn").classList.toggle("active", sub === "login");
+  document.getElementById("stuModeSignupBtn").classList.toggle("active", sub === "signup");
+  document.getElementById("studentLoginForm").classList.toggle("hidden", sub !== "login");
+  document.getElementById("studentRegisterForm").classList.toggle("hidden", sub !== "signup");
+}
+
+function toggleStuPasscodeFallback() {
+  document.getElementById("stuPasscodeFallback").classList.toggle("hidden");
+}
+
+async function loginWithSharedStudentPasscode() {
+  await loginWithPasscode("student", "stuSharedPasscode");
+}
+
+async function loginWithPasscode(expectedRole, inputId) {
+  clearAlert("loginError");
+  const passcode = (document.getElementById(inputId)?.value || "").trim();
+  if (!passcode) return showAlert("loginError", "Please enter the passcode.", true);
+  try {
+    const data = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ expected_role: expectedRole, passcode }),
+    }).then((r) => r.json().then((d) => ({ ok: r.ok, d })));
+    if (!data.ok || !data.d.ok) throw new Error(data.d.error || "Invalid passcode");
+    sessionStorage.setItem(STORAGE_PASS_KEY, data.d.token || passcode);
+    sessionStorage.setItem(STORAGE_ROLE_KEY, expectedRole);
+    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.d.faculty || data.d.student || { name: expectedRole.toUpperCase() }));
+    enterPortal(expectedRole);
+  } catch (err) {
+    showAlert("loginError", err.message, true);
+  }
+}
+
+document.getElementById("studentLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("loginError");
+  const identifier = document.getElementById("stuLoginIdentifier").value.trim();
+  const password = document.getElementById("stuLoginPassword").value;
+  if (!identifier || !password) return showAlert("loginError", "Enter email/phone and password.", true);
+  try {
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ expected_role: "student", identifier, password }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "Login failed");
+    sessionStorage.setItem(STORAGE_PASS_KEY, data.token);
+    sessionStorage.setItem(STORAGE_ROLE_KEY, "student");
+    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.student));
+    enterPortal("student");
+  } catch (err) {
+    showAlert("loginError", err.message, true);
+  }
+});
+
+document.getElementById("studentRegisterForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("loginError");
+  const expType = document.querySelector('input[name="regExpType"]:checked')?.value || "Fresher";
+  const payload = {
+    name: document.getElementById("regName").value.trim(),
+    phone: document.getElementById("regPhone").value.trim(),
+    email: document.getElementById("regEmail").value.trim(),
+    password: document.getElementById("regPassword").value,
+    project: document.getElementById("regProject").value,
+    college: document.getElementById("regCollege").value.trim(),
+    skills: document.getElementById("regSkills").value.trim(),
+    stream: document.getElementById("regStream").value.trim(),
+    graduation_year: document.getElementById("regGradYear").value,
+    experience_type: expType,
+    location: document.getElementById("regLocation").value.trim(),
+    trainer: document.getElementById("regTrainer").value.trim(),
+  };
+  try {
+    const res = await fetch("/api/student-register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "Registration failed");
+    sessionStorage.setItem(STORAGE_PASS_KEY, data.token);
+    sessionStorage.setItem(STORAGE_ROLE_KEY, "student");
+    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.student));
+    enterPortal("student");
+  } catch (err) {
+    showAlert("loginError", err.message, true);
+  }
+});
+
+document.getElementById("facultyLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("loginError");
+  const email = document.getElementById("facEmailInput").value.trim();
+  const password = document.getElementById("facPasswordInput").value;
+  if (!email || !password) return showAlert("loginError", "Enter faculty email and password.", true);
+  try {
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ expected_role: "faculty", identifier: email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "Faculty login failed");
+    sessionStorage.setItem(STORAGE_PASS_KEY, data.token);
+    sessionStorage.setItem(STORAGE_ROLE_KEY, "faculty");
+    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.faculty));
+    enterPortal("faculty");
+  } catch (err) {
+    showAlert("loginError", err.message, true);
+  }
+});
+
+document.getElementById("hrLoginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  loginWithPasscode("hr", "hrPasscodeInput");
+});
+
+document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  loginWithPasscode("admin", "admPasscodeInput");
+});
+
+function logout() {
+  if (typeof stopFacultyLivePin === "function") stopFacultyLivePin();
+  sessionStorage.clear();
+  window.location.hash = "";
+  ["studentView", "facultyView", "hrView", "adminView"].forEach((id) => document.getElementById(id).classList.add("hidden"));
+  document.getElementById("loginView").classList.remove("hidden");
+}
+
+function enterPortal(role, tabOverride) {
+  document.getElementById("loginView").classList.add("hidden");
+  ["studentView", "facultyView", "hrView", "adminView"].forEach((id) => document.getElementById(id).classList.add("hidden"));
+  document.getElementById(`${role}View`).classList.remove("hidden");
+
+  const defaultTab = { student: "dashboard", faculty: "dashboard", hr: "scraper", admin: "overview" }[role];
+  const hashParts = window.location.hash.replace(/^#\/?/, "").split("/");
+  const tab = tabOverride || (hashParts[0] === role && hashParts[1] ? hashParts[1] : defaultTab);
+  switchPortalTab(role, tab);
+
+  if (role === "student") initStudentPortal();
+  if (role === "faculty") initFacultyPortal();
+  if (role === "hr") initHrPortal();
+  if (role === "admin") initAdminPortal();
+}
+
+function switchPortalTab(role, tab) {
+  const prefix = { student: "stu", faculty: "fac", hr: "hr", admin: "adm" }[role];
+  document.querySelectorAll(`[data-${prefix}-tab]`).forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute(`data-${prefix}-tab`) === tab);
+  });
+  document.querySelectorAll(`[data-mob-${prefix}-tab]`).forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute(`data-mob-${prefix}-tab`) === tab);
+  });
+  document.querySelectorAll(`#${role}View section[id^="${prefix}-tab-"]`).forEach((sec) => {
+    sec.classList.toggle("hidden", sec.id !== `${prefix}-tab-${tab}`);
+  });
+  window.location.hash = `#/${role}/${tab}`;
+  if (window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: "smooth" });
+
+  const titles = {
+    student: { dashboard: "Student Dashboard", jobs: "Verified Job Board", assessments: "Topic Assessments", applications: "My Applications & Scores", profile: "My Profile" },
+    faculty: { dashboard: "Faculty Dashboard", attendance: "Mark Batch Attendance", topics: "Topics & Auto-Assessment", results: "Student Marks & Attendance" },
+    hr: { scraper: "Run Job Scraper", runs: "Recent Scrape Runs", jobs: "Scraped Jobs & HR Contacts" },
+    admin: { overview: "Admin Overview", topics: "Donors & Subject Topics", batches: "Batches & Student Upload", faculty: "Faculty Directory", settings: "Portal Settings" },
+  };
+  const topEl = document.getElementById(`${prefix}TopTitle`);
+  if (topEl && titles[role]?.[tab]) topEl.textContent = titles[role][tab];
+
+  if (role === "student" && tab === "applications") loadStudentApplications();
+  if (role === "faculty" && tab === "results") loadFacultyResults();
+}
+
+
