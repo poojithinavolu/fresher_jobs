@@ -68,9 +68,11 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
     try {
       const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
       if (isD1Enabled(env)) {
-        const [batRes, topRes, stuRes, asmRes] = await Promise.all([
+        await ensureGeoTables(env);
+        const [batRes, topRes, currRes, stuRes, asmRes] = await Promise.all([
           env.DB.prepare("SELECT * FROM batches ORDER BY created_at DESC").all(),
           env.DB.prepare("SELECT faculty_email, status FROM topics").all(),
+          env.DB.prepare("SELECT faculty_email, status FROM curriculum_subtopics").all().catch(() => ({ results: [] })),
           env.DB.prepare("SELECT email, batch FROM students").all(),
           env.DB.prepare("SELECT id, faculty_email FROM assessments").all(),
         ]);
@@ -94,6 +96,8 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
               student_count: countByBatch[String(r.name || "").trim().toLowerCase()] || 0,
             }));
           const myTopics = (topRes.results || []).filter((r) => isGeneric || String(r.faculty_email || "").trim().toLowerCase() === auth.email);
+          const myCurr = (currRes.results || []).filter((r) => isGeneric || String(r.faculty_email || "").trim().toLowerCase() === auth.email);
+          const allMyTopics = [...myTopics, ...myCurr];
           const myAssessments = (asmRes.results || []).filter((r) => isGeneric || String(r.faculty_email || "").trim().toLowerCase() === auth.email);
           const batchNames = new Set(myBatches.map((b) => b.name.toLowerCase()));
           const myStudents = stuRows.filter((r) => r.email && (isGeneric || batchNames.has(String(r.batch || "").trim().toLowerCase())));
@@ -103,8 +107,8 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
             stats: {
               batches: myBatches.length,
               students: myStudents.length,
-              topics_total: myTopics.length,
-              topics_covered: myTopics.filter((r) => String(r.status || "").toLowerCase() === "covered").length,
+              topics_total: allMyTopics.length,
+              topics_covered: allMyTopics.filter((r) => String(r.status || "").toLowerCase() === "covered").length,
               assessments: myAssessments.length,
             },
           });

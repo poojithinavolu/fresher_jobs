@@ -181,7 +181,7 @@ async function loadFacultyTopics() {
         </tr>`
           )
           .join("")
-      : `<tr><td colspan="5" style="color:var(--muted);">No topics yet. Add one above!</td></tr>`;
+      : `<tr><td colspan="5" style="color:var(--muted);">No extra custom topics added yet — your full curriculum is displayed in the <strong>Curriculum Progress</strong> tree above.</td></tr>`;
   } catch (err) {
     document.getElementById("facTopicsBody").innerHTML = `<tr><td colspan="5">${esc(err.message)}</td></tr>`;
   }
