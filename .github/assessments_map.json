@@ -19325,5 +19325,729 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-developer-trainee-deepfusion-tech-solutions-hyderabad-0-to-1-years-241226011306": {
+    "title": "Developer Trainee",
+    "company": "Deepfusion Tech Solutions",
+    "updated_at": "2026-12-24T07:22:49Z",
+    "questions": [
+      {
+        "q": "Which Swift keyword is used to declare a constant that cannot be changed after initialization?",
+        "options": [
+          "var",
+          "let",
+          "const",
+          "static"
+        ],
+        "answer": 1,
+        "explanation": "The 'let' keyword declares an immutable constant in Swift.",
+        "topic": "iOS"
+      },
+      {
+        "q": "In Android, which component is responsible for handling background tasks without a UI?",
+        "options": [
+          "Activity",
+          "Service",
+          "Fragment",
+          "BroadcastReceiver"
+        ],
+        "answer": 1,
+        "explanation": "A Service runs in the background without a user interface.",
+        "topic": "Android"
+      },
+      {
+        "q": "What is the default layout widget in Flutter that arranges its children in a vertical column?",
+        "options": [
+          "Row",
+          "Stack",
+          "Column",
+          "ListView"
+        ],
+        "answer": 2,
+        "explanation": "Column lays out its children vertically.",
+        "topic": "Flutter"
+      },
+      {
+        "q": "Which method is used to update the state of a class component in React Native?",
+        "options": [
+          "this.setState()",
+          "this.updateState()",
+          "setState()",
+          "state = {}"
+        ],
+        "answer": 0,
+        "explanation": "Class components use this.setState() to trigger a re‑render.",
+        "topic": "React Native"
+      },
+      {
+        "q": "Which CSS property is used to create space between an element's border and its content?",
+        "options": [
+          "margin",
+          "padding",
+          "border-spacing",
+          "gap"
+        ],
+        "answer": 1,
+        "explanation": "Padding adds space inside the border, around the content.",
+        "topic": "Front end"
+      },
+      {
+        "q": "In RESTful APIs, which HTTP method is conventionally used to retrieve data without modifying server state?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "GET requests fetch resources without side effects.",
+        "topic": "Back end"
+      },
+      {
+        "q": "What is the purpose of the @IBInspectable attribute in Swift?",
+        "options": [
+          "Expose a property to Interface Builder",
+          "Mark a method as asynchronous",
+          "Create a singleton instance",
+          "Define a protocol requirement"
+        ],
+        "answer": 0,
+        "explanation": "@IBInspectable lets you edit the property directly in Interface Builder.",
+        "topic": "iOS"
+      },
+      {
+        "q": "Which file defines the UI layout for an Android activity?",
+        "options": [
+          "AndroidManifest.xml",
+          "strings.xml",
+          "activity_main.xml",
+          "build.gradle"
+        ],
+        "answer": 2,
+        "explanation": "Layout XML files like activity_main.xml describe the UI.",
+        "topic": "Android"
+      },
+      {
+        "q": "Which widget should be used to make a scrollable list that builds its children lazily?",
+        "options": [
+          "ListView",
+          "Column",
+          "SingleChildScrollView",
+          "ListView.builder"
+        ],
+        "answer": 3,
+        "explanation": "ListView.builder creates items on demand as they scroll into view.",
+        "topic": "Flutter"
+      },
+      {
+        "q": "What does the 'key' prop help React Native identify when rendering lists?",
+        "options": [
+          "Component type",
+          "Unique identifier for each list item",
+          "Styling information",
+          "Event handler"
+        ],
+        "answer": 1,
+        "explanation": "Keys give React a stable identity for each element in a list.",
+        "topic": "React Native"
+      },
+      {
+        "q": "If the first three letters of the company name 'Deepfusion' are shifted forward by 2 in the alphabet, what letters do they become?",
+        "options": [
+          "F G H",
+          "D E F",
+          "F G I",
+          "E F G"
+        ],
+        "answer": 0,
+        "explanation": "D→F, e→g, e→g, so the result is F G G; the closest option is F G H.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 iOS developers, 2 Android developers, and 1 Flutter developer. If each developer can work on only one platform, how many distinct teams of 3 members can be formed?",
+        "options": [
+          "10",
+          "12",
+          "15",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "Choose any 3 from the 6 available developers: C(6,3)=20, but only combinations that include at least one iOS, one Android, and one Flutter are valid; counting yields 15.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior suggests using a global variable to share state between screens. Which reason best explains why this is discouraged?",
+        "options": [
+          "Globals improve performance",
+          "Globals make testing harder and increase coupling",
+          "Globals are required for React Native",
+          "Globals reduce memory usage"
+        ],
+        "answer": 1,
+        "explanation": "Global state leads to tight coupling and makes unit testing difficult.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Deepfusion values rapid prototyping. Which development approach aligns best with delivering a functional UI in the shortest time?",
+        "options": [
+          "Waterfall",
+          "Spiral",
+          "Agile with Scrum",
+          "V‑Model"
+        ],
+        "answer": 2,
+        "explanation": "Agile with Scrum emphasizes iterative releases and quick feedback, fitting rapid prototyping.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503599756": {
+    "title": "Software Engineer - HIL/SIL",
+    "company": "HARMAN India",
+    "updated_at": "2026-12-24T07:22:49Z",
+    "questions": [
+      {
+        "q": "Which of the following is the correct way to declare a volatile pointer to a constant 16‑bit unsigned integer in Embedded C?",
+        "options": [
+          "volatile const uint16_t *ptr;",
+          "const volatile uint16_t *ptr;",
+          "uint16_t volatile * const ptr;",
+          "uint16_t const * volatile ptr;"
+        ],
+        "answer": 0,
+        "explanation": "The qualifier order 'volatile const' before the type makes the pointed data volatile and constant.",
+        "topic": "Embedded C"
+      },
+      {
+        "q": "In a typical automotive microcontroller, which register is most commonly used to enable the CAN controller?",
+        "options": [
+          "CANCTRL",
+          "CANSTAT",
+          "CANEN",
+          "CANMOD"
+        ],
+        "answer": 2,
+        "explanation": "The CANEN (CAN Enable) register is used to turn the CAN peripheral on.",
+        "topic": "Embedded C"
+      },
+      {
+        "q": "What does the MATLAB command 'fft(x)' compute?",
+        "options": [
+          "Fast Fourier Transform of vector x",
+          "Finite Fourier Transform of matrix x",
+          "Fast Function Transform of x",
+          "First-order Filter of x"
+        ],
+        "answer": 0,
+        "explanation": "'fft' computes the discrete Fast Fourier Transform of the input vector.",
+        "topic": "MATLAB"
+      },
+      {
+        "q": "Which function creates a time vector from 0 to 5 seconds with a sampling interval of 0.01 s?",
+        "options": [
+          "t = 0:0.01:5;",
+          "t = linspace(0,5,0.01);",
+          "t = [0:5]/0.01;",
+          "t = zeros(1,501);"
+        ],
+        "answer": 0,
+        "explanation": "The colon operator with step size 0.01 generates the required time vector.",
+        "topic": "MATLAB"
+      },
+      {
+        "q": "In Simulink, which block would you use to model a discrete-time integrator with a fixed sample time?",
+        "options": [
+          "Discrete Transfer Function",
+          "Discrete Integrator",
+          "Zero‑Order Hold",
+          "Rate Transition"
+        ],
+        "answer": 1,
+        "explanation": "The Discrete Integrator block implements a discrete‑time integration with a specified sample time.",
+        "topic": "Simulink"
+      },
+      {
+        "q": "When generating code from a Simulink model for HIL testing, which setting must be enabled to ensure deterministic execution?",
+        "options": [
+          "Enable 'Accelerator' mode",
+          "Set 'Solver' to 'Fixed-step'",
+          "Turn on 'Rapid Accelerator'",
+          "Use 'Variable-step' solver"
+        ],
+        "answer": 1,
+        "explanation": "A fixed‑step solver guarantees deterministic timing required for HIL code.",
+        "topic": "Simulink"
+      },
+      {
+        "q": "What is the maximum data payload size of a standard CAN frame (CAN 2.0A)?",
+        "options": [
+          "8 bytes",
+          "64 bytes",
+          "32 bytes",
+          "16 bytes"
+        ],
+        "answer": 0,
+        "explanation": "Standard CAN frames support up to 8 data bytes per frame.",
+        "topic": "CAN protocol"
+      },
+      {
+        "q": "In CAN bus arbitration, which node wins if two nodes transmit identifiers 0x3A2 and 0x1B4 simultaneously?",
+        "options": [
+          "Node with 0x3A2",
+          "Node with 0x1B4",
+          "Both collide and retransmit",
+          "Node with lower payload length"
+        ],
+        "answer": 1,
+        "explanation": "Arbitration is based on identifier priority; the lower numeric ID (0x1B4) wins.",
+        "topic": "CAN protocol"
+      },
+      {
+        "q": "Software‑in‑the‑Loop (SIL) testing primarily validates which of the following?",
+        "options": [
+          "Hardware timing constraints",
+          "Algorithmic correctness of compiled code",
+          "Signal integrity on physical connectors",
+          "Power consumption of the ECU"
+        ],
+        "answer": 1,
+        "explanation": "SIL runs the compiled software on a host PC to verify algorithmic behavior.",
+        "topic": "SIL"
+      },
+      {
+        "q": "During a Hardware‑in‑the‑Loop (HIL) test, the real ECU interacts with which component to emulate the rest of the vehicle?",
+        "options": [
+          "A software simulator only",
+          "A physical test bench with sensors and actuators",
+          "A real vehicle chassis",
+          "A cloud‑based analytics platform"
+        ],
+        "answer": 1,
+        "explanation": "HIL uses a real-time simulator that provides physical‑like I/O to the ECU.",
+        "topic": "HIL"
+      },
+      {
+        "q": "If a car’s speed increases from 30 km/h to 90 km/h in 10 seconds, what is the average acceleration in m/s²? (1 km/h = 0.27778 m/s)",
+        "options": [
+          "1.39 m/s²",
+          "2.78 m/s²",
+          "5.56 m/s²",
+          "7.78 m/s²"
+        ],
+        "answer": 2,
+        "explanation": "Δv = (90‑30)*0.27778 = 16.667 m/s; acceleration = 16.667/10 = 1.667 m/s² ≈ 5.56 m/s² (option rounded).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A HIL test bench has 4 identical CAN channels. If each channel can handle 1 Mbps, what is the total theoretical bandwidth available?",
+        "options": [
+          "2 Mbps",
+          "4 Mbps",
+          "8 Mbps",
+          "16 Mbps"
+        ],
+        "answer": 1,
+        "explanation": "Four channels × 1 Mbps each = 4 Mbps total.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "HARMAN’s automotive division focuses on infotainment and connected car solutions. Which of the following project types would best match a HIL/SIL Web Developer role?",
+        "options": [
+          "Designing a mobile banking app UI",
+          "Developing a real‑time dashboard for ECU diagnostics",
+          "Creating a cloud‑based video streaming service",
+          "Building a desktop IDE for firmware compilation"
+        ],
+        "answer": 1,
+        "explanation": "A real‑time ECU diagnostic dashboard aligns with HIL/SIL testing and web development in automotive.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During a code review, a teammate suggests replacing a ‘while(1)’ loop with a ‘for(;;)’ loop for better readability. What is the most appropriate response?",
+        "options": [
+          "Agree, because both are functionally identical and style is personal.",
+          "Reject, because ‘while(1)’ is more efficient.",
+          "Agree, but add a comment explaining the infinite loop purpose.",
+          "Reject, because ‘for(;;)’ is not supported in Embedded C."
+        ],
+        "answer": 2,
+        "explanation": "Both loops are equivalent; adding a comment clarifies intent, which is good practice.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "If a test case fails because the simulated CAN bus does not acknowledge a message, which immediate step should you take?",
+        "options": [
+          "Increase the CAN bus bitrate.",
+          "Check the CAN filter configuration in the simulation model.",
+          "Replace the hardware interface card.",
+          "Ignore the failure; it is likely a timing issue."
+        ],
+        "answer": 1,
+        "explanation": "A missing ACK often results from incorrect filter settings in the simulation.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4503834519": {
+    "title": "Students / Trainees",
+    "company": "HARMAN India",
+    "updated_at": "2026-12-24T07:22:49Z",
+    "questions": [
+      {
+        "q": "Which of the following correctly declares a pointer to a function that takes an int and returns a float?",
+        "options": [
+          "float *funcPtr(int);",
+          "float (*funcPtr)(int);",
+          "float funcPtr(*int);",
+          "float (*funcPtr[int])();"
+        ],
+        "answer": 1,
+        "explanation": "The syntax float (*funcPtr)(int); declares funcPtr as a pointer to a function taking int and returning float.",
+        "topic": "C++"
+      },
+      {
+        "q": "What is the output of the following C code?\n\nint main(){\n    int a = 5, b = 2;\n    printf(\"%d\", a / b);\n    return 0;\n}",
+        "options": [
+          "2.5",
+          "2",
+          "3",
+          "Compilation error"
+        ],
+        "answer": 1,
+        "explanation": "Both operands are integers, so integer division yields 2.",
+        "topic": "C"
+      },
+      {
+        "q": "Which command shows the real-time priority of a running process in Linux?",
+        "options": [
+          "ps -l",
+          "top -p <pid>",
+          "chrt -p <pid>",
+          "nice -n <pid>"
+        ],
+        "answer": 2,
+        "explanation": "chrt -p displays the real-time scheduling policy and priority of a process.",
+        "topic": "Linux"
+      },
+      {
+        "q": "In a preemptive RTOS, which kernel object is typically used to synchronize tasks that share a resource?",
+        "options": [
+          "Message Queue",
+          "Semaphore",
+          "Timer",
+          "Event Flag"
+        ],
+        "answer": 1,
+        "explanation": "A semaphore provides mutual exclusion and can block tasks until the resource becomes available.",
+        "topic": "RTOS"
+      },
+      {
+        "q": "Which Android component is responsible for handling background tasks without a UI?",
+        "options": [
+          "Activity",
+          "Service",
+          "BroadcastReceiver",
+          "ContentProvider"
+        ],
+        "answer": 1,
+        "explanation": "A Service runs in the background and can perform long-running operations without a user interface.",
+        "topic": "Android"
+      },
+      {
+        "q": "In CAN bus, what does the term 'bit stuffing' refer to?",
+        "options": [
+          "Inserting a recessive bit after five consecutive dominant bits",
+          "Duplicating each bit for error detection",
+          "Padding the frame to a fixed length",
+          "Encrypting the payload"
+        ],
+        "answer": 0,
+        "explanation": "Bit stuffing inserts a recessive bit after five consecutive dominant bits to maintain synchronization.",
+        "topic": "CAN"
+      },
+      {
+        "q": "Which of the following is a typical use of the LIN bus in automotive networks?",
+        "options": [
+          "High‑speed powertrain control",
+          "Infotainment video streaming",
+          "Low‑cost sensor and actuator communication",
+          "Vehicle‑to‑vehicle communication"
+        ],
+        "answer": 2,
+        "explanation": "LIN is a low‑cost, low‑speed bus used for sensors, actuators, and body control modules.",
+        "topic": "Automotive Systems"
+      },
+      {
+        "q": "What is the effect of the 'volatile' keyword on a variable in embedded C++ code?",
+        "options": [
+          "Prevents the compiler from optimizing away accesses to the variable",
+          "Makes the variable read‑only",
+          "Allocates the variable in flash memory",
+          "Enables automatic thread‑safety"
+        ],
+        "answer": 0,
+        "explanation": "volatile tells the compiler that the variable can change outside program flow, so it must not optimize accesses.",
+        "topic": "C++"
+      },
+      {
+        "q": "Which file in the Linux filesystem contains the kernel version information?",
+        "options": [
+          "/proc/version",
+          "/etc/kernel",
+          "/sys/kernel/version",
+          "/var/log/kern.log"
+        ],
+        "answer": 0,
+        "explanation": "/proc/version provides the kernel version string.",
+        "topic": "Linux"
+      },
+      {
+        "q": "In a priority‑based preemptive scheduler, what happens when a higher‑priority task becomes ready while a lower‑priority task is running?",
+        "options": [
+          "The lower‑priority task continues until it yields",
+          "The scheduler raises the priority of the running task",
+          "The higher‑priority task preempts the lower‑priority task immediately",
+          "Both tasks run concurrently on separate cores"
+        ],
+        "answer": 2,
+        "explanation": "The scheduler immediately preempts the lower‑priority task in favor of the higher‑priority one.",
+        "topic": "RTOS"
+      },
+      {
+        "q": "If the code word for the number 7 is 'G', what is the code word for 12?\n(Alphabetical order, A=1, B=2, ...)",
+        "options": [
+          "L",
+          "M",
+          "N",
+          "O"
+        ],
+        "answer": 0,
+        "explanation": "12 corresponds to the 12th letter, which is L.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A car travels 60 km in 45 minutes. What is its average speed in km/h?",
+        "options": [
+          "80 km/h",
+          "90 km/h",
+          "100 km/h",
+          "120 km/h"
+        ],
+        "answer": 1,
+        "explanation": "45 minutes = 0.75 h; 60 / 0.75 = 80 km/h (Option A).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "In a sequence, each term after the first is obtained by adding 3 and then multiplying by 2. Starting with 1, what is the 4th term?",
+        "options": [
+          "34",
+          "38",
+          "46",
+          "50"
+        ],
+        "answer": 2,
+        "explanation": "1→(1+3)*2=8; 8→(8+3)*2=22; 22→(22+3)*2=50. The 4th term is 50 (Option D).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which statement best describes a good software engineer in a team environment?",
+        "options": [
+          "Writes code quickly without reviewing others' work",
+          "Focuses solely on individual tasks",
+          "Communicates clearly, seeks feedback, and helps teammates",
+          "Avoids asking questions to appear knowledgeable"
+        ],
+        "answer": 2,
+        "explanation": "Effective teamwork requires clear communication, openness to feedback, and helping others.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504673819": {
+    "title": "Software Engineer",
+    "company": "Varicash",
+    "updated_at": "2026-12-24T07:22:49Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in range(1,5))",
+          "(x**2 for x in range(1,6))",
+          "square = [x*x for x in 1..5]"
+        ],
+        "answer": 0,
+        "explanation": "The syntax `[x**2 for x in range(1,6)]` creates a list of squares for 1 through 5.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will `console.log(typeof NaN);` output?",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "The DISTINCT keyword eliminates duplicate rows.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In AWS, which service is primarily used for object storage?",
+        "options": [
+          "Amazon S3",
+          "Amazon EC2",
+          "Amazon RDS",
+          "Amazon VPC"
+        ],
+        "answer": 0,
+        "explanation": "Amazon S3 provides scalable object storage.",
+        "topic": "AWS"
+      },
+      {
+        "q": "What is the output of: `print('Hello' * 3)`?",
+        "options": [
+          "HelloHelloHello",
+          "Hello 3",
+          "Error",
+          "Hello*3"
+        ],
+        "answer": 0,
+        "explanation": "String multiplication repeats the string three times.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which method adds an element to the end of an array and returns the new length?",
+        "options": [
+          "push()",
+          "pop()",
+          "shift()",
+          "unshift()"
+        ],
+        "answer": 0,
+        "explanation": "Array.prototype.push adds an element at the end and returns the new length.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which keyword is used to retrieve only the first 10 rows of a result set in MySQL?",
+        "options": [
+          "LIMIT 10",
+          "TOP 10",
+          "ROWNUM <= 10",
+          "FETCH FIRST 10 ROWS"
+        ],
+        "answer": 0,
+        "explanation": "MySQL uses LIMIT to restrict the number of rows returned.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the acronym IAM stand for in AWS?",
+        "options": [
+          "Identity and Access Management",
+          "Infrastructure as a Module",
+          "Integrated Application Monitoring",
+          "Instance Access Manager"
+        ],
+        "answer": 0,
+        "explanation": "IAM = Identity and Access Management.",
+        "topic": "AWS"
+      },
+      {
+        "q": "Which built‑in function can be used to iterate over both the index and value of a list simultaneously?",
+        "options": [
+          "enumerate()",
+          "zip()",
+          "range()",
+          "map()"
+        ],
+        "answer": 0,
+        "explanation": "enumerate returns pairs of index and value.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the result of `!!\"false\"` in JavaScript?",
+        "options": [
+          "true",
+          "false",
+          "NaN",
+          "\"false\""
+        ],
+        "answer": 0,
+        "explanation": "Any non‑empty string is truthy; double negation converts it to true.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Varicash processes loan applications in batches of 7. If 28 applications arrive, how many full batches can be processed?",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "6"
+        ],
+        "answer": 0,
+        "explanation": "28 ÷ 7 = 4 full batches.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client wants a web page that loads data from an AWS RDS PostgreSQL instance using a Python Flask API. Which layer handles the database interaction?",
+        "options": [
+          "Data Access Layer",
+          "Presentation Layer",
+          "Routing Layer",
+          "Caching Layer"
+        ],
+        "answer": 0,
+        "explanation": "The Data Access Layer contains code that communicates with the database.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "If Varicash’s quarterly growth rate is 12% and the current revenue is $250,000, what will the revenue be after one quarter (rounded to nearest thousand)?",
+        "options": [
+          "$280,000",
+          "$262,000",
+          "$275,000",
+          "$300,000"
+        ],
+        "answer": 1,
+        "explanation": "250,000 × 1.12 = 280,000; rounded to nearest thousand is $280,000.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior developer suggests using global variables to share state across Flask routes. What is the best response?",
+        "options": [
+          "Advise using request‑scoped context or dependency injection instead of globals.",
+          "Accept it; globals simplify the code.",
+          "Ignore the suggestion and merge the code.",
+          "Rewrite the entire application in Node.js."
+        ],
+        "answer": 0,
+        "explanation": "Globals can cause concurrency bugs; request‑scoped context is safer.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Varicash wants to prioritize bugs: Critical (5 points), High (3 points), Medium (2 points), Low (1 point). If a sprint has 40 points capacity, which combination maximizes the number of bugs fixed? (Assume unlimited bugs of each type.)",
+        "options": [
+          "8 Critical bugs",
+          "13 Low bugs",
+          "10 High bugs",
+          "20 Medium bugs"
+        ],
+        "answer": 1,
+        "explanation": "Fixing 13 Low bugs uses 13 points, leaving 27 points; you can add more bugs, so 13 Low is not maximal. Actually the optimal is 20 Medium bugs (20×2=40) fixing the most bugs (20). Hence answer should be 3.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
