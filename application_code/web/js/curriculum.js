@@ -108,11 +108,16 @@ function renderFacultyCurriculumTree() {
             })
             .join("");
 
+          const batchRows = [...topicMap.values()].flat();
+          const bCov = batchRows.filter((x) => x.status === "Covered").length;
           return `
-            <div style="margin:10px 0;padding:10px 12px;border-radius:11px;background:#f8fafc;border:1px solid var(--border);">
-              <div style="font-weight:800;font-size:0.88rem;margin-bottom:6px;">🏷️ ${esc(batchName)}</div>
-              ${topicsHtml}
-            </div>`;
+            <details style="margin:10px 0;padding:10px 12px;border-radius:11px;background:#f8fafc;border:1px solid var(--border);">
+              <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:0.88rem;">
+                <span>🏷️ ${esc(batchName)}</span>
+                <span class="badge ${bCov === batchRows.length ? "badge-success" : "badge-info"}">${bCov}/${batchRows.length} Covered</span>
+              </summary>
+              <div style="margin-top:8px;">${topicsHtml}</div>
+            </details>`;
         })
         .join("");
 
