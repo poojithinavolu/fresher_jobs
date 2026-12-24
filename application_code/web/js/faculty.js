@@ -8,7 +8,7 @@ async function initFacultyPortal() {
   const greetEl = document.getElementById("facMobGreeting");
   if (greetEl) greetEl.textContent = `Hi, ${firstName} 👋`;
   document.getElementById("facAttDate").value = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-  await Promise.all([loadGeofenceStatus("faculty", true), loadFacultyDashboard(), loadFacultyTopics()]);
+  await Promise.all([loadGeofenceStatus("faculty", true), loadHotTopics("fac", true), loadFacultyDashboard(), loadFacultyTopics()]);
 }
 
 async function loadFacultyDashboard() {
@@ -372,6 +372,22 @@ async function loadFacultyResults() {
       : `<p style="color:var(--muted);">No assessments sent yet.</p>`;
   } catch (err) {
     if (weakEl) weakEl.innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
+  }
+}
+
+async function loadFacultyFeedback() {
+  const el = document.getElementById("facFeedbackBody");
+  if (!el) return;
+  try {
+    const data = await apiFetch("/api/faculty/feedback");
+    const byBatch = data.by_batch || [];
+    if (!byBatch.length) {
+      el.innerHTML = `<p style="color:var(--muted);margin:0;">No anonymous student feedback submitted for your batches yet.</p>`;
+      return;
+    }
+    el.innerHTML = byBatch.map((b) => renderFeedbackSummaryHtml(b, `${b.batch_name} (${b.donor || "Batch"})`)).join("");
+  } catch (err) {
+    el.innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
   }
 }
 

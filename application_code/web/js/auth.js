@@ -42,9 +42,7 @@ async function loginWithPasscode(expectedRole, inputId) {
       body: JSON.stringify({ expected_role: expectedRole, passcode }),
     }).then((r) => r.json().then((d) => ({ ok: r.ok, d })));
     if (!data.ok || !data.d.ok) throw new Error(data.d.error || "Invalid passcode");
-    sessionStorage.setItem(STORAGE_PASS_KEY, data.d.token || passcode);
-    sessionStorage.setItem(STORAGE_ROLE_KEY, expectedRole);
-    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.d.faculty || data.d.student || { name: expectedRole.toUpperCase() }));
+    saveAuthSession(data.d.token || passcode, expectedRole, data.d.admin || data.d.faculty || data.d.student || { name: expectedRole.toUpperCase() });
     enterPortal(expectedRole);
   } catch (err) {
     showAlert("loginError", err.message, true);
@@ -65,9 +63,7 @@ document.getElementById("studentLoginForm").addEventListener("submit", async (e)
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "Login failed");
-    sessionStorage.setItem(STORAGE_PASS_KEY, data.token);
-    sessionStorage.setItem(STORAGE_ROLE_KEY, "student");
-    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.student));
+    saveAuthSession(data.token, "student", data.student);
     enterPortal("student");
   } catch (err) {
     showAlert("loginError", err.message, true);
@@ -100,9 +96,7 @@ document.getElementById("studentRegisterForm").addEventListener("submit", async 
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "Registration failed");
-    sessionStorage.setItem(STORAGE_PASS_KEY, data.token);
-    sessionStorage.setItem(STORAGE_ROLE_KEY, "student");
-    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.student));
+    saveAuthSession(data.token, "student", data.student);
     enterPortal("student");
   } catch (err) {
     showAlert("loginError", err.message, true);
@@ -123,9 +117,7 @@ document.getElementById("facultyLoginForm").addEventListener("submit", async (e)
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "Faculty login failed");
-    sessionStorage.setItem(STORAGE_PASS_KEY, data.token);
-    sessionStorage.setItem(STORAGE_ROLE_KEY, "faculty");
-    sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.faculty));
+    saveAuthSession(data.token, "faculty", data.faculty);
     enterPortal("faculty");
   } catch (err) {
     showAlert("loginError", err.message, true);
@@ -137,17 +129,36 @@ document.getElementById("hrLoginForm").addEventListener("submit", (e) => {
   loginWithPasscode("hr", "hrPasscodeInput");
 });
 
-document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  loginWithPasscode("admin", "admPasscodeInput");
+  clearAlert("loginError");
+  const email = (document.getElementById("admEmailInput")?.value || "").trim();
+  const password = document.getElementById("admPasswordInput")?.value || "";
+  if (!email || !password) {
+    return showAlert("loginError", "Enter Admin / Sub-Admin email and password (or use Master Admin Passcode below).", true);
+  }
+  try {
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ expected_role: "admin", identifier: email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "Admin login failed");
+    saveAuthSession(data.token, "admin", data.admin || { name: "Admin", email, admin_tier: data.admin_tier || "sub" });
+    enterPortal("admin");
+  } catch (err) {
+    showAlert("loginError", err.message, true);
+  }
 });
 
-function logout() {
+function logout(notice = "") {
   if (typeof stopFacultyLivePin === "function") stopFacultyLivePin();
-  sessionStorage.clear();
+  clearAuthSession();
   window.location.hash = "";
   ["studentView", "facultyView", "hrView", "adminView"].forEach((id) => document.getElementById(id).classList.add("hidden"));
   document.getElementById("loginView").classList.remove("hidden");
+  if (notice) showAlert("loginError", notice, true);
 }
 
 function enterPortal(role, tabOverride) {
@@ -160,8 +171,8 @@ function enterPortal(role, tabOverride) {
   const tab = tabOverride || (hashParts[0] === role && hashParts[1] ? hashParts[1] : defaultTab);
   switchPortalTab(role, tab);
 
-  if (role === "student") initStudentPortal();
-  if (role === "faculty") initFacultyPortal();
+  if (role === "student") { pingDailyActivity(); initStudentPortal(); }
+  if (role === "faculty") { pingDailyActivity(); initFacultyPortal(); }
   if (role === "hr") initHrPortal();
   if (role === "admin") initAdminPortal();
 }
@@ -181,16 +192,21 @@ function switchPortalTab(role, tab) {
   if (window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: "smooth" });
 
   const titles = {
-    student: { dashboard: "Student Dashboard", jobs: "Verified Job Board", assessments: "Topic Assessments", applications: "My Applications & Scores", profile: "My Profile" },
-    faculty: { dashboard: "Faculty Dashboard", attendance: "Mark Batch Attendance", topics: "Topics & Auto-Assessment", results: "Student Marks & Attendance" },
+    student: { dashboard: "Student Dashboard", jobs: "Verified Job Board", assessments: "Topic Assessments", applications: "My Applications & Scores", feedback: "Anonymous Weekly Feedback", profile: "My Profile" },
+    faculty: { dashboard: "Faculty Dashboard", attendance: "Mark Batch Attendance", topics: "Topics & Auto-Assessment", results: "Student Marks & Attendance", feedback: "Anonymous Batch Feedback" },
     hr: { scraper: "Run Job Scraper", runs: "Recent Scrape Runs", jobs: "Scraped Jobs & HR Contacts" },
-    admin: { overview: "Admin Overview", topics: "Donors & Subject Topics", batches: "Batches & Student Upload", faculty: "Faculty Directory", settings: "Portal Settings" },
+    admin: { overview: "Admin Overview", topics: "Donors & Subject Topics", batches: "Batches & Student Upload", faculty: "Faculty Directory", usage: "Daily Usage Tracker & Alerts", feedback: "Weekly Feedback Analytics", admins: "Admin Accounts (1 Master + 2 Sub)", settings: "Portal Settings" },
   };
   const topEl = document.getElementById(`${prefix}TopTitle`);
   if (topEl && titles[role]?.[tab]) topEl.textContent = titles[role][tab];
 
   if (role === "student" && tab === "applications") loadStudentApplications();
+  if (role === "student" && tab === "feedback" && typeof loadStudentFeedbackStatus === "function") loadStudentFeedbackStatus();
   if (role === "faculty" && tab === "results") loadFacultyResults();
+  if (role === "faculty" && tab === "feedback" && typeof loadFacultyFeedback === "function") loadFacultyFeedback();
+  if (role === "admin" && tab === "admins" && typeof loadAdminUsers === "function") loadAdminUsers();
+  if (role === "admin" && tab === "usage" && typeof loadAdminUsage === "function") { loadAdminUsage(); loadAdminInactive(); }
+  if (role === "admin" && tab === "feedback" && typeof loadAdminFeedback === "function") loadAdminFeedback();
 }
 
 

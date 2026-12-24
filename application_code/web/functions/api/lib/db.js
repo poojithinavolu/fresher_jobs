@@ -1,4 +1,4 @@
-import { SHEET_TABS, normalizePhone } from "./config.js";
+import { SHEET_TABS, normalizePhone, getIstParts } from "./config.js";
 import { getGoogleAccessToken, ensureSheetTab, sheetsGetValues } from "./sheets.js";
 
 let _geoTablesReady = false;
@@ -89,6 +89,74 @@ async function ensureGeoTables(env) {
     ),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_geo_dev_check ON geo_device_logs(att_date, batch_name, slot, device_id)`),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_geo_dev_email ON geo_device_logs(user_email, att_date)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS admin_users (
+        email TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        password_hash TEXT NOT NULL,
+        admin_tier TEXT NOT NULL DEFAULT 'sub',
+        status TEXT DEFAULT 'Active',
+        created_at TEXT
+      )`
+    ),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS user_activity_logs (
+        act_date TEXT NOT NULL,
+        user_email TEXT NOT NULL,
+        user_name TEXT,
+        role TEXT NOT NULL,
+        batch_name TEXT,
+        donor TEXT,
+        hit_count INTEGER DEFAULT 1,
+        first_seen_at TEXT,
+        last_seen_at TEXT,
+        PRIMARY KEY (act_date, user_email)
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_activity_date_role ON user_activity_logs(act_date, role)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_activity_batch ON user_activity_logs(act_date, batch_name)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS inactivity_alert_logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        sent_at TEXT NOT NULL,
+        sent_date TEXT NOT NULL,
+        recipient_email TEXT NOT NULL,
+        role TEXT NOT NULL,
+        days_inactive INTEGER,
+        batch_name TEXT,
+        sent_by TEXT
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_inact_alert_date ON inactivity_alert_logs(sent_date, recipient_email)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS weekly_feedback_submissions (
+        week_key TEXT NOT NULL,
+        submission_hash TEXT NOT NULL,
+        submitted_at TEXT NOT NULL,
+        PRIMARY KEY (week_key, submission_hash)
+      )`
+    ),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS weekly_feedback (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        week_key TEXT NOT NULL,
+        batch_name TEXT NOT NULL,
+        donor TEXT,
+        faculty_email TEXT,
+        faculty_name TEXT,
+        q_concepts INTEGER NOT NULL,
+        q_explanation INTEGER NOT NULL,
+        q_practicals INTEGER NOT NULL,
+        q_doubts INTEGER NOT NULL,
+        q_theory_pct INTEGER NOT NULL,
+        q_interview_qns INTEGER NOT NULL,
+        q_on_time INTEGER NOT NULL,
+        suggestions TEXT,
+        submitted_at TEXT NOT NULL
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_wf_batch_week ON weekly_feedback(batch_name, week_key)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_wf_faculty_week ON weekly_feedback(faculty_email, week_key)`),
   ]);
   _geoTablesReady = true;
 }
@@ -365,6 +433,24 @@ async function syncSheetsToD1(env, studentSheetId) {
 
 
 
+async function recordUserActivity(env, { email, name, role, batchName, donor }) {
+  if (!isD1Enabled(env) || !email) return;
+  const cleanEmail = String(email).trim().toLowerCase();
+  if (cleanEmail === "faculty@quantumlearnings.in" || cleanEmail.startsWith("admin@")) return;
+  await ensureGeoTables(env);
+  const ist = getIstParts();
+  await env.DB.prepare(
+    `INSERT INTO user_activity_logs (act_date, user_email, user_name, role, batch_name, donor, hit_count, first_seen_at, last_seen_at)
+     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)
+     ON CONFLICT(act_date, user_email) DO UPDATE SET
+       user_name = COALESCE(NULLIF(excluded.user_name, ''), user_activity_logs.user_name),
+       batch_name = COALESCE(NULLIF(excluded.batch_name, ''), user_activity_logs.batch_name),
+       donor = COALESCE(NULLIF(excluded.donor, ''), user_activity_logs.donor),
+       hit_count = user_activity_logs.hit_count + 1,
+       last_seen_at = excluded.last_seen_at`
+  ).bind(ist.dateStr, cleanEmail, String(name || ""), String(role || "student"), String(batchName || ""), String(donor || ""), ist.fullStr, ist.fullStr).run();
+}
+
 export {
   isD1Enabled,
   bgMirror,
@@ -373,4 +459,5 @@ export {
   getGeoConfigMapFromD1,
   getBatchRowsHybrid,
   syncSheetsToD1,
+  recordUserActivity,
 };

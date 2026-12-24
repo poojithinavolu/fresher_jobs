@@ -7,6 +7,8 @@ import {
   MAX_GPS_ACCURACY_M,
   DEFAULT_ACTIVE_DAYS,
   getIstParts,
+  getIstWeekKey,
+  summarizeFeedbackRows,
   parseHhMm,
   haversineMeters,
   computeGeoWindow,
@@ -684,6 +686,58 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
 
   // Offline GPS Queue Sync (Idempotent, Clock-Skew Guarded, Evaluated at Capture Timestamp)
 
+
+  // =========================================================================
+  // PHASE 5: FACULTY CONSOLIDATED ANONYMOUS FEEDBACK (Zero Student PII)
+  // =========================================================================
+  if (path === "/api/faculty/feedback" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
+      const allBatches = await getBatchRowsHybrid(env, studentSheetId);
+      const myBatchNames = new Set(
+        allBatches
+          .filter((b) => isGeneric || String(b.faculty_email || "").toLowerCase() === auth.email.toLowerCase())
+          .map((b) => String(b.name || "").trim().toLowerCase())
+      );
+
+      const allRes = await env.DB.prepare(
+        "SELECT week_key, batch_name, donor, faculty_email, q_concepts, q_explanation, q_practicals, q_doubts, q_theory_pct, q_interview_qns, q_on_time, suggestions, submitted_at FROM weekly_feedback ORDER BY id DESC"
+      ).all();
+      const rows = (allRes.results || []).filter(
+        (r) =>
+          isGeneric ||
+          String(r.faculty_email || "").toLowerCase() === auth.email.toLowerCase() ||
+          myBatchNames.has(String(r.batch_name || "").trim().toLowerCase())
+      );
+
+      const byBatchMap = new Map();
+      for (const r of rows) {
+        const k = String(r.batch_name || "").trim();
+        if (!byBatchMap.has(k)) byBatchMap.set(k, { batch_name: k, donor: r.donor || "", rows: [] });
+        byBatchMap.get(k).rows.push(r);
+      }
+      const byBatch = [...byBatchMap.values()].map((g) => ({
+        batch_name: g.batch_name,
+        donor: g.donor,
+        ...summarizeFeedbackRows(g.rows),
+      }));
+
+      return jsonResponse({
+        ok: true,
+        current_week: getIstWeekKey(),
+        overall: summarizeFeedbackRows(rows),
+        by_batch: byBatch,
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
 
   return null;
 }

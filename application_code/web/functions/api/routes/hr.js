@@ -230,6 +230,119 @@ export async function handleHrRoutes(context, url, path, cfg) {
   }
 
   // =========================================================================
+  // PHASE 3: HOT INTERVIEW TOPICS (Aggregated from latest_jobs.json)
+  // =========================================================================
+  if (path === "/api/hot-topics" && request.method === "GET") {
+    const role = await resolveRole(request, env);
+    if (!role) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+    const fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env);
+    if (fileRes.notFound) {
+      return jsonResponse({ ok: true, total_jobs: 0, updated_at: null, hot_skills: [], top_categories: [] });
+    }
+    if (fileRes.error) {
+      return jsonResponse({ ok: false, error: fileRes.error }, fileRes.status || 500);
+    }
+
+    const jobs = Array.isArray(fileRes.data.jobs) ? fileRes.data.jobs : [];
+    const ALIAS_MAP = {
+      react: "React", "react.js": "React", reactjs: "React",
+      node: "Node.js", "node.js": "Node.js", nodejs: "Node.js",
+      js: "JavaScript", javascript: "JavaScript",
+      ts: "TypeScript", typescript: "TypeScript",
+      python: "Python", py: "Python",
+      sql: "SQL", "sql server": "SQL Server", mssql: "SQL Server",
+      mysql: "MySQL", postgres: "PostgreSQL", postgresql: "PostgreSQL",
+      "power bi": "Power BI", powerbi: "Power BI", "ms power bi": "Power BI",
+      tableau: "Tableau", tablue: "Tableau", "tableau desktop": "Tableau",
+      excel: "Excel", "ms excel": "Excel", "advanced excel": "Excel",
+      aws: "AWS", "amazon web services": "AWS",
+      azure: "Azure", "microsoft azure": "Azure",
+      gcp: "GCP", "google cloud": "GCP",
+      ml: "Machine Learning", "machine learning": "Machine Learning",
+      ai: "AI / GenAI", "artificial intelligence": "AI / GenAI", genai: "AI / GenAI", "generative ai": "AI / GenAI", llm: "AI / GenAI", llms: "AI / GenAI",
+      "deep learning": "Deep Learning", dl: "Deep Learning",
+      nlp: "NLP", "natural language processing": "NLP",
+      "rest api": "REST APIs", "rest apis": "REST APIs", restful: "REST APIs", api: "REST APIs",
+      dsa: "DSA", "data structures": "DSA", "data structures & algorithms": "DSA",
+      git: "Git", github: "Git",
+      docker: "Docker", kubernetes: "Kubernetes", k8s: "Kubernetes",
+      "c#": "C# / .NET", ".net": "C# / .NET", "c# .net": "C# / .NET", dotnet: "C# / .NET", "asp.net": "C# / .NET",
+      java: "Java", "core java": "Java", "spring boot": "Spring Boot", springboot: "Spring Boot",
+      "c++": "C++", cpp: "C++", c: "C Programming", "c programming": "C Programming",
+      html: "HTML", html5: "HTML", css: "CSS", css3: "CSS",
+      angular: "Angular", vue: "Vue.js", "vue.js": "Vue.js",
+      mongodb: "MongoDB", mongo: "MongoDB",
+      django: "Django", flask: "Flask", fastapi: "FastAPI",
+      tensorflow: "TensorFlow", pytorch: "PyTorch", "scikit-learn": "scikit-learn", sklearn: "scikit-learn",
+      pandas: "Pandas", numpy: "NumPy",
+      "data visualization": "Data Visualization", "data analysis": "Data Analysis", "data analytics": "Data Analytics",
+      selenium: "Selenium", testing: "Software Testing", "manual testing": "Software Testing", "automation testing": "Automation Testing",
+      "cyber security": "Cybersecurity", cybersecurity: "Cybersecurity",
+      communication: "Communication", "problem solving": "Problem Solving", "analytical skills": "Analytical Skills",
+      "stakeholder management": "Stakeholder Management", "business analysis": "Business Analysis",
+      "financial analysis": "Financial Analysis",
+    };
+
+    const STOP = new Set(["and", "or", "with", "in", "of", "for", "to", "a", "an", "the", "good", "strong", "knowledge", "experience", "basic", "skills", "tools", "etc", "n/a", "none", "-"]);
+    const skillStats = new Map();
+    const catStats = new Map();
+
+    for (const j of jobs) {
+      const comp = String(j.company || "").trim();
+      const cat = String(j.tech_category || "").trim();
+      if (cat) {
+        catStats.set(cat, (catStats.get(cat) || 0) + 1);
+      }
+      const raw = String(j.required_skills || "").trim();
+      if (!raw) continue;
+      const seenInJob = new Set();
+      for (const part of raw.split(/[,;|/•\n]+/)) {
+        const cleaned = part.trim().replace(/^[•\-–*\s]+|[.\s]+$/g, "");
+        if (!cleaned || cleaned.length > 36) continue;
+        const low = cleaned.toLowerCase();
+        if (STOP.has(low) || (cleaned.length < 2 && low !== "c")) continue;
+        const canonical = ALIAS_MAP[low] || cleaned;
+        const key = canonical.toLowerCase();
+        if (seenInJob.has(key)) continue;
+        seenInJob.add(key);
+        if (!skillStats.has(key)) {
+          skillStats.set(key, { name: canonical, count: 0, companies: new Set(), categories: new Set() });
+        }
+        const entry = skillStats.get(key);
+        entry.count++;
+        if (comp && entry.companies.size < 5) entry.companies.add(comp);
+        if (cat && entry.categories.size < 3) entry.categories.add(cat);
+      }
+    }
+
+    const total = Math.max(1, jobs.length);
+    const hotSkills = [...skillStats.values()]
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 18)
+      .map((s) => ({
+        name: s.name,
+        count: s.count,
+        pct: Math.round((s.count / total) * 100),
+        companies: [...s.companies].slice(0, 3),
+        categories: [...s.categories].slice(0, 2),
+      }));
+
+    const topCategories = [...catStats.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([name, count]) => ({ name, count, pct: Math.round((count / total) * 100) }));
+
+    return jsonResponse({
+      ok: true,
+      total_jobs: jobs.length,
+      updated_at: fileRes.data.updated_at || null,
+      hot_skills: hotSkills,
+      extra_session_picks: hotSkills.slice(0, 5),
+      top_categories: topCategories,
+    });
+  }
+
+  // =========================================================================
   // ADMIN ENDPOINTS (Donors, Batches, Batch-wise Students, Faculty, Topics)
   // =========================================================================
 

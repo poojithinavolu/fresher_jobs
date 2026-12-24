@@ -7,6 +7,8 @@ import {
   MAX_GPS_ACCURACY_M,
   DEFAULT_ACTIVE_DAYS,
   getIstParts,
+  getIstWeekKey,
+  summarizeFeedbackRows,
   parseHhMm,
   haversineMeters,
   computeGeoWindow,
@@ -715,6 +717,423 @@ export async function handleAdminRoutes(context, url, path, cfg) {
 
   // Faculty Live Rotating 60-sec Classroom Code + QR URL
 
+
+  // =========================================================================
+  // PHASE 2: MASTER ADMIN + MAX 2 SUB-ADMINS MANAGEMENT
+  // =========================================================================
+  if (path === "/api/admin/admins" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const res = await env.DB.prepare(
+        "SELECT email, name, admin_tier, status, created_at FROM admin_users ORDER BY admin_tier ASC, created_at ASC"
+      ).all();
+      const admins = res.results || [];
+      return jsonResponse({
+        ok: true,
+        my_tier: auth.admin_tier || "master",
+        my_email: auth.email || "admin@quantumlearnings.in",
+        master_count: admins.filter((a) => a.admin_tier === "master").length,
+        sub_count: admins.filter((a) => a.admin_tier === "sub").length,
+        max_sub: 2,
+        admins,
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/admin/admins" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin" || auth.admin_tier !== "master") {
+      return jsonResponse({ ok: false, error: "Only the Master Admin can add or manage Admin accounts." }, 403);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const name = String(body.name || "").trim();
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "").trim();
+      const tier = body.admin_tier === "master" ? "master" : "sub";
+      if (!name || !email || !email.includes("@") || password.length < 6) {
+        return jsonResponse({ ok: false, error: "Valid name, email, and password (min 6 chars) are required." }, 400);
+      }
+
+      const existing = await env.DB.prepare("SELECT email, admin_tier FROM admin_users").all();
+      const list = existing.results || [];
+      if (list.some((a) => String(a.email).toLowerCase() === email)) {
+        return jsonResponse({ ok: false, error: "An admin with this email already exists." }, 409);
+      }
+      if (tier === "master" && list.some((a) => a.admin_tier === "master")) {
+        return jsonResponse({ ok: false, error: "Only 1 Master Admin account is allowed. Remove or update the existing one first." }, 409);
+      }
+      if (tier === "sub" && list.filter((a) => a.admin_tier === "sub").length >= 2) {
+        return jsonResponse({ ok: false, error: "Maximum of 2 Sub-Admin accounts allowed. Remove one before adding another." }, 409);
+      }
+
+      const pwHash = await sha256Hex(`${email}:${password}`);
+      await env.DB.prepare(
+        "INSERT INTO admin_users (email, name, password_hash, admin_tier, status, created_at) VALUES (?, ?, ?, ?, 'Active', ?)"
+      ).bind(email, name, pwHash, tier, istNowStr()).run();
+
+      return jsonResponse({
+        ok: true,
+        message: `${tier === "master" ? "Master Admin" : "Sub-Admin"} "${name}" created.`,
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/admin/admins/delete" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin" || auth.admin_tier !== "master") {
+      return jsonResponse({ ok: false, error: "Only the Master Admin can remove Admin accounts." }, 403);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const targetEmail = String(body.email || "").trim().toLowerCase();
+      if (!targetEmail) return jsonResponse({ ok: false, error: "Email is required." }, 400);
+      await env.DB.prepare("DELETE FROM admin_users WHERE LOWER(email) = ?").bind(targetEmail).run();
+      return jsonResponse({ ok: true, message: `Removed admin account ${targetEmail}.` });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // PHASE 4: DAILY BATCH USAGE TRACKER & INACTIVITY ALERT EMAILS
+  // =========================================================================
+  if (path === "/api/admin/usage" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const ist = getIstParts();
+      const targetDate = String(url.searchParams.get("date") || ist.dateStr).trim();
+      const [batches, stuRes, facRes, actRes] = await Promise.all([
+        getBatchRowsHybrid(env, studentSheetId),
+        env.DB.prepare("SELECT email, name, batch, donor FROM students ORDER BY name ASC").all(),
+        env.DB.prepare("SELECT email, name, donors FROM faculty ORDER BY name ASC").all(),
+        env.DB.prepare("SELECT * FROM user_activity_logs WHERE act_date = ?").bind(targetDate).all(),
+      ]);
+      const students = stuRes.results || [];
+      const faculty = facRes.results || [];
+      const actMap = new Map((actRes.results || []).map((a) => [String(a.user_email || "").toLowerCase(), a]));
+
+      const batchStats = batches.map((b) => {
+        const bKey = String(b.name || "").trim().toLowerCase();
+        const bStudents = students.filter((s) => String(s.batch || "").trim().toLowerCase() === bKey);
+        const activeStu = [];
+        const inactiveStu = [];
+        for (const s of bStudents) {
+          const em = String(s.email || "").toLowerCase();
+          const hit = actMap.get(em);
+          if (hit) activeStu.push({ email: s.email, name: s.name, first_seen_at: hit.first_seen_at, last_seen_at: hit.last_seen_at, hits: hit.hit_count });
+          else inactiveStu.push({ email: s.email, name: s.name });
+        }
+        const fEmail = String(b.faculty_email || "").trim().toLowerCase();
+        const fHit = fEmail ? actMap.get(fEmail) : null;
+        return {
+          batch_name: b.name,
+          donor: b.donor,
+          faculty_email: fEmail,
+          faculty_name: b.faculty_name || "",
+          faculty_active: Boolean(fHit),
+          faculty_pct: fEmail ? (fHit ? 100 : 0) : null,
+          faculty_last_seen: fHit?.last_seen_at || "",
+          student_total: bStudents.length,
+          student_active: activeStu.length,
+          student_pct: bStudents.length ? Math.round((activeStu.length / bStudents.length) * 100) : 0,
+          active_students: activeStu,
+          inactive_students: inactiveStu,
+        };
+      });
+
+      const activeStuTotal = students.filter((s) => actMap.has(String(s.email || "").toLowerCase())).length;
+      const activeFacTotal = faculty.filter((f) => actMap.has(String(f.email || "").toLowerCase())).length;
+
+      // Also build last 7 dates summary for quick date pills
+      const sevenDates = [];
+      for (let i = 0; i < 7; i++) {
+        sevenDates.push(new Date(Date.now() + 5.5 * 3600 * 1000 - i * 86400 * 1000).toISOString().slice(0, 10));
+      }
+
+      return jsonResponse({
+        ok: true,
+        date: targetDate,
+        quick_dates: sevenDates,
+        overall: {
+          students_total: students.length,
+          students_active: activeStuTotal,
+          students_pct: students.length ? Math.round((activeStuTotal / students.length) * 100) : 0,
+          faculty_total: faculty.length,
+          faculty_active: activeFacTotal,
+          faculty_pct: faculty.length ? Math.round((activeFacTotal / faculty.length) * 100) : 0,
+        },
+        batches: batchStats,
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/admin/usage-inactive" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const daysThreshold = Math.max(1, Math.min(30, Number(url.searchParams.get("days")) || 3));
+      const ist = getIstParts();
+      const todayMs = Date.parse(`${ist.dateStr}T00:00:00Z`);
+
+      const [stuRes, facRes, lastRes, sentRes] = await Promise.all([
+        env.DB.prepare("SELECT email, name, batch, donor FROM students ORDER BY batch ASC, name ASC").all(),
+        env.DB.prepare("SELECT email, name, donors FROM faculty ORDER BY name ASC").all(),
+        env.DB.prepare("SELECT user_email, MAX(act_date) AS last_date FROM user_activity_logs GROUP BY user_email").all(),
+        env.DB.prepare("SELECT recipient_email FROM inactivity_alert_logs WHERE sent_date = ?").bind(ist.dateStr).all(),
+      ]);
+      const lastMap = new Map((lastRes.results || []).map((r) => [String(r.user_email || "").toLowerCase(), r.last_date]));
+      const sentTodaySet = new Set((sentRes.results || []).map((r) => String(r.recipient_email || "").toLowerCase()));
+
+      const calcDays = (lastDate) => {
+        if (!lastDate) return 999;
+        const dMs = Date.parse(`${lastDate}T00:00:00Z`);
+        return Number.isNaN(dMs) ? 999 : Math.max(0, Math.round((todayMs - dMs) / 86400000));
+      };
+
+      const inactive = [];
+      for (const s of stuRes.results || []) {
+        const em = String(s.email || "").toLowerCase();
+        const ld = lastMap.get(em) || "";
+        const d = calcDays(ld);
+        if (d >= daysThreshold) {
+          inactive.push({ email: s.email, name: s.name, role: "student", batch: s.batch || "", donor: s.donor || "", last_active: ld || "Never", days_inactive: d, alerted_today: sentTodaySet.has(em) });
+        }
+      }
+      for (const f of facRes.results || []) {
+        const em = String(f.email || "").toLowerCase();
+        const ld = lastMap.get(em) || "";
+        const d = calcDays(ld);
+        if (d >= daysThreshold) {
+          inactive.push({ email: f.email, name: f.name, role: "faculty", batch: "All Assigned", donor: f.donors || "", last_active: ld || "Never", days_inactive: d, alerted_today: sentTodaySet.has(em) });
+        }
+      }
+      inactive.sort((a, b) => b.days_inactive - a.days_inactive);
+      return jsonResponse({ ok: true, days_threshold: daysThreshold, today: ist.dateStr, count: inactive.length, users: inactive });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/admin/send-inactivity-alerts" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json().catch(() => ({}));
+      const dryRun = Boolean(body.dry_run);
+      const daysThreshold = Math.max(1, Math.min(30, Number(body.days) || 3));
+      const filterEmails = Array.isArray(body.emails) && body.emails.length
+        ? new Set(body.emails.map((e) => String(e).trim().toLowerCase()))
+        : null;
+      const ist = getIstParts();
+      const todayMs = Date.parse(`${ist.dateStr}T00:00:00Z`);
+
+      const [stuRes, facRes, lastRes, sentRes] = await Promise.all([
+        env.DB.prepare("SELECT email, name, batch FROM students").all(),
+        env.DB.prepare("SELECT email, name FROM faculty").all(),
+        env.DB.prepare("SELECT user_email, MAX(act_date) AS last_date FROM user_activity_logs GROUP BY user_email").all(),
+        env.DB.prepare("SELECT recipient_email FROM inactivity_alert_logs WHERE sent_date = ?").bind(ist.dateStr).all(),
+      ]);
+      const lastMap = new Map((lastRes.results || []).map((r) => [String(r.user_email || "").toLowerCase(), r.last_date]));
+      const sentTodaySet = new Set((sentRes.results || []).map((r) => String(r.recipient_email || "").toLowerCase()));
+      const calcDays = (ld) => (!ld ? 999 : Math.max(0, Math.round((todayMs - Date.parse(`${ld}T00:00:00Z`)) / 86400000)));
+
+      const candidates = [];
+      for (const s of stuRes.results || []) {
+        const em = String(s.email || "").toLowerCase();
+        if (filterEmails && !filterEmails.has(em)) continue;
+        if (sentTodaySet.has(em)) continue;
+        const d = calcDays(lastMap.get(em));
+        if (d >= daysThreshold) candidates.push({ email: s.email, name: s.name || "Student", role: "student", batch: s.batch || "", days: d });
+      }
+      for (const f of facRes.results || []) {
+        const em = String(f.email || "").toLowerCase();
+        if (filterEmails && !filterEmails.has(em)) continue;
+        if (sentTodaySet.has(em)) continue;
+        const d = calcDays(lastMap.get(em));
+        if (d >= daysThreshold) candidates.push({ email: f.email, name: f.name || "Faculty", role: "faculty", batch: "", days: d });
+      }
+
+      if (dryRun || !candidates.length) {
+        return jsonResponse({ ok: true, dry_run: dryRun, eligible: candidates.length, sent: 0, message: candidates.length ? `Ready to alert ${candidates.length} inactive user(s).` : "No eligible inactive users left to alert today." });
+      }
+
+      const portalOrigin = new URL(request.url).origin;
+      const stuList = candidates.filter((c) => c.role === "student");
+      const facList = candidates.filter((c) => c.role === "faculty");
+      let totalSent = 0;
+
+      if (stuList.length) {
+        const r = await sendBrevoEmail(
+          env,
+          stuList,
+          "Reminder: Stay Active on Quantum Learnings Portal",
+          `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;">
+            <h2 style="color:#0a558c;margin-top:0;">We noticed you haven't logged in recently</h2>
+            <p>Hi Student,</p>
+            <p>You haven't accessed the Quantum Learnings Portal for <strong>${daysThreshold}+ days</strong>. Daily verified fresher jobs, topic assessments, and attendance tracking are waiting for you.</p>
+            <p style="margin:20px 0;"><a href="${portalOrigin}" style="background:#0a558c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">Open Portal Now</a></p>
+            <p style="color:#64748b;font-size:12px;">Quantum Learnings Placement &amp; Training Team</p>
+          </div>`
+        );
+        totalSent += r.sent || 0;
+      }
+      if (facList.length) {
+        const r = await sendBrevoEmail(
+          env,
+          facList,
+          "Action Needed: Regular Portal Usage Reminder (Faculty)",
+          `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;">
+            <h2 style="color:#1e1b4b;margin-top:0;">Faculty Portal Activity Reminder</h2>
+            <p>Hi Trainer,</p>
+            <p>Please log in regularly to update batch attendance, mark covered topics, and review student assessment scores &amp; feedback.</p>
+            <p style="margin:20px 0;"><a href="${portalOrigin}" style="background:#0d9488;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">Open Faculty Portal</a></p>
+            <p style="color:#64748b;font-size:12px;">Quantum Learnings Admin Team</p>
+          </div>`
+        );
+        totalSent += r.sent || 0;
+      }
+
+      const logStmts = candidates.map((c) =>
+        env.DB.prepare(
+          "INSERT INTO inactivity_alert_logs (sent_at, sent_date, recipient_email, role, days_inactive, batch_name, sent_by) VALUES (?, ?, ?, ?, ?, ?, ?)"
+        ).bind(ist.fullStr, ist.dateStr, c.email.toLowerCase(), c.role, c.days, c.batch, auth.email || "admin")
+      );
+      for (let i = 0; i < logStmts.length; i += 50) await env.DB.batch(logStmts.slice(i, i + 50));
+
+      return jsonResponse({ ok: true, sent: totalSent, logged: candidates.length, message: `Sent inactivity alert emails to ${totalSent} user(s) (${stuList.length} student, ${facList.length} faculty).` });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // PHASE 5: ANONYMOUS WEEKLY FEEDBACK ANALYTICS & SHARE WITH FACULTY
+  // =========================================================================
+  if (path === "/api/admin/feedback-analytics" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const batchFilter = String(url.searchParams.get("batch") || "").trim();
+      const weekFilter = String(url.searchParams.get("week") || "").trim();
+      const allRes = await env.DB.prepare(
+        "SELECT week_key, batch_name, donor, faculty_email, faculty_name, q_concepts, q_explanation, q_practicals, q_doubts, q_theory_pct, q_interview_qns, q_on_time, suggestions, submitted_at FROM weekly_feedback ORDER BY id DESC"
+      ).all();
+      const allRows = allRes.results || [];
+      const weeks = [...new Set(allRows.map((r) => r.week_key).filter(Boolean))].sort().reverse();
+      const curWeek = getIstWeekKey();
+      if (!weeks.includes(curWeek)) weeks.unshift(curWeek);
+      const batches = [...new Set(allRows.map((r) => r.batch_name).filter(Boolean))].sort();
+
+      const filtered = allRows.filter((r) => {
+        if (batchFilter && String(r.batch_name || "").toLowerCase() !== batchFilter.toLowerCase()) return false;
+        if (weekFilter && r.week_key !== weekFilter) return false;
+        return true;
+      });
+
+      const byBatchMap = new Map();
+      for (const r of filtered) {
+        const k = String(r.batch_name || "").trim();
+        if (!byBatchMap.has(k)) byBatchMap.set(k, { batch_name: k, donor: r.donor || "", faculty_email: r.faculty_email || "", faculty_name: r.faculty_name || "", rows: [] });
+        byBatchMap.get(k).rows.push(r);
+      }
+      const byBatch = [...byBatchMap.values()].map((g) => ({
+        batch_name: g.batch_name,
+        donor: g.donor,
+        faculty_email: g.faculty_email,
+        faculty_name: g.faculty_name,
+        ...summarizeFeedbackRows(g.rows),
+      }));
+
+      return jsonResponse({
+        ok: true,
+        current_week: curWeek,
+        weeks,
+        batches,
+        overall: summarizeFeedbackRows(filtered),
+        by_batch: byBatch,
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/admin/share-feedback-faculty" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const batchName = String(body.batch_name || "").trim();
+      const weekKey = String(body.week_key || "").trim();
+      if (!batchName) return jsonResponse({ ok: false, error: "batch_name is required." }, 400);
+
+      const allBatches = await getBatchRowsHybrid(env, studentSheetId);
+      const bat = allBatches.find((b) => String(b.name || "").trim().toLowerCase() === batchName.toLowerCase());
+      const facEmail = String(body.faculty_email || bat?.faculty_email || "").trim().toLowerCase();
+      if (!facEmail) return jsonResponse({ ok: false, error: `No faculty email mapped to batch "${batchName}".` }, 400);
+
+      const res = weekKey
+        ? await env.DB.prepare("SELECT * FROM weekly_feedback WHERE LOWER(batch_name) = ? AND week_key = ? ORDER BY id DESC").bind(batchName.toLowerCase(), weekKey).all()
+        : await env.DB.prepare("SELECT * FROM weekly_feedback WHERE LOWER(batch_name) = ? ORDER BY id DESC").bind(batchName.toLowerCase()).all();
+      const summary = summarizeFeedbackRows(res.results || []);
+      if (!summary.count) return jsonResponse({ ok: false, error: "No anonymous feedback responses found for this selection." }, 404);
+
+      const a = summary.averages;
+      const sugHtml = summary.suggestions.length
+        ? `<ul>${summary.suggestions.map((s) => `<li>${String(s.text).replace(/</g, "&lt;")} <em style="color:#64748b;">(${s.week_key})</em></li>`).join("")}</ul>`
+        : "<p><em>No written suggestions submitted.</em></p>";
+
+      const emailRes = await sendBrevoEmail(
+        env,
+        [{ email: facEmail, name: bat?.faculty_name || "Faculty" }],
+        `Consolidated Anonymous Feedback: ${batchName}${weekKey ? ` (${weekKey})` : ""}`,
+        `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;">
+          <h2 style="color:#1e1b4b;margin-top:0;">Anonymous Weekly Feedback Summary</h2>
+          <p><strong>Batch:</strong> ${batchName} &nbsp;|&nbsp; <strong>Period:</strong> ${weekKey || "All Weeks"} &nbsp;|&nbsp; <strong>Responses:</strong> ${summary.count}</p>
+          <p style="font-size:12px;color:#64748b;">Student identities are completely concealed — only batch-level aggregated data is shared.</p>
+          <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;">
+            <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Concepts Taught Well</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.concepts} / 5</td></tr>
+            <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Explanation Quality</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.explanation} / 5</td></tr>
+            <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Practicals Covered Properly</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.practicals} / 5</td></tr>
+            <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Doubts &amp; Difficulties Addressed</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.doubts} / 5</td></tr>
+            <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Theory vs Practical Split</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.theory_pct}% Theory / ${a.practical_pct}% Practical</td></tr>
+            <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Interview Questions Discussed</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.interview_qns} / 5</td></tr>
+            <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Classes Starting on Time</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.on_time} / 5</td></tr>
+            <tr><td style="padding:7px;"><strong>Overall Average</strong></td><td style="padding:7px;font-weight:bold;color:#0d9488;">${a.overall} / 5</td></tr>
+          </table>
+          <h3 style="margin-bottom:6px;">Suggestions &amp; Scope for Improvisation</h3>
+          ${sugHtml}
+        </div>`
+      );
+      return jsonResponse({ ok: true, sent: emailRes.sent || 0, email: facEmail, message: `Consolidated anonymous feedback emailed to ${facEmail}.` });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
 
   return null;
 }

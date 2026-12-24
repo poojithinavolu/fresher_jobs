@@ -52,6 +52,7 @@ import {
   getGeoConfigMapFromD1,
   getBatchRowsHybrid,
   syncSheetsToD1,
+  recordUserActivity,
 } from "../lib/db.js";
 
 export async function handlePublicAuthRoutes(context, url, path, cfg) {
@@ -352,6 +353,7 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
               return jsonResponse({ ok: false, error: "Invalid email/phone or password." }, 401);
             }
             const sessionToken = await signStudentToken(stu.email, env);
+            bgMirror(context, recordUserActivity(env, { email: stu.email, name: stu.name, role: "student", batchName: stu.batch, donor: stu.donor }));
             return jsonResponse({
               ok: true,
               role: "student",
@@ -430,6 +432,7 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
               return jsonResponse({ ok: false, error: "Invalid faculty email or password." }, 401);
             }
             const sessionToken = await signRoleToken("fac", idEmail, env);
+            bgMirror(context, recordUserActivity(env, { email: idEmail, name: fac.name, role: "faculty", batchName: "", donor: fac.donors }));
             return jsonResponse({
               ok: true,
               role: "faculty",
@@ -475,6 +478,37 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
       }
     }
 
+    // Individual Admin / Sub-Admin (Email + Password) login
+    if (body.expected_role === "admin" && rawIdentifier && body.password) {
+      const idEmail = rawIdentifier.toLowerCase();
+      const password = String(body.password || "");
+      try {
+        if (!isD1Enabled(env)) {
+          return jsonResponse({ ok: false, error: "Cloudflare D1 is required for individual admin login." }, 503);
+        }
+        await ensureGeoTables(env);
+        const adm = await env.DB.prepare("SELECT * FROM admin_users WHERE LOWER(email) = ? LIMIT 1").bind(idEmail).first();
+        if (!adm) {
+          return jsonResponse({ ok: false, error: "Admin account not found." }, 401);
+        }
+        const pwHash = await sha256Hex(`${idEmail}:${password}`);
+        if (adm.password_hash !== pwHash) {
+          return jsonResponse({ ok: false, error: "Invalid admin email or password." }, 401);
+        }
+        const tier = adm.admin_tier === "master" ? "master" : "sub";
+        const token = await signRoleToken(tier === "master" ? "adm" : "sad", idEmail, env);
+        return jsonResponse({
+          ok: true,
+          role: "admin",
+          admin_tier: tier,
+          token,
+          admin: { name: adm.name || (tier === "master" ? "Master Admin" : "Sub-Admin"), email: idEmail, admin_tier: tier },
+        });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: "Admin login error: " + err.message }, 500);
+      }
+    }
+
     const role = await resolveRole(request, env, body.passcode);
     if (!role) {
       return jsonResponse({ ok: false, error: "Invalid credentials. Please check and try again." }, 401);
@@ -499,12 +533,45 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
     }
     if (role === "admin") {
       const token = await signRoleToken("adm", "admin@quantumlearnings.in", env);
-      return jsonResponse({ ok: true, role: "admin", token });
+      return jsonResponse({
+        ok: true,
+        role: "admin",
+        admin_tier: "master",
+        token,
+        admin: { name: "Master Admin", email: "admin@quantumlearnings.in", admin_tier: "master" },
+      });
     }
     return jsonResponse({ ok: true, role });
   }
 
 
+
+  // Phase 4: Daily Usage Activity Ping (for persistent localStorage sessions)
+  if (path === "/api/activity/ping" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if ((auth.role !== "student" && auth.role !== "faculty") || !auth.email) {
+      return jsonResponse({ ok: true, skipped: true });
+    }
+    try {
+      if (isD1Enabled(env)) {
+        await ensureGeoTables(env);
+        let name = "";
+        let batchName = "";
+        let donor = "";
+        if (auth.role === "student") {
+          const s = await env.DB.prepare("SELECT name, batch, donor FROM students WHERE LOWER(email) = ? LIMIT 1").bind(auth.email.toLowerCase()).first();
+          name = s?.name || ""; batchName = s?.batch || ""; donor = s?.donor || "";
+        } else {
+          const f = await env.DB.prepare("SELECT name, donors FROM faculty WHERE LOWER(email) = ? LIMIT 1").bind(auth.email.toLowerCase()).first();
+          name = f?.name || ""; donor = f?.donors || "";
+        }
+        await recordUserActivity(env, { email: auth.email, name, role: auth.role, batchName, donor });
+      }
+      return jsonResponse({ ok: true, date: getIstParts().dateStr });
+    } catch {
+      return jsonResponse({ ok: true, skipped: true });
+    }
+  }
 
   return null;
 }

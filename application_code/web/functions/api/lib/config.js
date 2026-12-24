@@ -71,6 +71,42 @@ function getIstParts(nowMs = Date.now()) {
   };
 }
 
+function getIstWeekKey(nowMs = Date.now()) {
+  const ist = new Date(nowMs + 5.5 * 3600 * 1000);
+  const d = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+}
+
+function summarizeFeedbackRows(rows) {
+  if (!rows || !rows.length) {
+    return { count: 0, averages: null, suggestions: [] };
+  }
+  const n = rows.length;
+  const avg = (k) => Math.round((rows.reduce((s, r) => s + Number(r[k] || 0), 0) / n) * 10) / 10;
+  const theoryPct = Math.round(rows.reduce((s, r) => s + Number(r.q_theory_pct ?? 50), 0) / n);
+  return {
+    count: n,
+    averages: {
+      concepts: avg("q_concepts"),
+      explanation: avg("q_explanation"),
+      practicals: avg("q_practicals"),
+      doubts: avg("q_doubts"),
+      theory_pct: theoryPct,
+      practical_pct: 100 - theoryPct,
+      interview_qns: avg("q_interview_qns"),
+      on_time: avg("q_on_time"),
+      overall: Math.round(((avg("q_concepts") + avg("q_explanation") + avg("q_practicals") + avg("q_doubts") + avg("q_interview_qns") + avg("q_on_time")) / 6) * 10) / 10,
+    },
+    suggestions: rows
+      .map((r) => ({ week_key: r.week_key, batch_name: r.batch_name, text: String(r.suggestions || "").trim(), submitted_at: r.submitted_at }))
+      .filter((x) => x.text.length > 0),
+  };
+}
+
 function parseHhMm(str, fallbackMin) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || "").trim());
   if (!m) return fallbackMin;
@@ -356,6 +392,8 @@ export {
   DEFAULT_ACTIVE_DAYS,
   ALLOWED_MAPS_HOSTS,
   getIstParts,
+  getIstWeekKey,
+  summarizeFeedbackRows,
   parseHhMm,
   formatMinHhMm,
   haversineMeters,

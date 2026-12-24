@@ -14,7 +14,7 @@ async function initStudentPortal() {
 }
 
 async function refreshStudentAll() {
-  await Promise.all([loadGeofenceStatus("student", true), loadStudentJobs(), loadStudentAssessments(), loadStudentApplications()]);
+  await Promise.all([loadGeofenceStatus("student", true), loadHotTopics("stu", false), loadStudentJobs(), loadStudentAssessments(), loadStudentApplications()]);
 }
 
 function renderStudentProfile(u) {
@@ -73,7 +73,7 @@ document.getElementById("stuProfileForm").addEventListener("submit", async (e) =
       }),
     });
     if (data.student) {
-      sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.student));
+      saveAuthSession(getToken(), getRole(), data.student);
       document.getElementById("stuSidebarUser").textContent = `${data.student.name || "Student"}${data.student.batch ? ` (${data.student.batch})` : ""}`;
       renderStudentProfile(data.student);
     }
@@ -530,5 +530,59 @@ async function submitAssessment() {
 function closeAssessmentModal() {
   document.getElementById("assessmentModal").classList.add("hidden");
 }
+
+// =========================================================
+// WEEKLY ANONYMOUS FEEDBACK
+// =========================================================
+async function loadStudentFeedbackStatus() {
+  const badge = document.getElementById("stuFbWeekBadge");
+  const doneBanner = document.getElementById("stuFbDoneBanner");
+  const form = document.getElementById("stuFeedbackForm");
+  try {
+    const data = await apiFetch("/api/student/feedback-status");
+    if (badge) badge.textContent = `${data.week_key || "This Week"} · 100% Anonymous`;
+    if (data.submitted) {
+      if (doneBanner) {
+        doneBanner.textContent = `Thank you! You already submitted anonymous feedback for ${data.week_key} (${data.batch_name || "your batch"}).`;
+        doneBanner.className = "alert alert-ok show";
+      }
+      if (form) form.classList.add("hidden");
+    } else {
+      if (doneBanner) doneBanner.className = "alert";
+      if (form) form.classList.remove("hidden");
+    }
+  } catch { /* ignore */ }
+}
+
+document.getElementById("stuFeedbackForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("stuFbFeedback");
+  const btn = document.getElementById("stuFbSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+  try {
+    const res = await apiFetch("/api/student/feedback", {
+      method: "POST",
+      body: JSON.stringify({
+        q_concepts: Number(document.getElementById("fbConcepts").value),
+        q_explanation: Number(document.getElementById("fbExplanation").value),
+        q_practicals: Number(document.getElementById("fbPracticals").value),
+        q_doubts: Number(document.getElementById("fbDoubts").value),
+        q_theory_pct: Number(document.getElementById("fbTheoryPct").value),
+        q_interview_qns: Number(document.getElementById("fbInterviewQns").value),
+        q_on_time: Number(document.getElementById("fbOnTime").value),
+        suggestions: document.getElementById("fbSuggestions").value.trim(),
+      }),
+    });
+    showAlert("stuFbFeedback", res.message);
+    e.target.reset();
+    loadStudentFeedbackStatus();
+  } catch (err) {
+    showAlert("stuFbFeedback", err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Anonymous Feedback";
+  }
+});
 
 

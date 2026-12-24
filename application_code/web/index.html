@@ -144,16 +144,33 @@
           <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#0f172a,#1d4ed8);">Unlock HR Dashboard</button>
         </form>
 
-        <!-- ADMIN AUTH -->
+        <!-- ADMIN AUTH (Master Admin + 2 Sub-Admins) -->
         <form id="adminLoginForm" class="hidden">
           <div class="field">
-            <label>Admin Master Passcode</label>
+            <label>Admin / Sub-Admin Email</label>
+            <input id="admEmailInput" type="email" placeholder="admin@quantumlearnings.in" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label>Password</label>
             <div class="pw-wrap">
-              <input id="admPasscodeInput" type="password" placeholder="Enter Admin passcode" />
-              <button type="button" class="pw-toggle" onclick="togglePass('admPasscodeInput', this)">👁</button>
+              <input id="admPasswordInput" type="password" placeholder="Enter password" autocomplete="current-password" />
+              <button type="button" class="pw-toggle" onclick="togglePass('admPasswordInput', this)">👁</button>
             </div>
           </div>
-          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#111827,#6d28d9);">Unlock Admin Console</button>
+          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#111827,#6d28d9);">Sign In to Admin Console</button>
+          <div style="text-align:center;margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('admPassFallback').classList.toggle('hidden')">Use Master Admin Passcode</button>
+          </div>
+          <div id="admPassFallback" class="hidden" style="margin-top:10px;">
+            <div class="field">
+              <label>Master Admin Passcode</label>
+              <div class="pw-wrap">
+                <input id="admPasscodeInput" type="password" placeholder="Master Admin passcode" />
+                <button type="button" class="pw-toggle" onclick="togglePass('admPasscodeInput', this)">👁</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginWithPasscode('admin','admPasscodeInput')">Unlock as Master Admin</button>
+          </div>
         </form>
 
         <div id="loginError" class="alert alert-err"></div>
@@ -182,6 +199,7 @@
         <button type="button" class="nav-item" data-stu-tab="jobs" onclick="switchPortalTab('student','jobs')">💼 Job Board</button>
         <button type="button" class="nav-item" data-stu-tab="assessments" onclick="switchPortalTab('student','assessments')">📝 Topic Assessments</button>
         <button type="button" class="nav-item" data-stu-tab="applications" onclick="switchPortalTab('student','applications')">🏆 Scores &amp; Apps</button>
+        <button type="button" class="nav-item" data-stu-tab="feedback" onclick="switchPortalTab('student','feedback')">💬 Weekly Feedback</button>
         <button type="button" class="nav-item" data-stu-tab="profile" onclick="switchPortalTab('student','profile')">👤 My Profile</button>
       </nav>
       <div class="sidebar-footer">
@@ -276,6 +294,13 @@
             </div>
           </div>
 
+          <div class="panel-card" id="stuHotTopicsCard">
+            <div class="panel-header" style="margin-bottom:10px;">
+              <h2>🔥 Hot Interview Topics <span id="stuHotTopicsMeta" style="font-size:0.78rem;font-weight:500;color:var(--muted);"></span></h2>
+            </div>
+            <div id="stuHotTopicsBody"><p style="color:var(--muted);margin:0;">Analyzing company requirements...</p></div>
+          </div>
+
           <div class="panel-card">
             <div class="panel-header">
               <h2>Pending Topic Assessments</h2>
@@ -359,6 +384,40 @@
           </div>
         </section>
 
+        <!-- TAB: WEEKLY ANONYMOUS FEEDBACK -->
+        <section id="stu-tab-feedback" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>💬 Anonymous Weekly Class Feedback</h2>
+              <span id="stuFbWeekBadge" class="badge badge-success">100% Anonymous</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+              <strong>Privacy Guarantee:</strong> Your name, email, and phone are <strong>never stored or shown</strong> to anyone — only your <strong>Batch Name</strong> is recorded with your ratings.
+            </p>
+            <div id="stuFbDoneBanner" class="alert alert-ok"></div>
+            <form id="stuFeedbackForm">
+              <div class="grid-2">
+                <div class="field"><label>A) How well were concepts taught in class? (1–5) *</label><select id="fbConcepts" required><option value="5">5 — Excellent</option><option value="4" selected>4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Below Average</option><option value="1">1 — Poor</option></select></div>
+                <div class="field"><label>B) Rate explanation by the teacher (1–5) *</label><select id="fbExplanation" required><option value="5">5 — Excellent</option><option value="4" selected>4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Below Average</option><option value="1">1 — Poor</option></select></div>
+                <div class="field"><label>C) Are practicals covered properly per topic? (1–5) *</label><select id="fbPracticals" required><option value="5">5 — Always</option><option value="4" selected>4 — Mostly</option><option value="3">3 — Sometimes</option><option value="2">2 — Rarely</option><option value="1">1 — Never</option></select></div>
+                <div class="field"><label>D) Are difficulties addressed &amp; solved properly? (1–5) *</label><select id="fbDoubts" required><option value="5">5 — Excellent</option><option value="4" selected>4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Needs Improvement</option><option value="1">1 — Not Addressed</option></select></div>
+                <div class="field"><label>F) Are interview-related tech questions discussed regularly? (1–5) *</label><select id="fbInterviewQns" required><option value="5">5 — Every Class</option><option value="4" selected>4 — Frequently</option><option value="3">3 — Occasionally</option><option value="2">2 — Rarely</option><option value="1">1 — Never</option></select></div>
+                <div class="field"><label>G) Are classes starting on time? (1–5) *</label><select id="fbOnTime" required><option value="5">5 — Always On Time</option><option value="4" selected>4 — Usually</option><option value="3">3 — Sometimes Late</option><option value="2">2 — Often Late</option><option value="1">1 — Very Irregular</option></select></div>
+              </div>
+              <div class="field" style="margin-top:6px;">
+                <label>E) Percentage divide between Theory &amp; Practical: <strong id="fbSplitLabel">50% Theory / 50% Practical</strong></label>
+                <input id="fbTheoryPct" type="range" min="0" max="100" step="5" value="50" style="width:100%;" oninput="document.getElementById('fbSplitLabel').textContent = `${this.value}% Theory / ${100 - Number(this.value)}% Practical`" />
+              </div>
+              <div class="field">
+                <label>H) Suggestions or Scope for Improvisation (Optional)</label>
+                <textarea id="fbSuggestions" rows="3" placeholder="Share honest suggestions to improve classes, practicals, or interview prep..."></textarea>
+              </div>
+              <button type="submit" id="stuFbSubmitBtn" class="btn btn-primary">Submit Anonymous Feedback</button>
+              <div id="stuFbFeedback" class="alert"></div>
+            </form>
+          </div>
+        </section>
+
         <!-- TAB: MY PROFILE -->
         <section id="stu-tab-profile" class="hidden">
           <div class="panel-card">
@@ -439,6 +498,7 @@
         <button type="button" class="nav-item" data-fac-tab="attendance" onclick="switchPortalTab('faculty','attendance')">📋 Mark Attendance</button>
         <button type="button" class="nav-item" data-fac-tab="topics" onclick="switchPortalTab('faculty','topics')">📚 Topics &amp; Auto-Test</button>
         <button type="button" class="nav-item" data-fac-tab="results" onclick="switchPortalTab('faculty','results')">🏆 Student Marks</button>
+        <button type="button" class="nav-item" data-fac-tab="feedback" onclick="switchPortalTab('faculty','feedback')">💬 Feedback</button>
       </nav>
       <div class="sidebar-footer">
         <button type="button" class="btn-install pwa-install-btn hidden" onclick="triggerPwaInstall()">📲 Install App</button>
@@ -514,6 +574,14 @@
               <div class="kpi-text-wrap"><div class="kpi-value" id="facKpiAssessments">0</div><div class="kpi-label">Tests Sent</div></div>
             </div>
           </div>
+          <div class="panel-card" id="facHotTopicsCard">
+            <div class="panel-header" style="margin-bottom:10px;">
+              <h2>🔥 Hot Topics (From Company Requirements) <span id="facHotTopicsMeta" style="font-size:0.78rem;font-weight:500;color:var(--muted);"></span></h2>
+              <span style="font-size:0.78rem;color:var(--muted);">Click any skill to schedule an extra session topic</span>
+            </div>
+            <div id="facHotTopicsBody"><p style="color:var(--muted);margin:0;">Analyzing company requirements...</p></div>
+          </div>
+
           <div class="panel-card">
             <div class="panel-header"><h2>👥 Your Assigned Batches</h2></div>
             <div id="facBatchesList">Loading...</div>
@@ -603,6 +671,17 @@
             <div id="facResWeakView">Loading...</div>
             <div id="facResStudentsView" class="hidden"></div>
             <div id="facResultsContainer" class="hidden"></div>
+          </div>
+        </section>
+        <!-- TAB: CONSOLIDATED ANONYMOUS FEEDBACK -->
+        <section id="fac-tab-feedback" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>💬 Consolidated Anonymous Student Feedback</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyFeedback()">↻ Refresh</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">Student identities are completely concealed — only batch-level scores &amp; improvement points are shown.</p>
+            <div id="facFeedbackBody">Loading...</div>
           </div>
         </section>
       </div>
@@ -813,10 +892,13 @@
         <button type="button" class="nav-item" data-adm-tab="topics" onclick="switchPortalTab('admin','topics')">🏢 Donors &amp; Topics</button>
         <button type="button" class="nav-item" data-adm-tab="batches" onclick="switchPortalTab('admin','batches')">👥 Batches &amp; Students</button>
         <button type="button" class="nav-item" data-adm-tab="faculty" onclick="switchPortalTab('admin','faculty')">👨‍🏫 Faculty Directory</button>
+        <button type="button" class="nav-item" data-adm-tab="usage" onclick="switchPortalTab('admin','usage')">📈 Usage Tracker</button>
+        <button type="button" class="nav-item" data-adm-tab="feedback" onclick="switchPortalTab('admin','feedback')">💬 Feedback</button>
+        <button type="button" id="admNavAdminsBtn" class="nav-item" data-adm-tab="admins" onclick="switchPortalTab('admin','admins')">🛡️ Admins (1+2)</button>
         <button type="button" class="nav-item" data-adm-tab="settings" onclick="switchPortalTab('admin','settings')">⚙️ Portal Settings</button>
       </nav>
       <div class="sidebar-footer">
-        <div class="sidebar-user">System Administrator</div>
+        <div id="admSidebarUser" class="sidebar-user">Master Admin</div>
         <button type="button" class="btn-logout" onclick="logout()">Logout</button>
       </div>
     </aside>
@@ -996,6 +1078,103 @@
           </div>
         </section>
 
+        <!-- TAB: USAGE TRACKER & INACTIVITY ALERTS -->
+        <section id="adm-tab-usage" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>📈 Daily Platform Usage Tracker</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input id="admUsageDate" type="date" style="width:auto;" onchange="loadAdminUsage(this.value)" />
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminUsage()">↻ Refresh</button>
+              </div>
+            </div>
+            <div id="admUsageQuickDates" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;"></div>
+            <div class="kpi-grid" style="margin-bottom:14px;">
+              <div class="kpi-card"><div class="kpi-text-wrap"><div class="kpi-value" id="admUsgStuPct">0%</div><div class="kpi-label">Students Active</div><div class="kpi-sub" id="admUsgStuSub">0 / 0</div></div></div>
+              <div class="kpi-card"><div class="kpi-text-wrap"><div class="kpi-value" id="admUsgFacPct">0%</div><div class="kpi-label">Faculty Active</div><div class="kpi-sub" id="admUsgFacSub">0 / 0</div></div></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Batch</th><th>Donor</th><th>Student Usage</th><th>Faculty Usage</th><th>Details</th></tr></thead>
+                <tbody id="admUsageBatchesBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+            <div id="admUsageDetailBox" class="hidden" style="margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>⚠️ Inactive Users &amp; Alert Emails</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="admInactDays" style="width:auto;" onchange="loadAdminInactive()">
+                  <option value="2">Inactive ≥ 2 days</option>
+                  <option value="3" selected>Inactive ≥ 3 days</option>
+                  <option value="5">Inactive ≥ 5 days</option>
+                  <option value="7">Inactive ≥ 7 days</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" onclick="sendInactivityAlerts()">📧 Send Alert Emails</button>
+              </div>
+            </div>
+            <div id="admInactFeedback" class="alert"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Role</th><th>Batch</th><th>Last Active</th><th>Days Inactive</th><th>Alert</th></tr></thead>
+                <tbody id="admInactBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: WEEKLY FEEDBACK ANALYTICS -->
+        <section id="adm-tab-feedback" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>💬 Anonymous Weekly Feedback Analytics</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="admFbBatchFilter" style="width:auto;" onchange="loadAdminFeedback()"><option value="">All Batches</option></select>
+                <select id="admFbWeekFilter" style="width:auto;" onchange="loadAdminFeedback()"><option value="">All Weeks</option></select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminFeedback()">↻ Refresh</button>
+              </div>
+            </div>
+            <div id="admFbFeedback" class="alert"></div>
+            <div id="admFeedbackBody">Loading...</div>
+          </div>
+        </section>
+
+        <!-- TAB: ADMINS (1 MASTER + 2 SUB-ADMINS) -->
+        <section id="adm-tab-admins" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>🛡️ Add Master / Sub-Admin Account</h2>
+              <span id="admTierCountBadge" class="badge badge-purple">Sub-Admins: 0 / 2</span>
+            </div>
+            <p style="margin:0 0 12px;font-size:0.83rem;color:var(--muted);">Cap enforced: <strong>1 Master Admin</strong> + up to <strong>2 Sub-Admins</strong>. Sub-Admins can manage batches, topics, faculty, usage tracker &amp; feedback — only Master Admin can add/remove Admins.</p>
+            <form id="admAdminCreateForm" class="grid-2">
+              <div class="field"><label>Full Name *</label><input id="admNewName" type="text" required /></div>
+              <div class="field"><label>Email *</label><input id="admNewEmail" type="email" required /></div>
+              <div class="field"><label>Password (min 6 chars) *</label><input id="admNewPass" type="text" minlength="6" required /></div>
+              <div class="field">
+                <label>Role Tier *</label>
+                <select id="admNewTier">
+                  <option value="sub">Sub-Admin (Max 2)</option>
+                  <option value="master">Master Admin (Max 1)</option>
+                </select>
+              </div>
+              <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary">Create Admin Account</button></div>
+            </form>
+            <div id="admAdminsFeedback" class="alert"></div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2>👥 Configured Admin Accounts</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Tier</th><th>Created</th><th>Action</th></tr></thead>
+                <tbody id="admAdminsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <!-- TAB: PORTAL SETTINGS -->
         <section id="adm-tab-settings" class="hidden">
           <div class="panel-card">
@@ -1149,12 +1328,12 @@
     </div>
   </div>
 
-  <script src="/js/core.js?v=15"></script>
-  <script src="/js/auth.js?v=15"></script>
-  <script src="/js/student.js?v=15"></script>
-  <script src="/js/faculty.js?v=15"></script>
+  <script src="/js/core.js?v=20"></script>
+  <script src="/js/auth.js?v=20"></script>
+  <script src="/js/student.js?v=20"></script>
+  <script src="/js/faculty.js?v=20"></script>
   <script src="/js/hr.js?v=15"></script>
-  <script src="/js/admin.js?v=15"></script>
+  <script src="/js/admin.js?v=20"></script>
   <script src="/js/pwa_geo.js?v=15"></script>
   <script src="/js/boot.js?v=15"></script>
 </body>

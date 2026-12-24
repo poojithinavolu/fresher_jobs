@@ -2,7 +2,7 @@ import { base64UrlEncode, sha256Hex, DEFAULT_ADMIN_PASSCODE, DEFAULT_FACULTY_PAS
 
 async function signRoleToken(prefix, email, env) {
   const secret = (env.HR_PASSCODE || env.GITHUB_PAT || "quantum-secret").trim();
-  const exp = Date.now() + 7 * 24 * 60 * 60 * 1000;
+  const exp = Date.now() + 30 * 24 * 60 * 60 * 1000;
   const payload = `${email.toLowerCase()}|${exp}`;
   const sig = await sha256Hex(`${prefix}|${payload}|${secret}`);
   return `${prefix}.${base64UrlEncode(payload)}.${sig}`;
@@ -54,7 +54,7 @@ async function resolveAuth(request, env, bodyPasscode = "") {
   const facultyPass = (env.FACULTY_PASSCODE || DEFAULT_FACULTY_PASSCODE).trim();
 
   if (hrPass && provided === hrPass) return { role: "hr", email: "hr@quantumlearnings.in" };
-  if (adminPass && provided === adminPass) return { role: "admin", email: "admin@quantumlearnings.in" };
+  if (adminPass && provided === adminPass) return { role: "admin", admin_tier: "master", email: "admin@quantumlearnings.in" };
   if (facultyPass && provided === facultyPass) return { role: "faculty", email: "faculty@quantumlearnings.in" };
   if (studentPass && provided === studentPass) return { role: "student", email: null };
 
@@ -65,7 +65,10 @@ async function resolveAuth(request, env, bodyPasscode = "") {
   if (facEmail) return { role: "faculty", email: facEmail };
 
   const admEmail = await verifyRoleToken("adm", provided, env);
-  if (admEmail) return { role: "admin", email: admEmail };
+  if (admEmail) return { role: "admin", admin_tier: "master", email: admEmail };
+
+  const subAdmEmail = await verifyRoleToken("sad", provided, env);
+  if (subAdmEmail) return { role: "admin", admin_tier: "sub", email: subAdmEmail };
 
   return { role: null, email: null };
 }

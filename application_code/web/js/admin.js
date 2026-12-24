@@ -2,7 +2,14 @@
 // 4. ADMIN CONSOLE
 // =========================================================
 async function initAdminPortal() {
+  const user = getUser() || {};
+  const isSub = user.admin_tier === "sub";
+  const lbl = document.getElementById("admSidebarUser");
+  if (lbl) lbl.textContent = `${user.name || (isSub ? "Sub-Admin" : "Master Admin")} (${isSub ? "Sub-Admin" : "Master"})`;
+  const admBtn = document.getElementById("admNavAdminsBtn");
+  if (admBtn) admBtn.classList.toggle("hidden", isSub);
   await loadAdminAll();
+  if (!isSub) loadAdminUsers();
 }
 
 async function loadAdminAll() {
@@ -207,5 +214,225 @@ document.getElementById("admConfigForm").addEventListener("submit", async (e) =>
     showAlert("admCfgFeedback", err.message, true);
   }
 });
+
+// =========================================================
+// MASTER ADMIN + 2 SUB-ADMINS
+// =========================================================
+async function loadAdminUsers() {
+  const bodyEl = document.getElementById("admAdminsBody");
+  if (!bodyEl) return;
+  try {
+    const data = await apiFetch("/api/admin/admins");
+    const list = data.admins || [];
+    const badge = document.getElementById("admTierCountBadge");
+    if (badge) badge.textContent = `Master: ${data.master_count || 0}/1 · Sub-Admins: ${data.sub_count || 0}/${data.max_sub || 2}`;
+    const isMaster = data.my_tier === "master";
+    bodyEl.innerHTML = list.length
+      ? list
+          .map(
+            (a) => `<tr>
+              <td><strong>${esc(a.name)}</strong></td>
+              <td>${esc(a.email)}</td>
+              <td><span class="badge ${a.admin_tier === "master" ? "badge-purple" : "badge-info"}">${a.admin_tier === "master" ? "Master Admin" : "Sub-Admin"}</span></td>
+              <td>${esc(a.created_at || "—")}</td>
+              <td>${isMaster ? `<button type="button" class="btn btn-outline btn-sm" onclick="deleteAdminUser('${esc(a.email)}')">Remove</button>` : "—"}</td>
+            </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="5" style="color:var(--muted);">No named admin accounts yet (Master Passcode login is always active).</td></tr>`;
+  } catch (err) {
+    bodyEl.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">${esc(err.message)}</td></tr>`;
+  }
+}
+
+document.getElementById("admAdminCreateForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("admAdminsFeedback");
+  try {
+    const data = await apiFetch("/api/admin/admins", {
+      method: "POST",
+      body: JSON.stringify({
+        name: document.getElementById("admNewName").value.trim(),
+        email: document.getElementById("admNewEmail").value.trim(),
+        password: document.getElementById("admNewPass").value.trim(),
+        admin_tier: document.getElementById("admNewTier").value,
+      }),
+    });
+    showAlert("admAdminsFeedback", data.message);
+    e.target.reset();
+    loadAdminUsers();
+  } catch (err) {
+    showAlert("admAdminsFeedback", err.message, true);
+  }
+});
+
+async function deleteAdminUser(email) {
+  if (!confirm(`Remove admin account "${email}"?`)) return;
+  try {
+    const data = await apiFetch("/api/admin/admins/delete", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+    showAlert("admAdminsFeedback", data.message);
+    loadAdminUsers();
+  } catch (err) {
+    showAlert("admAdminsFeedback", err.message, true);
+  }
+}
+
+// =========================================================
+// DAILY BATCH USAGE TRACKER & INACTIVITY ALERT EMAILS
+// =========================================================
+let _usageBatchesCache = [];
+
+async function loadAdminUsage(dateOverride) {
+  const dateInput = document.getElementById("admUsageDate");
+  const targetDate = dateOverride || dateInput?.value || new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  if (dateInput) dateInput.value = targetDate;
+  try {
+    const data = await apiFetch(`/api/admin/usage?date=${encodeURIComponent(targetDate)}`);
+    const ov = data.overall || {};
+    document.getElementById("admUsgStuPct").textContent = `${ov.students_pct || 0}%`;
+    document.getElementById("admUsgStuSub").textContent = `${ov.students_active || 0} / ${ov.students_total || 0} active`;
+    document.getElementById("admUsgFacPct").textContent = `${ov.faculty_pct || 0}%`;
+    document.getElementById("admUsgFacSub").textContent = `${ov.faculty_active || 0} / ${ov.faculty_total || 0} active`;
+
+    const qd = document.getElementById("admUsageQuickDates");
+    if (qd) {
+      qd.innerHTML = (data.quick_dates || [])
+        .map((d) => `<button type="button" class="btn ${d === data.date ? "btn-primary" : "btn-outline"} btn-sm" onclick="loadAdminUsage('${esc(d)}')">${esc(d)}</button>`)
+        .join("");
+    }
+
+    _usageBatchesCache = data.batches || [];
+    document.getElementById("admUsageBatchesBody").innerHTML = _usageBatchesCache.length
+      ? _usageBatchesCache
+          .map(
+            (b, i) => `<tr>
+              <td><strong>${esc(b.batch_name)}</strong></td>
+              <td>${esc(b.donor)}</td>
+              <td><span class="badge ${b.student_pct >= 70 ? "badge-success" : b.student_pct >= 30 ? "badge-info" : "badge-warn"}">${b.student_pct}%</span> <span style="font-size:0.78rem;color:var(--muted);">(${b.student_active}/${b.student_total})</span></td>
+              <td>${b.faculty_email ? `<span class="badge ${b.faculty_active ? "badge-success" : "badge-warn"}">${b.faculty_active ? "100% Active" : "0% Inactive"}</span>` : "—"}</td>
+              <td><button type="button" class="btn btn-outline btn-sm" onclick="showUsageBatchDetail(${i})">View Roster</button></td>
+            </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="5" style="color:var(--muted);">No batches found.</td></tr>`;
+    document.getElementById("admUsageDetailBox")?.classList.add("hidden");
+  } catch (err) {
+    document.getElementById("admUsageBatchesBody").innerHTML = `<tr><td colspan="5">${esc(err.message)}</td></tr>`;
+  }
+}
+
+function showUsageBatchDetail(idx) {
+  const b = _usageBatchesCache[idx];
+  const box = document.getElementById("admUsageDetailBox");
+  if (!b || !box) return;
+  box.classList.remove("hidden");
+  const actList = b.active_students.length
+    ? b.active_students.map((s) => `<span class="badge badge-success" style="margin:2px;">${esc(s.name)} (${s.hits}×)</span>`).join("")
+    : `<span style="color:var(--muted);font-size:0.82rem;">None</span>`;
+  const inactList = b.inactive_students.length
+    ? b.inactive_students.map((s) => `<span class="badge badge-warn" style="margin:2px;">${esc(s.name)}</span>`).join("")
+    : `<span style="color:var(--muted);font-size:0.82rem;">None</span>`;
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>${esc(b.batch_name)} — Faculty: ${esc(b.faculty_name || b.faculty_email || "—")} (${b.faculty_active ? "Active" : "Inactive"})</strong>
+      <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('admUsageDetailBox').classList.add('hidden')">✕</button>
+    </div>
+    <div style="margin-bottom:8px;"><div style="font-size:0.78rem;font-weight:700;margin-bottom:4px;">Active Students (${b.active_students.length})</div>${actList}</div>
+    <div><div style="font-size:0.78rem;font-weight:700;margin-bottom:4px;">Did Not Log In (${b.inactive_students.length})</div>${inactList}</div>`;
+}
+
+async function loadAdminInactive() {
+  const days = Number(document.getElementById("admInactDays")?.value) || 3;
+  try {
+    const data = await apiFetch(`/api/admin/usage-inactive?days=${days}`);
+    const users = data.users || [];
+    document.getElementById("admInactBody").innerHTML = users.length
+      ? users
+          .slice(0, 80)
+          .map(
+            (u) => `<tr>
+              <td><strong>${esc(u.name)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(u.email)}</div></td>
+              <td><span class="badge ${u.role === "faculty" ? "badge-purple" : "badge-info"}">${esc(u.role)}</span></td>
+              <td>${esc(u.batch || "—")}</td>
+              <td>${esc(u.last_active)}</td>
+              <td><span class="badge badge-warn">${u.days_inactive === 999 ? "Never" : `${u.days_inactive}d`}</span></td>
+              <td>${u.alerted_today ? `<span class="badge badge-success">Sent Today</span>` : `<span class="badge badge-neutral">Pending</span>`}</td>
+            </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="6" style="color:var(--muted);">Everyone has used the platform within the last ${days} day(s)!</td></tr>`;
+  } catch (err) {
+    document.getElementById("admInactBody").innerHTML = `<tr><td colspan="6">${esc(err.message)}</td></tr>`;
+  }
+}
+
+async function sendInactivityAlerts() {
+  const days = Number(document.getElementById("admInactDays")?.value) || 3;
+  if (!confirm(`Send reminder alert emails via Brevo to all Students & Faculty inactive for ≥ ${days} days (skipping anyone already emailed today)?`)) return;
+  clearAlert("admInactFeedback");
+  try {
+    const data = await apiFetch("/api/admin/send-inactivity-alerts", {
+      method: "POST",
+      body: JSON.stringify({ days }),
+    });
+    showAlert("admInactFeedback", data.message || "Alerts processed!");
+    loadAdminInactive();
+  } catch (err) {
+    showAlert("admInactFeedback", err.message, true);
+  }
+}
+
+// =========================================================
+// WEEKLY ANONYMOUS FEEDBACK ANALYTICS (ADMIN + SHARE TO FACULTY)
+// =========================================================
+async function loadAdminFeedback() {
+  const bSel = document.getElementById("admFbBatchFilter");
+  const wSel = document.getElementById("admFbWeekFilter");
+  const bodyEl = document.getElementById("admFeedbackBody");
+  if (!bodyEl) return;
+  const selBatch = bSel?.value || "";
+  const selWeek = wSel?.value || "";
+  try {
+    const data = await apiFetch(`/api/admin/feedback-analytics?batch=${encodeURIComponent(selBatch)}&week=${encodeURIComponent(selWeek)}`);
+    if (bSel) {
+      bSel.innerHTML = `<option value="">All Batches</option>` + (data.batches || []).map((b) => `<option value="${esc(b)}" ${b === selBatch ? "selected" : ""}>${esc(b)}</option>`).join("");
+    }
+    if (wSel) {
+      wSel.innerHTML = `<option value="">All Weeks</option>` + (data.weeks || []).map((w) => `<option value="${esc(w)}" ${w === selWeek ? "selected" : ""}>${esc(w)}</option>`).join("");
+    }
+    const groups = data.by_batch || [];
+    if (!groups.length) {
+      bodyEl.innerHTML = `<p style="color:var(--muted);margin:0;">No anonymous feedback responses found for the selected filters.</p>`;
+      return;
+    }
+    bodyEl.innerHTML =
+      (groups.length > 1 ? renderFeedbackSummaryHtml(data.overall, "Overall Across Filtered Batches") : "") +
+      groups
+        .map((g) => {
+          const shareBtn = `<button type="button" class="btn btn-primary btn-sm" onclick="shareFeedbackWithFaculty('${esc(g.batch_name)}','${esc(selWeek)}','${esc(g.faculty_email || "")}')">📧 Share Report with Faculty</button>`;
+          return renderFeedbackSummaryHtml(g, `${g.batch_name} — Faculty: ${g.faculty_name || g.faculty_email || "Unassigned"}`, shareBtn);
+        })
+        .join("");
+  } catch (err) {
+    bodyEl.innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
+  }
+}
+
+async function shareFeedbackWithFaculty(batchName, weekKey, facultyEmail) {
+  if (!confirm(`Email the consolidated anonymous feedback report for "${batchName}" to its assigned faculty?`)) return;
+  clearAlert("admFbFeedback");
+  try {
+    const res = await apiFetch("/api/admin/share-feedback-faculty", {
+      method: "POST",
+      body: JSON.stringify({ batch_name: batchName, week_key: weekKey, faculty_email: facultyEmail }),
+    });
+    showAlert("admFbFeedback", res.message);
+  } catch (err) {
+    showAlert("admFbFeedback", err.message, true);
+  }
+}
 
 

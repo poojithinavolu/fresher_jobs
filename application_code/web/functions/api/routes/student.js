@@ -7,6 +7,7 @@ import {
   MAX_GPS_ACCURACY_M,
   DEFAULT_ACTIVE_DAYS,
   getIstParts,
+  getIstWeekKey,
   parseHhMm,
   haversineMeters,
   computeGeoWindow,
@@ -743,6 +744,98 @@ export async function handleStudentRoutes(context, url, path, cfg) {
   // GEOFENCE ATTENDANCE ENDPOINTS (Dual 1-Hour Windows, IST, D1 + Sheets)
   // =========================================================================
 
+
+  // =========================================================================
+  // PHASE 5: ANONYMOUS WEEKLY STUDENT FEEDBACK (Zero PII in weekly_feedback)
+  // =========================================================================
+  if (path === "/api/student/feedback-status" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student") return jsonResponse({ ok: false, error: "Student access required" }, 401);
+    if (!auth.email || !isD1Enabled(env)) {
+      return jsonResponse({ ok: true, week_key: getIstWeekKey(), submitted: false, needs_individual_login: !auth.email });
+    }
+    try {
+      await ensureGeoTables(env);
+      const weekKey = getIstWeekKey();
+      const secret = (env.HR_PASSCODE || env.GITHUB_PAT || "quantum-secret").trim();
+      const subHash = await sha256Hex(`${auth.email.toLowerCase()}:${weekKey}:${secret}`);
+      const [stu, done] = await Promise.all([
+        env.DB.prepare("SELECT batch, donor, trainer FROM students WHERE LOWER(email) = ? LIMIT 1").bind(auth.email.toLowerCase()).first(),
+        env.DB.prepare("SELECT submitted_at FROM weekly_feedback_submissions WHERE week_key = ? AND submission_hash = ? LIMIT 1").bind(weekKey, subHash).first(),
+      ]);
+      return jsonResponse({
+        ok: true,
+        week_key: weekKey,
+        batch_name: stu?.batch || "",
+        donor: stu?.donor || "",
+        trainer: stu?.trainer || "",
+        submitted: Boolean(done),
+        submitted_at: done?.submitted_at || "",
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/student/feedback" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student" || !auth.email) {
+      return jsonResponse({ ok: false, error: "Please log in with your individual student account to submit weekly feedback." }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const weekKey = getIstWeekKey();
+      const secret = (env.HR_PASSCODE || env.GITHUB_PAT || "quantum-secret").trim();
+      const subHash = await sha256Hex(`${auth.email.toLowerCase()}:${weekKey}:${secret}`);
+
+      const already = await env.DB.prepare(
+        "SELECT week_key FROM weekly_feedback_submissions WHERE week_key = ? AND submission_hash = ? LIMIT 1"
+      ).bind(weekKey, subHash).first();
+      if (already) {
+        return jsonResponse({ ok: false, error: `You have already submitted anonymous feedback for ${weekKey}. Thank you!` }, 409);
+      }
+
+      const clampRating = (v) => Math.max(1, Math.min(5, Math.round(Number(v) || 0)));
+      const qConcepts = clampRating(body.q_concepts);
+      const qExplanation = clampRating(body.q_explanation);
+      const qPracticals = clampRating(body.q_practicals);
+      const qDoubts = clampRating(body.q_doubts);
+      const qInterviewQns = clampRating(body.q_interview_qns);
+      const qOnTime = clampRating(body.q_on_time);
+      const qTheoryPct = Math.max(0, Math.min(100, Math.round(Number(body.q_theory_pct ?? 50))));
+      const suggestions = String(body.suggestions || "").trim().slice(0, 1500);
+
+      // Look up ONLY batch/donor/faculty — NEVER store student email/name/phone!
+      const stu = await env.DB.prepare("SELECT batch, donor, trainer FROM students WHERE LOWER(email) = ? LIMIT 1")
+        .bind(auth.email.toLowerCase()).first();
+      const batchName = String(stu?.batch || body.batch_name || "").trim();
+      if (!batchName) {
+        return jsonResponse({ ok: false, error: "No batch is assigned to your profile yet. Ask Admin to assign your batch first." }, 400);
+      }
+      const allBatches = await getBatchRowsHybrid(env, studentSheetId);
+      const bat = allBatches.find((b) => String(b.name || "").trim().toLowerCase() === batchName.toLowerCase());
+      const nowStr = getIstParts().fullStr;
+
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO weekly_feedback_submissions (week_key, submission_hash, submitted_at) VALUES (?, ?, ?)")
+          .bind(weekKey, subHash, nowStr),
+        env.DB.prepare(
+          `INSERT INTO weekly_feedback
+           (week_key, batch_name, donor, faculty_email, faculty_name, q_concepts, q_explanation, q_practicals, q_doubts, q_theory_pct, q_interview_qns, q_on_time, suggestions, submitted_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(
+          weekKey, batchName, bat?.donor || stu?.donor || "", bat?.faculty_email || "", bat?.faculty_name || stu?.trainer || "",
+          qConcepts, qExplanation, qPracticals, qDoubts, qTheoryPct, qInterviewQns, qOnTime, suggestions, nowStr
+        ),
+      ]);
+
+      return jsonResponse({ ok: true, week_key: weekKey, message: `Anonymous feedback submitted for ${batchName} (${weekKey}). Your identity is completely concealed.` });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
 
   return null;
 }
