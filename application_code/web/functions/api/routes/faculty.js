@@ -739,5 +739,79 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
     }
   }
 
+  // =========================================================================
+  // HIERARCHICAL CURRICULUM: Course -> Main Topic -> Subtopic
+  // =========================================================================
+  if (path === "/api/faculty/curriculum" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: true, items: [] });
+    try {
+      await ensureGeoTables(env);
+      const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
+      const batchFilter = String(url.searchParams.get("batch") || "").trim().toLowerCase();
+      const res = await env.DB.prepare("SELECT * FROM curriculum_subtopics ORDER BY course_name ASC, batch_name ASC, main_topic ASC, rowid ASC").all();
+      const items = (res.results || []).filter((r) => {
+        if (!isGeneric && String(r.faculty_email || "").toLowerCase() !== auth.email.toLowerCase()) return false;
+        if (batchFilter && String(r.batch_name || "").toLowerCase() !== batchFilter) return false;
+        return true;
+      });
+      return jsonResponse({ ok: true, items });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/faculty/curriculum-mark-covered" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const subId = String(body.id || "").trim();
+      const row = await env.DB.prepare("SELECT * FROM curriculum_subtopics WHERE id = ? LIMIT 1").bind(subId).first();
+      if (!row) return jsonResponse({ ok: false, error: "Subtopic not found." }, 404);
+      if (row.status === "Covered" && row.assessment_id) {
+        return jsonResponse({ ok: false, error: "Subtopic is already marked Covered and its test is live." }, 409);
+      }
+
+      const accessToken = env.GOOGLE_SERVICE_ACCOUNT_JSON ? await getGoogleAccessToken(env) : null;
+      const subjectLabel = `${row.course_name} — ${row.main_topic}`;
+      const { questions, source } = accessToken
+        ? await pickMcqsForTopic(env, row.main_topic || row.course_name, row.subtopic_name, 15, accessToken)
+        : { questions: [], source: "No Sheets Token" };
+      if (!questions.length) {
+        return jsonResponse({ ok: false, error: "Could not find matching MCQs in the Central Repository for this subtopic." }, 500);
+      }
+
+      const assessmentId = makeId("ASM");
+      const now = istNowStr();
+      const title = `${row.main_topic}: ${row.subtopic_name}`;
+      await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO assessments (id, topic_id, subject, topic, donor, batch, faculty_email, faculty_name, title, questions_json, created_at, status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Active')`
+        ).bind(assessmentId, row.id, subjectLabel, row.subtopic_name, row.donor || "", row.batch_name, row.faculty_email || "", row.faculty_name || "", title, JSON.stringify(questions), now),
+        env.DB.prepare("UPDATE curriculum_subtopics SET status='Covered', covered_at=?, assessment_id=? WHERE id=?")
+          .bind(now, assessmentId, row.id),
+      ]);
+
+      return jsonResponse({
+        ok: true,
+        assessment_id: assessmentId,
+        question_count: questions.length,
+        source,
+        message: `Marked "${row.subtopic_name}" Covered and generated ${questions.length} MCQs (${source})!`,
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
   return null;
 }

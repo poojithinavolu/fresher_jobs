@@ -105,6 +105,10 @@
               <div class="field"><label>Location *</label><input id="regLocation" type="text" placeholder="City" required /></div>
               <div class="field"><label>Trainer Reporting To *</label><input id="regTrainer" type="text" required /></div>
             </div>
+            <div class="field">
+              <label>Batch Enrolled In (Auto-loads your completed topic tests!)</label>
+              <select id="regBatch"><option value="">-- Select Your Batch (Optional) --</option></select>
+            </div>
             <button type="submit" class="btn-brand">Create Student Account</button>
           </form>
         </div>
@@ -197,7 +201,8 @@
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" data-stu-tab="dashboard" onclick="switchPortalTab('student','dashboard')">📊 Dashboard</button>
         <button type="button" class="nav-item" data-stu-tab="jobs" onclick="switchPortalTab('student','jobs')">💼 Job Board</button>
-        <button type="button" class="nav-item" data-stu-tab="assessments" onclick="switchPortalTab('student','assessments')">📝 Topic Assessments</button>
+        <button type="button" class="nav-item" data-stu-tab="assessments" onclick="switchPortalTab('student','assessments')">📝 Topic Tests</button>
+        <button type="button" class="nav-item" data-stu-tab="jobtests" onclick="switchPortalTab('student','jobtests')">💼 Job Tests</button>
         <button type="button" class="nav-item" data-stu-tab="applications" onclick="switchPortalTab('student','applications')">🏆 Scores &amp; Apps</button>
         <button type="button" class="nav-item" data-stu-tab="feedback" onclick="switchPortalTab('student','feedback')">💬 Weekly Feedback</button>
         <button type="button" class="nav-item" data-stu-tab="profile" onclick="switchPortalTab('student','profile')">👤 My Profile</button>
@@ -334,14 +339,37 @@
           <div id="studentCardsGrid" class="cards-grid"></div>
         </section>
 
-        <!-- TAB: TOPIC ASSESSMENTS -->
+        <!-- TAB: TOPIC TESTS (Course -> Topic -> Subtopic) -->
         <section id="stu-tab-assessments" class="hidden">
           <div class="panel-card">
             <div class="panel-header">
-              <h2>📝 Trainer-Assigned Topic Assessments</h2>
+              <h2>📝 Topic Tests (Course → Topic → Subtopic)</h2>
               <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentAssessments()">↻ Refresh</button>
             </div>
             <div id="stuAssessmentsList">Loading...</div>
+          </div>
+        </section>
+
+        <!-- TAB: JOB TESTS (SEPARATE FROM TOPIC TESTS) -->
+        <section id="stu-tab-jobtests" class="hidden">
+          <div id="stuJobTestResultBanner" class="alert" style="margin-top:0;margin-bottom:14px;"></div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>💼 Completed Job Tests &amp; Scores <span id="stuJobTestScoresCount" class="badge badge-info">0</span></h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Submitted</th><th>Title</th><th>Company</th><th>Score</th><th>Result</th></tr></thead>
+                <tbody id="stuJobTestScoresBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>⚡ Practice Job-Specific Tests (Active 72h Roles)</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentJobs()">↻ Refresh</button>
+            </div>
+            <div id="stuAvailJobTests" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;">Loading...</div>
           </div>
         </section>
 
@@ -630,6 +658,18 @@
 
         <!-- TAB: TOPICS & AUTO-ASSESSMENT -->
         <section id="fac-tab-topics" class="hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>🎓 Curriculum Progress (Course → Batch → Topic → Subtopic)</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="facCurrBatchFilter" style="width:auto;" onchange="loadFacultyCurriculum()"><option value="">All Batches</option></select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyCurriculum()">↻ Refresh</button>
+              </div>
+            </div>
+            <div id="facCurrCourseFilters" class="fac-subtabs" style="margin-bottom:12px;"></div>
+            <div id="facCurriculumTree"><p style="color:var(--muted);margin:0;">Loading structured curriculum...</p></div>
+          </div>
+
           <div class="panel-card">
             <div class="panel-header"><h2>➕ Add New Topic / Subject</h2></div>
             <form id="facAddTopicForm" class="grid-2">
@@ -1328,13 +1368,28 @@
     </div>
   </div>
 
-  <script src="/js/core.js?v=20"></script>
-  <script src="/js/auth.js?v=20"></script>
-  <script src="/js/student.js?v=20"></script>
-  <script src="/js/faculty.js?v=20"></script>
+  <!-- HOT TOPIC ROLE-BY-ROLE DRILL-DOWN MODAL -->
+  <div id="hotTopicDetailModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeHotTopicDetailModal()">
+    <div class="modal-card" style="max-width:740px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <h2 id="htDetailTitle" style="margin:0;font-size:1.15rem;">Hot Topic Breakdown</h2>
+          <p id="htDetailSub" style="margin:3px 0 0;font-size:0.82rem;color:var(--muted);"></p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeHotTopicDetailModal()">✕ Close</button>
+      </div>
+      <div id="htDetailBody">Loading...</div>
+    </div>
+  </div>
+
+  <script src="/js/core.js?v=21"></script>
+  <script src="/js/auth.js?v=21"></script>
+  <script src="/js/student.js?v=21"></script>
+  <script src="/js/faculty.js?v=21"></script>
   <script src="/js/hr.js?v=15"></script>
   <script src="/js/admin.js?v=20"></script>
+  <script src="/js/curriculum.js?v=21"></script>
   <script src="/js/pwa_geo.js?v=15"></script>
-  <script src="/js/boot.js?v=15"></script>
+  <script src="/js/boot.js?v=21"></script>
 </body>
 </html>

@@ -44,6 +44,7 @@ import {
   pickMcqsForTopic,
   fetchGithubJsonFile,
 } from "../lib/sheets.js";
+import { buildHotTopicDetail } from "../lib/hot_topics_map.js";
 import {
   isD1Enabled,
   bgMirror,
@@ -340,6 +341,20 @@ export async function handleHrRoutes(context, url, path, cfg) {
       extra_session_picks: hotSkills.slice(0, 5),
       top_categories: topCategories,
     });
+  }
+
+  // =========================================================================
+  // HOT TOPIC DRILL-DOWN BY JOB ROLE & SUBTOPICS
+  // =========================================================================
+  if (path === "/api/hot-topics/detail" && request.method === "GET") {
+    const role = await resolveRole(request, env);
+    if (!role) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+    const skill = String(url.searchParams.get("skill") || "").trim();
+    if (!skill) return jsonResponse({ ok: false, error: "skill parameter required" }, 400);
+    const fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env);
+    const jobs = Array.isArray(fileRes.data?.jobs) ? fileRes.data.jobs : [];
+    const detail = buildHotTopicDetail(skill, jobs);
+    return jsonResponse({ ok: true, ...detail });
   }
 
   // =========================================================================

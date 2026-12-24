@@ -87,6 +87,7 @@ document.getElementById("studentRegisterForm").addEventListener("submit", async 
     experience_type: expType,
     location: document.getElementById("regLocation").value.trim(),
     trainer: document.getElementById("regTrainer").value.trim(),
+    batch: document.getElementById("regBatch")?.value || "",
   };
   try {
     const res = await fetch("/api/student-register", {
@@ -192,7 +193,7 @@ function switchPortalTab(role, tab) {
   if (window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: "smooth" });
 
   const titles = {
-    student: { dashboard: "Student Dashboard", jobs: "Verified Job Board", assessments: "Topic Assessments", applications: "My Applications & Scores", feedback: "Anonymous Weekly Feedback", profile: "My Profile" },
+    student: { dashboard: "Student Dashboard", jobs: "Verified Job Board", assessments: "Topic Tests (Course → Subtopic)", jobtests: "Job-Specific Assessments", applications: "Scores & Job Applications", feedback: "Anonymous Weekly Feedback", profile: "My Profile" },
     faculty: { dashboard: "Faculty Dashboard", attendance: "Mark Batch Attendance", topics: "Topics & Auto-Assessment", results: "Student Marks & Attendance", feedback: "Anonymous Batch Feedback" },
     hr: { scraper: "Run Job Scraper", runs: "Recent Scrape Runs", jobs: "Scraped Jobs & HR Contacts" },
     admin: { overview: "Admin Overview", topics: "Donors & Subject Topics", batches: "Batches & Student Upload", faculty: "Faculty Directory", usage: "Daily Usage Tracker & Alerts", feedback: "Weekly Feedback Analytics", admins: "Admin Accounts (1 Master + 2 Sub)", settings: "Portal Settings" },
@@ -201,6 +202,7 @@ function switchPortalTab(role, tab) {
   if (topEl && titles[role]?.[tab]) topEl.textContent = titles[role][tab];
 
   if (role === "student" && tab === "applications") loadStudentApplications();
+  if (role === "student" && tab === "jobtests") { loadStudentApplications(); if (typeof renderAvailableJobTests === "function") renderAvailableJobTests(); }
   if (role === "student" && tab === "feedback" && typeof loadStudentFeedbackStatus === "function") loadStudentFeedbackStatus();
   if (role === "faculty" && tab === "results") loadFacultyResults();
   if (role === "faculty" && tab === "feedback" && typeof loadFacultyFeedback === "function") loadFacultyFeedback();

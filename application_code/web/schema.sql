@@ -268,3 +268,23 @@ CREATE TABLE IF NOT EXISTS weekly_feedback (
 );
 CREATE INDEX IF NOT EXISTS idx_wf_batch_week ON weekly_feedback(batch_name, week_key);
 CREATE INDEX IF NOT EXISTS idx_wf_faculty_week ON weekly_feedback(faculty_email, week_key);
+
+-- Curriculum Hierarchy: Course -> Main Topic -> Subtopic (mapped to Faculty & Batch)
+CREATE TABLE IF NOT EXISTS curriculum_subtopics (
+  id TEXT PRIMARY KEY,
+  batch_name TEXT NOT NULL,
+  donor TEXT,
+  course_name TEXT NOT NULL,
+  main_topic TEXT NOT NULL,
+  subtopic_name TEXT NOT NULL,
+  faculty_email TEXT,
+  faculty_name TEXT,
+  status TEXT DEFAULT 'Pending',
+  completion_pct TEXT,
+  covered_at TEXT,
+  assessment_id TEXT,
+  source_row INTEGER,
+  created_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_curr_batch ON curriculum_subtopics(batch_name);
+CREATE INDEX IF NOT EXISTS idx_curr_faculty ON curriculum_subtopics(faculty_email);

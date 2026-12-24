@@ -8,7 +8,7 @@ async function initFacultyPortal() {
   const greetEl = document.getElementById("facMobGreeting");
   if (greetEl) greetEl.textContent = `Hi, ${firstName} 👋`;
   document.getElementById("facAttDate").value = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-  await Promise.all([loadGeofenceStatus("faculty", true), loadHotTopics("fac", true), loadFacultyDashboard(), loadFacultyTopics()]);
+  await Promise.all([loadGeofenceStatus("faculty", true), loadHotTopics("fac", true), loadFacultyDashboard(), loadFacultyTopics(), (typeof loadFacultyCurriculum === "function" ? loadFacultyCurriculum() : Promise.resolve())]);
 }
 
 async function loadFacultyDashboard() {

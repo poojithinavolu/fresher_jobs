@@ -128,15 +128,15 @@ async function loadHotTopics(prefix, isFaculty = false) {
               ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.7rem;margin-top:6px;" onclick="scheduleHotTopic('${esc(s.name)}')">+ Schedule Topic</button>`
               : "";
             return `
-              <div style="padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;">
+              <div onclick="openHotTopicDetail('${esc(s.name)}')" style="cursor:pointer;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent,#0a558c)'" onmouseout="this.style.borderColor='var(--border)'">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <strong style="font-size:0.86rem;">${esc(s.name)}</strong>
+                  <strong style="font-size:0.86rem;">${esc(s.name)} ↗</strong>
                   <span class="badge badge-info">${s.count} jobs · ${s.pct}%</span>
                 </div>
                 <div style="height:5px;background:#e2e8f0;border-radius:99px;margin:6px 0 4px;overflow:hidden;">
                   <div style="height:100%;width:${w}%;background:var(--accent,#0a558c);border-radius:99px;"></div>
                 </div>
-                <div style="font-size:0.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${compTxt ? esc(compTxt) : "Multiple companies"}</div>
+                <div style="font-size:0.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${compTxt ? esc(compTxt) : "Tap to see role-wise subtopics"}</div>
                 ${actBtn}
               </div>`;
           })
@@ -147,13 +147,13 @@ async function loadHotTopics(prefix, isFaculty = false) {
   }
 }
 
-function scheduleHotTopic(skillName) {
+function scheduleHotTopic(skillName, subtopic = "") {
   switchPortalTab("faculty", "topics");
   const sub = document.getElementById("facTopicSubject");
   const top = document.getElementById("facTopicName");
   if (sub) sub.value = skillName;
   if (top) {
-    top.value = `${skillName} — Interview Prep & Extra Session`;
+    top.value = subtopic ? `${skillName}: ${subtopic}` : `${skillName} — Interview Prep & Extra Session`;
     top.focus();
   }
 }

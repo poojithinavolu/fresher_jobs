@@ -262,7 +262,11 @@ async function loadStudentAssessments() {
         : `<p style="color:var(--muted);margin:0;">No topic assessments assigned yet.</p>`;
 
     document.getElementById("stuDashAssessments").innerHTML = renderList(pending.slice(0, 4));
-    document.getElementById("stuAssessmentsList").innerHTML = renderList(studentAssessmentsCache);
+    if (typeof renderStudentTopicTestsGrouped === "function") {
+      renderStudentTopicTestsGrouped(studentAssessmentsCache);
+    } else {
+      document.getElementById("stuAssessmentsList").innerHTML = renderList(studentAssessmentsCache);
+    }
     renderStudentTopicPie(studentAssessmentsCache);
   } catch (err) {
     document.getElementById("stuAssessmentsList").innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
@@ -394,8 +398,13 @@ async function loadStudentApplications() {
 
     const topicBody = document.getElementById("stuTopicScoresBody");
     const jobBody = document.getElementById("stuJobScoresBody");
+    const jobTestBody = document.getElementById("stuJobTestScoresBody");
+    const jobTestCount = document.getElementById("stuJobTestScoresCount");
     if (topicBody) topicBody.innerHTML = renderScoreRows(topicScores, "No topic assessments completed yet.");
     if (jobBody) jobBody.innerHTML = renderScoreRows(jobScores, "No job assessments completed yet.");
+    if (jobTestBody) jobTestBody.innerHTML = renderScoreRows(jobScores, "No job assessments completed yet. Pick any active job below to practice!");
+    if (jobTestCount) jobTestCount.textContent = jobScores.length;
+    renderAvailableJobTests();
   } catch { /* ignore */ }
 }
 
@@ -507,14 +516,16 @@ async function submitAssessment() {
     saveErr = err?.message || "Could not save score to server.";
   }
 
-  // Refresh lists so new score immediately reflects in Scores & Applications
+  // Refresh lists so new score immediately reflects in Scores & Job Tests
   await Promise.allSettled([loadStudentAssessments(), loadStudentApplications()]);
 
   if (submitBtn) submitBtn.textContent = "Submit Assessment";
   closeAssessmentModal();
-  switchPortalTab("student", "applications");
+  const isJob = String(ctx.assessment_type || "").toLowerCase() === "job";
+  switchPortalTab("student", isJob ? "jobtests" : "applications");
 
-  const banner = document.getElementById("stuAppsResultBanner");
+  const bannerId = isJob ? "stuJobTestResultBanner" : "stuAppsResultBanner";
+  const banner = document.getElementById(bannerId);
   if (banner) {
     banner.className = `alert show ${saveErr ? "alert-err" : pct >= 60 ? "alert-ok" : "alert-warn"}`;
     banner.innerHTML =
@@ -522,9 +533,34 @@ async function submitAssessment() {
       `<span><strong>${saveErr ? "⚠️ Score not saved:" : pct >= 60 ? "🎉 Assessment Passed:" : "📝 Assessment Submitted:"}</strong> ` +
       `${esc(ctx.title)} — <strong>${score} / ${qs.length} (${pct}%)</strong>` +
       `${saveErr ? ` (${esc(saveErr)})` : ` · ${statusLabel}`}</span>` +
-      `<button type="button" aria-label="Dismiss" style="border:none;background:transparent;font-weight:800;cursor:pointer;color:inherit;" onclick="this.closest('#stuAppsResultBanner').className='alert'">✕</button>` +
+      `<button type="button" aria-label="Dismiss" style="border:none;background:transparent;font-weight:800;cursor:pointer;color:inherit;" onclick="this.closest('#${bannerId}').className='alert'">✕</button>` +
       `</div>`;
   }
+}
+
+function renderAvailableJobTests() {
+  const host = document.getElementById("stuAvailJobTests");
+  if (!host) return;
+  const jobs = (studentJobsCache || []).slice(0, 18);
+  if (!jobs.length) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;">No active 72h jobs loaded yet.</p>`;
+    return;
+  }
+  host.innerHTML = jobs
+    .map((j) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;">
+        <div style="min-width:0;">
+          <strong style="font-size:0.88rem;">${esc(j.title)}</strong>
+          <div style="font-size:0.76rem;color:var(--muted);">${esc(j.company)} · ${esc(j.tech_category || "Fresher")}</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm"
+          data-url="${esc(j.apply_url || "")}"
+          data-title="${esc(j.title || "")}"
+          data-company="${esc(j.company || "")}"
+          data-skills="${esc(j.required_skills || j.tech_category || "")}"
+          onclick="openJobAssessment(this)">Start Test →</button>
+      </div>`)
+    .join("");
 }
 
 function closeAssessmentModal() {

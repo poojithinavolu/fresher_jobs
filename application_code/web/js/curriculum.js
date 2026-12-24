@@ -1,0 +1,275 @@
+// =========================================================
+// MODULAR CURRICULUM TREE (Course -> Main Topic -> Subtopic)
+// + HOT TOPICS ROLE-BASED DRILL-DOWN MODAL
+// =========================================================
+let _facCurriculumCache = [];
+let _facCurrCourseFilter = "";
+
+async function loadFacultyCurriculum() {
+  const host = document.getElementById("facCurriculumTree");
+  const filterHost = document.getElementById("facCurrCourseFilters");
+  if (!host) return;
+  try {
+    const batchSel = document.getElementById("facCurrBatchFilter");
+    const selBatch = batchSel ? batchSel.value : "";
+    const data = await apiFetch(`/api/faculty/curriculum${selBatch ? `?batch=${encodeURIComponent(selBatch)}` : ""}`);
+    _facCurriculumCache = data.items || [];
+
+    if (batchSel && batchSel.options.length <= 1) {
+      const allBatches = [...new Set(_facCurriculumCache.map((x) => x.batch_name).filter(Boolean))].sort();
+      batchSel.innerHTML = `<option value="">All Batches</option>` + allBatches.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+    }
+
+    const courses = [...new Set(_facCurriculumCache.map((x) => x.course_name).filter(Boolean))].sort();
+    if (filterHost) {
+      filterHost.innerHTML =
+        `<button type="button" class="fac-subtab ${!_facCurrCourseFilter ? "active" : ""}" onclick="setFacCurrCourseFilter('')">All Courses (${_facCurriculumCache.length})</button>` +
+        courses
+          .map((c) => {
+            const cnt = _facCurriculumCache.filter((x) => x.course_name === c).length;
+            return `<button type="button" class="fac-subtab ${_facCurrCourseFilter === c ? "active" : ""}" onclick="setFacCurrCourseFilter('${esc(c)}')">${esc(c)} (${cnt})</button>`;
+          })
+          .join("");
+    }
+    renderFacultyCurriculumTree();
+  } catch (err) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;">${esc(err.message)}</p>`;
+  }
+}
+
+function setFacCurrCourseFilter(course) {
+  _facCurrCourseFilter = course;
+  loadFacultyCurriculum();
+}
+
+function renderFacultyCurriculumTree() {
+  const host = document.getElementById("facCurriculumTree");
+  if (!host) return;
+  const rows = _facCurrCourseFilter
+    ? _facCurriculumCache.filter((x) => x.course_name === _facCurrCourseFilter)
+    : _facCurriculumCache;
+
+  if (!rows.length) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;">No structured curriculum subtopics found yet.</p>`;
+    return;
+  }
+
+  // Group: Course -> Batch -> Main Topic -> Subtopics[]
+  const courseMap = new Map();
+  for (const r of rows) {
+    const cKey = r.course_name || "General Course";
+    if (!courseMap.has(cKey)) courseMap.set(cKey, new Map());
+    const batchMap = courseMap.get(cKey);
+    const bKey = r.batch_name || "General Batch";
+    if (!batchMap.has(bKey)) batchMap.set(bKey, new Map());
+    const topicMap = batchMap.get(bKey);
+    const tKey = r.main_topic || "Core";
+    if (!topicMap.has(tKey)) topicMap.set(tKey, []);
+    topicMap.get(tKey).push(r);
+  }
+
+  host.innerHTML = [...courseMap.entries()]
+    .map(([courseName, batchMap]) => {
+      const courseRows = [...batchMap.values()].flatMap((tm) => [...tm.values()].flat());
+      const covCnt = courseRows.filter((x) => x.status === "Covered").length;
+      const pct = courseRows.length ? Math.round((covCnt / courseRows.length) * 100) : 0;
+
+      const batchesHtml = [...batchMap.entries()]
+        .map(([batchName, topicMap]) => {
+          const topicsHtml = [...topicMap.entries()]
+            .map(([mainTopic, subs]) => {
+              const tCov = subs.filter((s) => s.status === "Covered").length;
+              return `
+                <details style="margin:6px 0;border:1px solid var(--border);border-radius:10px;background:#fff;padding:8px 12px;" ${tCov < subs.length ? "open" : ""}>
+                  <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:0.86rem;">
+                    <span>📂 ${esc(mainTopic)}</span>
+                    <span class="badge ${tCov === subs.length ? "badge-success" : "badge-info"}">${tCov}/${subs.length} Covered</span>
+                  </summary>
+                  <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                    ${subs
+                      .map((s) => {
+                        const isCov = s.status === "Covered";
+                        return `
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:8px;background:${isCov ? "#f0fdf4" : "#f8fafc"};border:1px solid ${isCov ? "#bbf7d0" : "#e2e8f0"};">
+                            <div>
+                              <strong style="font-size:0.83rem;">${esc(s.subtopic_name)}</strong>
+                              <span style="font-size:0.72rem;color:var(--muted);margin-left:6px;">${isCov && s.assessment_id ? "✅ Test Ready" : isCov ? "✅ Covered" : "⏳ Pending"}</span>
+                            </div>
+                            ${
+                              isCov
+                                ? `<span class="badge badge-success">Covered</span>`
+                                : `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:0.74rem;" onclick="markCurriculumSubtopicCovered('${esc(s.id)}',this)">✓ Mark Covered &amp; Auto-Test</button>`
+                            }
+                          </div>`;
+                      })
+                      .join("")}
+                  </div>
+                </details>`;
+            })
+            .join("");
+
+          return `
+            <div style="margin:10px 0;padding:10px 12px;border-radius:11px;background:#f8fafc;border:1px solid var(--border);">
+              <div style="font-weight:800;font-size:0.88rem;margin-bottom:6px;">🏷️ ${esc(batchName)}</div>
+              ${topicsHtml}
+            </div>`;
+        })
+        .join("");
+
+      return `
+        <details open style="margin-bottom:14px;border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;background:#fff;">
+          <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:1rem;">🎓 ${esc(courseName)}</strong>
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="badge badge-purple">${covCnt}/${courseRows.length} subtopics (${pct}%)</span>
+            </span>
+          </summary>
+          <div style="height:6px;background:#e2e8f0;border-radius:99px;margin:8px 0 10px;overflow:hidden;">
+            <div style="height:100%;width:${pct}%;background:var(--accent,#0d9488);border-radius:99px;"></div>
+          </div>
+          ${batchesHtml}
+        </details>`;
+    })
+    .join("");
+}
+
+async function markCurriculumSubtopicCovered(subId, btn) {
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Generating Test...";
+  }
+  clearAlert("facTopicFeedback");
+  try {
+    const res = await apiFetch("/api/faculty/curriculum-mark-covered", {
+      method: "POST",
+      body: JSON.stringify({ id: subId }),
+    });
+    showAlert("facTopicFeedback", res.message || "Subtopic marked Covered & test generated!");
+    await Promise.all([loadFacultyCurriculum(), loadFacultyDashboard()]);
+  } catch (err) {
+    showAlert("facTopicFeedback", err.message, true);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "✓ Mark Covered & Auto-Test";
+    }
+  }
+}
+
+// Group student Topic Tests cleanly by Course -> Main Topic -> Subtopic
+function renderStudentTopicTestsGrouped(assessments) {
+  const host = document.getElementById("stuAssessmentsList");
+  if (!host) return;
+  if (!assessments || !assessments.length) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;">No topic assessments assigned to your batch yet.</p>`;
+    return;
+  }
+
+  // Parse subject="Course — Main Topic" back into hierarchy cleanly
+  const courseMap = new Map();
+  for (const a of assessments) {
+    const rawSubj = String(a.subject || "General Course");
+    const parts = rawSubj.split(/\s+[—–-]\s+/);
+    const courseName = parts.length >= 2 ? parts[0].trim() : rawSubj;
+    const mainTopic = parts.length >= 2 ? parts.slice(1).join(" — ").trim() : "Core Topics";
+    if (!courseMap.has(courseName)) courseMap.set(courseName, new Map());
+    const tm = courseMap.get(courseName);
+    if (!tm.has(mainTopic)) tm.set(mainTopic, []);
+    tm.get(mainTopic).push(a);
+  }
+
+  host.innerHTML = [...courseMap.entries()]
+    .map(([courseName, topicMap]) => {
+      const allInCourse = [...topicMap.values()].flat();
+      const doneCnt = allInCourse.filter((x) => Boolean(x.result)).length;
+      const topicsHtml = [...topicMap.entries()]
+        .map(([mainTopic, list]) => `
+          <details open style="margin:8px 0;border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:#fff;">
+            <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:0.88rem;">
+              <span>📂 ${esc(mainTopic)}</span>
+              <span class="badge badge-neutral">${list.length} test${list.length === 1 ? "" : "s"}</span>
+            </summary>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+              ${list
+                .map((a) => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#f8fafc;flex-wrap:wrap;">
+                    <div>
+                      <strong style="font-size:0.88rem;">${esc(a.topic || a.title)}</strong>
+                      <div style="font-size:0.76rem;color:var(--muted);">${a.questions.length} MCQs · Assigned ${esc(a.created_at)}</div>
+                    </div>
+                    <div>
+                      ${
+                        a.result
+                          ? `<span class="badge ${a.result.percentage >= 60 ? "badge-success" : "badge-danger"}">Completed: ${a.result.score}/${a.result.total} (${a.result.percentage}%)</span>`
+                          : `<button type="button" class="btn btn-primary btn-sm" onclick="openTopicAssessment('${esc(a.id)}')">Start Test →</button>`
+                      }
+                    </div>
+                  </div>`)
+                .join("")}
+            </div>
+          </details>`)
+        .join("");
+      return `
+        <details open style="margin-bottom:14px;border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;background:#fff;">
+          <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:1rem;">🎓 ${esc(courseName)}</strong>
+            <span class="badge badge-info">${doneCnt}/${allInCourse.length} completed</span>
+          </summary>
+          ${topicsHtml}
+        </details>`;
+    })
+    .join("");
+}
+
+// =========================================================
+// HOT TOPIC ROLE-BASED DRILL-DOWN MODAL
+// =========================================================
+async function openHotTopicDetail(skillName) {
+  const modal = document.getElementById("hotTopicDetailModal");
+  const titleEl = document.getElementById("htDetailTitle");
+  const subEl = document.getElementById("htDetailSub");
+  const bodyEl = document.getElementById("htDetailBody");
+  if (!modal || !bodyEl) return;
+
+  titleEl.textContent = `🔥 ${skillName} — Subtopics by Job Role`;
+  subEl.textContent = "Analyzing matching scraped job requirements...";
+  bodyEl.innerHTML = `<p style="color:var(--muted);">Loading role-wise breakdown...</p>`;
+  modal.classList.remove("hidden");
+
+  try {
+    const data = await apiFetch(`/api/hot-topics/detail?skill=${encodeURIComponent(skillName)}`);
+    const isFaculty = getRole() === "faculty";
+    subEl.textContent = `${data.matching_jobs || 0} matching job(s)${data.companies?.length ? ` · Top hiring: ${data.companies.slice(0, 4).join(", ")}` : ""}`;
+
+    const roles = data.roles || [];
+    if (!roles.length) {
+      bodyEl.innerHTML = `<p style="color:var(--muted);">No role-wise subtopics found for ${esc(skillName)}.</p>`;
+      return;
+    }
+
+    bodyEl.innerHTML = roles
+      .map((r) => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:0.96rem;">💼 ${esc(r.role)}</strong>
+            <span class="badge badge-info">${r.job_count} matching jobs</span>
+          </div>
+          ${r.co_skills?.length ? `<div style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;"><strong>Often asked together:</strong> ${esc(r.co_skills.join(", "))}</div>` : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${r.subtopics
+              .map((st) =>
+                isFaculty
+                  ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.76rem;padding:4px 10px;" onclick="closeHotTopicDetailModal(); scheduleHotTopic('${esc(skillName)}', '${esc(st)}')">+ ${esc(st)}</button>`
+                  : `<span class="badge badge-neutral" style="font-size:0.76rem;padding:5px 10px;">${esc(st)}</span>`
+              )
+              .join("")}
+          </div>
+        </div>`)
+      .join("");
+  } catch (err) {
+    bodyEl.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
+  }
+}
+
+function closeHotTopicDetailModal() {
+  document.getElementById("hotTopicDetailModal")?.classList.add("hidden");
+}

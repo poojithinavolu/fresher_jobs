@@ -74,15 +74,19 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
   if (path === "/api/student-config" && request.method === "GET") {
     try {
       if (isD1Enabled(env)) {
-        const res = await env.DB.prepare("SELECT key, value_csv FROM portal_config").all();
+        const [res, batRes] = await Promise.all([
+          env.DB.prepare("SELECT key, value_csv FROM portal_config").all(),
+          env.DB.prepare("SELECT name, donor, faculty_name FROM batches ORDER BY name ASC").all().catch(() => ({ results: [] })),
+        ]);
+        const cfg = { ...DEFAULT_CONFIG };
         if (res.results && res.results.length > 0) {
-          const cfg = { ...DEFAULT_CONFIG };
           for (const row of res.results) {
             const vals = String(row.value_csv || "").split(",").map((s) => s.trim()).filter(Boolean);
             if (row.key && vals.length > 0) cfg[row.key] = vals;
           }
-          return jsonResponse({ ok: true, ...cfg });
         }
+        const batches = (batRes.results || []).map((b) => ({ name: b.name, donor: b.donor || "", faculty_name: b.faculty_name || "" }));
+        return jsonResponse({ ok: true, ...cfg, batches });
       }
       if (!env.GOOGLE_SERVICE_ACCOUNT_JSON) {
         return jsonResponse({ ok: true, ...DEFAULT_CONFIG });
@@ -179,6 +183,7 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
       location: String(body.location || "").trim(),
       trainer: String(body.trainer || "").trim(),
     };
+    const batchName = String(body.batch || "").trim();
 
     for (const [k, v] of Object.entries(fields)) {
       if (!v) {
@@ -218,7 +223,7 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
         }
         await env.DB.prepare(
           `INSERT INTO students (email, registered_at, name, phone, password_hash, donor, college, skills, stream, graduation_year, experience_type, location, trainer, batch)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '')`
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
           .bind(
             fields.email,
@@ -233,7 +238,8 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
             fields.graduation_year,
             fields.experience_type,
             fields.location,
-            fields.trainer
+            fields.trainer,
+            batchName
           )
           .run();
 
@@ -265,7 +271,7 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
             name: fields.name, email: fields.email, phone: normPhone, project: fields.project,
             college: fields.college, skills: fields.skills, stream: fields.stream,
             graduation_year: fields.graduation_year, experience_type: fields.experience_type,
-            location: fields.location, trainer: fields.trainer, batch: "",
+            location: fields.location, trainer: fields.trainer, batch: batchName,
           },
         });
       }
