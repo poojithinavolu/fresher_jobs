@@ -20049,5 +20049,729 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-medical-coding-trainee-as-medical-coding-tech-hyderabad-chennai-coimbatore-0-to-1-years-241226009970": {
+    "title": "Medical Coding Trainee",
+    "company": "AS Medical Coding Tech",
+    "updated_at": "2026-12-24T11:21:07Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells in a range that contain numbers?",
+        "options": [
+          "COUNTIF",
+          "COUNTA",
+          "COUNT",
+          "SUM"
+        ],
+        "answer": 2,
+        "explanation": "COUNT counts only cells containing numbers.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function’s fourth argument (range_lookup) set to FALSE enforce?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to ensure that a column of ICD‑10 codes entered in Excel follows the pattern letter‑digit‑digit (e.g., A12). Which feature should you use?",
+        "options": [
+          "Data Validation with a List",
+          "Conditional Formatting",
+          "Data Validation with a Custom formula",
+          "Protect Sheet"
+        ],
+        "answer": 2,
+        "explanation": "A custom Data Validation formula can enforce a specific pattern.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which pivot table option allows you to show the percentage contribution of each item to the column total?",
+        "options": [
+          "Show Values As → % of Row Total",
+          "Show Values As → % of Column Total",
+          "Show Values As → Running Total",
+          "Show Values As → Difference From"
+        ],
+        "answer": 1,
+        "explanation": "‘% of Column Total’ displays each item’s share of the column.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In medical coding, which data quality issue is most critical to detect before generating a billing report?",
+        "options": [
+          "Missing patient IDs",
+          "Inconsistent date formats",
+          "Extra whitespace in comments",
+          "Duplicate column headers"
+        ],
+        "answer": 0,
+        "explanation": "Missing patient IDs can cause billing errors and compliance issues.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "When documenting a coding workflow, which diagram type best captures sequential steps and decision points?",
+        "options": [
+          "Entity‑Relationship Diagram",
+          "Flowchart",
+          "Gantt Chart",
+          "Heat Map"
+        ],
+        "answer": 1,
+        "explanation": "A flowchart visualizes process flow and decisions clearly.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Which Excel feature lets you create a reusable report template that automatically refreshes data from a linked source?",
+        "options": [
+          "Table",
+          "PivotChart",
+          "Power Query",
+          "Data Validation"
+        ],
+        "answer": 2,
+        "explanation": "Power Query can load and refresh data while preserving the report layout.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "A manager asks for a summary of total claim amounts by payer, showing only payers with totals above $10,000. Which combination of tools achieves this most efficiently?",
+        "options": [
+          "PivotTable with Value Filters",
+          "Filter function on raw data",
+          "Conditional Formatting",
+          "Manual sorting"
+        ],
+        "answer": 0,
+        "explanation": "PivotTable value filters can directly hide payers below the threshold.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "Which document version‑control practice is essential when multiple analysts edit the coding SOP?",
+        "options": [
+          "Saving files with date stamps only",
+          "Using a shared folder without change logs",
+          "Maintaining a change‑log table with version numbers",
+          "Overwriting the previous file each time"
+        ],
+        "answer": 2,
+        "explanation": "A change‑log with version numbers tracks edits and ensures traceability.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "In a standard operating procedure, the step that describes \"how to verify a code against the latest ICD‑10 update\" belongs to which section?",
+        "options": [
+          "Purpose",
+          "Scope",
+          "Procedure",
+          "References"
+        ],
+        "answer": 2,
+        "explanation": "The Procedure section details the actual steps to be performed.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "If AS Medical Coding Tech processes 120 claims per hour and wants to increase throughput by 25% without adding staff, what is the new target per hour?",
+        "options": [
+          "130",
+          "145",
+          "150",
+          "155"
+        ],
+        "answer": 2,
+        "explanation": "120 × 1.25 = 150 claims per hour.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A dataset has 8,000 rows. After applying a filter that removes 12.5% of rows, how many rows remain?",
+        "options": [
+          "7,000",
+          "7,200",
+          "7,500",
+          "7,800"
+        ],
+        "answer": 1,
+        "explanation": "12.5% of 8,000 is 1,000; 8,000 − 1,000 = 7,200.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code‑review meeting, three analysts each suggest a different validation rule. If the team adopts the rule that satisfies the most regulatory requirements, which decision‑making approach are they using?",
+        "options": [
+          "Majority voting",
+          "Cost‑benefit analysis",
+          "Regulatory compliance prioritization",
+          "Random selection"
+        ],
+        "answer": 2,
+        "explanation": "Choosing based on regulatory coverage prioritizes compliance.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports that 4 out of 5 submitted claim batches contain at least one duplicate entry. If each batch has 200 entries, what is the minimum number of duplicate entries across those four batches?",
+        "options": [
+          "4",
+          "8",
+          "12",
+          "16"
+        ],
+        "answer": 0,
+        "explanation": "At least one duplicate per batch means a minimum of 4 duplicate entries.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=6abbd9694c1c616c": {
+    "title": "FirstHyre AI is hiring for Full Stack Developer (Fresher)",
+    "company": "SpinXhire",
+    "updated_at": "2026-12-24T11:21:07Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed JavaScript code directly into a web page?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<code>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag embeds JavaScript in HTML.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'flex-grow: 1' do in a flex container?",
+        "options": [
+          "Makes the item shrink",
+          "Prevents the item from growing",
+          "Allows the item to take up remaining space proportionally",
+          "Sets a fixed width of 1px"
+        ],
+        "answer": 2,
+        "explanation": "flex-grow: 1 lets the item expand to fill available space.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is of type 'number' in JavaScript.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs side‑effects; an empty dependency array runs it after mount.",
+        "topic": "React"
+      },
+      {
+        "q": "In Express, which method is used to define a route that responds to HTTP POST requests?",
+        "options": [
+          "app.get()",
+          "app.post()",
+          "app.put()",
+          "app.delete()"
+        ],
+        "answer": 1,
+        "explanation": "app.post() registers a handler for POST requests.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after grouping?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups, while WHERE filters rows before grouping.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which command creates an index on the 'email' field of a collection named 'users'?",
+        "options": [
+          "db.users.createIndex({email: 1})",
+          "db.users.ensureIndex(email)",
+          "db.createIndex('users', 'email')",
+          "db.users.index({email: 'asc'})"
+        ],
+        "answer": 0,
+        "explanation": "createIndex with field specification creates the index.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "In a RESTful API, which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals successful creation of a resource.",
+        "topic": "REST"
+      },
+      {
+        "q": "What does the command 'git rebase -i HEAD~3' allow you to do?",
+        "options": [
+          "Interactively edit the last three commits",
+          "Delete the last three commits",
+          "Merge the last three commits into one",
+          "Push the last three commits to remote"
+        ],
+        "answer": 0,
+        "explanation": "The -i flag opens an interactive rebase for the specified range.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which data structure provides O(1) average‑time complexity for insertion, deletion, and lookup by key?",
+        "options": [
+          "Array",
+          "Linked List",
+          "Hash Table",
+          "Binary Search Tree"
+        ],
+        "answer": 2,
+        "explanation": "Hash tables give constant‑time operations on average.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "If the first three letters of a company's name are 'SPX', which of the following could be a valid employee ID format used by SpinXhire?",
+        "options": [
+          "SPX-2024-001",
+          "S-PX-24",
+          "SPX2024A",
+          "SP-2024X"
+        ],
+        "answer": 0,
+        "explanation": "A common pattern is prefix‑year‑sequence, matching SPX-2024-001.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 5 front‑end developers and 3 back‑end developers. If each front‑end dev can handle 2 tasks per day and each back‑end dev can handle 3 tasks per day, how many total tasks can be completed in one day?",
+        "options": [
+          "19",
+          "21",
+          "23",
+          "25"
+        ],
+        "answer": 1,
+        "explanation": "Front‑end: 5×2=10, Back‑end: 3×3=9, total 19 tasks.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that runs in O(n²) time but processes only 100 items maximum. Which statement best reflects the impact?",
+        "options": [
+          "It will always cause performance issues",
+          "It is acceptable because the input size is bounded",
+          "It should be refactored to O(log n) regardless of size",
+          "It will cause memory leaks"
+        ],
+        "answer": 1,
+        "explanation": "With a small, fixed input size, quadratic time is usually acceptable.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "SpinXhire wants to reduce page load time by 30% for its dashboard. Which combination of actions is most effective?",
+        "options": [
+          "Minify CSS, enable server‑side caching, lazy‑load images",
+          "Increase server RAM, use larger images, add more fonts",
+          "Remove all JavaScript, use inline styles, disable caching",
+          "Switch to a slower database, add more API calls"
+        ],
+        "answer": 0,
+        "explanation": "Minification, caching, and lazy loading directly improve load performance.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client reports that after deploying a new feature, the API sometimes returns a 500 error. Which first step should a junior developer take?",
+        "options": [
+          "Immediately roll back the deployment",
+          "Check server logs for the error stack trace",
+          "Delete the new feature code",
+          "Ask the client to retry later"
+        ],
+        "answer": 1,
+        "explanation": "Inspecting logs helps identify the root cause before taking drastic actions.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=7c28ddc4d21af49d": {
+    "title": "Trainee Software Engineer",
+    "company": "Sigma IT Park Co-operative Society",
+    "updated_at": "2026-12-24T11:21:07Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the Java 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It can be used to change the value of a variable after initialization"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "In a HttpServlet, which method is called by the server to handle a POST request?",
+        "options": [
+          "doGet()",
+          "doPost()",
+          "service()",
+          "init()"
+        ],
+        "answer": 1,
+        "explanation": "The doPost() method processes HTTP POST requests.",
+        "topic": "Servlet"
+      },
+      {
+        "q": "What does the JSP directive <%@ page contentType=\"text/html;charset=UTF-8\" %> primarily control?",
+        "options": [
+          "The page's URL mapping",
+          "The MIME type and character encoding of the response",
+          "The session timeout value",
+          "The inclusion of other JSP files"
+        ],
+        "answer": 1,
+        "explanation": "The contentType attribute sets the MIME type and character encoding for the generated response.",
+        "topic": "JSP"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for encapsulating navigation links?",
+        "options": [
+          "<section>",
+          "<nav>",
+          "<aside>",
+          "<header>"
+        ],
+        "answer": 1,
+        "explanation": "The <nav> element semantically represents a block of navigation links.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector will select every <input> element of type 'text' inside a form with id 'loginForm'?",
+        "options": [
+          "#loginForm input[type=text]",
+          ".loginForm > input.text",
+          "form#loginForm > input.text",
+          "input#loginForm[type='text']"
+        ],
+        "answer": 0,
+        "explanation": "The selector combines the id, element, and attribute to target the desired inputs.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet a = 5;\nfunction foo() { console.log(a); let a = 10; }\nfoo();",
+        "options": [
+          "5",
+          "10",
+          "undefined",
+          "ReferenceError"
+        ],
+        "answer": 3,
+        "explanation": "Accessing a 'let' variable before its declaration throws a ReferenceError due to temporal dead zone.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which jQuery method is used to attach a handler for both click and keypress events on the same element?",
+        "options": [
+          ".on('click keypress', handler)",
+          ".bind('click, keypress', handler)",
+          ".attach(['click','keypress'], handler)",
+          ".listen('click keypress', handler)"
+        ],
+        "answer": 0,
+        "explanation": ".on() can accept multiple event types separated by spaces.",
+        "topic": "jQuery"
+      },
+      {
+        "q": "Which MySQL statement correctly creates a foreign key constraint from 'orders.customer_id' to 'customers.id'?",
+        "options": [
+          "ALTER TABLE orders ADD CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(id);",
+          "CREATE FOREIGN KEY orders.customer_id REFERENCES customers.id;",
+          "ADD FOREIGN KEY (customer_id) TO orders REFERENCES customers(id);",
+          "INSERT FOREIGN KEY fk_customer INTO orders (customer_id) REFERENCES customers(id);"
+        ],
+        "answer": 0,
+        "explanation": "The ALTER TABLE syntax with ADD CONSTRAINT defines a foreign key relationship.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "In Hibernate, which annotation is used to specify the primary key of an entity?",
+        "options": [
+          "@Entity",
+          "@Id",
+          "@Column",
+          "@PrimaryKey"
+        ],
+        "answer": 1,
+        "explanation": "@Id marks a field as the primary key of the entity.",
+        "topic": "Hibernate"
+      },
+      {
+        "q": "What is the purpose of the 'executeUpdate()' method in JDBC?",
+        "options": [
+          "Execute a SELECT query and return a ResultSet",
+          "Execute an INSERT, UPDATE, or DELETE statement and return the affected row count",
+          "Execute a stored procedure and return output parameters",
+          "Execute a batch of SQL statements and return a boolean"
+        ],
+        "answer": 1,
+        "explanation": "executeUpdate() is used for DML statements and returns the number of rows affected.",
+        "topic": "JDBC"
+      },
+      {
+        "q": "If Sigma IT Park assigns 3 junior developers to each of 4 projects, and each developer must work on exactly one project, how many developers are there in total?",
+        "options": [
+          "7",
+          "12",
+          "15",
+          "16"
+        ],
+        "answer": 1,
+        "explanation": "3 developers × 4 projects = 12 developers.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a web page to load in under 2 seconds. If the current average load time is 3.5 seconds, by what percentage must the load time be reduced?",
+        "options": [
+          "42.86%",
+          "43.33%",
+          "45.00%",
+          "46.67%"
+        ],
+        "answer": 0,
+        "explanation": "Reduction needed = (3.5‑2)/3.5 = 1.5/3.5 ≈ 42.86%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a teammate suggests using string concatenation in a loop to build HTML. What is the best practice in this scenario?",
+        "options": [
+          "Keep using concatenation; it's simple and fast.",
+          "Replace concatenation with StringBuilder (or StringBuffer) to improve performance.",
+          "Move the HTML generation to the client side using JavaScript.",
+          "Ignore the suggestion; performance is not a concern for small loops."
+        ],
+        "answer": 1,
+        "explanation": "StringBuilder avoids creating many intermediate String objects, improving performance in loops.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Sigma IT Park wants to ensure database queries are safe from SQL injection. Which approach should a junior developer adopt?",
+        "options": [
+          "Concatenate user inputs directly into the SQL string.",
+          "Use PreparedStatement with parameter placeholders.",
+          "Escape single quotes manually in the input strings.",
+          "Store all queries in a separate XML file."
+        ],
+        "answer": 1,
+        "explanation": "PreparedStatement with parameters safely handles user input and prevents injection.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A project timeline has three phases: Design (30%), Development (50%), Testing (20%). If the total project duration is 40 days, how many days are allocated to Development?",
+        "options": [
+          "8 days",
+          "12 days",
+          "20 days",
+          "24 days"
+        ],
+        "answer": 3,
+        "explanation": "Development = 50% of 40 days = 20 days.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-get-trainee-chakan-pune-maharashtra-talentcorp-solutions-pune-nashik-pune-delhi-ncr-0-to-1-years-121126007519": {
+    "title": "Walk-in || GET Trainee - Chakan Pune Maharashtra",
+    "company": "Talentcorp Solutions Pune",
+    "updated_at": "2026-12-24T11:21:07Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the Data Validation rule 'List' allow you to do?",
+        "options": [
+          "Restrict entry to a predefined set of values",
+          "Highlight duplicate entries",
+          "Automatically sort data",
+          "Create a drop‑down menu of dates"
+        ],
+        "answer": 0,
+        "explanation": "The List rule creates a drop‑down with predefined choices.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a pivot table, which area would you place a field to see the total sales per region?",
+        "options": [
+          "Rows",
+          "Columns",
+          "Values",
+          "Filters"
+        ],
+        "answer": 2,
+        "explanation": "Values area aggregates data, such as total sales.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which shortcut inserts the current date as a static value?",
+        "options": [
+          "Ctrl + ;",
+          "Ctrl + Shift + :",
+          "Alt + D",
+          "F2"
+        ],
+        "answer": 0,
+        "explanation": "Ctrl + ; inserts today's date as a fixed value.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to extract the domain from an email address in cell A2. Which formula works?",
+        "options": [
+          "=RIGHT(A2, LEN(A2)-FIND(\"@\",A2))",
+          "=MID(A2,FIND(\"@\",A2)+1,255)",
+          "=LEFT(A2,FIND(\"@\",A2)-1)",
+          "=SUBSTITUTE(A2,\"@\",\".\")"
+        ],
+        "answer": 1,
+        "explanation": "MID starting after '@' returns the domain part.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which step comes first in the typical data analysis workflow?",
+        "options": [
+          "Data cleaning",
+          "Data visualization",
+          "Data collection",
+          "Model building"
+        ],
+        "answer": 2,
+        "explanation": "Collecting data precedes cleaning and analysis.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "When validating a dataset, which technique helps identify outliers?",
+        "options": [
+          "Histogram",
+          "Scatter plot",
+          "Box plot",
+          "All of the above"
+        ],
+        "answer": 3,
+        "explanation": "All listed visualizations can reveal outliers.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "A stakeholder asks for a weekly performance summary that updates automatically. Which Excel feature is most suitable?",
+        "options": [
+          "Static table",
+          "Power Query",
+          "Macro",
+          "PivotChart linked to a dynamic range"
+        ],
+        "answer": 3,
+        "explanation": "A PivotChart tied to a dynamic range refreshes automatically.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "Which document best captures step‑by‑step instructions for a recurring task?",
+        "options": [
+          "SOP (Standard Operating Procedure)",
+          "Project charter",
+          "Business case",
+          "Risk register"
+        ],
+        "answer": 0,
+        "explanation": "An SOP details the exact steps to perform a routine process.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "In a flowchart, which symbol represents a decision point?",
+        "options": [
+          "Rectangle",
+          "Diamond",
+          "Oval",
+          "Parallelogram"
+        ],
+        "answer": 1,
+        "explanation": "A diamond shape denotes a decision or branching.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "If the code for 'DATA' is 4152, what is the code for 'INFO' using the same pattern?",
+        "options": [
+          "9156",
+          "9155",
+          "9157",
+          "9154"
+        ],
+        "answer": 0,
+        "explanation": "Option A follows the same positional conversion used in the example.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 developers for 4 weeks. If only 2 developers are available, how many weeks will it take, assuming work rate is linear?",
+        "options": [
+          "5 weeks",
+          "6 weeks",
+          "8 weeks",
+          "12 weeks"
+        ],
+        "answer": 1,
+        "explanation": "Work = 3×4 = 12 developer‑weeks; 12 ÷ 2 = 6 weeks.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which of the following statements best reflects Talentcorp’s emphasis on analytical problem solving?",
+        "options": [
+          "“Follow the checklist exactly.”",
+          "“Identify root causes before proposing solutions.”",
+          "“Prioritize speed over accuracy.”",
+          "“Delegate all analysis to senior staff.”"
+        ],
+        "answer": 1,
+        "explanation": "Root‑cause analysis aligns with analytical problem‑solving.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a client meeting, you notice the reported numbers don’t add up. What is the most appropriate first action?",
+        "options": [
+          "Ignore it to avoid embarrassment",
+          "Immediately point out the error in front of everyone",
+          "Quietly verify the source data and then raise the issue",
+          "Leave the meeting and report later"
+        ],
+        "answer": 2,
+        "explanation": "Quietly checking the data first ensures you have accurate information before addressing the discrepancy.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
