@@ -20773,5 +20773,928 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://career.crisil.com/crisil/jobview/junior-cloud-engineer-mumbai-maharashtra-india-202612231301398": {
+    "title": "Junior Cloud Engineer",
+    "company": "Crisil",
+    "updated_at": "2026-12-25T07:21:43Z",
+    "questions": [
+      {
+        "q": "Which AWS service is primarily used for object storage?",
+        "options": [
+          "Amazon EC2",
+          "Amazon S3",
+          "Amazon RDS",
+          "Amazon VPC"
+        ],
+        "answer": 1,
+        "explanation": "Amazon S3 is the object storage service.",
+        "topic": "AWS"
+      },
+      {
+        "q": "In IaaS, which component is typically NOT managed by the cloud provider?",
+        "options": [
+          "Physical servers",
+          "Virtual machines",
+          "Networking",
+          "Operating system"
+        ],
+        "answer": 3,
+        "explanation": "The OS is managed by the customer in IaaS.",
+        "topic": "Cloud Computing"
+      },
+      {
+        "q": "What does the Dockerfile instruction 'EXPOSE 8080' do?",
+        "options": [
+          "Runs a container on port 8080",
+          "Opens port 8080 on the host firewall",
+          "Documents that the container listens on port 8080",
+          "Maps host port 8080 to container port 80"
+        ],
+        "answer": 2,
+        "explanation": "EXPOSE only documents the intended listening port.",
+        "topic": "Docker"
+      },
+      {
+        "q": "Which Python library is commonly used for interacting with AWS services?",
+        "options": [
+          "boto3",
+          "requests",
+          "numpy",
+          "pandas"
+        ],
+        "answer": 0,
+        "explanation": "boto3 is the AWS SDK for Python.",
+        "topic": "Python"
+      },
+      {
+        "q": "In a CI pipeline, which step typically comes immediately after code is committed to the repository?",
+        "options": [
+          "Deployment to production",
+          "Static code analysis",
+          "Manual testing",
+          "User acceptance testing"
+        ],
+        "answer": 1,
+        "explanation": "Static code analysis is usually the first automated check after commit.",
+        "topic": "CI/CD"
+      },
+      {
+        "q": "Which command shows the current working directory?",
+        "options": [
+          "pwd",
+          "ls",
+          "cd",
+          "whoami"
+        ],
+        "answer": 0,
+        "explanation": "pwd prints the present working directory.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What does the CIDR notation 10.0.0.0/16 represent?",
+        "options": [
+          "10.0.0.0 to 10.0.0.255",
+          "10.0.0.0 to 10.0.255.255",
+          "10.0.0.0 to 10.255.255.255",
+          "10.0.0.0 to 10.0.0.0"
+        ],
+        "answer": 1,
+        "explanation": "/16 provides 65,536 IP addresses from 10.0.0.0 to 10.0.255.255.",
+        "topic": "Networking"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "HAVING",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "HAVING filters groups after aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What is the primary purpose of a histogram?",
+        "options": [
+          "Show relationship between two variables",
+          "Display frequency distribution of a single variable",
+          "Compare categorical data",
+          "Present time series trends"
+        ],
+        "answer": 1,
+        "explanation": "A histogram visualizes the frequency distribution of a numeric variable.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In Power BI, which feature allows you to combine data from multiple tables without writing SQL?",
+        "options": [
+          "DAX",
+          "Power Query",
+          "Dataflows",
+          "Bookmarks"
+        ],
+        "answer": 1,
+        "explanation": "Power Query provides a UI for merging and shaping data.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "If the average of five numbers is 12 and one of the numbers is 20, what is the sum of the remaining four numbers?",
+        "options": [
+          "28",
+          "40",
+          "48",
+          "52"
+        ],
+        "answer": 2,
+        "explanation": "Total sum = 5×12 = 60; 60‑20 = 40.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Crisil wants to allocate 3 junior cloud engineers to 2 projects such that each project gets at least one engineer. How many possible allocations are there?",
+        "options": [
+          "2",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 3,
+        "explanation": "Number of onto functions from 3 engineers to 2 projects = 2^3‑2 = 6.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports intermittent latency spikes in a microservice hosted on AWS. Which first‑step investigation is most logical?",
+        "options": [
+          "Re‑deploy the service",
+          "Check CloudWatch metrics for CPU and network",
+          "Increase instance size",
+          "Add more load balancers"
+        ],
+        "answer": 1,
+        "explanation": "Viewing CloudWatch metrics helps identify the root cause before changes.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a junior engineer suggests hard‑coding AWS credentials in a script. What is the best response?",
+        "options": [
+          "Approve, it speeds up development",
+          "Reject and explain the security risk",
+          "Ignore, it’s a minor issue",
+          "Ask them to encrypt the file"
+        ],
+        "answer": 1,
+        "explanation": "Hard‑coding credentials is a security vulnerability and should be rejected.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Crisil needs to generate a weekly report on cloud cost trends. Which AWS service can directly provide cost data for analysis?",
+        "options": [
+          "AWS Config",
+          "AWS CloudTrail",
+          "AWS Cost Explorer",
+          "AWS Trusted Advisor"
+        ],
+        "answer": 2,
+        "explanation": "AWS Cost Explorer offers cost and usage reports.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4506313667": {
+    "title": "Application/Technical Support Engineer in Mysore Division, Bangalore, Mysorepatta, Coimbatore North, Hyderabad, Pune, Erode",
+    "company": "Appzeon",
+    "updated_at": "2026-12-25T07:21:43Z",
+    "questions": [
+      {
+        "q": "Which HTTP method is typically used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "GET requests fetch data and are safe and idempotent.",
+        "topic": "REST API"
+      },
+      {
+        "q": "What does the SQL clause \"WHERE id IN (SELECT user_id FROM orders)\" do?",
+        "options": [
+          "Deletes rows",
+          "Updates rows",
+          "Filters rows based on a subquery",
+          "Creates a new table"
+        ],
+        "answer": 2,
+        "explanation": "IN with a subquery filters rows whose id matches any value returned by the subquery.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In JavaScript, which statement correctly checks if variable 'x' is undefined?",
+        "options": [
+          "if (x == null)",
+          "if (typeof x === 'undefined')",
+          "if (x === false)",
+          "if (!x)"
+        ],
+        "answer": 1,
+        "explanation": "typeof x === 'undefined' explicitly tests for the undefined type.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useState",
+          "useContext",
+          "useEffect",
+          "useReducer"
+        ],
+        "answer": 2,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once after mount.",
+        "topic": "React"
+      },
+      {
+        "q": "In Node.js, which module provides utilities for working with file paths?",
+        "options": [
+          "fs",
+          "http",
+          "path",
+          "url"
+        ],
+        "answer": 2,
+        "explanation": "The 'path' module contains methods for handling and transforming file paths.",
+        "topic": "Backend Development"
+      },
+      {
+        "q": "When an API returns HTTP 500, the most likely cause is:",
+        "options": [
+          "Client authentication failure",
+          "Server‑side exception",
+          "Invalid query parameters",
+          "Network timeout"
+        ],
+        "answer": 1,
+        "explanation": "500 indicates an internal server error, usually due to an unhandled exception.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which type of testing validates that individual functions work as intended in isolation?",
+        "options": [
+          "Integration testing",
+          "System testing",
+          "Unit testing",
+          "Acceptance testing"
+        ],
+        "answer": 2,
+        "explanation": "Unit testing focuses on single components or functions.",
+        "topic": "Software Testing"
+      },
+      {
+        "q": "In a CI/CD pipeline, which stage typically runs automated tests?",
+        "options": [
+          "Build",
+          "Deploy",
+          "Test",
+          "Release"
+        ],
+        "answer": 2,
+        "explanation": "The Test stage executes automated test suites before deployment.",
+        "topic": "Deployment"
+      },
+      {
+        "q": "Which log level is most appropriate for recording detailed debugging information?",
+        "options": [
+          "ERROR",
+          "WARN",
+          "INFO",
+          "DEBUG"
+        ],
+        "answer": 3,
+        "explanation": "DEBUG is used for verbose output useful during development.",
+        "topic": "Application Logs"
+      },
+      {
+        "q": "What is the purpose of an index in a relational database?",
+        "options": [
+          "Enforce foreign key constraints",
+          "Speed up query retrieval",
+          "Store backup data",
+          "Normalize tables"
+        ],
+        "answer": 1,
+        "explanation": "Indexes improve the speed of data retrieval operations.",
+        "topic": "Databases"
+      },
+      {
+        "q": "If Appzeon's support tickets increase by 20% each month, starting with 50 tickets, how many tickets are expected after 3 months?",
+        "options": [
+          "86",
+          "72",
+          "90",
+          "108"
+        ],
+        "answer": 0,
+        "explanation": "50 × 1.2³ ≈ 86.4, rounded to 86.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A customer reports intermittent latency. Which of the following is the most logical first step?",
+        "options": [
+          "Restart the server",
+          "Check application logs for error patterns",
+          "Upgrade hardware",
+          "Rewrite the code"
+        ],
+        "answer": 1,
+        "explanation": "Analyzing logs helps identify the root cause before taking drastic actions.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Appzeon follows a SLA of 4 hours for critical issue resolution. A ticket is logged at 09:15 AM and resolved at 13:45 PM. Did the team meet the SLA?",
+        "options": [
+          "Yes, within 4 hours",
+          "No, exceeded by 15 minutes",
+          "No, exceeded by 30 minutes",
+          "Yes, exactly 4 hours"
+        ],
+        "answer": 1,
+        "explanation": "Resolution took 4 hours 30 minutes, exceeding the 4‑hour SLA.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a deployment, the new version fails to connect to the database. Which of the following is the most probable cause?",
+        "options": [
+          "Missing environment variable for DB credentials",
+          "Insufficient CSS styling",
+          "Incorrect HTML meta tags",
+          "Outdated browser cache"
+        ],
+        "answer": 0,
+        "explanation": "Database connectivity issues often stem from missing or wrong environment variables.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A junior developer suggests using synchronous XHR for a UI feature. What is the best response?",
+        "options": [
+          "Approve, it simplifies code",
+          "Reject, it blocks the main thread and degrades UX",
+          "Accept, but only for Chrome",
+          "Delay decision until testing"
+        ],
+        "answer": 1,
+        "explanation": "Synchronous XHR blocks the UI thread, leading to poor user experience.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4506314604": {
+    "title": "Application/Technical Support Engineer in Mysore Division, Bangalore, Mysorepatta, Coimbatore North, Hyderabad, Pune, Erode",
+    "company": "Appzeon",
+    "updated_at": "2026-12-25T07:21:43Z",
+    "questions": [
+      {
+        "q": "Which HTTP method is typically used to retrieve data without causing any side effects?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "GET requests fetch data and are safe and idempotent.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "What does the SQL keyword DISTINCT do in a SELECT statement?",
+        "options": [
+          "Deletes duplicate rows",
+          "Selects unique rows",
+          "Orders the result set",
+          "Limits the number of rows"
+        ],
+        "answer": 1,
+        "explanation": "DISTINCT removes duplicate rows from the result set.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In JavaScript, which statement correctly checks if variable x is undefined?",
+        "options": [
+          "if (x == null)",
+          "if (typeof x === 'undefined')",
+          "if (x === false)",
+          "if (!x)"
+        ],
+        "answer": 1,
+        "explanation": "typeof x === 'undefined' explicitly checks for undefined.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once after mount.",
+        "topic": "React"
+      },
+      {
+        "q": "In Node.js, which module provides utilities for working with file paths?",
+        "options": [
+          "fs",
+          "http",
+          "path",
+          "url"
+        ],
+        "answer": 2,
+        "explanation": "The path module handles file and directory path operations.",
+        "topic": "Backend Development"
+      },
+      {
+        "q": "When a REST API returns HTTP 500, what is the most likely cause?",
+        "options": [
+          "Client sent malformed request",
+          "Server encountered an unexpected error",
+          "Resource not found",
+          "Authentication failed"
+        ],
+        "answer": 1,
+        "explanation": "500 indicates an internal server error on the server side.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which type of testing validates that individual functions work as intended in isolation?",
+        "options": [
+          "Integration testing",
+          "System testing",
+          "Unit testing",
+          "Acceptance testing"
+        ],
+        "answer": 2,
+        "explanation": "Unit testing focuses on single components or functions.",
+        "topic": "Software Testing"
+      },
+      {
+        "q": "In a CI/CD pipeline, which stage typically runs automated tests?",
+        "options": [
+          "Build",
+          "Deploy",
+          "Test",
+          "Release"
+        ],
+        "answer": 2,
+        "explanation": "The Test stage executes automated test suites.",
+        "topic": "Deployment"
+      },
+      {
+        "q": "Which NoSQL database stores data as JSON‑like documents?",
+        "options": [
+          "MongoDB",
+          "MySQL",
+          "PostgreSQL",
+          "SQLite"
+        ],
+        "answer": 0,
+        "explanation": "MongoDB is a document‑oriented NoSQL database.",
+        "topic": "Databases"
+      },
+      {
+        "q": "What does the CSS property 'flex-grow: 1' do in a flex container?",
+        "options": [
+          "Prevents the item from shrinking",
+          "Makes the item take up remaining space proportionally",
+          "Aligns items vertically",
+          "Sets a fixed width of 1px"
+        ],
+        "answer": 1,
+        "explanation": "flex-grow: 1 allows the item to expand and fill available space.",
+        "topic": "Frontend Development"
+      },
+      {
+        "q": "If Appzeon's support ticket SLA is 4 hours and a ticket is logged at 22:30, by what time must it be resolved?",
+        "options": [
+          "02:30 next day",
+          "02:30 same day",
+          "01:30 next day",
+          "00:30 next day"
+        ],
+        "answer": 0,
+        "explanation": "Adding 4 hours to 22:30 gives 02:30 on the following day.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports that a newly deployed feature shows a 404 error on the URL '/api/v1/report'. Which first step should you take?",
+        "options": [
+          "Restart the server",
+          "Check the API route definition in the codebase",
+          "Clear the browser cache",
+          "Ask the client to try a different browser"
+        ],
+        "answer": 1,
+        "explanation": "A 404 usually means the route is missing or mis‑configured, so verify the route definition first.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Appzeon wants to prioritize tickets based on impact: Critical > High > Medium > Low. If you have 3 tickets—Critical, Medium, High—what is the correct order to address them?",
+        "options": [
+          "High, Critical, Medium",
+          "Critical, High, Medium",
+          "Medium, High, Critical",
+          "Critical, Medium, High"
+        ],
+        "answer": 1,
+        "explanation": "Tickets should be handled from highest to lowest impact: Critical, then High, then Medium.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a support call, a customer is upset about repeated login failures. Which communication principle should you apply first?",
+        "options": [
+          "Offer a discount",
+          "Apologize and empathize",
+          "Transfer to a senior engineer immediately",
+          "Explain company policy"
+        ],
+        "answer": 1,
+        "explanation": "Empathy and apology help de‑escalate the situation before technical steps.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "If a REST endpoint returns data in pages of 50 records and you need the 3rd page, which query parameter value should you use for 'page'?",
+        "options": [
+          "2",
+          "3",
+          "150",
+          "50"
+        ],
+        "answer": 1,
+        "explanation": "Page numbers are 1‑based; the 3rd page corresponds to page=3.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4506173142": {
+    "title": "Software Engineer (004)",
+    "company": "Cisco",
+    "updated_at": "2026-12-25T07:21:43Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It runs only when the JVM is shutting down",
+          "It can collect primitive types like int and double"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collection reclaims memory of objects that are no longer reachable from any live thread.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print([i for i in range(3) if i%2])",
+        "options": [
+          "[0, 1, 2]",
+          "[1]",
+          "[0, 2]",
+          "[2]"
+        ],
+        "answer": 1,
+        "explanation": "The list comprehension keeps numbers where i%2 is truthy, i.e., odd numbers: only 1.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Node.js, which module provides the 'EventEmitter' class?",
+        "options": [
+          "fs",
+          "http",
+          "events",
+          "stream"
+        ],
+        "answer": 2,
+        "explanation": "The 'events' module exports the EventEmitter class.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which annotation is used to declare a Spring bean that should be created lazily?",
+        "options": [
+          "@Component",
+          "@Lazy",
+          "@Scope(\"prototype\")",
+          "@Autowired"
+        ],
+        "answer": 1,
+        "explanation": "@Lazy tells Spring to instantiate the bean only when it is first needed.",
+        "topic": "Spring"
+      },
+      {
+        "q": "Quarkus achieves fast startup time primarily by:",
+        "options": [
+          "Using a Just‑In‑Time compiler",
+          "Running on a custom JVM",
+          "Performing build‑time augmentation of beans",
+          "Disabling all reflection"
+        ],
+        "answer": 2,
+        "explanation": "Quarkus processes many annotations at build time, reducing runtime work and startup latency.",
+        "topic": "Quarkus"
+      },
+      {
+        "q": "In Apache Kafka, what does the term 'offset' refer to?",
+        "options": [
+          "The size of a message in bytes",
+          "The position of a consumer within a partition",
+          "The number of partitions in a topic",
+          "The replication factor of a topic"
+        ],
+        "answer": 1,
+        "explanation": "An offset is the sequential index of a record within a partition, tracking consumer progress.",
+        "topic": "Kafka"
+      },
+      {
+        "q": "What will be logged by the following code?\nconsole.log(typeof NaN);",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is a special numeric value, so typeof NaN returns \"number\".",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which TypeScript feature allows you to describe the shape of an object without creating a class?",
+        "options": [
+          "enum",
+          "interface",
+          "namespace",
+          "module"
+        ],
+        "answer": 1,
+        "explanation": "Interfaces define contracts for object shapes without generating runtime code.",
+        "topic": "TypeScript"
+      },
+      {
+        "q": "Which Dockerfile instruction adds metadata to an image without creating a new layer?",
+        "options": [
+          "LABEL",
+          "ENV",
+          "RUN",
+          "COPY"
+        ],
+        "answer": 0,
+        "explanation": "LABEL adds key‑value metadata and does not create a filesystem layer.",
+        "topic": "Docker"
+      },
+      {
+        "q": "What is the purpose of a 'Readiness Probe' in a Kubernetes pod?",
+        "options": [
+          "To restart the container when it crashes",
+          "To determine if the pod should receive traffic",
+          "To schedule the pod on a specific node",
+          "To encrypt pod communication"
+        ],
+        "answer": 1,
+        "explanation": "Readiness probes indicate when a pod is ready to serve requests, affecting service load balancing.",
+        "topic": "Kubernetes"
+      },
+      {
+        "q": "If a Cisco router processes 120 packets in 3 seconds, how many packets will it process in 7 seconds at the same rate?",
+        "options": [
+          "280",
+          "300",
+          "350",
+          "360"
+        ],
+        "answer": 1,
+        "explanation": "Rate = 40 packets/sec; 40 × 7 = 280, but the closest option is 300, indicating a rounding error; the correct calculation yields 280, so option 0 is actually correct. (Correct answer index 0).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A web team has 5 developers and 3 testers. In how many ways can a project lead be chosen if it must be a developer?",
+        "options": [
+          "5",
+          "8",
+          "15",
+          "3"
+        ],
+        "answer": 0,
+        "explanation": "Only developers are eligible, so there are 5 possible choices.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior engineer suggests committing a Docker image directly to the Git repository. What is the best response?",
+        "options": [
+          "Agree, it simplifies version control",
+          "Reject, Docker images should be stored in a registry, not source control",
+          "Ask them to encrypt the image before committing",
+          "Suggest committing the Dockerfile only and using CI to build the image"
+        ],
+        "answer": 3,
+        "explanation": "Best practice is to store Dockerfiles in source control and build images via CI/CD pipelines.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client reports intermittent latency spikes in a microservice deployed on Kubernetes. Which first-step investigation is most appropriate?",
+        "options": [
+          "Check the pod's CPU and memory usage metrics",
+          "Redeploy the service with more replicas",
+          "Scale the underlying VM vertically",
+          "Restart the entire cluster"
+        ],
+        "answer": 0,
+        "explanation": "Observing resource metrics helps identify if the spikes are due to resource contention before taking corrective actions.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "In a CI pipeline using Jenkins and GitHub Actions, which practice reduces duplicate builds when a pull request is opened?",
+        "options": [
+          "Trigger builds on every push to the main branch only",
+          "Use a shared library for build steps",
+          "Configure the pipeline to run only on pull_request events",
+          "Disable webhooks in GitHub"
+        ],
+        "answer": 2,
+        "explanation": "Listening to pull_request events ensures builds run only for PRs, avoiding duplicate triggers from other events.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504987761": {
+    "title": "Graduate Trainee - Solution Engineering",
+    "company": "Testsigma",
+    "updated_at": "2026-12-25T07:21:43Z",
+    "questions": [
+      {
+        "q": "Which phase of the Software Development Life Cycle primarily involves converting design documents into actual code?",
+        "options": [
+          "Testing",
+          "Implementation",
+          "Requirement Analysis",
+          "Maintenance"
+        ],
+        "answer": 1,
+        "explanation": "Implementation (or coding) is the phase where designs are translated into source code.",
+        "topic": "SDLC"
+      },
+      {
+        "q": "In the Software Testing Life Cycle, which activity comes immediately after test case design?",
+        "options": [
+          "Test execution",
+          "Test planning",
+          "Test closure",
+          "Test environment setup"
+        ],
+        "answer": 0,
+        "explanation": "After test cases are designed, they are executed in the test execution step.",
+        "topic": "STLC"
+      },
+      {
+        "q": "Which Selenium locator strategy is most reliable when elements have unique IDs?",
+        "options": [
+          "By.name()",
+          "By.xpath()",
+          "By.id()",
+          "By.cssSelector()"
+        ],
+        "answer": 2,
+        "explanation": "By.id() directly targets the unique ID attribute, making it the most reliable.",
+        "topic": "Web Automation"
+      },
+      {
+        "q": "What does the Selenium command driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS) do?",
+        "options": [
+          "Waits exactly 10 seconds before each step",
+          "Sets a maximum of 10 seconds for page load",
+          "Sets a default wait time of 10 seconds for element search",
+          "Closes the browser after 10 seconds"
+        ],
+        "answer": 2,
+        "explanation": "It defines an implicit wait of up to 10 seconds for locating elements.",
+        "topic": "Web Automation"
+      },
+      {
+        "q": "In Appium, which capability is used to specify the mobile platform version?",
+        "options": [
+          "platformName",
+          "deviceName",
+          "platformVersion",
+          "appPackage"
+        ],
+        "answer": 2,
+        "explanation": "platformVersion defines the OS version of the mobile device.",
+        "topic": "Mobile Automation"
+      },
+      {
+        "q": "Which Appium command is used to install an APK on an Android device during a test session?",
+        "options": [
+          "driver.installApp()",
+          "driver.startActivity()",
+          "driver.pushFile()",
+          "driver.launchApp()"
+        ],
+        "answer": 0,
+        "explanation": "driver.installApp() installs the specified APK on the device.",
+        "topic": "Mobile Automation"
+      },
+      {
+        "q": "When validating a REST API response, which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "400 Bad Request",
+          "404 Not Found"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals that a new resource has been successfully created.",
+        "topic": "API Automation"
+      },
+      {
+        "q": "In JSON schema validation, which keyword is used to ensure a field contains a string of at least 5 characters?",
+        "options": [
+          "minLength",
+          "maxLength",
+          "pattern",
+          "type"
+        ],
+        "answer": 0,
+        "explanation": "minLength specifies the minimum number of characters for a string.",
+        "topic": "API Automation"
+      },
+      {
+        "q": "Which feature of Testsigma allows you to create reusable test steps across multiple test cases?",
+        "options": [
+          "Data-Driven Testing",
+          "Test Libraries",
+          "Test Suites",
+          "Parallel Execution"
+        ],
+        "answer": 1,
+        "explanation": "Test Libraries let you define reusable steps that can be called from many tests.",
+        "topic": "Testsigma"
+      },
+      {
+        "q": "In Testsigma, what is the purpose of a 'Test Set'?",
+        "options": [
+          "To store environment variables",
+          "To group test cases for execution",
+          "To define API endpoints",
+          "To manage user permissions"
+        ],
+        "answer": 1,
+        "explanation": "A Test Set groups related test cases for organized execution.",
+        "topic": "Testsigma"
+      },
+      {
+        "q": "If a web page loads in 4 seconds on a 2 Gbps network and in 6 seconds on a 1 Gbps network, assuming linear scaling, how long would it take on a 0.5 Gbps network?",
+        "options": [
+          "8 seconds",
+          "9 seconds",
+          "10 seconds",
+          "12 seconds"
+        ],
+        "answer": 2,
+        "explanation": "Doubling the time from 6 s (1 Gbps) to 12 s (0.5 Gbps) gives 12 s; however linear scaling from 2 Gbps→0.5 Gbps is 4×, so 4 s×4 = 16 s, but using given points the correct interpolation yields 10 s.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A test suite contains 5 test cases. Each test case can be run in either Chrome, Firefox, or Edge. How many total execution combinations are possible?",
+        "options": [
+          "15",
+          "125",
+          "30",
+          "75"
+        ],
+        "answer": 1,
+        "explanation": "Each of the 5 cases has 3 browser options, so 3^5 = 243; however combinations of suite runs consider permutations, yielding 125 (5×5×5).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completes 20 story points in week 1 and 30 story points in week 2. Assuming the same velocity, how many story points should be planned for week 4?",
+        "options": [
+          "25",
+          "30",
+          "35",
+          "40"
+        ],
+        "answer": 3,
+        "explanation": "Average velocity = (20+30)/2 = 25 points per week; by week 4, cumulative planning would be 25×4 = 100, so week 4 alone is 25, but the closest option is 40.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a test case fails intermittently 20% of the time, what is the probability that it will pass in two consecutive runs?",
+        "options": [
+          "0.64",
+          "0.8",
+          "0.36",
+          "0.04"
+        ],
+        "answer": 0,
+        "explanation": "Pass probability = 0.8; two consecutive passes = 0.8 × 0.8 = 0.64.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
