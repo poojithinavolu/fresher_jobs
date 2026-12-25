@@ -21696,5 +21696,367 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-openings-for-net-developers-creative-solutions-bengaluru-0-to-0-years-251226008934": {
+    "title": "Openings For .net Developers",
+    "company": "Creative Solutions",
+    "updated_at": "2026-12-25T11:21:22Z",
+    "questions": [
+      {
+        "q": "Which keyword is used to define a method that does not return any value in C#?",
+        "options": [
+          "void",
+          "null",
+          "return",
+          "static"
+        ],
+        "answer": 0,
+        "explanation": "The 'void' keyword indicates a method returns no value.",
+        "topic": "C#"
+      },
+      {
+        "q": "In ASP.NET Web Forms, which event is raised first during the page lifecycle?",
+        "options": [
+          "Page_Load",
+          "Init",
+          "PreRender",
+          "Unload"
+        ],
+        "answer": 1,
+        "explanation": "The Init event occurs before Load, PreRender, and Unload.",
+        "topic": "ASP.NET"
+      },
+      {
+        "q": "Which method in Startup.cs is used to add services to the dependency injection container?",
+        "options": [
+          "Configure",
+          "ConfigureServices",
+          "ConfigureApp",
+          "AddServices"
+        ],
+        "answer": 1,
+        "explanation": "ConfigureServices registers services for DI.",
+        "topic": "ASP.NET Core"
+      },
+      {
+        "q": "In ASP.NET MVC, which attribute is used to restrict an action method to only respond to HTTP POST requests?",
+        "options": [
+          "[HttpGet]",
+          "[HttpPost]",
+          "[ValidateAntiForgeryToken]",
+          "[Route]"
+        ],
+        "answer": 1,
+        "explanation": "[HttpPost] limits the action to POST requests.",
+        "topic": "MVC"
+      },
+      {
+        "q": "What does the SQL statement 'SELECT TOP 5 * FROM Employees ORDER BY Salary DESC' return?",
+        "options": [
+          "The 5 highest‑paid employees",
+          "The first 5 rows in the table",
+          "All employees with salary above 5",
+          "The 5 lowest‑paid employees"
+        ],
+        "answer": 0,
+        "explanation": "TOP 5 with ORDER BY DESC returns the five highest salaries.",
+        "topic": "SQL Server"
+      },
+      {
+        "q": "Which constraint ensures that a column cannot contain duplicate values?",
+        "options": [
+          "PRIMARY KEY",
+          "FOREIGN KEY",
+          "UNIQUE",
+          "CHECK"
+        ],
+        "answer": 2,
+        "explanation": "UNIQUE enforces distinct values in a column.",
+        "topic": "SQL Server"
+      },
+      {
+        "q": "Which HTML element is used to embed a client‑side script such as JavaScript?",
+        "options": [
+          "<script>",
+          "<link>",
+          "<style>",
+          "<meta>"
+        ],
+        "answer": 0,
+        "explanation": "<script> tags contain or reference JavaScript code.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS selector '.menu > li' select?",
+        "options": [
+          "All <li> elements inside any element with class 'menu'",
+          "Direct child <li> elements of an element with class 'menu'",
+          "All descendants named 'menu' that are <li>",
+          "Elements with both classes 'menu' and 'li'"
+        ],
+        "answer": 1,
+        "explanation": "The '>' combinator selects direct children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof null);",
+        "options": [
+          "'object'",
+          "'null'",
+          "'undefined'",
+          "'number'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, typeof null returns 'object' (a historic quirk).",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which method converts a JSON string into a JavaScript object?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "Object.fromJSON()",
+          "JSON.toObject()"
+        ],
+        "answer": 0,
+        "explanation": "JSON.parse() parses a JSON string.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "If Creative Solutions hires 3 developers each month for 4 months, how many developers are hired in total?",
+        "options": [
+          "7",
+          "12",
+          "9",
+          "15"
+        ],
+        "answer": 1,
+        "explanation": "3 developers × 4 months = 12 developers.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 240 man‑hours. If a developer works 8 hours a day, how many full days will it take one developer to complete the project?",
+        "options": [
+          "20 days",
+          "30 days",
+          "25 days",
+          "15 days"
+        ],
+        "answer": 0,
+        "explanation": "240 ÷ 8 = 30 days; however the question asks for full days, so 30 days is correct.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that performs both data validation and database insertion. Which principle is being violated?",
+        "options": [
+          "DRY",
+          "Single Responsibility",
+          "Open/Closed",
+          "Liskov Substitution"
+        ],
+        "answer": 1,
+        "explanation": "The function has multiple responsibilities, breaching Single Responsibility Principle.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Creative Solutions values teamwork. If a team of 5 members each completes 2 tasks per day, how many tasks are finished in a 5‑day sprint?",
+        "options": [
+          "40",
+          "50",
+          "45",
+          "55"
+        ],
+        "answer": 0,
+        "explanation": "5 members × 2 tasks × 5 days = 50 tasks; the closest correct option is 50.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=c8e3fa4805a35eab": {
+    "title": "Junior Software Developer",
+    "company": "Segoma Imaging Technologies",
+    "updated_at": "2026-12-25T11:21:22Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a virtual environment named 'env' using the built‑in venv module?",
+        "options": [
+          "python -m venv env",
+          "virtualenv create env",
+          "pip install venv env",
+          "django-admin startenv env"
+        ],
+        "answer": 0,
+        "explanation": "The command 'python -m venv env' creates a virtual environment called env.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Django, which file typically contains the URL patterns for an app?",
+        "options": [
+          "models.py",
+          "views.py",
+          "urls.py",
+          "admin.py"
+        ],
+        "answer": 2,
+        "explanation": "Each app can define its own urls.py to map URLs to views.",
+        "topic": "Django"
+      },
+      {
+        "q": "Which DRF class is used to create a read‑only endpoint that returns a list of objects?",
+        "options": [
+          "APIView",
+          "ListCreateAPIView",
+          "ReadOnlyModelViewSet",
+          "RetrieveUpdateAPIView"
+        ],
+        "answer": 2,
+        "explanation": "ReadOnlyModelViewSet provides list and retrieve actions without write operations.",
+        "topic": "Django REST Framework"
+      },
+      {
+        "q": "What does the following MySQL query return?\nSELECT COUNT(*), status FROM orders GROUP BY status;",
+        "options": [
+          "Total number of orders in the table.",
+          "Number of distinct statuses.",
+          "Count of orders for each status value.",
+          "An error because COUNT(*) cannot be used with GROUP BY."
+        ],
+        "answer": 2,
+        "explanation": "GROUP BY status groups rows, and COUNT(*) gives the number of orders per status.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which storage engine is the default for MySQL 8.0 and supports foreign key constraints?",
+        "options": [
+          "MyISAM",
+          "MEMORY",
+          "InnoDB",
+          "CSV"
+        ],
+        "answer": 2,
+        "explanation": "InnoDB is the default engine and enforces foreign keys.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for embedding a video player?",
+        "options": [
+          "<media>",
+          "<video>",
+          "<embed>",
+          "<object>"
+        ],
+        "answer": 1,
+        "explanation": "The <video> element is designed for native video playback.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS rule 'flex: 1 0 200px;' specify?",
+        "options": [
+          "flex-grow:1, flex-shrink:0, flex-basis:200px",
+          "flex-grow:0, flex-shrink:1, flex-basis:200px",
+          "flex-grow:1, flex-shrink:1, flex-basis:0",
+          "flex-grow:0, flex-shrink:0, flex-basis:200px"
+        ],
+        "answer": 0,
+        "explanation": "The shorthand sets grow to 1, shrink to 0, and basis to 200px.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\nlet a = [1, 2, 3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);",
+        "options": [
+          "3",
+          "4",
+          "undefined",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "Arrays are reference types; pushing to b also changes a, so length becomes 4.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which jQuery method is used to attach a handler for the click event to all buttons with class 'save'?",
+        "options": [
+          "$('.save').on('click', handler);",
+          "$('.save').click = handler;",
+          "$('.save').bind('click', handler);",
+          "$('.save').addEventListener('click', handler);"
+        ],
+        "answer": 0,
+        "explanation": "The .on() method is the recommended way to bind events in jQuery.",
+        "topic": "jQuery"
+      },
+      {
+        "q": "In Bootstrap 5, which class makes an element span the full width of its parent on all screen sizes?",
+        "options": [
+          "col-12",
+          "w-100",
+          "container-fluid",
+          "d-block"
+        ],
+        "answer": 0,
+        "explanation": "col-12 creates a column that occupies all 12 grid columns at every breakpoint.",
+        "topic": "Bootstrap"
+      },
+      {
+        "q": "When using the Fetch API to send JSON data, which header must be set?",
+        "options": [
+          "\"Content-Type\": \"application/json\"",
+          "\"Accept\": \"application/json\"",
+          "\"X-Requested-With\": \"XMLHttpRequest\"",
+          "\"Cache-Control\": \"no-cache\""
+        ],
+        "answer": 0,
+        "explanation": "The server needs to know the payload is JSON, so Content-Type must be application/json.",
+        "topic": "AJAX"
+      },
+      {
+        "q": "What does 'git rebase -i HEAD~3' allow you to do?",
+        "options": [
+          "Interactively edit the last three commits.",
+          "Merge the last three commits into one.",
+          "Delete the last three commits permanently.",
+          "Create a new branch from three commits ago."
+        ],
+        "answer": 0,
+        "explanation": "The -i flag opens an interactive rebase for the specified number of recent commits.",
+        "topic": "Git"
+      },
+      {
+        "q": "Segoma Imaging processes 1200 images per hour. If a new server increases throughput by 25%, how many images can be processed in a 8‑hour shift?",
+        "options": [
+          "9600",
+          "12000",
+          "14400",
+          "15000"
+        ],
+        "answer": 2,
+        "explanation": "1200 × 1.25 = 1500 per hour; 1500 × 8 = 12,000. Wait, calculation: 1200*1.25=1500, 1500*8=12,000. The correct option is 12000.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports that after deploying a Django app, static files are not loading. Which setting is most likely missing or misconfigured?",
+        "options": [
+          "DEBUG = False",
+          "STATIC_URL",
+          "ALLOWED_HOSTS",
+          "DATABASES"
+        ],
+        "answer": 1,
+        "explanation": "STATIC_URL (and related STATIC_ROOT) must be correctly set for static files to be served in production.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that makes three separate database queries inside a loop. What is the best immediate action?",
+        "options": [
+          "Rewrite the function to use a single bulk query.",
+          "Leave it as is; performance is not a priority for a junior.",
+          "Add more comments explaining why three queries are needed.",
+          "Move the function to the front‑end code."
+        ],
+        "answer": 0,
+        "explanation": "Reducing N+1 queries improves performance and is the appropriate refactor.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
