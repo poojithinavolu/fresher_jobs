@@ -1484,4 +1484,10 @@ input:focus, select:focus, textarea:focus {
     padding: 7px 12px;
     font-size: 0.78rem;
   }
+  .panel-header select,
+  .panel-header input[type="date"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
 }
