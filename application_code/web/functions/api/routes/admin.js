@@ -457,7 +457,7 @@ export async function handleAdminRoutes(context, url, path, cfg) {
           await ensureGeoTables(env);
           const [topRes, currRes] = await Promise.all([
             env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id, created_at FROM topics").all(),
-            env.DB.prepare("SELECT id, course_name, main_topic, subtopic_name, donor, batch_name, faculty_email, faculty_name, status, covered_at, assessment_id, updated_at FROM curriculum_subtopics ORDER BY course_name, batch_name, main_topic, subtopic_name").all().catch(() => ({ results: [] })),
+            env.DB.prepare("SELECT id, course_name, main_topic, subtopic_name, donor, batch_name, faculty_email, faculty_name, status, covered_at, assessment_id, created_at FROM curriculum_subtopics ORDER BY course_name, batch_name, main_topic, subtopic_name").all().catch(() => ({ results: [] })),
           ]);
           const legacyTopics = (topRes.results || []).map((r) => ({
             id: r.id || "",
@@ -484,7 +484,7 @@ export async function handleAdminRoutes(context, url, path, cfg) {
             status: r.status || "Pending",
             covered_at: r.covered_at || "",
             assessment_id: r.assessment_id || "",
-            created_at: r.updated_at || "",
+            created_at: r.created_at || "",
             source: "curriculum",
           }));
           if (legacyTopics.length > 0 || currTopics.length > 0) {
