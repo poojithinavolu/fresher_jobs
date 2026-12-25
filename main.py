@@ -503,11 +503,6 @@ def main():
         except Exception as exc:
             print(f"[!] Assessment generation encountered an error: {exc}")
         try:
-            from interview_prep.question_bank_sync import sync_question_bank
-            sync_question_bank()
-        except Exception as exc:
-            print(f"[!] Question bank sync encountered an error: {exc}")
-        try:
             new_url_set = {
                 str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or "").strip()
                 for j in newly_synced_jobs
@@ -515,6 +510,11 @@ def main():
             export_portal_feeds(new_urls=new_url_set, max_hours=72)
         except Exception as exc:
             print(f"[!] Portal feed export encountered an error: {exc}")
+        try:
+            from interview_prep.question_bank_sync import sync_question_bank
+            sync_question_bank()
+        except Exception as exc:
+            print(f"[!] Question bank sync encountered an error: {exc}")
 
     # 2. Save Rejected Jobs Log (for transparency and audit)
     if rejected_jobs:

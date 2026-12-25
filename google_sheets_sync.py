@@ -725,19 +725,33 @@ def export_portal_feeds(
     if not os.path.exists(cred_path):
         return {"student_count": 0, "hr_count": 0}
 
-    try:
-        import gspread
-        from google.oauth2.service_account import Credentials
+    rows = None
+    last_exc = None
+    for attempt in range(1, 5):
+        try:
+            import gspread
+            from google.oauth2.service_account import Credentials
 
-        scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
-        creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
-        gc = gspread.authorize(creds)
-        sheet = gc.open_by_key(ids[0])
-        ws = _get_jobs_worksheet(sheet)
-        header_row = _find_jobs_header_row(ws) or 3
-        rows = ws.get(f"A{header_row + 1}:R")
-    except Exception as exc:
-        print(f"[!] export_portal_feeds: could not read Sheet1: {exc}")
+            scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+            creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
+            gc = gspread.authorize(creds)
+            sheet = gc.open_by_key(ids[0])
+            ws = _get_jobs_worksheet(sheet)
+            header_row = _find_jobs_header_row(ws) or 3
+            rows = ws.get(f"A{header_row + 1}:R")
+            break
+        except Exception as exc:
+            last_exc = exc
+            msg = str(exc)
+            if attempt < 4 and ("429" in msg or "Quota exceeded" in msg or "503" in msg or "500" in msg):
+                wait_s = [15, 30, 65][attempt - 1]
+                print(f"[!] export_portal_feeds: Sheets API transient error (attempt {attempt}/4): {exc}. Retrying in {wait_s}s...")
+                time.sleep(wait_s)
+                continue
+            print(f"[!] export_portal_feeds: could not read Sheet1: {exc}")
+            return {"student_count": 0, "hr_count": 0}
+    if rows is None:
+        print(f"[!] export_portal_feeds: exhausted retries reading Sheet1: {last_exc}")
         return {"student_count": 0, "hr_count": 0}
 
     now_utc = datetime.now(timezone.utc)
