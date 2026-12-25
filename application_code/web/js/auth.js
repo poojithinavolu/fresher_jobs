@@ -183,7 +183,28 @@ function enterPortal(role, tabOverride) {
   if (role === "admin") initAdminPortal();
 }
 
+function closeMobMore() {
+  document.querySelectorAll(".mob-more-sheet").forEach((el) => el.classList.add("hidden"));
+}
+
+function toggleMobMore(role, ev) {
+  if (ev) ev.stopPropagation();
+  const id = role === "admin" ? "admMobMoreMenu" : "stuMobMoreMenu";
+  const el = document.getElementById(id);
+  if (!el) return;
+  const wasHidden = el.classList.contains("hidden");
+  closeMobMore();
+  if (wasHidden) el.classList.remove("hidden");
+}
+
+document.addEventListener("click", (ev) => {
+  if (!ev.target.closest?.(".mob-more-sheet") && !ev.target.closest?.("#stuMobMoreBtn") && !ev.target.closest?.("#admMobMoreBtn")) {
+    closeMobMore();
+  }
+});
+
 function switchPortalTab(role, tab, setHash = true) {
+  closeMobMore();
   const prefix = { student: "stu", faculty: "fac", hr: "hr", admin: "adm" }[role];
   document.querySelectorAll(`[data-${prefix}-tab]`).forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute(`data-${prefix}-tab`) === tab);
@@ -191,6 +212,12 @@ function switchPortalTab(role, tab, setHash = true) {
   document.querySelectorAll(`[data-mob-${prefix}-tab]`).forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute(`data-mob-${prefix}-tab`) === tab);
   });
+  if (role === "student") {
+    document.getElementById("stuMobMoreBtn")?.classList.toggle("active", ["jobtests", "feedback", "profile"].includes(tab));
+  }
+  if (role === "admin") {
+    document.getElementById("admMobMoreBtn")?.classList.toggle("active", ["usage", "feedback", "admins", "settings"].includes(tab));
+  }
   document.querySelectorAll(`#${role}View section[id^="${prefix}-tab-"]`).forEach((sec) => {
     sec.classList.toggle("hidden", sec.id !== `${prefix}-tab-${tab}`);
   });
@@ -199,7 +226,7 @@ function switchPortalTab(role, tab, setHash = true) {
 
   const titles = {
     student: { dashboard: "Student Dashboard", jobs: "Verified Job Board", assessments: "Topic Tests (Course → Subtopic)", jobtests: "Job-Specific Assessments", applications: "Scores & Job Applications", feedback: "Anonymous Weekly Feedback", profile: "My Profile", hottopic: "Hot Topic Breakdown" },
-    faculty: { dashboard: "Faculty Dashboard", attendance: "Mark Batch Attendance", topics: "Topics & Auto-Assessment", results: "Student Marks & Attendance", feedback: "Anonymous Batch Feedback", hottopic: "Hot Topic Breakdown" },
+    faculty: { dashboard: "Faculty Dashboard", attendance: "Mark Batch Attendance", topics: "Topics & Auto-Assessment", results: "Student Marks & Weak Topics", feedback: "Anonymous Batch Feedback", hottopic: "Hot Topic Breakdown" },
     hr: { scraper: "Run Job Scraper", runs: "Recent Scrape Runs", jobs: "Scraped Jobs & HR Contacts" },
     admin: { overview: "Admin Overview", topics: "Donors & Subject Topics", batches: "Batches & Student Upload", faculty: "Faculty Directory", usage: "Daily Usage Tracker & Alerts", feedback: "Weekly Feedback Analytics", admins: "Admin Accounts (1 Master + 2 Sub)", settings: "Portal Settings" },
   };

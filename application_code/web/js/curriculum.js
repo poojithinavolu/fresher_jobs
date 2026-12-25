@@ -45,12 +45,17 @@ function setFacCurrCourseFilter(course) {
 function renderFacultyCurriculumTree() {
   const host = document.getElementById("facCurriculumTree");
   if (!host) return;
-  const rows = _facCurrCourseFilter
-    ? _facCurriculumCache.filter((x) => x.course_name === _facCurrCourseFilter)
-    : _facCurriculumCache;
+  const searchQ = (document.getElementById("facCurrSearch")?.value || "").trim().toLowerCase();
+  const statusF = (document.getElementById("facCurrStatusFilter")?.value || "").trim();
+  const rows = _facCurriculumCache.filter((x) => {
+    if (_facCurrCourseFilter && x.course_name !== _facCurrCourseFilter) return false;
+    if (statusF && String(x.status || "Pending") !== statusF) return false;
+    if (searchQ && !`${x.course_name} ${x.batch_name} ${x.main_topic} ${x.subtopic_name}`.toLowerCase().includes(searchQ)) return false;
+    return true;
+  });
 
   if (!rows.length) {
-    host.innerHTML = `<p style="color:var(--muted);margin:0;">No structured curriculum subtopics found yet.</p>`;
+    host.innerHTML = `<p style="color:var(--muted);margin:0;">No matching curriculum subtopics found.</p>`;
     return;
   }
 

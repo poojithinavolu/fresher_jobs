@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Quantum Learnings — Placement, Training &amp; Assessment Portal</title>
-  <link rel="stylesheet" href="/styles.css?v=13" />
+  <link rel="stylesheet" href="/styles.css?v=27" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -62,7 +62,7 @@
             <div id="stuPasscodeFallback" class="hidden" style="margin-top:10px;">
               <div class="field">
                 <label>Shared Student Passcode</label>
-                <input id="stuSharedPasscode" type="password" placeholder="Shared student passcode" />
+                <input id="stuSharedPasscode" type="password" placeholder="Shared student passcode" autocomplete="current-password" />
               </div>
               <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginWithSharedStudentPasscode()">Unlock Job Board</button>
             </div>
@@ -78,7 +78,7 @@
               <div class="field">
                 <label>Password *</label>
                 <div class="pw-wrap">
-                  <input id="regPassword" type="password" placeholder="Min 6 chars" required />
+                  <input id="regPassword" type="password" placeholder="Min 6 chars" autocomplete="new-password" required />
                   <button type="button" class="pw-toggle" onclick="togglePass('regPassword', this)">👁</button>
                 </div>
               </div>
@@ -122,7 +122,7 @@
           <div class="field">
             <label>Password</label>
             <div class="pw-wrap">
-              <input id="facPasswordInput" type="password" placeholder="Enter faculty password" />
+              <input id="facPasswordInput" type="password" placeholder="Enter faculty password" autocomplete="current-password" />
               <button type="button" class="pw-toggle" onclick="togglePass('facPasswordInput', this)">👁</button>
             </div>
           </div>
@@ -131,7 +131,7 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('facPassFallback').classList.toggle('hidden')">Use Faculty Passcode</button>
           </div>
           <div id="facPassFallback" class="hidden" style="margin-top:10px;">
-            <div class="field"><label>Faculty Passcode</label><input id="facPasscodeInput" type="password" placeholder="Faculty passcode" /></div>
+            <div class="field"><label>Faculty Passcode</label><input id="facPasscodeInput" type="password" placeholder="Faculty passcode" autocomplete="current-password" /></div>
             <button type="button" class="btn btn-outline" style="width:100%;" onclick="loginWithPasscode('faculty','facPasscodeInput')">Unlock Faculty Portal</button>
           </div>
         </form>
@@ -141,7 +141,7 @@
           <div class="field">
             <label>HR Team Passcode</label>
             <div class="pw-wrap">
-              <input id="hrPasscodeInput" type="password" placeholder="Enter HR passcode" />
+              <input id="hrPasscodeInput" type="password" placeholder="Enter HR passcode" autocomplete="current-password" />
               <button type="button" class="pw-toggle" onclick="togglePass('hrPasscodeInput', this)">👁</button>
             </div>
           </div>
@@ -169,7 +169,7 @@
             <div class="field">
               <label>Master Admin Passcode</label>
               <div class="pw-wrap">
-                <input id="admPasscodeInput" type="password" placeholder="Master Admin passcode" />
+                <input id="admPasscodeInput" type="password" placeholder="Master Admin passcode" autocomplete="current-password" />
                 <button type="button" class="pw-toggle" onclick="togglePass('admPasscodeInput', this)">👁</button>
               </div>
             </div>
@@ -471,7 +471,7 @@
                 <div class="field">
                   <label>New Password (optional)</label>
                   <div class="pw-wrap">
-                    <input id="profNewPassword" type="password" placeholder="Leave blank to keep current" />
+                    <input id="profNewPassword" type="password" placeholder="Leave blank to keep current" autocomplete="new-password" />
                     <button type="button" class="pw-toggle" onclick="togglePass('profNewPassword', this)">👁</button>
                   </div>
                 </div>
@@ -516,11 +516,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
         <span>Scores</span>
       </button>
-      <button type="button" class="mob-nav-btn" data-mob-stu-tab="profile" onclick="switchPortalTab('student','profile')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        <span>Profile</span>
+      <button type="button" class="mob-nav-btn" id="stuMobMoreBtn" onclick="toggleMobMore('student', event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
+        <span>More</span>
       </button>
     </nav>
+    <div id="stuMobMoreMenu" class="mob-more-sheet hidden" role="menu">
+      <button type="button" class="mob-more-item" data-mob-stu-tab="jobtests" onclick="closeMobMore();switchPortalTab('student','jobtests')">🎯 Job Tests</button>
+      <button type="button" class="mob-more-item" data-mob-stu-tab="feedback" onclick="closeMobMore();switchPortalTab('student','feedback')">💬 Weekly Feedback</button>
+      <button type="button" class="mob-more-item" data-mob-stu-tab="profile" onclick="closeMobMore();switchPortalTab('student','profile')">👤 My Profile</button>
+    </div>
   </div>
 
   <!-- =========================================================
@@ -672,34 +677,32 @@
 
         <!-- TAB: TOPICS & AUTO-ASSESSMENT -->
         <section id="fac-tab-topics" class="hidden">
+          <div id="facTopicFeedback" class="alert" style="margin-top:0;margin-bottom:12px;"></div>
           <div class="panel-card">
             <div class="panel-header">
               <h2>🎓 Curriculum Progress (Course → Batch → Topic → Subtopic)</h2>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <select id="facCurrBatchFilter" style="width:auto;" onchange="loadFacultyCurriculum()"><option value="">All Batches</option></select>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openFacAddTopicModal()">+ Add Custom Topic</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyCurriculum()">↻ Refresh</button>
               </div>
+            </div>
+            <div class="filter-bar" style="margin-bottom:10px;">
+              <input id="facCurrSearch" type="text" placeholder="Search topic or subtopic..." oninput="renderFacultyCurriculumTree()" />
+              <select id="facCurrBatchFilter" onchange="loadFacultyCurriculum()"><option value="">All Batches</option></select>
+              <select id="facCurrStatusFilter" onchange="renderFacultyCurriculumTree()">
+                <option value="">All Status</option>
+                <option value="Pending">Pending Only</option>
+                <option value="Covered">Covered Only</option>
+              </select>
             </div>
             <div id="facCurrCourseFilters" class="fac-subtabs" style="margin-bottom:12px;"></div>
             <div id="facCurriculumTree"><p style="color:var(--muted);margin:0;">Loading structured curriculum...</p></div>
           </div>
 
-          <div class="panel-card">
-            <div class="panel-header"><h2>➕ Add New Topic / Subject</h2></div>
-            <form id="facAddTopicForm" class="grid-2">
-              <div class="field"><label>Subject *</label><input id="facTopicSubject" type="text" placeholder="e.g. Python, SQL, C Programming" required /></div>
-              <div class="field"><label>Topic Name *</label><input id="facTopicName" type="text" placeholder="e.g. Functions & Loops" required /></div>
-              <div class="field"><label>Donor</label><select id="facTopicDonor"></select></div>
-              <div class="field"><label>Batch</label><select id="facTopicBatch"></select></div>
-              <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary">Add Topic</button></div>
-            </form>
-            <div id="facTopicFeedback" class="alert"></div>
-          </div>
-
-          <div class="panel-card">
+          <div id="facManualTopicsCard" class="panel-card hidden">
             <div class="panel-header">
-              <h2>📚 Topics &amp; Auto-Assessment Generator</h2>
-              <span style="font-size:0.8rem;color:var(--muted);">Clicking "Mark Covered" pulls 18 MCQs from the Central Repo &amp; emails students.</span>
+              <h2>📚 Extra Custom Topics</h2>
+              <span style="font-size:0.8rem;color:var(--muted);">"Mark Covered" pulls 18 MCQs from the Central Repo &amp; emails students.</span>
             </div>
             <div class="table-wrap">
               <table class="data-table">
@@ -714,8 +717,11 @@
         <section id="fac-tab-results" class="hidden">
           <div class="panel-card">
             <div class="panel-header">
-              <h2>🏆 Topic Assessment Analytics &amp; Student Marks</h2>
-              <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyResults()">↻ Refresh</button>
+              <h2>🏆 Student Marks &amp; Weak Topics</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="facResBatchFilter" style="width:auto;" onchange="renderFacultyResultsFiltered()"><option value="">All Batches</option></select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyResults()">↻ Refresh</button>
+              </div>
             </div>
             <div class="fac-subtabs">
               <button type="button" class="fac-subtab active" data-fac-res-tab="weak" onclick="switchFacResultsTab('weak')">🔥 Weak Topics (Extra Sessions)</button>
@@ -770,6 +776,10 @@
       <button type="button" class="mob-nav-btn" data-mob-fac-tab="results" onclick="switchPortalTab('faculty','results')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
         <span>Marks</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-fac-tab="feedback" onclick="switchPortalTab('faculty','feedback')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Feedback</span>
       </button>
     </nav>
   </div>
@@ -1062,19 +1072,37 @@
           </div>
 
           <div class="panel-card">
-            <div class="panel-header"><h2>📋 Mapped Topics</h2></div>
+            <div class="panel-header">
+              <h2>📋 Mapped Topics <span id="admTopicsCount" class="badge badge-purple">0</span></h2>
+            </div>
+            <div class="filter-bar" style="margin-bottom:12px;">
+              <input id="admTopicSearch" type="text" placeholder="Search subject, topic, or faculty..." oninput="admTopicPage=1;renderAdminTopicsTable()" />
+              <select id="admTopicFilterBatch" onchange="admTopicPage=1;renderAdminTopicsTable()"><option value="">All Batches</option></select>
+              <select id="admTopicFilterStatus" onchange="admTopicPage=1;renderAdminTopicsTable()">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Covered">Covered</option>
+              </select>
+            </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th>Subject</th><th>Topic</th><th>Donor</th><th>Batch</th><th>Faculty</th><th>Status</th></tr></thead>
                 <tbody id="admTopicsBody"><tr><td colspan="6">Loading...</td></tr></tbody>
               </table>
             </div>
+            <div id="admTopicsPagination" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:0.82rem;color:var(--muted);"></div>
           </div>
         </section>
 
         <!-- TAB: BATCHES & STUDENTS -->
         <section id="adm-tab-batches" class="hidden">
-          <div class="grid-2">
+          <div class="fac-subtabs" style="margin-bottom:14px;">
+            <button type="button" class="fac-subtab active" data-adm-bs-tab="batches" onclick="switchAdminBsTab('batches')">🏷️ Batches (<span id="admBatchTabCnt">0</span>)</button>
+            <button type="button" class="fac-subtab" data-adm-bs-tab="students" onclick="switchAdminBsTab('students')">👥 Students (<span id="admStuTabCnt">0</span>)</button>
+            <button type="button" class="fac-subtab" data-adm-bs-tab="create" onclick="switchAdminBsTab('create')">➕ Create / Bulk Upload</button>
+          </div>
+
+          <div id="admBsCreateWrap" class="grid-2-eq hidden" style="margin-bottom:16px;">
             <div class="panel-card">
               <div class="panel-header"><h2>🏷️ Create New Batch</h2></div>
               <form id="admBatchForm">
@@ -1082,7 +1110,7 @@
                 <div class="field"><label>Donor (Project) *</label><select id="admBatchDonor" required></select></div>
                 <div class="field"><label>Assigned Faculty</label><select id="admBatchFaculty"></select></div>
                 <div class="field"><label>Start Date</label><input id="admBatchStart" type="date" /></div>
-                <button type="submit" class="btn btn-primary">Create Batch</button>
+                <button type="submit" class="btn btn-primary btn-push-bottom">Create Batch</button>
               </form>
               <div id="admBatchFeedback" class="alert"></div>
             </div>
@@ -1099,13 +1127,13 @@
                   <textarea id="admStuBulkCsv" rows="4" placeholder="Aarav Sharma, aarav@example.com, 9876543210, NIT Trichy, Python SQL, Bangalore&#10;Priya Nair, priya@example.com, 9123456780, VIT, Java React, Pune"></textarea>
                 </div>
                 <div class="field"><label>Default Login Password for Uploaded Students</label><input id="admStuDefaultPw" type="text" value="Quantum@123" /></div>
-                <button type="submit" class="btn btn-primary">Upload Students to Batch</button>
+                <button type="submit" class="btn btn-primary btn-push-bottom">Upload Students to Batch</button>
               </form>
               <div id="admStuFeedback" class="alert"></div>
             </div>
           </div>
 
-          <div class="panel-card">
+          <div id="admBsBatchesCard" class="panel-card">
             <div class="panel-header"><h2>🏷️ Batches &amp; Trainer Mapping <span id="admBatchCount" class="badge badge-purple">0</span></h2></div>
             <div class="table-wrap">
               <table class="data-table">
@@ -1115,7 +1143,7 @@
             </div>
           </div>
 
-          <div class="panel-card">
+          <div id="admBsStudentsCard" class="panel-card hidden">
             <div class="panel-header"><h2>👥 Registered Students <span id="admStuCount" class="badge badge-purple">0</span></h2></div>
             <div class="table-wrap">
               <table class="data-table">
@@ -1284,11 +1312,17 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
         <span>Faculty</span>
       </button>
-      <button type="button" class="mob-nav-btn" data-mob-adm-tab="settings" onclick="switchPortalTab('admin','settings')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
-        <span>Config</span>
+      <button type="button" class="mob-nav-btn" id="admMobMoreBtn" onclick="toggleMobMore('admin', event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
+        <span>More</span>
       </button>
     </nav>
+    <div id="admMobMoreMenu" class="mob-more-sheet hidden" role="menu">
+      <button type="button" class="mob-more-item" data-mob-adm-tab="usage" onclick="closeMobMore();switchPortalTab('admin','usage')">📈 Usage Tracker</button>
+      <button type="button" class="mob-more-item" data-mob-adm-tab="feedback" onclick="closeMobMore();switchPortalTab('admin','feedback')">💬 Feedback</button>
+      <button type="button" id="admMobAdminsItem" class="mob-more-item" data-mob-adm-tab="admins" onclick="closeMobMore();switchPortalTab('admin','admins')">🛡️ Admins (1+2)</button>
+      <button type="button" class="mob-more-item" data-mob-adm-tab="settings" onclick="closeMobMore();switchPortalTab('admin','settings')">⚙️ Portal Settings</button>
+    </div>
   </div>
 
   <!-- =========================================================
@@ -1417,14 +1451,34 @@
     </div>
   </div>
 
-  <script src="/js/core.js?v=26"></script>
-  <script src="/js/auth.js?v=25"></script>
+  <!-- FACULTY ADD CUSTOM TOPIC MODAL -->
+  <div id="facAddTopicModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacAddTopicModal()">
+    <div class="modal-card" style="max-width:560px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:1.12rem;">➕ Add Custom Topic / Extra Session</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeFacAddTopicModal()">✕ Close</button>
+      </div>
+      <form id="facAddTopicForm" class="grid-2">
+        <div class="field"><label>Subject *</label><input id="facTopicSubject" type="text" placeholder="e.g. Python, SQL, C Programming" required /></div>
+        <div class="field"><label>Topic Name *</label><input id="facTopicName" type="text" placeholder="e.g. Functions & Loops" required /></div>
+        <div class="field"><label>Donor</label><select id="facTopicDonor"></select></div>
+        <div class="field"><label>Batch</label><select id="facTopicBatch"></select></div>
+        <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeFacAddTopicModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Topic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/core.js?v=27"></script>
+  <script src="/js/auth.js?v=27"></script>
   <script src="/js/student.js?v=24"></script>
-  <script src="/js/faculty.js?v=22"></script>
+  <script src="/js/faculty.js?v=27"></script>
   <script src="/js/hr.js?v=24"></script>
-  <script src="/js/admin.js?v=20"></script>
-  <script src="/js/curriculum.js?v=25"></script>
-  <script src="/js/pwa_geo.js?v=15"></script>
-  <script src="/js/boot.js?v=25"></script>
+  <script src="/js/admin.js?v=27"></script>
+  <script src="/js/curriculum.js?v=27"></script>
+  <script src="/js/pwa_geo.js?v=27"></script>
+  <script src="/js/boot.js?v=27"></script>
 </body>
 </html>

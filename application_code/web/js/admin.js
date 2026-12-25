@@ -8,6 +8,8 @@ async function initAdminPortal() {
   if (lbl) lbl.textContent = `${user.name || (isSub ? "Sub-Admin" : "Master Admin")} (${isSub ? "Sub-Admin" : "Master"})`;
   const admBtn = document.getElementById("admNavAdminsBtn");
   if (admBtn) admBtn.classList.toggle("hidden", isSub);
+  const admMobBtn = document.getElementById("admMobAdminsItem");
+  if (admMobBtn) admMobBtn.classList.toggle("hidden", isSub);
   await loadAdminAll();
   if (!isSub) loadAdminUsers();
 }
@@ -56,12 +58,68 @@ function populateAdminDropdowns() {
   document.getElementById("admCfgExp").value = portalConfig.experience_types.join(", ");
 }
 
+let admTopicPage = 1;
+const ADM_TOPICS_PER_PAGE = 30;
+
+function switchAdminBsTab(sub) {
+  document.querySelectorAll("[data-adm-bs-tab]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-adm-bs-tab") === sub);
+  });
+  document.getElementById("admBsBatchesCard")?.classList.toggle("hidden", sub !== "batches");
+  document.getElementById("admBsStudentsCard")?.classList.toggle("hidden", sub !== "students");
+  document.getElementById("admBsCreateWrap")?.classList.toggle("hidden", sub !== "create");
+}
+
+function renderAdminTopicsTable() {
+  const q = (document.getElementById("admTopicSearch")?.value || "").trim().toLowerCase();
+  const batchF = (document.getElementById("admTopicFilterBatch")?.value || "").trim().toLowerCase();
+  const statusF = (document.getElementById("admTopicFilterStatus")?.value || "").trim();
+  const filtered = adminCache.topics.filter((t) => {
+    if (batchF && String(t.batch || "").trim().toLowerCase() !== batchF) return false;
+    if (statusF && String(t.status || "Pending") !== statusF) return false;
+    if (q && !`${t.subject} ${t.topic} ${t.donor} ${t.batch} ${t.faculty_name} ${t.faculty_email}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ADM_TOPICS_PER_PAGE));
+  if (admTopicPage > totalPages) admTopicPage = totalPages;
+  const start = (admTopicPage - 1) * ADM_TOPICS_PER_PAGE;
+  const pageRows = filtered.slice(start, start + ADM_TOPICS_PER_PAGE);
+
+  const cntEl = document.getElementById("admTopicsCount");
+  if (cntEl) cntEl.textContent = filtered.length === adminCache.topics.length ? filtered.length : `${filtered.length} / ${adminCache.topics.length}`;
+
+  document.getElementById("admTopicsBody").innerHTML = pageRows.length
+    ? pageRows.map((t) => `<tr><td><strong>${esc(t.subject)}</strong></td><td>${esc(t.topic)}</td><td>${esc(t.donor)}</td><td>${esc(t.batch || "All")}</td><td>${esc(t.faculty_name || t.faculty_email || "—")}</td><td><span class="badge ${t.status === "Covered" ? "badge-success" : "badge-warn"}">${esc(t.status)}</span></td></tr>`).join("")
+    : `<tr><td colspan="6" style="color:var(--muted);">No topics match your filters.</td></tr>`;
+
+  const pagEl = document.getElementById("admTopicsPagination");
+  if (pagEl) {
+    pagEl.innerHTML = filtered.length
+      ? `<span>Showing <strong>${start + 1}–${start + pageRows.length}</strong> of <strong>${filtered.length}</strong> topics</span>` +
+        `<div style="display:flex;gap:6px;align-items:center;">` +
+        `<button type="button" class="btn btn-outline btn-sm" ${admTopicPage <= 1 ? "disabled" : ""} onclick="admTopicPage--;renderAdminTopicsTable()">← Prev</button>` +
+        `<span>Page ${admTopicPage} / ${totalPages}</span>` +
+        `<button type="button" class="btn btn-outline btn-sm" ${admTopicPage >= totalPages ? "disabled" : ""} onclick="admTopicPage++;renderAdminTopicsTable()">Next →</button>` +
+        `</div>`
+      : "";
+  }
+}
+
 function renderAdminTables() {
-  document.getElementById("admTopicsBody").innerHTML = adminCache.topics.length
-    ? adminCache.topics.map((t) => `<tr><td><strong>${esc(t.subject)}</strong></td><td>${esc(t.topic)}</td><td>${esc(t.donor)}</td><td>${esc(t.batch || "All")}</td><td>${esc(t.faculty_name || t.faculty_email || "—")}</td><td><span class="badge ${t.status === "Covered" ? "badge-success" : "badge-warn"}">${esc(t.status)}</span></td></tr>`).join("")
-    : `<tr><td colspan="6" style="color:var(--muted);">No topics uploaded yet.</td></tr>`;
+  const topBatchSel = document.getElementById("admTopicFilterBatch");
+  if (topBatchSel) {
+    const prev = topBatchSel.value;
+    const tBatches = [...new Set(adminCache.topics.map((t) => t.batch).filter(Boolean))].sort();
+    topBatchSel.innerHTML = `<option value="">All Batches</option>` + tBatches.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+    if (tBatches.includes(prev)) topBatchSel.value = prev;
+  }
+  renderAdminTopicsTable();
 
   document.getElementById("admBatchCount").textContent = adminCache.batches.length;
+  const btCnt = document.getElementById("admBatchTabCnt");
+  if (btCnt) btCnt.textContent = adminCache.batches.length;
+  const stCnt = document.getElementById("admStuTabCnt");
+  if (stCnt) stCnt.textContent = adminCache.students.length;
   document.getElementById("admBatchesBody").innerHTML = adminCache.batches.length
     ? adminCache.batches
         .map((b, idx) => {

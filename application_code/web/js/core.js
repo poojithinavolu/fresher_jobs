@@ -150,6 +150,7 @@ async function loadHotTopics(prefix, isFaculty = false) {
 
 function scheduleHotTopic(skillName, subtopic = "") {
   switchPortalTab("faculty", "topics");
+  if (typeof openFacAddTopicModal === "function") openFacAddTopicModal();
   const sub = document.getElementById("facTopicSubject");
   const top = document.getElementById("facTopicName");
   if (sub) sub.value = skillName;

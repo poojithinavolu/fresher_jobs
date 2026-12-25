@@ -336,16 +336,20 @@ async function loadGeofenceStatus(role, allowAutoCheck = false) {
   if (stripEl && batches.length) {
     const b0 = batches[0];
     const t0 = b0.today || {};
-    const st0 = t0.status || "Absent";
-    const dotCls = st0 === "Present" || st0 === "Half Day" ? "strip-dot" : "strip-dot warn";
-    const detail = t0.check_out_at
-      ? `Out: ${esc(t0.check_out_at.slice(11, 16))} IST${t0.check_out_dist_m !== null ? ` (${t0.check_out_dist_m}m)` : ""}`
-      : t0.check_in_at
-        ? `Check-In: ${esc(t0.check_in_at.slice(11, 16))} IST${t0.check_in_dist_m !== null ? ` (${t0.check_in_dist_m}m)` : ""}`
-        : isOfflineCache
-          ? "Offline Mode"
-          : esc(windowStateLabel(b0.window?.state).text);
-    stripEl.innerHTML = `<span class="${dotCls}"></span><span>Today: ${esc(st0)}</span><span class="strip-sep">|</span><span>${detail}</span>`;
+    if (!b0.geo_enabled) {
+      stripEl.innerHTML = `<span class="strip-dot"></span><span>GPS Attendance: Off</span>`;
+    } else {
+      const st0 = t0.status || "Absent";
+      const dotCls = st0 === "Present" || st0 === "Half Day" ? "strip-dot" : "strip-dot warn";
+      const detail = t0.check_out_at
+        ? `Out: ${esc(t0.check_out_at.slice(11, 16))} IST${t0.check_out_dist_m !== null ? ` (${t0.check_out_dist_m}m)` : ""}`
+        : t0.check_in_at
+          ? `Check-In: ${esc(t0.check_in_at.slice(11, 16))} IST${t0.check_in_dist_m !== null ? ` (${t0.check_in_dist_m}m)` : ""}`
+          : isOfflineCache
+            ? "Offline Mode"
+            : esc(windowStateLabel(b0.window?.state).text);
+      stripEl.innerHTML = `<span class="${dotCls}"></span><span>Today: ${esc(st0)}</span><span class="strip-sep">|</span><span>${detail}</span>`;
+    }
   }
 
   bodyEl.innerHTML =
@@ -376,7 +380,7 @@ async function loadGeofenceStatus(role, allowAutoCheck = false) {
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <span class="badge ${wl.cls}">${liveDot}${esc(isOfflineCache ? "Offline Ready" : wl.text)}</span>
-                <span class="badge ${attStatusBadgeClass(t.status)}">Today: ${esc(t.status || "Absent")}</span>
+                ${b.geo_enabled ? `<span class="badge ${attStatusBadgeClass(t.status)}">Today: ${esc(t.status || "Absent")}</span>` : ""}
               </div>
             </div>
             ${b.geo_enabled ? `

@@ -24,7 +24,13 @@ async function loadFacultyDashboard() {
     const batchOpts = `<option value="">-- Select Batch --</option>` + facultyBatchesCache.map((b) => `<option value="${esc(b.name)}" data-donor="${esc(b.donor)}">${esc(b.name)} (${esc(b.donor)})</option>`).join("");
     document.getElementById("facAttBatch").innerHTML = batchOpts;
     document.getElementById("facTopicBatch").innerHTML = batchOpts;
-    document.getElementById("facTopicDonor").innerHTML = portalConfig.projects.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+    const facDonors = [...new Set([...facultyBatchesCache.map((b) => b.donor).filter(Boolean), ...(portalConfig.projects || [])])];
+    const donorSel = document.getElementById("facTopicDonor");
+    if (donorSel) {
+      donorSel.innerHTML = facDonors.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+      const defaultDonor = facultyBatchesCache.find((b) => b.donor)?.donor || "";
+      if (defaultDonor) donorSel.value = defaultDonor;
+    }
 
     document.getElementById("facBatchesList").innerHTML = facultyBatchesCache.length
       ? facultyBatchesCache.map((b) => `<span class="badge badge-info" style="margin:4px;font-size:0.82rem;padding:6px 12px;">${esc(b.name)} · ${esc(b.donor)} (${b.student_count || 0} students)</span>`).join("")
@@ -158,10 +164,24 @@ async function saveAttendance() {
   }
 }
 
+function openFacAddTopicModal() {
+  const modal = document.getElementById("facAddTopicModal");
+  if (!modal) return;
+  const donorSel = document.getElementById("facTopicDonor");
+  const defaultDonor = facultyBatchesCache.find((b) => b.donor)?.donor || "";
+  if (donorSel && defaultDonor) donorSel.value = defaultDonor;
+  modal.classList.remove("hidden");
+}
+
+function closeFacAddTopicModal() {
+  document.getElementById("facAddTopicModal")?.classList.add("hidden");
+}
+
 async function loadFacultyTopics() {
   try {
     const data = await apiFetch("/api/faculty/topics");
     const topics = data.topics || [];
+    document.getElementById("facManualTopicsCard")?.classList.toggle("hidden", topics.length === 0);
     document.getElementById("facTopicsBody").innerHTML = topics.length
       ? topics
           .map(
@@ -203,6 +223,7 @@ document.getElementById("facAddTopicForm").addEventListener("submit", async (e) 
     });
     showAlert("facTopicFeedback", data.message);
     document.getElementById("facTopicName").value = "";
+    closeFacAddTopicModal();
     loadFacultyTopics();
   } catch (err) {
     showAlert("facTopicFeedback", err.message, true);
@@ -237,13 +258,35 @@ function switchFacResultsTab(sub) {
   document.getElementById("facResultsContainer")?.classList.toggle("hidden", sub !== "assessments");
 }
 
+let _facResultsCache = [];
+
 async function loadFacultyResults() {
+  const weakEl = document.getElementById("facResWeakView");
+  try {
+    const data = await apiFetch("/api/faculty/results");
+    _facResultsCache = data.assessments || [];
+    const batchSel = document.getElementById("facResBatchFilter");
+    if (batchSel) {
+      const prev = batchSel.value;
+      const batches = [...new Set(_facResultsCache.map((a) => a.batch).filter(Boolean))].sort();
+      batchSel.innerHTML = `<option value="">All Batches</option>` + batches.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+      if (batches.includes(prev)) batchSel.value = prev;
+    }
+    renderFacultyResultsFiltered();
+  } catch (err) {
+    if (weakEl) weakEl.innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
+  }
+}
+
+function renderFacultyResultsFiltered() {
   const weakEl = document.getElementById("facResWeakView");
   const stuEl = document.getElementById("facResStudentsView");
   const asmEl = document.getElementById("facResultsContainer");
   try {
-    const data = await apiFetch("/api/faculty/results");
-    const list = data.assessments || [];
+    const selBatch = (document.getElementById("facResBatchFilter")?.value || "").trim().toLowerCase();
+    const list = selBatch
+      ? _facResultsCache.filter((a) => String(a.batch || "").trim().toLowerCase() === selBatch)
+      : _facResultsCache;
 
     // 1. Consolidated Weak Topics View (across ALL students' topic assessments)
     const topicStats = list

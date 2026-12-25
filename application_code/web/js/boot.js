@@ -25,7 +25,17 @@ async function loadStudentConfig() {
   }
 }
 
+function bindFormLabels() {
+  document.querySelectorAll(".field").forEach((field) => {
+    const lbl = field.querySelector("label:not([for])");
+    if (!lbl) return;
+    const ctrl = field.querySelector("input[id], select[id], textarea[id]");
+    if (ctrl && ctrl.id) lbl.setAttribute("for", ctrl.id);
+  });
+}
+
 window.addEventListener("DOMContentLoaded", async () => {
+  bindFormLabels();
   await loadStudentConfig();
   const token = getToken();
   const role = getRole();
