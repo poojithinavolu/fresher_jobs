@@ -423,12 +423,20 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
         return jsonResponse({ ok: false, error: "Subject and Topic Name are required." }, 400);
       }
       const id = makeId("TOP");
+      const now = istNowStr();
+      const fName = String(body.faculty_name || "Faculty");
       await sheetsAppendRow(
         studentSheetId,
         "Topics!A:K",
-        [id, subject, topic, donor, batch, auth.email || "", String(body.faculty_name || "Faculty"), "Pending", "", "", istNowStr()],
+        [id, subject, topic, donor, batch, auth.email || "", fName, "Pending", "", "", now],
         accessToken
       );
+      if (isD1Enabled(env)) {
+        await env.DB.prepare(
+          `INSERT OR REPLACE INTO topics (id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'Pending', '', '', ?)`
+        ).bind(id, subject, topic, donor, batch, auth.email || "", fName, now).run();
+      }
       return jsonResponse({ ok: true, id, message: `Topic "${topic}" added under ${subject}.` });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
@@ -508,6 +516,11 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
         [["Covered", now, assessmentId]],
         accessToken
       );
+      if (isD1Enabled(env)) {
+        await env.DB.prepare(
+          `UPDATE topics SET status = 'Covered', covered_at = ?, assessment_id = ? WHERE id = ?`
+        ).bind(now, assessmentId, topicId).run();
+      }
 
       // Find students in target Batch (or Donor if batch is blank)
       const stuRows = await sheetsGetValues(studentSheetId, "Sheet1!A2:N", accessToken);

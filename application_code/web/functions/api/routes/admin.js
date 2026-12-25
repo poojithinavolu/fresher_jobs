@@ -64,6 +64,30 @@ export async function handleAdminRoutes(context, url, path, cfg) {
     const auth = await resolveAuth(request, env);
     if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
     try {
+      if (isD1Enabled(env)) {
+        await ensureGeoTables(env);
+        const [stuCnt, batCnt, facCnt, topRes, currRes, asmCnt] = await Promise.all([
+          env.DB.prepare("SELECT COUNT(*) as c FROM students WHERE email IS NOT NULL AND TRIM(email) != ''").first(),
+          env.DB.prepare("SELECT COUNT(*) as c FROM batches WHERE name IS NOT NULL AND TRIM(name) != ''").first(),
+          env.DB.prepare("SELECT COUNT(*) as c FROM faculty WHERE email IS NOT NULL AND TRIM(email) != ''").first(),
+          env.DB.prepare("SELECT COUNT(*) as total, SUM(CASE WHEN LOWER(status) = 'covered' THEN 1 ELSE 0 END) as covered FROM topics").first(),
+          env.DB.prepare("SELECT COUNT(*) as total, SUM(CASE WHEN LOWER(status) = 'covered' THEN 1 ELSE 0 END) as covered FROM curriculum_subtopics").first().catch(() => ({ total: 0, covered: 0 })),
+          env.DB.prepare("SELECT COUNT(*) as c FROM assessments").first(),
+        ]);
+        if ((batCnt?.c || 0) > 0 || (facCnt?.c || 0) > 0 || (stuCnt?.c || 0) > 0) {
+          return jsonResponse({
+            ok: true,
+            stats: {
+              students: Number(stuCnt?.c || 0),
+              batches: Number(batCnt?.c || 0),
+              faculty: Number(facCnt?.c || 0),
+              topics: Number(topRes?.total || 0) + Number(currRes?.total || 0),
+              topics_covered: Number(topRes?.covered || 0) + Number(currRes?.covered || 0),
+              assessments: Number(asmCnt?.c || 0),
+            },
+          });
+        }
+      }
       const accessToken = await getGoogleAccessToken(env);
       await Promise.all([
         ensureSheetTab(studentSheetId, SHEET_TABS.batches, accessToken),
@@ -98,9 +122,43 @@ export async function handleAdminRoutes(context, url, path, cfg) {
     const auth = await resolveAuth(request, env);
     if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
     try {
-      const accessToken = await getGoogleAccessToken(env);
-      await ensureSheetTab(studentSheetId, SHEET_TABS.faculty, accessToken);
       if (request.method === "GET") {
+        if (isD1Enabled(env)) {
+          await ensureGeoTables(env);
+          const [facRes, batRes, stuRes] = await Promise.all([
+            env.DB.prepare("SELECT id, name, email, phone, subjects, donors, status, created_at FROM faculty ORDER BY name ASC").all(),
+            env.DB.prepare("SELECT name, faculty_email FROM batches WHERE name IS NOT NULL AND TRIM(name) != ''").all(),
+            env.DB.prepare("SELECT email, batch FROM students WHERE email IS NOT NULL AND TRIM(email) != ''").all(),
+          ]);
+          const fRows = facRes.results || [];
+          if (fRows.length > 0) {
+            const bRows = batRes.results || [];
+            const sRows = stuRes.results || [];
+            const faculty = fRows
+              .filter((r) => r.email)
+              .map((r) => {
+                const fEmail = String(r.email || "").trim().toLowerCase();
+                const fBatches = bRows.filter((b) => String(b.faculty_email || "").trim().toLowerCase() === fEmail);
+                const fBatchSet = new Set(fBatches.map((b) => String(b.name || "").trim().toLowerCase()));
+                const fStudents = sRows.filter((s) => fBatchSet.has(String(s.batch || "").trim().toLowerCase())).length;
+                return {
+                  id: r.id || "",
+                  name: r.name || "",
+                  email: r.email || "",
+                  phone: r.phone || "",
+                  subjects: r.subjects || "",
+                  donors: r.donors || "",
+                  status: r.status || "Active",
+                  created_at: r.created_at || "",
+                  batch_count: fBatches.length,
+                  student_count: fStudents,
+                };
+              });
+            return jsonResponse({ ok: true, faculty });
+          }
+        }
+        const accessToken = await getGoogleAccessToken(env);
+        await ensureSheetTab(studentSheetId, SHEET_TABS.faculty, accessToken);
         const [rows, batchRows, stuRows] = await Promise.all([
           sheetsGetValues(studentSheetId, "Faculty!A2:I", accessToken),
           sheetsGetValues(studentSheetId, "Batches!A2:H", accessToken),
@@ -128,6 +186,8 @@ export async function handleAdminRoutes(context, url, path, cfg) {
           });
         return jsonResponse({ ok: true, faculty });
       }
+      const accessToken = await getGoogleAccessToken(env);
+      await ensureSheetTab(studentSheetId, SHEET_TABS.faculty, accessToken);
       const body = await request.json();
       const name = String(body.name || "").trim();
       const email = String(body.email || "").trim().toLowerCase();
@@ -271,8 +331,33 @@ export async function handleAdminRoutes(context, url, path, cfg) {
     const auth = await resolveAuth(request, env);
     if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
     try {
-      const accessToken = await getGoogleAccessToken(env);
       if (request.method === "GET") {
+        if (isD1Enabled(env)) {
+          await ensureGeoTables(env);
+          const sRes = await env.DB.prepare("SELECT registered_at, name, email, phone, donor, college, skills, stream, graduation_year, experience_type, location, trainer, batch FROM students WHERE email IS NOT NULL AND TRIM(email) != '' ORDER BY name ASC").all();
+          const sRows = sRes.results || [];
+          if (sRows.length > 0) {
+            return jsonResponse({
+              ok: true,
+              students: sRows.map((r) => ({
+                registered_at: r.registered_at || "",
+                name: r.name || "",
+                email: r.email || "",
+                phone: r.phone || "",
+                donor: r.donor || "",
+                college: r.college || "",
+                skills: r.skills || "",
+                stream: r.stream || "",
+                grad_year: r.graduation_year || "",
+                exp_type: r.experience_type || "",
+                location: r.location || "",
+                trainer: r.trainer || "",
+                batch: r.batch || "",
+              })),
+            });
+          }
+        }
+        const accessToken = await getGoogleAccessToken(env);
         const rows = await sheetsGetValues(studentSheetId, "Sheet1!A2:N", accessToken);
         const students = rows
           .filter((r) => r[2])
@@ -294,6 +379,7 @@ export async function handleAdminRoutes(context, url, path, cfg) {
         return jsonResponse({ ok: true, students });
       }
 
+      const accessToken = await getGoogleAccessToken(env);
       const body = await request.json();
       const items = Array.isArray(body.students) ? body.students : [body];
       const defaultBatch = String(body.batch || "").trim();
@@ -366,9 +452,47 @@ export async function handleAdminRoutes(context, url, path, cfg) {
     const auth = await resolveAuth(request, env);
     if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
     try {
-      const accessToken = await getGoogleAccessToken(env);
-      await ensureSheetTab(studentSheetId, SHEET_TABS.topics, accessToken);
       if (request.method === "GET") {
+        if (isD1Enabled(env)) {
+          await ensureGeoTables(env);
+          const [topRes, currRes] = await Promise.all([
+            env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id, created_at FROM topics").all(),
+            env.DB.prepare("SELECT id, course_name, main_topic, subtopic_name, donor, batch_name, faculty_email, faculty_name, status, covered_at, assessment_id, updated_at FROM curriculum_subtopics ORDER BY course_name, batch_name, main_topic, subtopic_name").all().catch(() => ({ results: [] })),
+          ]);
+          const legacyTopics = (topRes.results || []).map((r) => ({
+            id: r.id || "",
+            subject: r.subject || "",
+            topic: r.topic || "",
+            donor: r.donor || "",
+            batch: r.batch || "",
+            faculty_email: r.faculty_email || "",
+            faculty_name: r.faculty_name || "",
+            status: r.status || "Pending",
+            covered_at: r.covered_at || "",
+            assessment_id: r.assessment_id || "",
+            created_at: r.created_at || "",
+            source: "manual",
+          }));
+          const currTopics = (currRes.results || []).map((r) => ({
+            id: r.id || "",
+            subject: r.main_topic ? `${r.course_name || "Course"} — ${r.main_topic}` : (r.course_name || "Course"),
+            topic: r.subtopic_name || "",
+            donor: r.donor || "",
+            batch: r.batch_name || "",
+            faculty_email: r.faculty_email || "",
+            faculty_name: r.faculty_name || "",
+            status: r.status || "Pending",
+            covered_at: r.covered_at || "",
+            assessment_id: r.assessment_id || "",
+            created_at: r.updated_at || "",
+            source: "curriculum",
+          }));
+          if (legacyTopics.length > 0 || currTopics.length > 0) {
+            return jsonResponse({ ok: true, topics: [...currTopics, ...legacyTopics] });
+          }
+        }
+        const accessToken = await getGoogleAccessToken(env);
+        await ensureSheetTab(studentSheetId, SHEET_TABS.topics, accessToken);
         const rows = await sheetsGetValues(studentSheetId, "Topics!A2:K", accessToken);
         const topics = rows
           .filter((r) => r[2])
@@ -387,6 +511,8 @@ export async function handleAdminRoutes(context, url, path, cfg) {
           }));
         return jsonResponse({ ok: true, topics });
       }
+      const accessToken = await getGoogleAccessToken(env);
+      await ensureSheetTab(studentSheetId, SHEET_TABS.topics, accessToken);
       const body = await request.json();
       const subject = String(body.subject || "").trim();
       const donor = String(body.donor || "").trim();
@@ -417,6 +543,15 @@ export async function handleAdminRoutes(context, url, path, cfg) {
         now,
       ]);
       await sheetsAppendRows(studentSheetId, "Topics!A:K", rowsToAdd, accessToken);
+      if (isD1Enabled(env)) {
+        const stmts = rowsToAdd.map((r) =>
+          env.DB.prepare(
+            `INSERT OR REPLACE INTO topics (id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          ).bind(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10])
+        );
+        for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
+      }
       return jsonResponse({ ok: true, added: rowsToAdd.length, message: `Uploaded ${rowsToAdd.length} topic(s) under ${subject}.` });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
@@ -753,6 +888,8 @@ export async function handleAdminRoutes(context, url, path, cfg) {
     if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
     try {
       await ensureGeoTables(env);
+      const accessToken = await getGoogleAccessToken(env);
+      await ensureSheetTab(studentSheetId, SHEET_TABS.faculty, accessToken);
       const body = await request.json();
       const name = String(body.name || "").trim();
       const email = String(body.email || "").trim().toLowerCase();
