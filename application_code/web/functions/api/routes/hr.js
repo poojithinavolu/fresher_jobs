@@ -44,7 +44,7 @@ import {
   pickMcqsForTopic,
   fetchGithubJsonFile,
 } from "../lib/sheets.js";
-import { buildHotTopicDetail } from "../lib/hot_topics_map.js";
+import { buildHotTopicDetail, getSampleSubtopics } from "../lib/hot_topics_map.js";
 import {
   isD1Enabled,
   bgMirror,
@@ -326,6 +326,7 @@ export async function handleHrRoutes(context, url, path, cfg) {
         pct: Math.round((s.count / total) * 100),
         companies: [...s.companies].slice(0, 3),
         categories: [...s.categories].slice(0, 2),
+        sample_subtopics: getSampleSubtopics(s.name, 3),
       }));
 
     const topCategories = [...catStats.entries()]

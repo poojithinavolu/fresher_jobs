@@ -123,7 +123,8 @@ async function loadHotTopics(prefix, isFaculty = false) {
           .slice(0, 12)
           .map((s) => {
             const w = Math.max(10, Math.round((s.count / maxCount) * 100));
-            const compTxt = (s.companies || []).slice(0, 2).join(", ");
+            const samples = Array.isArray(s.sample_subtopics) ? s.sample_subtopics : [];
+            const peekTxt = samples.length ? samples.join(" · ") : "View job roles & related skills →";
             const actBtn = isFaculty
               ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.7rem;margin-top:6px;" onclick="event.stopPropagation(); scheduleHotTopic('${esc(s.name)}')">+ Schedule Topic</button>`
               : "";
@@ -136,7 +137,7 @@ async function loadHotTopics(prefix, isFaculty = false) {
                 <div style="height:5px;background:#e2e8f0;border-radius:99px;margin:6px 0 4px;overflow:hidden;">
                   <div style="height:100%;width:${w}%;background:var(--accent,#0a558c);border-radius:99px;"></div>
                 </div>
-                <div style="font-size:0.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${compTxt ? esc(compTxt) : "Tap to see role-wise subtopics"}</div>
+                <div style="font-size:0.72rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;" title="${esc(peekTxt)}">${esc(peekTxt)}</div>
                 ${actBtn}
               </div>`;
           })

@@ -90,6 +90,27 @@ function cleanCoSkillToken(raw) {
   return s;
 }
 
+export function getSampleSubtopics(skillName, max = 3) {
+  const low = String(skillName || "").trim().toLowerCase();
+  const key = SKILL_ALIASES[low] || low;
+  const curated = SKILL_ROLE_SUBTOPICS[key];
+  if (!curated) return [];
+  const roleLists = Object.values(curated).filter((arr) => Array.isArray(arr) && arr.length > 0);
+  const picks = [];
+  let idx = 0;
+  while (picks.length < max && roleLists.some((arr) => idx < arr.length)) {
+    for (const arr of roleLists) {
+      if (picks.length >= max) break;
+      if (idx < arr.length) {
+        const short = String(arr[idx]).replace(/\s*\([^)]*\)/g, "").trim();
+        if (short && !picks.includes(short)) picks.push(short);
+      }
+    }
+    idx++;
+  }
+  return picks;
+}
+
 export function buildHotTopicDetail(skillName, jobs) {
   const target = String(skillName || "").trim();
   const targetLow = target.toLowerCase();
