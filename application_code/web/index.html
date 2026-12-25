@@ -429,12 +429,14 @@
                 <div class="field"><label>B) Rate explanation by the teacher (1–5) *</label><select id="fbExplanation" required><option value="5">5 — Excellent</option><option value="4" selected>4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Below Average</option><option value="1">1 — Poor</option></select></div>
                 <div class="field"><label>C) Are practicals covered properly per topic? (1–5) *</label><select id="fbPracticals" required><option value="5">5 — Always</option><option value="4" selected>4 — Mostly</option><option value="3">3 — Sometimes</option><option value="2">2 — Rarely</option><option value="1">1 — Never</option></select></div>
                 <div class="field"><label>D) Are difficulties addressed &amp; solved properly? (1–5) *</label><select id="fbDoubts" required><option value="5">5 — Excellent</option><option value="4" selected>4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Needs Improvement</option><option value="1">1 — Not Addressed</option></select></div>
-                <div class="field"><label>F) Are interview-related tech questions discussed regularly? (1–5) *</label><select id="fbInterviewQns" required><option value="5">5 — Every Class</option><option value="4" selected>4 — Frequently</option><option value="3">3 — Occasionally</option><option value="2">2 — Rarely</option><option value="1">1 — Never</option></select></div>
-                <div class="field"><label>G) Are classes starting on time? (1–5) *</label><select id="fbOnTime" required><option value="5">5 — Always On Time</option><option value="4" selected>4 — Usually</option><option value="3">3 — Sometimes Late</option><option value="2">2 — Often Late</option><option value="1">1 — Very Irregular</option></select></div>
               </div>
               <div class="field" style="margin-top:6px;">
                 <label>E) Percentage divide between Theory &amp; Practical: <strong id="fbSplitLabel">50% Theory / 50% Practical</strong></label>
                 <input id="fbTheoryPct" type="range" min="0" max="100" step="5" value="50" style="width:100%;" oninput="document.getElementById('fbSplitLabel').textContent = `${this.value}% Theory / ${100 - Number(this.value)}% Practical`" />
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>F) Are interview-related tech questions discussed regularly? (1–5) *</label><select id="fbInterviewQns" required><option value="5">5 — Every Class</option><option value="4" selected>4 — Frequently</option><option value="3">3 — Occasionally</option><option value="2">2 — Rarely</option><option value="1">1 — Never</option></select></div>
+                <div class="field"><label>G) Are classes starting on time? (1–5) *</label><select id="fbOnTime" required><option value="5">5 — Always On Time</option><option value="4" selected>4 — Usually</option><option value="3">3 — Sometimes Late</option><option value="2">2 — Often Late</option><option value="1">1 — Very Irregular</option></select></div>
               </div>
               <div class="field">
                 <label>H) Suggestions or Scope for Improvisation (Optional)</label>
@@ -815,12 +817,18 @@
           <form id="scrapeForm" class="panel-card">
             <div class="panel-header"><h2>Configure Job Scrape</h2></div>
             <div class="field">
-              <label>1. Target Cities (<button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',true)">All</button> <button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',false)">Clear</button>)</label>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <label style="margin:0;">1. Target Cities</label>
+                <div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',true)">All</button><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',false)">Clear</button></div>
+              </div>
               <div id="cityPills" class="pill-grid"></div>
               <input id="customCities" type="text" style="margin-top:8px;" placeholder="+ Add additional cities (comma-separated, e.g. Chennai, Noida)" />
             </div>
             <div class="field">
-              <label>2. Role Categories (<button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('roles',true)">All</button> <button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('roles',false)">Clear</button>)</label>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <label style="margin:0;">2. Role Categories</label>
+                <div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('roles',true)">All</button><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('roles',false)">Clear</button></div>
+              </div>
               <div id="rolePills" class="pill-grid"></div>
             </div>
             <div class="field">
@@ -835,7 +843,10 @@
               </div>
             </div>
             <div class="field">
-              <label>4. Job Portals (<button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('sites',true)">All</button> <button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('sites',false)">Clear</button>)</label>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <label style="margin:0;">4. Job Portals</label>
+                <div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('sites',true)">All</button><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('sites',false)">Clear</button></div>
+              </div>
               <div id="sitePills" class="pill-grid"></div>
             </div>
             <div class="grid-2">
@@ -1384,9 +1395,9 @@
 
   <script src="/js/core.js?v=21"></script>
   <script src="/js/auth.js?v=21"></script>
-  <script src="/js/student.js?v=21"></script>
+  <script src="/js/student.js?v=24"></script>
   <script src="/js/faculty.js?v=22"></script>
-  <script src="/js/hr.js?v=15"></script>
+  <script src="/js/hr.js?v=24"></script>
   <script src="/js/admin.js?v=20"></script>
   <script src="/js/curriculum.js?v=23"></script>
   <script src="/js/pwa_geo.js?v=15"></script>

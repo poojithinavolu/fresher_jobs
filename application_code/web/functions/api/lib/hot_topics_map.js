@@ -84,9 +84,10 @@ export function buildHotTopicDetail(skillName, jobs) {
 
   if (curated) {
     const realRoles = [...roleMap.values()].sort((a, b) => b.count - a.count);
+    const fallbackCo = [...globalCoSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]);
     for (const [roleLabel, subtopics] of Object.entries(curated)) {
       const rl = roleLabel.toLowerCase();
-      // Find best matching real job category counts
+      // Find best matching real job category counts (no artificial fallback to total)
       const matchedReal = realRoles.filter((r) => {
         const cr = r.role.toLowerCase();
         if (rl.includes("data") || rl.includes("bi")) return /data|analyst|bi|analytics/.test(cr);
@@ -95,14 +96,15 @@ export function buildHotTopicDetail(skillName, jobs) {
         if (rl.includes("frontend")) return /front|web|react|full/.test(cr);
         if (rl.includes("cloud")) return /cloud|devops|aws/.test(cr);
         if (rl.includes("financ")) return /financ|business|analyst/.test(cr);
+        if (rl.includes("core") || rl.includes("automation")) return /automat|qa|test|script|sde|software|dev/.test(cr);
         return true;
       });
       const estCount = matchedReal.reduce((acc, r) => acc + r.count, 0);
-      const coTop = [...new Set(matchedReal.flatMap((r) => [...r.coSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0])))].slice(0, 6);
+      const roleCo = [...new Set(matchedReal.flatMap((r) => [...r.coSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0])))].slice(0, 6);
       roleBreakdowns.push({
         role: roleLabel,
-        job_count: estCount || matching.length,
-        co_skills: coTop,
+        job_count: estCount,
+        co_skills: roleCo.length ? roleCo : fallbackCo,
         subtopics,
       });
     }

@@ -121,6 +121,8 @@ async function loadHrJobs() {
   }
 }
 
+let _hrShowAllRows = false;
+
 function renderHrJobsTable() {
   const q = (document.getElementById("jobSearchInput")?.value || "").toLowerCase();
   const city = document.getElementById("jobCityFilter")?.value || "";
@@ -128,12 +130,17 @@ function renderHrJobsTable() {
   const rows = hrJobsCache.filter((j) => {
     if (city && j.location !== city) return false;
     if (role && j.tech_category !== role) return false;
-    if (q && !`${j.title} ${j.company} ${j.hr_name} ${j.hr_email}`.toLowerCase().includes(q)) return false;
+    if (q && !`${j.title} ${j.company} ${j.hr_name} ${j.hr_email} ${j.required_skills || ""}`.toLowerCase().includes(q)) return false;
     return true;
   });
-  document.getElementById("hrJobsBody").innerHTML = rows.length
-    ? rows
-        .slice(0, 150)
+  const limit = _hrShowAllRows ? rows.length : 150;
+  const shown = rows.slice(0, limit);
+  const moreRow =
+    rows.length > shown.length
+      ? `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:12px;">Showing <strong>${shown.length}</strong> of <strong>${rows.length}</strong> jobs. <button type="button" class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="_hrShowAllRows=true;renderHrJobsTable()">Show All ${rows.length} Jobs</button></td></tr>`
+      : "";
+  document.getElementById("hrJobsBody").innerHTML = shown.length
+    ? shown
         .map(
           (j, i) => `
       <tr>
@@ -144,14 +151,15 @@ function renderHrJobsTable() {
           ${esc(j.hr_name || "—")}
           ${j.hr_email ? `<div style="font-size:0.78rem;color:var(--muted);">${esc(j.hr_email)}</div>` : ""}
           ${j.hr_phone ? `<div style="font-size:0.76rem;color:#0f766e;">📞 ${esc(j.hr_phone)}</div>` : ""}
+          ${j.hr_linkedin ? `<div style="font-size:0.74rem;"><a target="_blank" rel="noopener" href="${esc(j.hr_linkedin)}" style="color:#0a558c;">in LinkedIn ↗</a></div>` : ""}
         </td>
-        <td>
-          ${j.apply_url ? `<a target="_blank" href="${esc(j.apply_url)}">Apply ↗</a>` : ""}
-          ${j.prep_url ? ` · <a target="_blank" href="${esc(j.prep_url)}">Prep PDF</a>` : ""}
+        <td style="white-space:nowrap;">
+          ${j.apply_url ? `<a target="_blank" rel="noopener" href="${esc(j.apply_url)}">Apply ↗</a>` : ""}
+          ${j.prep_url ? ` · <a target="_blank" rel="noopener" href="${esc(j.prep_url)}">Prep PDF</a>` : ""}
         </td>
       </tr>`
         )
-        .join("")
+        .join("") + moreRow
     : `<tr><td colspan="5" style="color:var(--muted);">No jobs match filters.</td></tr>`;
 }
 

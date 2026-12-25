@@ -239,7 +239,7 @@ async function loadStudentAssessments() {
     const pending = studentAssessmentsCache.filter((a) => !a.result);
     document.getElementById("stuKpiPendingTests").textContent = pending.length;
 
-    const renderList = (list) =>
+    const renderList = (list, emptyMsg = "No topic assessments assigned yet.") =>
       list.length
         ? list
             .map(
@@ -259,9 +259,12 @@ async function loadStudentAssessments() {
           </div>`
             )
             .join("")
-        : `<p style="color:var(--muted);margin:0;">No topic assessments assigned yet.</p>`;
+        : `<p style="color:var(--muted);margin:0;">${emptyMsg}</p>`;
 
-    document.getElementById("stuDashAssessments").innerHTML = renderList(pending.slice(0, 4));
+    const dashEmptyMsg = studentAssessmentsCache.length > 0
+      ? "✅ All caught up — no pending topic assessments!"
+      : "No topic assessments assigned yet.";
+    document.getElementById("stuDashAssessments").innerHTML = renderList(pending.slice(0, 4), dashEmptyMsg);
     if (typeof renderStudentTopicTestsGrouped === "function") {
       renderStudentTopicTestsGrouped(studentAssessmentsCache);
     } else {
@@ -480,6 +483,11 @@ async function submitAssessment() {
   const ctx = activeAssessmentCtx;
   const qs = ctx.questions;
   const submitBtn = document.getElementById("assessSubmitBtn");
+  if (submitBtn && submitBtn.disabled) return;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+  }
   let score = 0;
   qs.forEach((q, qi) => {
     const picked = document.querySelector(`input[name="mcq_ans_${qi}"]:checked`);
