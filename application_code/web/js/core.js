@@ -125,7 +125,7 @@ async function loadHotTopics(prefix, isFaculty = false) {
             const w = Math.max(10, Math.round((s.count / maxCount) * 100));
             const compTxt = (s.companies || []).slice(0, 2).join(", ");
             const actBtn = isFaculty
-              ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.7rem;margin-top:6px;" onclick="scheduleHotTopic('${esc(s.name)}')">+ Schedule Topic</button>`
+              ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.7rem;margin-top:6px;" onclick="event.stopPropagation(); scheduleHotTopic('${esc(s.name)}')">+ Schedule Topic</button>`
               : "";
             return `
               <div onclick="openHotTopicDetail('${esc(s.name)}')" style="cursor:pointer;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent,#0a558c)'" onmouseout="this.style.borderColor='var(--border)'">

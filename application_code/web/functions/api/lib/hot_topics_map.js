@@ -43,80 +43,154 @@ const SKILL_ROLE_SUBTOPICS = {
   "machine learning": {
     "ML / AI Engineer": ["Supervised vs Unsupervised Learning", "Train/Test Split, CV & Overfitting", "Regression, Classification & Clustering", "Feature Scaling, Encoding & Selection", "Evaluation Metrics (Precision, Recall, F1, AUC)", "Model Deployment (FastAPI / Pickle)"],
   },
+  html: {
+    "Frontend / Web Developer": ["Semantic HTML5 Elements (header, nav, main, section, article)", "Forms, Input Types & Native Validation", "Accessibility (ARIA roles, alt text, keyboard nav)", "Tables, Lists & Media Embeds (video, audio, picture)", "Meta Tags, SEO & Open Graph", "Canvas, SVG & Web Storage Basics"],
+  },
+  css: {
+    "Frontend / Web Developer": ["Box Model, Positioning & Stacking Context (z-index)", "Flexbox & CSS Grid Layouts", "Responsive Design & Media Queries (Mobile-First)", "Selectors, Specificity & Cascade", "CSS Variables, Transitions & Keyframe Animations", "BEM Naming & Utility Frameworks (Tailwind)"],
+  },
+  "rest apis": {
+    "Backend / Full Stack Engineer": ["HTTP Methods (GET, POST, PUT, PATCH, DELETE) & Idempotency", "Status Codes (200, 201, 204, 400, 401, 403, 404, 409, 500)", "REST Resource Naming, Versioning & Pagination", "JSON Request/Response Validation & Error Contracts", "Authentication & Authorization (JWT, OAuth 2.0, API Keys)", "CORS, Rate Limiting, Caching (ETag) & OpenAPI/Swagger"],
+  },
+  git: {
+    "Software & DevOps": ["Init, Clone, Stage, Commit, Push & Pull Workflow", "Branching, Merging & Resolving Merge Conflicts", "Rebase vs Merge & Cherry-Pick", "Stash, Reset, Revert & Reflog Recovery", "Pull Requests, Code Reviews & Branch Protection", ".gitignore & Tagging Releases"],
+  },
+  "c++": {
+    "Systems & Software Engineer": ["Pointers, References & Dynamic Memory (new/delete)", "Smart Pointers (unique_ptr, shared_ptr, RAII)", "OOP, Virtual Functions & Polymorphism", "STL Containers (vector, map, unordered_map, set) & Iterators", "Move Semantics, lvalues/rvalues & Lambda Expressions", "Templates & Time/Space Complexity"],
+  },
+  "c# / .net": {
+    "Backend / Enterprise (.NET)": ["C# OOP, Interfaces, Abstract Classes & Generics", "LINQ Queries & Lambda Expressions", "Async/Await & Task Parallel Library", "ASP.NET Core Web API, Middleware & Dependency Injection", "Entity Framework Core (Migrations, Tracking, Queries)", "Exception Handling, Logging & Unit Testing (xUnit)"],
+  },
+  mysql: {
+    "Data & Backend Engineer": ["Joins (INNER, LEFT, RIGHT), Subqueries & CTEs", "GROUP BY, HAVING & Aggregate Functions", "Indexes (B-Tree, Composite), EXPLAIN & Query Tuning", "Primary/Foreign Keys, Constraints & Normalization", "Transactions, ACID & Isolation Levels", "Window Functions (ROW_NUMBER, RANK, LAG/LEAD)"],
+  },
+  linux: {
+    "Cloud / DevOps & Backend": ["Filesystem Hierarchy & File Commands (ls, cp, mv, find, grep)", "Permissions & Ownership (chmod, chown, sudo)", "Process & Resource Monitoring (ps, top, htop, kill, df, free)", "Networking (curl, ss/netstat, ping, ssh, scp)", "Shell Scripting (bash loops, pipes, redirects, cron)", "Systemd Services, Logs (journalctl) & Package Managers"],
+  },
+  "ai / genai": {
+    "AI / GenAI Engineer": ["LLM Fundamentals, Tokens, Context Window & Temperature", "Prompt Engineering (Few-Shot, Chain-of-Thought, Structured JSON)", "RAG Architecture (Chunking, Embeddings, Vector Search)", "Tool / Function Calling & Agent Workflows", "Evaluation, Hallucination Mitigation & Guardrails", "Fine-Tuning vs RAG & API Cost/Latency Optimization"],
+  },
 };
+
+const SKILL_ALIASES = {
+  "microsoft excel": "excel",
+  "ms excel": "excel",
+  "rest api": "rest apis",
+  "restful api": "rest apis",
+  "c#": "c# / .net",
+  ".net": "c# / .net",
+  "genai": "ai / genai",
+  "generative ai": "ai / genai",
+};
+
+function cleanCoSkillToken(raw) {
+  let s = String(raw || "").trim().replace(/^[-•*]+\s*/, "");
+  if (!s || s.length < 2 || s.length > 34) return "";
+  if (/^(ci|cd)$/i.test(s)) return "CI/CD";
+  return s;
+}
 
 export function buildHotTopicDetail(skillName, jobs) {
   const target = String(skillName || "").trim();
   const targetLow = target.toLowerCase();
+  const curatedKey = SKILL_ALIASES[targetLow] || targetLow;
 
   // Filter jobs that mention this skill in required_skills or title or tech_category
   const matching = (jobs || []).filter((j) => {
     const hay = `${j.required_skills || ""} ${j.title || ""} ${j.tech_category || ""}`.toLowerCase();
     if (targetLow === "c") return /\bc\b/.test(hay);
-    return hay.includes(targetLow);
+    if (curatedKey === "c# / .net") return /c#|\.net|dotnet/.test(hay);
+    if (curatedKey === "ai / genai") return /genai|generative ai|llm|\brag\b|\bai\b/.test(hay);
+    if (curatedKey === "rest apis") return /rest\s*api|restful/.test(hay);
+    return hay.includes(targetLow) || (curatedKey !== targetLow && hay.includes(curatedKey));
   });
 
   // Group matching jobs by tech_category to show real demand per role
   const roleMap = new Map();
   const globalCoSkills = new Map();
-  const companies = new Set();
+  const companiesByLower = new Map();
 
   for (const j of matching) {
     const role = String(j.tech_category || "General Tech").trim();
-    if (j.company && companies.size < 8) companies.add(j.company);
+    const comp = String(j.company || "").trim();
+    if (comp && companiesByLower.size < 10 && !companiesByLower.has(comp.toLowerCase())) {
+      companiesByLower.set(comp.toLowerCase(), comp);
+    }
     if (!roleMap.has(role)) roleMap.set(role, { role, count: 0, coSkills: new Map(), companies: new Set() });
     const grp = roleMap.get(role);
     grp.count++;
-    if (j.company && grp.companies.size < 4) grp.companies.add(j.company);
+    if (comp && grp.companies.size < 5) grp.companies.add(comp);
 
-    const parts = String(j.required_skills || "").split(/[,;|/•\n]+/);
+    // Protect CI/CD and C#/.NET before splitting delimiters
+    const protectedSkills = String(j.required_skills || "")
+      .replace(/CI\s*\/\s*CD/gi, "CI__SLASH__CD")
+      .replace(/C#\s*\/\s*\.NET/gi, "CS__SLASH__NET")
+      .replace(/AI\s*\/\s*ML/gi, "AI__SLASH__ML");
+    const parts = protectedSkills.split(/[,;|•\n]+|\s+\/\s+/);
     for (const p of parts) {
-      const cleaned = p.trim();
-      if (!cleaned || cleaned.length < 2 || cleaned.length > 32) continue;
-      if (cleaned.toLowerCase() === targetLow) continue;
+      const restored = p.replace(/CI__SLASH__CD/g, "CI/CD").replace(/CS__SLASH__NET/g, "C#/.NET").replace(/AI__SLASH__ML/g, "AI/ML");
+      const cleaned = cleanCoSkillToken(restored);
+      if (!cleaned) continue;
+      if (cleaned.toLowerCase() === targetLow || cleaned.toLowerCase() === curatedKey) continue;
       grp.coSkills.set(cleaned, (grp.coSkills.get(cleaned) || 0) + 1);
       globalCoSkills.set(cleaned, (globalCoSkills.get(cleaned) || 0) + 1);
     }
   }
 
-  const curated = SKILL_ROLE_SUBTOPICS[targetLow] || null;
+  const curated = SKILL_ROLE_SUBTOPICS[curatedKey] || null;
   const roleBreakdowns = [];
 
   if (curated) {
     const realRoles = [...roleMap.values()].sort((a, b) => b.count - a.count);
-    const fallbackCo = [...globalCoSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]);
+    const fallbackCo = [...globalCoSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => x[0]);
     for (const [roleLabel, subtopics] of Object.entries(curated)) {
       const rl = roleLabel.toLowerCase();
-      // Find best matching real job category counts (no artificial fallback to total)
       const matchedReal = realRoles.filter((r) => {
         const cr = r.role.toLowerCase();
         if (rl.includes("data") || rl.includes("bi")) return /data|analyst|bi|analytics/.test(cr);
-        if (rl.includes("ml") || rl.includes("ai")) return /ai|ml|data science|machine/.test(cr);
-        if (rl.includes("backend") || rl.includes("enterprise")) return /backend|java|python|software|full|web/.test(cr);
+        if (rl.includes("ml") || rl.includes("ai") || rl.includes("genai")) return /ai|ml|genai|data science|machine/.test(cr);
+        if (rl.includes("backend") || rl.includes("enterprise")) return /backend|java|python|software|full|web|\.net/.test(cr);
         if (rl.includes("frontend")) return /front|web|react|full/.test(cr);
-        if (rl.includes("cloud")) return /cloud|devops|aws/.test(cr);
+        if (rl.includes("cloud") || rl.includes("devops")) return /cloud|devops|aws|linux|sre/.test(cr);
         if (rl.includes("financ")) return /financ|business|analyst/.test(cr);
+        if (rl.includes("systems")) return /system|c\+\+|embedded|software|sde/.test(cr);
         if (rl.includes("core") || rl.includes("automation")) return /automat|qa|test|script|sde|software|dev/.test(cr);
         return true;
       });
       const estCount = matchedReal.reduce((acc, r) => acc + r.count, 0);
-      const roleCo = [...new Set(matchedReal.flatMap((r) => [...r.coSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0])))].slice(0, 6);
+      const roleCo = [...new Set(matchedReal.flatMap((r) => [...r.coSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map((x) => x[0])))].slice(0, 8);
       roleBreakdowns.push({
         role: roleLabel,
         job_count: estCount,
         co_skills: roleCo.length ? roleCo : fallbackCo,
         subtopics,
+        has_curated_subtopics: true,
       });
     }
+    // Also attach real scraped roles with counts (no fabricated subtopics!)
+    for (const grp of realRoles.slice(0, 6)) {
+      const exists = roleBreakdowns.some((rb) => rb.role.toLowerCase() === grp.role.toLowerCase());
+      if (!exists && grp.count > 0) {
+        const coTop = [...grp.coSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => x[0]);
+        roleBreakdowns.push({
+          role: grp.role,
+          job_count: grp.count,
+          co_skills: coTop,
+          subtopics: [],
+          has_curated_subtopics: false,
+        });
+      }
+    }
   } else {
-    // Dynamic role breakdown purely from scraped jobs
-    for (const grp of [...roleMap.values()].sort((a, b) => b.count - a.count).slice(0, 5)) {
+    // NO fabricated "X with Y" fallback — only real roles, counts, and clean co-skills!
+    for (const grp of [...roleMap.values()].sort((a, b) => b.count - a.count).slice(0, 8)) {
       const coTop = [...grp.coSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => x[0]);
       roleBreakdowns.push({
         role: grp.role,
         job_count: grp.count,
         co_skills: coTop,
-        subtopics: coTop.length ? coTop.map((s) => `${target} with ${s}`) : [`Core ${target} Fundamentals`, `${target} Hands-On Project`, `${target} Interview Questions`],
+        subtopics: [],
+        has_curated_subtopics: false,
       });
     }
   }
@@ -124,8 +198,8 @@ export function buildHotTopicDetail(skillName, jobs) {
   return {
     skill: target,
     matching_jobs: matching.length,
-    companies: [...companies].slice(0, 6),
-    top_co_skills: [...globalCoSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([name, count]) => ({ name, count })),
+    companies: [...companiesByLower.values()],
+    top_co_skills: [...globalCoSkills.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([name, count]) => ({ name, count })),
     roles: roleBreakdowns,
   };
 }

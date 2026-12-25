@@ -39,7 +39,11 @@ window.addEventListener("hashchange", () => {
   if (!getToken() || !role) return;
   const parts = window.location.hash.replace(/^#\/?/, "").split("/");
   if (parts[0] === role && parts[1]) {
-    switchPortalTab(role, parts[1]);
+    if (parts[1] === "hottopic" && parts[2] && typeof openHotTopicDetail === "function") {
+      openHotTopicDetail(decodeURIComponent(parts.slice(2).join("/")), false);
+    } else {
+      switchPortalTab(role, parts[1], false);
+    }
   }
 });
 

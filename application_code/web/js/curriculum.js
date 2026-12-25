@@ -226,55 +226,103 @@ function renderStudentTopicTestsGrouped(assessments) {
 }
 
 // =========================================================
-// HOT TOPIC ROLE-BASED DRILL-DOWN MODAL
+// HOT TOPIC INDIVIDUAL FULL-PAGE VIEW (NO POPUP MODAL)
 // =========================================================
-async function openHotTopicDetail(skillName) {
-  const modal = document.getElementById("hotTopicDetailModal");
-  const titleEl = document.getElementById("htDetailTitle");
-  const subEl = document.getElementById("htDetailSub");
-  const bodyEl = document.getElementById("htDetailBody");
-  if (!modal || !bodyEl) return;
+let _activeHotTopicSkill = "";
 
-  titleEl.textContent = `🔥 ${skillName} — Subtopics by Job Role`;
-  subEl.textContent = "Analyzing matching scraped job requirements...";
-  bodyEl.innerHTML = `<p style="color:var(--muted);">Loading role-wise breakdown...</p>`;
-  modal.classList.remove("hidden");
+async function openHotTopicDetail(skillName, updateHash = true) {
+  const role = getRole() === "faculty" ? "faculty" : "student";
+  const prefix = role === "faculty" ? "fac" : "stu";
+  _activeHotTopicSkill = skillName;
+
+  // Navigate to dedicated full-page tab section
+  switchPortalTab(role, "hottopic", false);
+  if (updateHash) {
+    window.location.hash = `#/${role}/hottopic/${encodeURIComponent(skillName)}`;
+  }
+
+  const titleEl = document.getElementById(`${prefix}HtPageTitle`);
+  const subEl = document.getElementById(`${prefix}HtPageSub`);
+  const bodyEl = document.getElementById(`${prefix}HtPageBody`);
+  const topEl = document.getElementById(`${prefix}TopTitle`);
+  if (topEl) topEl.textContent = `${skillName} — Role Breakdown`;
+  if (!bodyEl) return;
+
+  if (titleEl) titleEl.textContent = `🔥 ${skillName}`;
+  if (subEl) subEl.textContent = "Analyzing matching scraped job requirements...";
+  bodyEl.innerHTML = `<div class="panel-card"><p style="color:var(--muted);margin:0;">Loading role-wise breakdown for ${esc(skillName)}...</p></div>`;
 
   try {
     const data = await apiFetch(`/api/hot-topics/detail?skill=${encodeURIComponent(skillName)}`);
-    const isFaculty = getRole() === "faculty";
-    subEl.textContent = `${data.matching_jobs || 0} matching job(s)${data.companies?.length ? ` · Top hiring: ${data.companies.slice(0, 4).join(", ")}` : ""}`;
+    const isFaculty = role === "faculty";
+    if (subEl) {
+      subEl.textContent = `${data.matching_jobs || 0} matching job(s)${data.companies?.length ? ` · Hiring: ${data.companies.slice(0, 6).join(", ")}` : ""}`;
+    }
 
     const roles = data.roles || [];
+    const curatedRoles = roles.filter((r) => Array.isArray(r.subtopics) && r.subtopics.length > 0);
+    const otherRoles = roles.filter((r) => !Array.isArray(r.subtopics) || r.subtopics.length === 0);
+
+    const coSummaryHtml = (data.top_co_skills || []).length
+      ? `<div class="panel-card" style="margin-bottom:14px;">
+          <div class="panel-header" style="margin-bottom:8px;"><h2 style="font-size:0.95rem;">🤝 Most Often Asked Together With ${esc(skillName)}</h2></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${data.top_co_skills.map((cs) => `<span class="badge badge-info" style="font-size:0.78rem;padding:5px 10px;">${esc(cs.name)} · ${cs.count}</span>`).join("")}
+          </div>
+        </div>`
+      : "";
+
+    const renderRoleCard = (r) => {
+      const hasSubs = Array.isArray(r.subtopics) && r.subtopics.length > 0;
+      return `
+        <div class="panel-card" style="margin:0;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:1rem;">💼 ${esc(r.role)}</strong>
+            <span class="badge ${r.job_count > 0 ? "badge-info" : "badge-neutral"}">${r.job_count} matching ${r.job_count === 1 ? "job" : "jobs"}</span>
+          </div>
+          ${r.co_skills?.length ? `<div style="font-size:0.78rem;color:var(--muted);"><strong>Often asked together:</strong> ${esc(r.co_skills.join(", "))}</div>` : ""}
+          ${
+            hasSubs
+              ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  ${r.subtopics
+                    .map((st) =>
+                      isFaculty
+                        ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.78rem;padding:5px 10px;" onclick="scheduleHotTopic('${esc(skillName)}', '${esc(st)}')">+ ${esc(st)}</button>`
+                        : `<span class="badge badge-neutral" style="font-size:0.78rem;padding:5px 10px;">${esc(st)}</span>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
+        </div>`;
+    };
+
     if (!roles.length) {
-      bodyEl.innerHTML = `<p style="color:var(--muted);">No role-wise subtopics found for ${esc(skillName)}.</p>`;
+      bodyEl.innerHTML = coSummaryHtml + `<div class="panel-card"><p style="color:var(--muted);margin:0;">No job-role breakdown available for ${esc(skillName)} yet.</p></div>`;
       return;
     }
 
-    bodyEl.innerHTML = roles
-      .map((r) => `
-        <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <strong style="font-size:0.96rem;">💼 ${esc(r.role)}</strong>
-            <span class="badge badge-info">${r.job_count} matching jobs</span>
-          </div>
-          ${r.co_skills?.length ? `<div style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;"><strong>Often asked together:</strong> ${esc(r.co_skills.join(", "))}</div>` : ""}
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            ${r.subtopics
-              .map((st) =>
-                isFaculty
-                  ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.76rem;padding:4px 10px;" onclick="closeHotTopicDetailModal(); scheduleHotTopic('${esc(skillName)}', '${esc(st)}')">+ ${esc(st)}</button>`
-                  : `<span class="badge badge-neutral" style="font-size:0.76rem;padding:5px 10px;">${esc(st)}</span>`
-              )
-              .join("")}
-          </div>
-        </div>`)
-      .join("");
+    const curatedHtml = curatedRoles.length
+      ? `<div style="margin-bottom:16px;">
+          <h3 style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Key Interview Subtopics by Role</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;">${curatedRoles.map(renderRoleCard).join("")}</div>
+        </div>`
+      : "";
+
+    const otherHtml = otherRoles.length
+      ? `<div>
+          <h3 style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">${curatedRoles.length ? "Other Scraped Roles Requiring This Skill" : "Job Roles Requiring This Skill"}</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">${otherRoles.map(renderRoleCard).join("")}</div>
+        </div>`
+      : "";
+
+    bodyEl.innerHTML = coSummaryHtml + curatedHtml + otherHtml;
   } catch (err) {
     bodyEl.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
   }
 }
 
 function closeHotTopicDetailModal() {
-  document.getElementById("hotTopicDetailModal")?.classList.add("hidden");
+  const role = getRole() === "faculty" ? "faculty" : "student";
+  switchPortalTab(role, "dashboard");
 }
