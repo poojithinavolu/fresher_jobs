@@ -745,6 +745,7 @@ def export_portal_feeds(
             msg = str(exc)
             if attempt < 4 and ("429" in msg or "Quota exceeded" in msg or "503" in msg or "500" in msg):
                 wait_s = [15, 30, 65][attempt - 1]
+                import time
                 print(f"[!] export_portal_feeds: Sheets API transient error (attempt {attempt}/4): {exc}. Retrying in {wait_s}s...")
                 time.sleep(wait_s)
                 continue
