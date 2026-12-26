@@ -1,9 +1,78 @@
 {
-  "updated_at": "2026-12-26T07:28:20Z",
-  "count": 482,
+  "updated_at": "2026-12-26T11:24:14Z",
+  "count": 485,
   "jobs": [
     {
       "is_new": true,
+      "title": "Engineer - RF SW - M.Tech - Communication background - 2025/26",
+      "company": "Qualcomm",
+      "location": "Greater Hyderabad Area",
+      "tech_category": "Software Engineer",
+      "site": "linkedin",
+      "date_posted": "2026-12-26",
+      "uploaded_at": "2026-12-26T05:52:27Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "C, C++, Embedded Software, RTOS, RF Theory, Digital Communications, LTE, 5G",
+      "apply_url": "https://www.linkedin.com/jobs/view/4481117579",
+      "prep_url": "https://drive.google.com/file/d/1KqaxWny1vk7d7-AdOeJyG5M5LTUkdi9r/view",
+      "hr_name": "Sreejith Appu",
+      "hr_role": "Talent Acquisition Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/sreejithappu",
+      "applicant_sheet_id": "1y-0ghzNlP1sxK1ZRj0aPZPAmhsuFvRTKD1vB-M_QT-A",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1y-0ghzNlP1sxK1ZRj0aPZPAmhsuFvRTKD1vB-M_QT-A/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Associate Software Engineer",
+      "company": "Miamin Systems",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-26",
+      "uploaded_at": "2026-12-26T05:52:26Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Java, Python, C++, JavaScript, Golang, Data Structures, Algorithms, OOP, DBMS, SQL",
+      "apply_url": "https://www.linkedin.com/jobs/view/4504278846",
+      "prep_url": "https://drive.google.com/file/d/16vnDaOgHo2TeQJA-x1OD9OJjyJXHl6yt/view",
+      "hr_name": "Shiva Kumar",
+      "hr_role": "Talent Acquisition Lead",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/shiva-kumar-769866165",
+      "applicant_sheet_id": "1pDGX4aDnTrQFo2Ehk7PmSDUO5onctvkKQejZI3dggCk",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1pDGX4aDnTrQFo2Ehk7PmSDUO5onctvkKQejZI3dggCk/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Associate Data Analyst (New Graduate, Thai Speaking) (Marketing Analytics, Bangkok Based)",
+      "company": "Agoda",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Marketing Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-25",
+      "uploaded_at": "2026-12-26T05:52:25Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "Excel, SAS, R, SPSS, Python, VBA, SQL, Tableau",
+      "apply_url": "https://www.linkedin.com/jobs/view/4480782026",
+      "prep_url": "https://drive.google.com/file/d/1-oXgX_2tUNy_e89qPGLMQpcptrk1KeOV/view",
+      "hr_name": "Tanuj Puri",
+      "hr_role": "Talent Acquisition Partner",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/tanuj-puri-084a75100",
+      "applicant_sheet_id": "117nAhOv7gskhcp_K_oS7DQymdCuCjxun1gzBO3xKXJ4",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/117nAhOv7gskhcp_K_oS7DQymdCuCjxun1gzBO3xKXJ4/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
       "title": "Wipro Off Campus 2027 Hiring Fresher – Developer & Elite Hiring in Bengaluru | Apply Online",
       "company": "Wipro Limited",
       "location": "Pan India / Multiple",
@@ -26,7 +95,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Developer, 2027 Leadership Development Program, ION Group, India",
       "company": "ION",
       "location": "Mumbai, Maharashtra, India",
@@ -49,7 +118,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Web Developer New Associate",
       "company": "Accenture in India",
       "location": "Mumbai Metropolitan Region",
@@ -72,7 +141,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Mumbai, Maharashtra, India",
@@ -95,7 +164,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Engineers (Fresher)",
       "company": "Blumetra Solutions",
       "location": "Hyderabad, Telangana, India",
@@ -118,7 +187,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "AI / Machine Learning Engineer",
       "company": "MailerMen",
       "location": "Pune Division, Maharashtra, India",
@@ -141,7 +210,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Info Security Analyst I A",
       "company": "Bank of America",
       "location": "Mumbai, India",

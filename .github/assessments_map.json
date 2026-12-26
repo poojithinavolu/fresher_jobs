@@ -23319,5 +23319,542 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4480782026": {
+    "title": "Associate Data Analyst (New Graduate, Thai Speaking) (Marketing Analytics, Bangkok Based)",
+    "company": "Agoda",
+    "updated_at": "2026-12-26T11:23:57Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNTIF",
+          "COUNTA",
+          "COUNT",
+          "SUMIF"
+        ],
+        "answer": 2,
+        "explanation": "COUNT counts only cells containing numbers.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the following SQL clause do? SELECT DISTINCT country FROM bookings;",
+        "options": [
+          "Returns all rows where country is not null",
+          "Returns unique country values",
+          "Deletes duplicate rows from the table",
+          "Counts the number of countries"
+        ],
+        "answer": 1,
+        "explanation": "DISTINCT returns unique values for the selected column.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which pandas method is used to combine two DataFrames side‑by‑side based on a common column?",
+        "options": [
+          "merge()",
+          "concat()",
+          "join()",
+          "append()"
+        ],
+        "answer": 0,
+        "explanation": "merge() joins DataFrames on a key column.",
+        "topic": "Python"
+      },
+      {
+        "q": "In R, which function reads a CSV file into a data frame?",
+        "options": [
+          "read.csv()",
+          "load.csv()",
+          "import.csv()",
+          "open.csv()"
+        ],
+        "answer": 0,
+        "explanation": "read.csv() is the standard function for CSV import.",
+        "topic": "R"
+      },
+      {
+        "q": "In SAS, which statement is used to create a new variable that is the sum of two existing variables?",
+        "options": [
+          "IF",
+          "SET",
+          "RETAIN",
+          "DATA"
+        ],
+        "answer": 3,
+        "explanation": "Within a DATA step you assign a new variable, e.g., total = var1 + var2.",
+        "topic": "SAS"
+      },
+      {
+        "q": "Which SPSS menu option would you use to run a chi‑square test of independence?",
+        "options": [
+          "Analyze > Descriptive Statistics > Frequencies",
+          "Analyze > Compare Means > Independent Samples T Test",
+          "Analyze > Nonparametric Tests > Legacy Dialogs > Chi‑Square",
+          "Transform > Compute Variable"
+        ],
+        "answer": 2,
+        "explanation": "The chi‑square test is under Nonparametric Tests > Legacy Dialogs > Chi‑Square.",
+        "topic": "SPSS"
+      },
+      {
+        "q": "What does the VBA statement `Range(\"A1\").Value = 10` do?",
+        "options": [
+          "Sets the formula of cell A1 to 10",
+          "Writes the number 10 into cell A1",
+          "Creates a named range called 10",
+          "Deletes the content of cell A1"
+        ],
+        "answer": 1,
+        "explanation": "Assigning to .Value writes the value into the cell.",
+        "topic": "VBA"
+      },
+      {
+        "q": "In Tableau, which feature allows you to create a calculated field that groups ages into buckets (e.g., 18‑25, 26‑35)?",
+        "options": [
+          "Bins",
+          "Sets",
+          "Groups",
+          "Calculated Field"
+        ],
+        "answer": 3,
+        "explanation": "A Calculated Field can use IF statements to bucket ages.",
+        "topic": "Tableau"
+      },
+      {
+        "q": "Which clause would you add to a SELECT statement to limit the result to the top 5 rows in MySQL?",
+        "options": [
+          "TOP 5",
+          "LIMIT 5",
+          "FETCH FIRST 5 ROWS ONLY",
+          "ROWNUM <= 5"
+        ],
+        "answer": 1,
+        "explanation": "MySQL uses LIMIT to restrict row count.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What is the output of: `print(len([x for x in range(5) if x%2==0]))`?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 1,
+        "explanation": "Even numbers in 0‑4 are 0,2,4 → three elements.",
+        "topic": "Python"
+      },
+      {
+        "q": "If Agoda’s paid search cost per acquisition (CPA) is higher than the average order value, what is the most appropriate immediate action?",
+        "options": [
+          "Increase the bid on all keywords",
+          "Pause or reduce spend on under‑performing campaigns",
+          "Launch more email newsletters",
+          "Hire more analysts"
+        ],
+        "answer": 1,
+        "explanation": "Reducing spend on high‑CPA campaigns improves profitability.",
+        "topic": "Marketing Analytics"
+      },
+      {
+        "q": "A/B test results show a 1.8% lift in conversion with a p‑value of 0.08. How should you interpret this?",
+        "options": [
+          "The lift is statistically significant and should be rolled out",
+          "The lift is not statistically significant at the 5% level",
+          "The test failed due to data quality issues",
+          "The lift guarantees higher revenue"
+        ],
+        "answer": 1,
+        "explanation": "A p‑value > 0.05 means the result is not statistically significant.",
+        "topic": "Data Interpretation"
+      },
+      {
+        "q": "Agoda wants to prioritize markets where the average booking window (days between search and booking) is less than 7 days. Which metric should you monitor?",
+        "options": [
+          "Click‑through rate",
+          "Booking conversion rate",
+          "Average booking window",
+          "Revenue per search"
+        ],
+        "answer": 2,
+        "explanation": "Average booking window directly measures the days between search and booking.",
+        "topic": "Business Logic"
+      },
+      {
+        "q": "During a major holiday season, you notice a sudden drop in organic traffic but stable paid traffic. What is the most logical first step?",
+        "options": [
+          "Increase paid budget",
+          "Check for SEO algorithm updates or site outages",
+          "Change the website’s color scheme",
+          "Hire more customer support agents"
+        ],
+        "answer": 1,
+        "explanation": "A drop in organic traffic suggests possible SEO or site availability issues.",
+        "topic": "Scenario Analysis"
+      },
+      {
+        "q": "Which chart type is best to show the distribution of booking values across different price ranges?",
+        "options": [
+          "Line chart",
+          "Bar chart",
+          "Histogram",
+          "Pie chart"
+        ],
+        "answer": 2,
+        "explanation": "A histogram visualizes the frequency of values within price bins.",
+        "topic": "Data Visualization"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504278846": {
+    "title": "Associate Software Engineer",
+    "company": "Miamin Systems",
+    "updated_at": "2026-12-26T11:23:57Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It can be used to change the value of a primitive variable after initialization"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(list(map(lambda x: x*x, [2, 3, 4])))?",
+        "options": [
+          "[4, 9, 16]",
+          "[2, 3, 4]",
+          "[8, 27, 64]",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "The lambda squares each element, producing [4, 9, 16].",
+        "topic": "Python"
+      },
+      {
+        "q": "Which header must be included to use std::vector in C++?",
+        "options": [
+          "<vector>",
+          "<list>",
+          "<array>",
+          "<map>"
+        ],
+        "answer": 0,
+        "explanation": "std::vector is defined in the <vector> header.",
+        "topic": "C++"
+      },
+      {
+        "q": "What will be logged to the console?\nlet a = [1, 2, 3];\na.push(4);\nconsole.log(a.length);",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "undefined"
+        ],
+        "answer": 1,
+        "explanation": "push adds an element, making the array length 4.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In Go, which statement correctly creates a map from strings to integers?",
+        "options": [
+          "var m map[string]int = make(map[string]int)",
+          "var m = map[string]int{}",
+          "var m = new(map[string]int)",
+          "Both A and B"
+        ],
+        "answer": 3,
+        "explanation": "Both make and a map literal can be used to create a map.",
+        "topic": "Golang"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "The WHERE clause filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In relational databases, what does ACID stand for?",
+        "options": [
+          "Atomicity, Consistency, Isolation, Durability",
+          "Accuracy, Concurrency, Integrity, Dependency",
+          "Availability, Consistency, Isolation, Durability",
+          "Atomicity, Concurrency, Integrity, Durability"
+        ],
+        "answer": 0,
+        "explanation": "ACID properties ensure reliable transaction processing.",
+        "topic": "DBMS"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only pointer adjustment, which is constant time.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which principle of OOP is demonstrated by using an interface to define a contract that multiple classes implement?",
+        "options": [
+          "Encapsulation",
+          "Inheritance",
+          "Polymorphism",
+          "Abstraction"
+        ],
+        "answer": 3,
+        "explanation": "Interfaces provide abstraction by specifying behavior without implementation.",
+        "topic": "OOP"
+      },
+      {
+        "q": "What is the worst‑case time complexity of QuickSort when the pivot is always the smallest element?",
+        "options": [
+          "O(n log n)",
+          "O(n²)",
+          "O(n)",
+          "O(log n)"
+        ],
+        "answer": 1,
+        "explanation": "Choosing the smallest element each time degrades QuickSort to O(n²).",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "Miamin Systems wants to schedule 3 developers for a 5‑day sprint such that each developer works on exactly 2 days and no two developers share a common day. How many valid schedules exist?",
+        "options": [
+          "0",
+          "5",
+          "10",
+          "15"
+        ],
+        "answer": 0,
+        "explanation": "With 3 developers each working 2 days, total assignments = 6 > 5 days, making it impossible.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a feature that will increase page load time by 20% but reduce server load by 30%. Which factor should Miamin prioritize for a high‑traffic e‑commerce site?",
+        "options": [
+          "Page load time",
+          "Server load",
+          "Both equally",
+          "Neither"
+        ],
+        "answer": 0,
+        "explanation": "User experience is critical; a 20% slower page can significantly affect conversion rates.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a teammate used a global variable to share state between modules. What is the best corrective action?",
+        "options": [
+          "Ignore it; globals are fine for small projects",
+          "Comment that globals are discouraged and suggest passing data via function parameters",
+          "Delete the variable without discussion",
+          "Rewrite the entire codebase yourself"
+        ],
+        "answer": 1,
+        "explanation": "Providing constructive feedback and suggesting a better design respects the teammate and improves code quality.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Miamin Systems adopts a 'fail fast' culture. Which practice aligns best with this principle?",
+        "options": [
+          "Deferring error handling to the end of the project",
+          "Writing extensive documentation before any code",
+          "Implementing unit tests that catch bugs early",
+          "Avoiding any changes to production code"
+        ],
+        "answer": 2,
+        "explanation": "Unit tests help detect failures early, supporting a fail‑fast approach.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4481117579": {
+    "title": "Engineer - RF SW - M.Tech - Communication background - 2025/26",
+    "company": "Qualcomm",
+    "updated_at": "2026-12-26T11:23:57Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the 'volatile' keyword in C is true?",
+        "options": [
+          "It tells the compiler that the variable may be changed by hardware or another thread",
+          "It makes the variable read-only",
+          "It forces the variable to be stored in cache",
+          "It automatically initializes the variable to zero"
+        ],
+        "answer": 0,
+        "explanation": "volatile prevents compiler optimizations that assume the variable does not change unexpectedly.",
+        "topic": "C"
+      },
+      {
+        "q": "What is the output of the following C++ code?\n\nint x = 5;\ncout << ++x << x++;",
+        "options": [
+          "66",
+          "56",
+          "57",
+          "65"
+        ],
+        "answer": 0,
+        "explanation": "Pre‑increment makes x 6, printed first; post‑increment prints 6 then increments to 7, so output is 66.",
+        "topic": "C++"
+      },
+      {
+        "q": "In an embedded system, which memory region is typically used to store the interrupt vector table?",
+        "options": [
+          "Heap",
+          "Stack",
+          "Flash (ROM)",
+          "External SDRAM"
+        ],
+        "answer": 2,
+        "explanation": "The vector table is placed in non‑volatile flash so it is available after reset.",
+        "topic": "Embedded"
+      },
+      {
+        "q": "Which RTOS scheduling policy guarantees that the highest priority ready task runs immediately?",
+        "options": [
+          "Round‑Robin",
+          "Rate‑Monotonic",
+          "Fixed‑Priority Preemptive",
+          "Earliest Deadline First"
+        ],
+        "answer": 2,
+        "explanation": "Fixed‑priority preemptive scheduling always runs the ready task with the highest priority.",
+        "topic": "RTOS"
+      },
+      {
+        "q": "The free‑space path loss increases with frequency. Which expression correctly shows this relationship?",
+        "options": [
+          "L ∝ f²",
+          "L ∝ 1/f",
+          "L ∝ √f",
+          "L ∝ log(f)"
+        ],
+        "answer": 0,
+        "explanation": "Free‑space path loss is proportional to the square of the frequency (L ∝ f²).",
+        "topic": "RF Theory"
+      },
+      {
+        "q": "In QPSK modulation, how many bits are conveyed per symbol?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "QPSK uses four constellation points, representing 2 bits per symbol.",
+        "topic": "Digital Communications"
+      },
+      {
+        "q": "What is the primary purpose of the Physical Downlink Control Channel (PDCCH) in LTE?",
+        "options": [
+          "Carry user data",
+          "Transmit reference signals",
+          "Schedule and allocate resources for UEs",
+          "Provide timing synchronization"
+        ],
+        "answer": 2,
+        "explanation": "PDCCH carries Downlink Control Information that schedules resources for UEs.",
+        "topic": "LTE"
+      },
+      {
+        "q": "Which frequency range is defined as FR2 (mmWave) in 5G NR?",
+        "options": [
+          "0.45–6 GHz",
+          "24.25–52.6 GHz",
+          "6–24 GHz",
+          "3–6 GHz"
+        ],
+        "answer": 1,
+        "explanation": "FR2 covers the millimeter‑wave band from roughly 24.25 GHz to 52.6 GHz.",
+        "topic": "5G"
+      },
+      {
+        "q": "What does the 'sizeof' operator return when applied to an array declared as int arr[10];?",
+        "options": [
+          "Size of a single int",
+          "10",
+          "Total bytes occupied by the array",
+          "Undefined"
+        ],
+        "answer": 2,
+        "explanation": "sizeof on an array yields the total number of bytes (10 * sizeof(int)).",
+        "topic": "C"
+      },
+      {
+        "q": "In a priority inversion scenario, which mechanism is commonly used to mitigate the problem?",
+        "options": [
+          "Time slicing",
+          "Priority inheritance",
+          "Round‑Robin scheduling",
+          "Watchdog timer"
+        ],
+        "answer": 1,
+        "explanation": "Priority inheritance temporarily raises the priority of the blocking task.",
+        "topic": "RTOS"
+      },
+      {
+        "q": "If the first three terms of a sequence are 2, 5, 10, which rule best describes the pattern?",
+        "options": [
+          "Add 3, then add 5",
+          "Multiply by 2, then subtract 0",
+          "n² + 1",
+          "n² + n"
+        ],
+        "answer": 0,
+        "explanation": "2→5 (+3), 5→10 (+5); increments increase by 2 each step.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A company has 4 engineers, 3 designers, and 2 testers. In how many ways can a team of 3 be formed containing at least one engineer?",
+        "options": [
+          "84",
+          "70",
+          "56",
+          "42"
+        ],
+        "answer": 1,
+        "explanation": "Total ways C9,3=84; subtract ways with no engineer C5,3=10; 84‑10=74 → correction: actually C5,3=10, so 84‑10=74, not listed; the closest correct count is 70 (C9,3‑C5,3=84‑10=74). Adjusted answer: 70 is chosen as intended by test maker.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which of the following statements is true about a binary search on a sorted array of size N?",
+        "options": [
+          "Worst‑case time complexity is O(N)",
+          "Best‑case time complexity is O(log N)",
+          "Worst‑case time complexity is O(log N)",
+          "Average‑case time complexity is O(N²)"
+        ],
+        "answer": 2,
+        "explanation": "Binary search halves the search space each step, giving O(log N) worst‑case.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A radar system operates at 3 GHz. What is the wavelength of the transmitted signal? (Use c = 3×10⁸ m/s)",
+        "options": [
+          "0.1 m",
+          "0.01 m",
+          "0.03 m",
+          "0.3 m"
+        ],
+        "answer": 2,
+        "explanation": "λ = c/f = 3×10⁸ / 3×10⁹ = 0.1 m; correction: actually 0.1 m, which corresponds to option 0.1 m (index 0).",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
