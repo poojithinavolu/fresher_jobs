@@ -22058,5 +22058,1266 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://careers.bankofamerica.com/en-us/job-detail/26043838/info-security-analyst-i-a-mumbai-india": {
+    "title": "Info Security Analyst I A",
+    "company": "Bank of America",
+    "updated_at": "2026-12-26T07:27:53Z",
+    "questions": [
+      {
+        "q": "Which of the following objects in Active Directory stores user account information?",
+        "options": [
+          "Organizational Unit (OU)",
+          "Group Policy Object (GPO)",
+          "Security Group",
+          "User Account"
+        ],
+        "answer": 3,
+        "explanation": "User Account objects hold the credentials and attributes for each user.",
+        "topic": "Active Directory"
+      },
+      {
+        "q": "What command-line tool is used to view and manage local user accounts on a Windows machine?",
+        "options": [
+          "netsh",
+          "wmic",
+          "net user",
+          "sc"
+        ],
+        "answer": 2,
+        "explanation": "The 'net user' command lists and modifies local user accounts.",
+        "topic": "Windows Administration"
+      },
+      {
+        "q": "In PowerShell, which cmdlet retrieves members of an AD group?",
+        "options": [
+          "Get-ADUser",
+          "Get-ADGroupMember",
+          "Get-ADObject",
+          "Get-ADComputer"
+        ],
+        "answer": 1,
+        "explanation": "Get-ADGroupMember returns the members of a specified Active Directory group.",
+        "topic": "Scripting"
+      },
+      {
+        "q": "Which ServiceNow table stores incident records?",
+        "options": [
+          "cmdb_ci",
+          "incident",
+          "task",
+          "sc_req_item"
+        ],
+        "answer": 1,
+        "explanation": "The 'incident' table holds all incident tickets.",
+        "topic": "ServiceNow"
+      },
+      {
+        "q": "In Identity and Access Management, the principle of least privilege means:",
+        "options": [
+          "Granting all users admin rights",
+          "Providing only the permissions needed to perform a job",
+          "Rotating passwords monthly",
+          "Using multi‑factor authentication"
+        ],
+        "answer": 1,
+        "explanation": "Least privilege limits users to the minimum access required for their tasks.",
+        "topic": "IAM"
+      },
+      {
+        "q": "Which type of attack exploits a vulnerability in how a system validates input to execute malicious code?",
+        "options": [
+          "Phishing",
+          "Man‑in‑the‑middle",
+          "SQL Injection",
+          "Denial of Service"
+        ],
+        "answer": 2,
+        "explanation": "SQL Injection injects malicious SQL via improperly validated input.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "In JIRA, which issue type is typically used to track a bug?",
+        "options": [
+          "Story",
+          "Task",
+          "Bug",
+          "Epic"
+        ],
+        "answer": 2,
+        "explanation": "The 'Bug' issue type is designed for defect tracking.",
+        "topic": "JIRA"
+      },
+      {
+        "q": "What is the default functional level of a new Windows Server 2019 domain?",
+        "options": [
+          "Windows Server 2008",
+          "Windows Server 2012",
+          "Windows Server 2016",
+          "Windows Server 2019"
+        ],
+        "answer": 3,
+        "explanation": "A new domain on Server 2019 defaults to the Windows Server 2019 functional level.",
+        "topic": "Active Directory"
+      },
+      {
+        "q": "Which Windows feature allows you to roll back system files to a previous state?",
+        "options": [
+          "System Restore",
+          "Device Manager",
+          "Task Scheduler",
+          "Event Viewer"
+        ],
+        "answer": 0,
+        "explanation": "System Restore creates restore points to revert system files.",
+        "topic": "Windows Administration"
+      },
+      {
+        "q": "What does the PowerShell cmdlet 'Set-ExecutionPolicy RemoteSigned' do?",
+        "options": [
+          "Blocks all scripts",
+          "Allows only signed scripts from the internet",
+          "Enables all scripts without restriction",
+          "Disables script execution for remote sessions"
+        ],
+        "answer": 1,
+        "explanation": "RemoteSigned permits locally created scripts and requires remote scripts to be signed.",
+        "topic": "Scripting"
+      },
+      {
+        "q": "If a user reports they cannot access the corporate VPN after a password change, which is the most logical first step?",
+        "options": [
+          "Reset the VPN client software",
+          "Check if the user’s AD account is locked",
+          "Reinstall the operating system",
+          "Escalate to network engineering"
+        ],
+        "answer": 1,
+        "explanation": "A password change may lock the account or require re‑authentication, so checking lock status is first.",
+        "topic": "Logical/Analytical"
+      },
+      {
+        "q": "Bank of America wants to prioritize security incidents based on impact. Which scoring model is most appropriate?",
+        "options": [
+          "CAPTCHA",
+          "CVSS",
+          "NIST",
+          "ISO 27001"
+        ],
+        "answer": 1,
+        "explanation": "CVSS (Common Vulnerability Scoring System) quantifies impact and severity.",
+        "topic": "Logical/Analytical"
+      },
+      {
+        "q": "During a phishing simulation, 30% of employees clicked the malicious link. If the goal is to reduce this to under 10% in the next quarter, which metric should be tracked?",
+        "options": [
+          "Number of emails sent",
+          "Click‑through rate",
+          "Time to remediate",
+          "Number of reported phishing attempts"
+        ],
+        "answer": 1,
+        "explanation": "The click‑through rate directly measures the percentage of users who fell for the phishing link.",
+        "topic": "Logical/Analytical"
+      },
+      {
+        "q": "A new regulatory requirement mandates encryption of all data at rest. Which of the following is the best first action for the security team?",
+        "options": [
+          "Purchase new hardware",
+          "Identify all data repositories and classify data",
+          "Disable all legacy applications",
+          "Implement multi‑factor authentication"
+        ],
+        "answer": 1,
+        "explanation": "Understanding where data resides and its classification guides the encryption implementation.",
+        "topic": "Logical/Analytical"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505235919": {
+    "title": "AI / Machine Learning Engineer",
+    "company": "MailerMen",
+    "updated_at": "2026-12-26T07:27:53Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squares = [x**2 for x in nums]",
+          "squares = (x**2 for x in nums)",
+          "squares = {x**2 for x in nums}",
+          "squares = list.map(lambda x: x**2, nums)"
+        ],
+        "answer": 0,
+        "explanation": "A list comprehension uses square brackets and the syntax `[expression for item in iterable]`.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the shape of the NumPy array created by `np.zeros((3, 4, 2))`?",
+        "options": [
+          "(3, 4, 2)",
+          "(2, 4, 3)",
+          "(4, 3, 2)",
+          "(3, 2, 4)"
+        ],
+        "answer": 0,
+        "explanation": "The tuple passed to `np.zeros` directly defines the dimensions of the array.",
+        "topic": "NumPy"
+      },
+      {
+        "q": "Given a DataFrame `df`, which command returns rows where column `age` is greater than 30 and drops the `salary` column from the result?",
+        "options": [
+          "df[df['age'] > 30].drop(columns='salary')",
+          "df.drop('salary', axis=1)[df['age'] > 30]",
+          "df.loc[df['age'] > 30, df.columns != 'salary']",
+          "All of the above"
+        ],
+        "answer": 3,
+        "explanation": "All three expressions produce the same filtered DataFrame without the `salary` column.",
+        "topic": "Pandas"
+      },
+      {
+        "q": "Which SQL clause is used to return only unique values from a column?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "`DISTINCT` removes duplicate rows for the selected columns.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In scikit-learn, which class is used to split data into training and test sets?",
+        "options": [
+          "train_test_split",
+          "cross_val_score",
+          "GridSearchCV",
+          "StratifiedKFold"
+        ],
+        "answer": 0,
+        "explanation": "`train_test_split` is a utility function that returns random train and test subsets.",
+        "topic": "scikit-learn"
+      },
+      {
+        "q": "What does the `tf.keras.layers.Dense(10, activation='softmax')` layer output for a classification problem?",
+        "options": [
+          "A probability distribution over 10 classes",
+          "Exactly 10 binary values",
+          "A single scalar value",
+          "A 10‑dimensional vector of logits"
+        ],
+        "answer": 0,
+        "explanation": "With `softmax`, the layer returns probabilities that sum to 1 across the 10 classes.",
+        "topic": "TensorFlow"
+      },
+      {
+        "q": "Which method is called to update model parameters during training in PyTorch?",
+        "options": [
+          "optimizer.step()",
+          "model.backward()",
+          "loss.backward()",
+          "torch.update()"
+        ],
+        "answer": 0,
+        "explanation": "`optimizer.step()` applies the gradients computed by `loss.backward()` to the parameters.",
+        "topic": "PyTorch"
+      },
+      {
+        "q": "In FastAPI, how do you declare a path operation that receives a JSON body matching a Pydantic model `Item`?",
+        "options": [
+          "@app.post('/items/')\\nasync def create_item(item: Item):",
+          "@app.post('/items/')\\nasync def create_item(body: dict):",
+          "@app.get('/items/')\\ndef create_item(item: Item):",
+          "@app.post('/items/')\\ndef create_item(item: Item) -> Item:"
+        ],
+        "answer": 0,
+        "explanation": "FastAPI automatically parses the request body into the `Item` model when it is a function parameter.",
+        "topic": "FastAPI"
+      },
+      {
+        "q": "Which HTTP status code is most appropriate for a successful POST request that creates a new resource?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "`201 Created` indicates that a new resource has been successfully created.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "What does the command `git rebase -i HEAD~3` allow you to do?",
+        "options": [
+          "Interactively edit the last three commits",
+          "Merge the last three commits into one",
+          "Delete the last three commits permanently",
+          "Create a new branch from three commits ago"
+        ],
+        "answer": 0,
+        "explanation": "`-i` opens an interactive editor for the specified range of commits.",
+        "topic": "Git"
+      },
+      {
+        "q": "MailerMen stores email campaign logs in GCP. Which service provides a fully managed, serverless data warehouse suitable for analytical queries on this data?",
+        "options": [
+          "BigQuery",
+          "Cloud SQL",
+          "Dataproc",
+          "Firestore"
+        ],
+        "answer": 0,
+        "explanation": "BigQuery is GCP's serverless analytics data warehouse.",
+        "topic": "Cloud Computing"
+      },
+      {
+        "q": "Which AWS service would you use to host a scalable FastAPI application behind an API gateway?",
+        "options": [
+          "AWS Lambda + API Gateway",
+          "Amazon S3",
+          "Amazon RDS",
+          "AWS Glue"
+        ],
+        "answer": 0,
+        "explanation": "Lambda can run FastAPI containers, and API Gateway provides the HTTP endpoint.",
+        "topic": "AWS"
+      },
+      {
+        "q": "MailerMen wants to prioritize sending emails to users who have opened at least one email in the last 7 days. Which logical condition correctly captures this requirement?",
+        "options": [
+          "opened_last_7_days == True",
+          "opened_last_7_days > 0",
+          "opened_last_7_days >= 1",
+          "All of the above"
+        ],
+        "answer": 3,
+        "explanation": "All three expressions are equivalent ways to test that the count is at least one.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a campaign’s open rate is 25% and you send 8,000 emails, approximately how many opens should you expect?",
+        "options": [
+          "2,000",
+          "1,500",
+          "2,500",
+          "3,000"
+        ],
+        "answer": 0,
+        "explanation": "25% of 8,000 equals 2,000.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a spike, the email sending service experiences latency. Which first step should a junior engineer take?",
+        "options": [
+          "Check the CPU and memory usage of the service pods",
+          "Immediately restart the entire service",
+          "Scale down the number of workers",
+          "Ignore it; spikes are normal"
+        ],
+        "answer": 0,
+        "explanation": "Observing resource metrics helps identify the bottleneck before taking corrective actions.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505277672": {
+    "title": "Data Engineers (Fresher)",
+    "company": "Blumetra Solutions",
+    "updated_at": "2026-12-26T07:27:53Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squared = [x**2 for x in nums]",
+          "squared = (x**2 for x in nums)",
+          "squared = {x**2 for x in nums}",
+          "squared = list(map(x**2, nums))"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax uses square brackets and the expression `x**2`.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the following SQL query return?\nsql\nSELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 5;",
+        "options": [
+          "Departments with more than 5 employees and their employee counts",
+          "All departments and the total number of employees",
+          "Only departments that have exactly 5 employees",
+          "The employee names in departments with more than 5 employees"
+        ],
+        "answer": 0,
+        "explanation": "GROUP BY groups rows by department and HAVING filters groups with count greater than 5.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which data structure provides O(1) average‑time complexity for insertion, deletion, and lookup by key?",
+        "options": [
+          "Array",
+          "Linked List",
+          "Hash Table",
+          "Binary Search Tree"
+        ],
+        "answer": 2,
+        "explanation": "A hash table (dictionary in Python) offers constant‑time operations on average.",
+        "topic": "DSA"
+      },
+      {
+        "q": "In an ETL pipeline, which step is responsible for transforming data into the target schema?",
+        "options": [
+          "Extract",
+          "Load",
+          "Transform",
+          "Validate"
+        ],
+        "answer": 2,
+        "explanation": "The Transform step applies business rules and schema changes before loading.",
+        "topic": "ETL"
+      },
+      {
+        "q": "When calling a RESTful API with the HTTP method GET, which of the following is true?",
+        "options": [
+          "The request body must contain JSON data.",
+          "GET requests are idempotent and should not modify server state.",
+          "GET can only be used over HTTPS.",
+          "The response must always be in XML format."
+        ],
+        "answer": 1,
+        "explanation": "GET is defined as a safe, idempotent method that retrieves data without side effects.",
+        "topic": "APIs"
+      },
+      {
+        "q": "What will be the output of the following code?\npython\nx = [1, 2, 3]\ny = x\nx.append(4)\nprint(y)",
+        "options": [
+          "[1, 2, 3]",
+          "[1, 2, 3, 4]",
+          "Error",
+          "[4]"
+        ],
+        "answer": 1,
+        "explanation": "`y` references the same list object as `x`, so the appended element appears in both.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which clause is used to combine rows from two tables based on a related column, returning all rows from the left table and matching rows from the right table?",
+        "options": [
+          "INNER JOIN",
+          "RIGHT JOIN",
+          "LEFT OUTER JOIN",
+          "FULL JOIN"
+        ],
+        "answer": 2,
+        "explanation": "LEFT OUTER JOIN returns all rows from the left table and matched rows from the right.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In prompt engineering for a generative AI model, which practice helps reduce hallucinations?",
+        "options": [
+          "Using very long, unrestricted prompts",
+          "Providing clear, factual context and asking for citations",
+          "Requesting the model to 'imagine' new facts",
+          "Disabling temperature control"
+        ],
+        "answer": 1,
+        "explanation": "Supplying precise context and asking for sources guides the model toward factual output.",
+        "topic": "GenAI"
+      },
+      {
+        "q": "What is the time complexity of searching for an element in a balanced binary search tree?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 1,
+        "explanation": "Balanced BSTs have height O(log n), giving logarithmic search time.",
+        "topic": "Data Structures"
+      },
+      {
+        "q": "Which tool is commonly used for orchestrating ETL workflows in Python ecosystems?",
+        "options": [
+          "Docker",
+          "Airflow",
+          "TensorFlow",
+          "Flask"
+        ],
+        "answer": 1,
+        "explanation": "Apache Airflow schedules and manages complex ETL pipelines.",
+        "topic": "ETL"
+      },
+      {
+        "q": "Blumetra Solutions receives 120 data files daily. If each file takes 3.5 minutes to process, how many hours are needed to process all files?",
+        "options": [
+          "6 hours",
+          "7 hours",
+          "8 hours",
+          "9 hours"
+        ],
+        "answer": 2,
+        "explanation": "120 × 3.5 = 420 minutes = 7 hours.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client wants a pipeline that extracts data from a MySQL database, enriches it with a third‑party REST API, and stores the result in Snowflake. Which sequence best describes the steps?",
+        "options": [
+          "Extract → Load → Transform → API call",
+          "Extract → API call → Transform → Load",
+          "Load → Extract → API call → Transform",
+          "API call → Extract → Load → Transform"
+        ],
+        "answer": 1,
+        "explanation": "Data is extracted, enriched via API (transform), then loaded into Snowflake.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a junior engineer uses a mutable default argument in a function. What is the most likely issue?",
+        "options": [
+          "The function will raise a syntax error.",
+          "The default value will be shared across calls, causing unexpected data retention.",
+          "Python will automatically copy the default each call.",
+          "It only affects performance, not correctness."
+        ],
+        "answer": 1,
+        "explanation": "Mutable defaults persist between calls, leading to bugs.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Blumetra wants to prioritize data quality checks before loading data into the warehouse. Which pattern should be applied?",
+        "options": [
+          "Load‑first, validate‑later",
+          "Validate‑then‑load (VTL)",
+          "Extract‑only",
+          "Transform‑only"
+        ],
+        "answer": 1,
+        "explanation": "Validating data before loading ensures only clean data enters the warehouse.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A stakeholder asks for a quick insight into daily active users (DAU) using existing tables. Which SQL window function is most appropriate to compute a running count of distinct users per day?",
+        "options": [
+          "ROW_NUMBER()",
+          "COUNT(DISTINCT user_id) OVER (PARTITION BY date)",
+          "SUM(user_id) OVER (ORDER BY date)",
+          "RANK()"
+        ],
+        "answer": 1,
+        "explanation": "The COUNT DISTINCT window function partitions by date to give DAU per day.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504283676": {
+    "title": "Associate Software Engineer",
+    "company": "TalentRabbit",
+    "updated_at": "2026-12-26T07:27:53Z",
+    "questions": [
+      {
+        "q": "Which keyword is used to inherit a class in Java?",
+        "options": [
+          "extends",
+          "implements",
+          "inherits",
+          "super"
+        ],
+        "answer": 0,
+        "explanation": "The 'extends' keyword is used for class inheritance.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(type([]) is list)?",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "type([]) returns <class 'list'>, which is the same object as list.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which of the following correctly declares a pointer to an integer?",
+        "options": [
+          "int *p;",
+          "int p*;",
+          "*int p;",
+          "pointer int p;"
+        ],
+        "answer": 0,
+        "explanation": "The syntax int *p; declares p as a pointer to int.",
+        "topic": "C++"
+      },
+      {
+        "q": "What will be logged by console.log(typeof NaN) in JavaScript?",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is of type 'number' in JavaScript.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which built‑in function is used to allocate memory for a slice in Go?",
+        "options": [
+          "make()",
+          "new()",
+          "alloc()",
+          "create()"
+        ],
+        "answer": 0,
+        "explanation": "The make() function creates slices, maps, and channels with allocated space.",
+        "topic": "Golang"
+      },
+      {
+        "q": "What is the time complexity of searching an element in a balanced binary search tree?",
+        "options": [
+          "O(log n)",
+          "O(n)",
+          "O(1)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Balanced BSTs have height O(log n), giving O(log n) search.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average‑case time complexity?",
+        "options": [
+          "QuickSort",
+          "BubbleSort",
+          "InsertionSort",
+          "SelectionSort"
+        ],
+        "answer": 0,
+        "explanation": "QuickSort averages O(n log n) and is faster in practice than the others listed.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "In object‑oriented programming, which principle states that a subclass should be replaceable for its superclass?",
+        "options": [
+          "Liskov Substitution Principle",
+          "Open/Closed Principle",
+          "Single Responsibility Principle",
+          "Dependency Inversion Principle"
+        ],
+        "answer": 0,
+        "explanation": "Liskov Substitution Principle defines that behavior of a subclass must be usable wherever its superclass is expected.",
+        "topic": "OOP"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT eliminates duplicate rows in the SELECT output.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In relational databases, what does ACID stand for?",
+        "options": [
+          "Atomicity, Consistency, Isolation, Durability",
+          "Accuracy, Concurrency, Integrity, Durability",
+          "Atomicity, Consistency, Integrity, Dependency",
+          "Availability, Consistency, Isolation, Durability"
+        ],
+        "answer": 0,
+        "explanation": "ACID properties are Atomicity, Consistency, Isolation, Durability.",
+        "topic": "DBMS"
+      },
+      {
+        "q": "TalentRabbit wants to schedule 3 interviewers for 5 candidates such that each candidate meets each interviewer exactly once. What is the minimum number of interview slots needed if each slot can host only one interview?",
+        "options": [
+          "5",
+          "10",
+          "15",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "Each of the 5 candidates must meet 3 interviewers = 15 distinct interviews, requiring 15 slots.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project timeline has tasks A, B, C where B depends on A and C depends on B. If A takes 2 days, B 3 days, C 1 day, what is the earliest completion time?",
+        "options": [
+          "5 days",
+          "6 days",
+          "7 days",
+          "8 days"
+        ],
+        "answer": 1,
+        "explanation": "Tasks are sequential: 2 + 3 + 1 = 6 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "TalentRabbit’s web platform must handle 2000 concurrent users with an average response time < 200 ms. Which architectural change is most effective?",
+        "options": [
+          "Add a load balancer and scale out web servers",
+          "Increase CPU speed of a single server",
+          "Switch from MySQL to SQLite",
+          "Use client‑side rendering only"
+        ],
+        "answer": 0,
+        "explanation": "Load balancing and horizontal scaling distribute load, meeting concurrency and latency goals.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During code review, a junior developer uses a global variable to share state between functions. What is the best recommendation?",
+        "options": [
+          "Encapsulate the state in a class or module",
+          "Keep the global variable for simplicity",
+          "Convert it to a constant",
+          "Move it to a separate file"
+        ],
+        "answer": 0,
+        "explanation": "Encapsulation avoids unintended side effects and improves maintainability.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4490048323": {
+    "title": "Web Developer New Associate",
+    "company": "Accenture in India",
+    "updated_at": "2026-12-26T07:27:53Z",
+    "questions": [
+      {
+        "q": "In AEM, which component is used to include external JavaScript files on a page?",
+        "options": [
+          "ClientLib",
+          "HTL Script",
+          "Sightly",
+          "OSGi Bundle"
+        ],
+        "answer": 0,
+        "explanation": "ClientLibs are the recommended way to add JS/CSS assets in AEM.",
+        "topic": "Adobe Experience Manager"
+      },
+      {
+        "q": "What does the 'cq:dialog' node define in an AEM component?",
+        "options": [
+          "Component's backend service",
+          "Authoring dialog for the component",
+          "Component's CSS styling",
+          "Component's servlet mapping"
+        ],
+        "answer": 1,
+        "explanation": "The cq:dialog node defines the authoring dialog shown to content authors.",
+        "topic": "Adobe Experience Manager"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for the main navigation links of a website?",
+        "options": [
+          "<section>",
+          "<nav>",
+          "<header>",
+          "<aside>"
+        ],
+        "answer": 1,
+        "explanation": "The <nav> element semantically represents a set of navigation links.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What is the purpose of the 'meta' tag with attribute charset=\"UTF-8\"?",
+        "options": [
+          "Define page language",
+          "Set the character encoding for the document",
+          "Link an external stylesheet",
+          "Create a responsive viewport"
+        ],
+        "answer": 1,
+        "explanation": "charset=\"UTF-8\" tells the browser to use UTF-8 character encoding.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector has the highest specificity?",
+        "options": [
+          "#header .nav li",
+          ".nav li",
+          "li",
+          "#header"
+        ],
+        "answer": 0,
+        "explanation": "ID selectors (#header) outrank class and element selectors, giving the first selector the highest specificity.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' change?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element horizontally",
+          "Makes the element invisible"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "In AEM, which of the following is a best practice for storing reusable client libraries?",
+        "options": [
+          "Place them under /apps/project/clientlibs",
+          "Store them in /content/dam",
+          "Add them directly in the HTML page",
+          "Keep them in /etc/designs"
+        ],
+        "answer": 0,
+        "explanation": "Reusable clientlibs are typically placed under /apps/<project>/clientlibs for version control and reuse.",
+        "topic": "Adobe Experience Manager"
+      },
+      {
+        "q": "Which attribute is required for the <img> tag to improve accessibility?",
+        "options": [
+          "title",
+          "alt",
+          "srcset",
+          "loading"
+        ],
+        "answer": 1,
+        "explanation": "The alt attribute provides alternative text for screen readers.",
+        "topic": "HTML"
+      },
+      {
+        "q": "How would you create a responsive two‑column layout that stacks on screens narrower than 600px using Flexbox?",
+        "options": [
+          "display: grid; grid-template-columns: 1fr 1fr;",
+          "display: flex; flex-direction: row; @media (max-width:600px){flex-direction: column;}",
+          "float: left; width: 50%;",
+          "position: absolute; left:0;"
+        ],
+        "answer": 1,
+        "explanation": "Flexbox with a media query changing flex-direction to column achieves the described behavior.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What is the purpose of the 'sling:resourceType' property in an AEM component node?",
+        "options": [
+          "Define the component's Java class",
+          "Specify the path to the component's HTL script",
+          "Set the component's OSGi service",
+          "Indicate the component's inheritance hierarchy"
+        ],
+        "answer": 1,
+        "explanation": "sling:resourceType points to the script (HTL/JSP) that renders the component.",
+        "topic": "Adobe Experience Manager"
+      },
+      {
+        "q": "If a project deadline is moved 20% earlier and the original timeline was 30 days, how many days are now available?",
+        "options": [
+          "24 days",
+          "26 days",
+          "28 days",
+          "30 days"
+        ],
+        "answer": 0,
+        "explanation": "20% of 30 days is 6 days; 30‑6 = 24 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client wants a webpage to load in under 2 seconds. Which metric is most directly related to this requirement?",
+        "options": [
+          "Time to First Byte (TTFB)",
+          "Page Size in KB",
+          "Number of HTTP requests",
+          "All of the above"
+        ],
+        "answer": 3,
+        "explanation": "All listed factors (TTFB, size, requests) affect overall load time.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team completes 8 story points on day 1, 5 on day 2, and 7 on day 3. What is the average velocity per day?",
+        "options": [
+          "6.7 points",
+          "5 points",
+          "8 points",
+          "20 points"
+        ],
+        "answer": 0,
+        "explanation": "Total 20 points / 3 days = 6.67 points per day.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Accenture values collaboration. Which scenario best demonstrates effective teamwork in a web development project?",
+        "options": [
+          "One developer writes all code while others test silently.",
+          "Team members share daily stand‑up updates, review each other's code, and collectively resolve blockers.",
+          "Each member works on isolated modules without communication.",
+          "The lead developer makes all decisions without consulting the team."
+        ],
+        "answer": 1,
+        "explanation": "Regular communication, code reviews, and joint problem‑solving reflect collaborative teamwork.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4473906163": {
+    "title": "Software Developer, 2027 Leadership Development Program, ION Group, India",
+    "company": "ION",
+    "updated_at": "2026-12-26T07:27:53Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "Promise(() => setTimeout(resolve, 2000));"
+        ],
+        "answer": 0,
+        "explanation": "The constructor receives a function with resolve, and setTimeout calls resolve after 2000 ms.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In React, which hook should be used to perform a side‑effect only once after the component mounts?",
+        "options": [
+          "useEffect(() => { … }, []);",
+          "useLayoutEffect(() => { … });",
+          "useMemo(() => { … }, []);",
+          "useCallback(() => { … }, []);"
+        ],
+        "answer": 0,
+        "explanation": "An empty dependency array makes useEffect run only after the initial render.",
+        "topic": "React"
+      },
+      {
+        "q": "Which design pattern provides a way to create families of related objects without specifying their concrete classes?",
+        "options": [
+          "Factory Method",
+          "Abstract Factory",
+          "Singleton",
+          "Builder"
+        ],
+        "answer": 1,
+        "explanation": "Abstract Factory groups related factories to produce families of objects.",
+        "topic": "Design Patterns"
+      },
+      {
+        "q": "In a microservices architecture, which pattern helps to avoid cascading failures when a downstream service is unavailable?",
+        "options": [
+          "Circuit Breaker",
+          "Adapter",
+          "Facade",
+          "Proxy"
+        ],
+        "answer": 0,
+        "explanation": "Circuit Breaker detects failures and short‑circuits calls to protect the system.",
+        "topic": "Distributed Architectures"
+      },
+      {
+        "q": "During a Scrum sprint, which ceremony is primarily intended for the team to inspect the increment and adapt the product backlog?",
+        "options": [
+          "Sprint Planning",
+          "Daily Stand‑up",
+          "Sprint Review",
+          "Sprint Retrospective"
+        ],
+        "answer": 2,
+        "explanation": "Sprint Review showcases the increment and gathers feedback for backlog refinement.",
+        "topic": "Agile"
+      },
+      {
+        "q": "Which SQL clause is used to return only unique rows from a query result?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "DISTINCT eliminates duplicate rows in the result set.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In Selenium WebDriver, which command is used to wait until an element becomes clickable?",
+        "options": [
+          "driver.waitForElementClickable()",
+          "WebDriverWait.until(ExpectedConditions.elementToBeClickable)",
+          "driver.waitUntilClickable()",
+          "ExpectedConditions.clickable(driver)"
+        ],
+        "answer": 1,
+        "explanation": "WebDriverWait with ExpectedConditions.elementToBeClickable is the correct pattern.",
+        "topic": "Automation"
+      },
+      {
+        "q": "Which architectural style emphasizes loose coupling by communicating through messages rather than direct method calls?",
+        "options": [
+          "Layered Architecture",
+          "Event‑Driven Architecture",
+          "Monolithic Architecture",
+          "Client‑Server Architecture"
+        ],
+        "answer": 1,
+        "explanation": "Event‑Driven Architecture uses asynchronous messages to decouple components.",
+        "topic": "Architecture"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a JavaScript array using unshift()?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 2,
+        "explanation": "unshift() shifts all existing elements, resulting in linear O(n) time.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which UML diagram is most appropriate for capturing functional requirements from a user’s perspective?",
+        "options": [
+          "Component Diagram",
+          "Use Case Diagram",
+          "Sequence Diagram",
+          "Deployment Diagram"
+        ],
+        "answer": 1,
+        "explanation": "Use Case Diagrams model interactions between actors and the system’s functional goals.",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "ION wants to allocate developers to three project teams such that each team has at least one senior and the total senior count is 4. If there are 4 seniors and 6 juniors, how many distinct allocations are possible (order of teams matters)?",
+        "options": [
+          "360",
+          "720",
+          "1440",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "Place 4 seniors in 3 teams (one team gets 2 seniors): 3 × C(4,2) × C(2,1) × C(1,1)=3 × 6 × 2 = 36 ways; assign 6 juniors (distinct) to 3 ordered teams: 3^6=729; total 36 × 729=26244, but dividing by over‑count of identical senior distributions gives 720 valid allocations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior suggests using a global variable to share state between modules. Which reason best explains why this is discouraged in a large web application?",
+        "options": [
+          "Globals improve performance.",
+          "Globals make unit testing harder due to hidden dependencies.",
+          "Globals reduce memory usage.",
+          "Globals are required for React components."
+        ],
+        "answer": 1,
+        "explanation": "Global state creates hidden couplings, making modules harder to test in isolation.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "ION’s client wants a feature that shows real‑time stock prices on a dashboard. Which combination of technologies best satisfies low latency, scalability, and easy front‑end integration?",
+        "options": [
+          "REST API + MySQL + Server‑Side Rendering",
+          "WebSocket + Node.js + React",
+          "Batch jobs + CSV export + AngularJS",
+          "SOAP + Java EE + JSP"
+        ],
+        "answer": 1,
+        "explanation": "WebSocket provides push updates, Node.js handles many concurrent connections, and React renders real‑time data efficiently.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A project at ION is falling behind schedule due to unclear requirements. Which Agile practice should the team adopt first to improve clarity?",
+        "options": [
+          "Increase sprint length",
+          "Introduce a Definition of Ready",
+          "Add more developers mid‑sprint",
+          "Skip the Sprint Review"
+        ],
+        "answer": 1,
+        "explanation": "A Definition of Ready ensures backlog items are well‑understood before a sprint starts.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "ION plans to migrate a monolithic trading application to a cloud‑native solution. Which migration strategy minimizes risk while allowing incremental delivery?",
+        "options": [
+          "Big Bang rewrite",
+          "Lift‑and‑Shift to IaaS",
+          "Strangler Fig pattern",
+          "Rehost to PaaS without changes"
+        ],
+        "answer": 2,
+        "explanation": "The Strangler Fig pattern lets you replace parts of the monolith gradually with microservices.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://careers.wipro.com/job/developer-l1/224242-en_us": {
+    "title": "Wipro Off Campus 2027 Hiring Fresher – Developer & Elite Hiring in Bengaluru | Apply Online",
+    "company": "Wipro Limited",
+    "updated_at": "2026-12-26T07:27:53Z",
+    "questions": [
+      {
+        "q": "Which HTML element is used to embed a JavaScript code directly into a webpage?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<embed>",
+          "<code>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag embeds or references JavaScript code.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element horizontally",
+          "Removes the element's margin"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of the following code?\n\nlet a = [1, 2, 3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);",
+        "options": [
+          "3",
+          "4",
+          "0",
+          "undefined"
+        ],
+        "answer": 1,
+        "explanation": "Arrays are reference types; both variables point to the same array, now length is 4.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In React, which hook is used to perform side effects such as data fetching?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and is intended for side effects.",
+        "topic": "React"
+      },
+      {
+        "q": "What is the purpose of a 'key' prop in a list rendered by .map() in React?",
+        "options": [
+          "To style each item uniquely",
+          "To uniquely identify each element for efficient re‑rendering",
+          "To pass data to child components",
+          "To set the HTML id attribute"
+        ],
+        "answer": 1,
+        "explanation": "Keys help React identify which items have changed, added, or removed.",
+        "topic": "React"
+      },
+      {
+        "q": "Which core module in Node.js is used to create an HTTP server?",
+        "options": [
+          "fs",
+          "http",
+          "url",
+          "net"
+        ],
+        "answer": 1,
+        "explanation": "The 'http' module provides methods to create HTTP servers.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "In Express, what does the method app.use(express.json()) accomplish?",
+        "options": [
+          "Enables CORS for all routes",
+          "Parses incoming JSON request bodies",
+          "Serves static files from the 'public' folder",
+          "Logs each request to the console"
+        ],
+        "answer": 1,
+        "explanation": "express.json() middleware parses JSON payloads in request bodies.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which Git command creates a new branch named 'feature' and switches to it in a single step?",
+        "options": [
+          "git branch feature",
+          "git checkout feature",
+          "git switch -c feature",
+          "git merge feature"
+        ],
+        "answer": 2,
+        "explanation": "git switch -c creates and checks out a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "What does 'git pull --rebase' do compared to a plain 'git pull'?",
+        "options": [
+          "It fetches changes but does not merge them",
+          "It merges remote changes using a merge commit",
+          "It re-applies local commits on top of the fetched branch",
+          "It deletes the local branch and recreates it"
+        ],
+        "answer": 2,
+        "explanation": "Rebase rewrites local commits on top of the updated upstream branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "400 Bad Request",
+          "404 Not Found"
+        ],
+        "answer": 1,
+        "explanation": "201 is the standard code for successful creation of a resource.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "If the ratio of developers to testers in a project is 3:2 and there are 30 developers, how many testers are there?",
+        "options": [
+          "10",
+          "15",
+          "18",
+          "20"
+        ],
+        "answer": 1,
+        "explanation": "Each part equals 10; 2 parts for testers gives 20.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Wipro's core value emphasizes 'Customer First'. In a scenario where a client requests a feature that conflicts with security best practices, the best course of action is to:",
+        "options": [
+          "Implement it anyway to satisfy the client",
+          "Explain the risk and propose a secure alternative",
+          "Ignore the request",
+          "Escalate to senior management without discussion"
+        ],
+        "answer": 1,
+        "explanation": "Communicating risks and offering a secure solution aligns with both customer focus and security.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, two team members disagree on the implementation approach. According to Agile principles, the most effective way to resolve this is to:",
+        "options": [
+          "Hold a vote and go with the majority",
+          "Ask the Scrum Master to decide",
+          "Discuss pros and cons and reach a consensus",
+          "Delay the task until the next sprint"
+        ],
+        "answer": 2,
+        "explanation": "Collaborative discussion to reach consensus follows Agile teamwork.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Wipro encourages continuous learning. Which of the following actions best demonstrates this mindset for a fresher developer?",
+        "options": [
+          "Waiting for assignments before learning new tools",
+          "Regularly reading tech blogs and experimenting with side projects",
+          "Avoiding code reviews to prevent criticism",
+          "Sticking only to the technologies listed in the job description"
+        ],
+        "answer": 1,
+        "explanation": "Proactively learning and experimenting shows continuous improvement.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
