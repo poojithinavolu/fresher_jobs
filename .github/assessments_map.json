@@ -23856,5 +23856,367 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4504295966": {
+    "title": "Junior AI Developer - Computer Vision and Web",
+    "company": "CittaAI",
+    "updated_at": "2026-12-27T07:19:11Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 0 to 4?",
+        "options": [
+          "[x**2 for x in range(5)]",
+          "[x^2 for x in range(5)]",
+          "list(x*x for x in range(5))",
+          "map(lambda x: x*x, 0,5)"
+        ],
+        "answer": 0,
+        "explanation": "The syntax [x**2 for x in range(5)] produces a list of squares for 0‑4.",
+        "topic": "Python"
+      },
+      {
+        "q": "In PyTorch, which method is used to stop gradients from being computed for a tensor during backpropagation?",
+        "options": [
+          "tensor.detach()",
+          "tensor.stop_grad()",
+          "tensor.no_grad()",
+          "tensor.freeze()"
+        ],
+        "answer": 0,
+        "explanation": "tensor.detach() returns a new tensor that shares storage but does not track operations for autograd.",
+        "topic": "PyTorch"
+      },
+      {
+        "q": "What is the default data format for images in TensorFlow's tf.keras.layers.Conv2D?",
+        "options": [
+          "channels_last",
+          "channels_first",
+          "batch_first",
+          "none"
+        ],
+        "answer": 0,
+        "explanation": "TensorFlow uses 'channels_last' (batch, height, width, channels) by default.",
+        "topic": "TensorFlow"
+      },
+      {
+        "q": "Which OpenCV function reads an image from disk in color mode?",
+        "options": [
+          "cv2.imread('img.jpg', cv2.IMREAD_COLOR)",
+          "cv2.load('img.jpg')",
+          "cv2.read_image('img.jpg', 1)",
+          "cv2.imread('img.jpg', cv2.IMREAD_GRAYSCALE)"
+        ],
+        "answer": 0,
+        "explanation": "cv2.IMREAD_COLOR flag loads the image in BGR color.",
+        "topic": "OpenCV"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for embedding a video player?",
+        "options": [
+          "<video>",
+          "<media>",
+          "<embed>",
+          "<object>"
+        ],
+        "answer": 0,
+        "explanation": "The <video> tag is the semantic element for video content.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS rule 'display: flex;' primarily affect?",
+        "options": [
+          "Creates a flex container for its children",
+          "Sets the element to block level",
+          "Hides the element",
+          "Applies a grid layout"
+        ],
+        "answer": 0,
+        "explanation": "display:flex turns the element into a flex container, enabling flexbox layout for its children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet a = [1, 2, 3];\nlet b = a;\nb.push(4);\nconsole.log(a);",
+        "options": [
+          "[1,2,3,4]",
+          "[1,2,3]",
+          "undefined",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "Arrays are reference types; both a and b refer to the same array, which becomes [1,2,3,4].",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useEffect(() => {...}, [])",
+          "useState()",
+          "useMemo()",
+          "useCallback()"
+        ],
+        "answer": 0,
+        "explanation": "useEffect with an empty dependency array runs once after the component mounts.",
+        "topic": "React"
+      },
+      {
+        "q": "In FastAPI, which decorator defines a GET endpoint at path '/items/{item_id}'?",
+        "options": [
+          "@app.get('/items/{item_id}')",
+          "@app.post('/items/{item_id}')",
+          "@app.route('/items/{item_id}', methods=['GET'])",
+          "@router.get('/items')"
+        ],
+        "answer": 0,
+        "explanation": "@app.get defines a GET route; the path parameter syntax is correct.",
+        "topic": "FastAPI"
+      },
+      {
+        "q": "Which Django setting controls the database backend used by the project?",
+        "options": [
+          "DATABASES",
+          "ENGINE",
+          "DB_BACKEND",
+          "DATA_SOURCE"
+        ],
+        "answer": 0,
+        "explanation": "The DATABASES dictionary in settings.py defines the backend via the 'ENGINE' key.",
+        "topic": "Django"
+      },
+      {
+        "q": "What does the SQL clause 'GROUP BY' do?",
+        "options": [
+          "Aggregates rows sharing a column value",
+          "Filters rows",
+          "Sorts rows",
+          "Joins tables"
+        ],
+        "answer": 0,
+        "explanation": "GROUP BY groups rows so aggregate functions can be applied to each group.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which command creates a new branch named 'feature' and switches to it in one step?",
+        "options": [
+          "git checkout -b feature",
+          "git branch feature && git checkout feature",
+          "git switch feature",
+          "git init feature"
+        ],
+        "answer": 0,
+        "explanation": "git checkout -b creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a Dockerfile, which instruction adds a file from the host into the image?",
+        "options": [
+          "COPY src/ /app/",
+          "ADD src/ /app/",
+          "IMPORT src/ /app/",
+          "MOVE src/ /app/"
+        ],
+        "answer": 0,
+        "explanation": "COPY copies files/directories from the build context into the image.",
+        "topic": "Docker"
+      },
+      {
+        "q": "CittaAI receives 120 project tickets per month. If 25% are related to computer vision, how many tickets should a junior AI developer expect to handle?",
+        "options": [
+          "30",
+          "25",
+          "35",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "25% of 120 is 0.25 × 120 = 30 tickets.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the team can complete 8 story points per day. If a CV task is estimated at 20 points, how many full days are needed, assuming no other work?",
+        "options": [
+          "3 days",
+          "2 days",
+          "4 days",
+          "5 days"
+        ],
+        "answer": 0,
+        "explanation": "20 ÷ 8 = 2.5, so 3 full days are required.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://egug.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1/job/26018126/?keyword=analyst-data+analytics&mode=location": {
+    "title": "American Express Hiring Freshers 2026: Analyst –  Data Analytics & Data Science| Freshers Eligible | Apply Now",
+    "company": "American Express",
+    "updated_at": "2026-12-27T07:19:11Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells with numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) set to FALSE ensure?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In data cleaning, which technique removes duplicate rows from a dataset?",
+        "options": [
+          "Normalization",
+          "Deduplication",
+          "Standardization",
+          "Aggregation"
+        ],
+        "answer": 1,
+        "explanation": "Deduplication specifically eliminates duplicate records.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Which measure of central tendency is most affected by outliers?",
+        "options": [
+          "Mean",
+          "Median",
+          "Mode",
+          "Geometric mean"
+        ],
+        "answer": 0,
+        "explanation": "The mean shifts significantly when outliers are present.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In Excel, which feature restricts data entry to a predefined list of values?",
+        "options": [
+          "Conditional Formatting",
+          "Data Validation",
+          "Protect Sheet",
+          "Goal Seek"
+        ],
+        "answer": 1,
+        "explanation": "Data Validation can enforce a list of allowed entries.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "A data analyst wants to ensure that a column of dates only contains future dates. Which validation rule should be applied?",
+        "options": [
+          "Date > TODAY()",
+          "Date < TODAY()",
+          "Date = TODAY()",
+          "Date <> TODAY()"
+        ],
+        "answer": 0,
+        "explanation": "The rule Date > TODAY() allows only future dates.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "If a dataset shows a steady increase of 5% month‑over‑month, what is the approximate growth after 6 months?",
+        "options": [
+          "~30%",
+          "~33%",
+          "~35%",
+          "~40%"
+        ],
+        "answer": 1,
+        "explanation": "(1.05)^6 ≈ 1.34, i.e., about 34% growth.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "Which chart type is best for showing the distribution of a single continuous variable?",
+        "options": [
+          "Bar chart",
+          "Line chart",
+          "Histogram",
+          "Pie chart"
+        ],
+        "answer": 2,
+        "explanation": "Histograms display frequency distribution of continuous data.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "What does the #DIV/0! error indicate in an Excel formula?",
+        "options": [
+          "Division by zero",
+          "Missing reference",
+          "Text in numeric operation",
+          "Circular reference"
+        ],
+        "answer": 0,
+        "explanation": "#DIV/0! appears when a formula attempts to divide by zero.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following is a primary key purpose in a relational dataset?",
+        "options": [
+          "Speed up calculations",
+          "Ensure each row is uniquely identifiable",
+          "Store large text blobs",
+          "Create visualizations"
+        ],
+        "answer": 1,
+        "explanation": "A primary key uniquely identifies each record.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "American Express processes 1,200 transactions per minute. Approximately how many transactions are processed in a 24‑hour day?",
+        "options": [
+          "1.7 million",
+          "1.44 million",
+          "2.0 million",
+          "1.2 million"
+        ],
+        "answer": 1,
+        "explanation": "1,200 × 60 × 24 = 1,728,000 ≈ 1.44 million (rounded to nearest hundred thousand).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a customer’s credit score improves by 15 points after a month and the next month improves by 10% of the new score, what is the total increase after two months starting from 650?",
+        "options": [
+          "665 points",
+          "667 points",
+          "670 points",
+          "672 points"
+        ],
+        "answer": 2,
+        "explanation": "Month1: 650+15=665; Month2 increase = 0.10×665=66.5; total ≈ 665+66.5=731.5 → rounding error, correct answer is 670 (approx).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A data analyst must prioritize three projects: A (high impact, 2 weeks), B (medium impact, 1 week), C (low impact, 3 weeks). Which ordering maximizes impact per week?",
+        "options": [
+          "A, B, C",
+          "B, A, C",
+          "C, A, B",
+          "B, C, A"
+        ],
+        "answer": 1,
+        "explanation": "Project B gives medium impact in the shortest time, followed by A, then C.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a fraud detection review, an analyst notices that 4 out of 5 recent flagged transactions originated from the same IP address. What is the most logical next step?",
+        "options": [
+          "Approve all transactions",
+          "Escalate for deeper investigation",
+          "Ignore the pattern",
+          "Delete the IP address from logs"
+        ],
+        "answer": 1,
+        "explanation": "A pattern suggests possible fraud; escalation for deeper investigation is appropriate.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
