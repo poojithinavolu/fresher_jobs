@@ -100,6 +100,27 @@ function togglePass(inputId, btn) {
   if (btn) btn.textContent = el.type === "password" ? "👁" : "🙈";
 }
 
+const _lazyLoadedUrls = new Set();
+function loadCssOnce(href) {
+  if (_lazyLoadedUrls.has(href)) return;
+  _lazyLoadedUrls.add(href);
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = href;
+  document.head.appendChild(link);
+}
+function loadScriptOnce(src) {
+  if (_lazyLoadedUrls.has(src)) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.onload = () => { _lazyLoadedUrls.add(src); resolve(); };
+    s.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
 async function loadHotTopics(prefix, isFaculty = false) {
   const bodyEl = document.getElementById(`${prefix}HotTopicsBody`);
   const metaEl = document.getElementById(`${prefix}HotTopicsMeta`);

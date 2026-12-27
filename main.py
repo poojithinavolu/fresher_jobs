@@ -192,10 +192,13 @@ def main():
     print(f" • Results per query:  {results_limit}")
     print("=" * 70 + "\n")
 
-    # Pre-load existing Sheet1 URLs so already-synced jobs skip redundant hydration & LLM calls
+    # Pre-load existing Sheet1 URLs once per run via shared SheetSession (cuts ~85% of Sheets reads)
     known_synced_urls = set()
+    sheet_session = None
     if not getattr(args, "diagnostic_only", False):
-        known_synced_urls = get_existing_sheet_job_urls()
+        from sheet_session import SheetSession
+        sheet_session = SheetSession()
+        known_synced_urls = get_existing_sheet_job_urls(session=sheet_session)
         if known_synced_urls:
             print(f"[*] Pre-loaded {len(known_synced_urls)} existing Sheet1 URLs for early deduplication.")
 
@@ -372,6 +375,7 @@ def main():
             valid_jobs,
             hr_leads=hr_leads,
             newly_added_out=newly_synced_jobs,
+            session=sheet_session,
         )
         sync_failed = synced is False
         if sync_failed:
@@ -385,7 +389,7 @@ def main():
             prep_stats = None
             if valid_jobs:
                 print("\n[*] Generating Interview Prep Documents & Google Drive links for verified fresher jobs...")
-                prep_stats = run_interview_docs(valid_jobs, output_base_dir=interview_dir, sync_sheet=True)
+                prep_stats = run_interview_docs(valid_jobs, output_base_dir=interview_dir, sync_sheet=True, session=sheet_session)
                 print(
                     f"[✓] Interview Prep: {prep_stats['generated']} generated, "
                     f"{prep_stats['cached']} cached, {prep_stats['failed']} failed."
@@ -407,6 +411,7 @@ def main():
                     limit=20,
                     output_base_dir=interview_dir,
                     sync_sheet=True,
+                    session=sheet_session,
                 )
                 if backfill_stats["total_jobs"] > 0:
                     print(
@@ -437,7 +442,7 @@ def main():
 
             # 1) Student Email Digest (once per day in evening, combining all jobs uploaded today)
             if is_evening_ist or allow_morning_email:
-                digest_jobs = get_todays_sheet_jobs() if synced is True else []
+                digest_jobs = get_todays_sheet_jobs(session=sheet_session) if synced is True else []
                 if not digest_jobs:
                     digest_jobs = newly_synced_jobs
                 if digest_jobs:
@@ -494,12 +499,12 @@ def main():
     # 2d. Ensure per-job applicant sheets exist (<=72h), generate today's MCQ assessments, & export portal feeds
     if not getattr(args, "diagnostic_only", False):
         try:
-            ensure_per_job_sheets(max_hours=72)
+            ensure_per_job_sheets(max_hours=72, session=sheet_session)
         except Exception as exc:
             print(f"[!] Per-job sheet creation encountered an error: {exc}")
         try:
             from interview_prep.assessments import ensure_job_assessments
-            ensure_job_assessments()
+            ensure_job_assessments(session=sheet_session)
         except Exception as exc:
             print(f"[!] Assessment generation encountered an error: {exc}")
         try:
@@ -507,7 +512,7 @@ def main():
                 str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or "").strip()
                 for j in newly_synced_jobs
             }
-            export_portal_feeds(new_urls=new_url_set, max_hours=72)
+            export_portal_feeds(new_urls=new_url_set, max_hours=72, session=sheet_session)
         except Exception as exc:
             print(f"[!] Portal feed export encountered an error: {exc}")
         try:
@@ -570,6 +575,15 @@ def main():
             print(f"     Posted: {j.get('date_posted')} | Experience: {j.get('experience_range') or 'Fresher'}")
             print(f"     Apply URL: {url}")
         print("\n" + "=" * 70)
+
+    # Print LLM pool telemetry (429s, breaker trips, provider hits)
+    try:
+        from llm_verifier import _CACHED_LLM
+        if _CACHED_LLM is not None and hasattr(_CACHED_LLM, "get_telemetry"):
+            tel = _CACHED_LLM.get_telemetry()
+            print(f"\n[*] LLM Telemetry: {json.dumps(tel)}")
+    except Exception:
+        pass
 
     # Surface non-zero exit code only for genuine infrastructure failures.
     if report and report.has_infrastructure_failure:

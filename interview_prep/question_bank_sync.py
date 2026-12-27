@@ -291,19 +291,54 @@ def sync_question_bank(
             ci["company"], ci["role"], today_str,
         ])
 
-    existing_ws = {ws.title: ws for ws in sh.worksheets()}
+    from sheet_session import retry_sheets_call
+
+    existing_ws = {ws.title: ws for ws in retry_sheets_call(lambda: sh.worksheets(), "QB worksheets()")}
     mcqs_added = 0
     coding_added = 0
     tabs_updated = 0
 
-    def _ensure_tab(tab_title: str, headers: List[str]):
+    # Batch-fetch header + existing question column for ALL existing target tabs (50 ranges/call)
+    # Replaces N * 2 individual row_values(1)/col_values(1) calls (368 reads -> ~4 reads!).
+    mcq_tab_titles = [sanitize_tab_name(t) for t in mcqs_by_topic.keys()]
+    ranges_to_fetch: List[str] = []
+    tab_col_map: Dict[str, int] = {}
+    for tt in mcq_tab_titles:
+        if tt in existing_ws:
+            ranges_to_fetch.append(f"'{tt}'!A1:A")
+            tab_col_map[tt] = len(ranges_to_fetch) - 1
+    code_range_idx: Optional[int] = None
+    if (coding_rows or "Coding Questions" in existing_ws) and "Coding Questions" in existing_ws:
+        ranges_to_fetch.append("'Coding Questions'!B1:B")
+        code_range_idx = len(ranges_to_fetch) - 1
+
+    batched_cols: Dict[str, List[str]] = {}
+    if ranges_to_fetch and hasattr(sh, "values_batch_get"):
+        chunk_size = 50
+        for ci in range(0, len(ranges_to_fetch), chunk_size):
+            chunk = ranges_to_fetch[ci:ci + chunk_size]
+            res = retry_sheets_call(
+                lambda c=chunk: sh.values_batch_get(c),
+                f"QB values_batch_get({ci}:{ci + len(chunk)})",
+            )
+            vrs = (res or {}).get("valueRanges") or []
+            for offset, vr in enumerate(vrs):
+                r_key = chunk[offset]
+                vals = vr.get("values") or []
+                batched_cols[r_key] = [str(r[0]) if r else "" for r in vals]
+
+    def _ensure_tab_fast(tab_title: str, headers: List[str], preloaded_col: Optional[List[str]]):
         if tab_title in existing_ws:
             ws = existing_ws[tab_title]
-            if not ws.row_values(1):
-                ws.update(values=[headers], range_name="A1")
+            has_header = bool(preloaded_col and preloaded_col[0].strip()) if preloaded_col is not None else bool(ws.row_values(1))
+            if not has_header:
+                retry_sheets_call(lambda: ws.update(values=[headers], range_name="A1"), f"QB header {tab_title}")
             return ws
-        ws = sh.add_worksheet(title=tab_title, rows=1000, cols=len(headers) + 2)
-        ws.update(values=[headers], range_name="A1")
+        ws = retry_sheets_call(
+            lambda: sh.add_worksheet(title=tab_title, rows=1000, cols=len(headers) + 2),
+            f"QB add_worksheet {tab_title}",
+        )
+        retry_sheets_call(lambda: ws.update(values=[headers], range_name="A1"), f"QB header {tab_title}")
         try:
             ws.freeze(rows=1)
         except Exception:
@@ -313,8 +348,10 @@ def sync_question_bank(
 
     for topic, rows in mcqs_by_topic.items():
         tab_title = sanitize_tab_name(topic)
-        ws = _ensure_tab(tab_title, MCQ_HEADERS)
-        existing_q_col = ws.col_values(1)[1:]
+        r_key = f"'{tab_title}'!A1:A"
+        pre_col = batched_cols.get(r_key) if tab_title in existing_ws else None
+        ws = _ensure_tab_fast(tab_title, MCQ_HEADERS, pre_col)
+        existing_q_col = pre_col[1:] if pre_col is not None else (ws.col_values(1)[1:] if tab_title in tab_col_map else [])
         seen_keys = {normalize_question_key(q) for q in existing_q_col if q}
         to_append = []
         for row in rows:
@@ -323,13 +360,18 @@ def sync_question_bank(
                 seen_keys.add(qk)
                 to_append.append(row)
         if to_append:
-            ws.append_rows(to_append, value_input_option="USER_ENTERED")
+            retry_sheets_call(
+                lambda w=ws, data=to_append: w.append_rows(data, value_input_option="USER_ENTERED"),
+                f"QB append {tab_title}",
+            )
             mcqs_added += len(to_append)
             tabs_updated += 1
 
     if coding_rows or "Coding Questions" in existing_ws:
-        ws_code = _ensure_tab("Coding Questions", CODING_HEADERS)
-        existing_code_col = ws_code.col_values(2)[1:]
+        c_key = "'Coding Questions'!B1:B"
+        pre_code = batched_cols.get(c_key) if "Coding Questions" in existing_ws else None
+        ws_code = _ensure_tab_fast("Coding Questions", CODING_HEADERS, pre_code)
+        existing_code_col = pre_code[1:] if pre_code is not None else (ws_code.col_values(2)[1:] if code_range_idx is not None else [])
         seen_code = {normalize_question_key(q) for q in existing_code_col if q}
         code_append = []
         for row in coding_rows:
@@ -338,7 +380,10 @@ def sync_question_bank(
                 seen_code.add(qk)
                 code_append.append(row)
         if code_append:
-            ws_code.append_rows(code_append, value_input_option="USER_ENTERED")
+            retry_sheets_call(
+                lambda w=ws_code, data=code_append: w.append_rows(data, value_input_option="USER_ENTERED"),
+                "QB append Coding Questions",
+            )
             coding_added += len(code_append)
             tabs_updated += 1
 

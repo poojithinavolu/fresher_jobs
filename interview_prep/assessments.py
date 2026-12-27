@@ -86,10 +86,10 @@ def _parse_mcq_json(raw_text: str) -> List[Dict[str, Any]]:
 
 
 def generate_mcqs_for_job(job: Dict[str, Any], llm: Any = None) -> List[Dict[str, Any]]:
-    """Generates 12-15 MCQs for a single job using RotatingLLM."""
+    """Generates 12-15 MCQs for a single job using the shared RotatingLLM singleton."""
     if llm is None:
-        from llm_verifier import RotatingLLM
-        llm = RotatingLLM()
+        from llm_verifier import get_llm, RotatingLLM
+        llm = get_llm() or RotatingLLM()
 
     title = str(job.get("title") or "Software / Analyst Fresher").strip()
     company = str(job.get("company") or "Tech Company").strip()
@@ -120,15 +120,16 @@ def generate_mcqs_for_job(job: Dict[str, Any], llm: Any = None) -> List[Dict[str
 def ensure_job_assessments(
     jobs: Optional[List[Dict[str, Any]]] = None,
     github_dir: Optional[str] = None,
+    session: Any = None,
 ) -> Dict[str, int]:
     """
     Generates and caches 12-15 MCQs in `.github/assessments_map.json` for every job
     in `jobs` (defaults to today's Sheet1 jobs) that does not already have cached MCQs.
     """
     from google_sheets_sync import get_todays_sheet_jobs
-    from llm_verifier import RotatingLLM
+    from llm_verifier import get_llm, RotatingLLM
 
-    target_jobs = jobs if jobs is not None else get_todays_sheet_jobs()
+    target_jobs = jobs if jobs is not None else get_todays_sheet_jobs(session=session)
     base_dir = github_dir or os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github"
     )
@@ -145,7 +146,7 @@ def ensure_job_assessments(
     if not target_jobs:
         return {"created": 0, "existing": len(assess_map), "failed": 0}
 
-    llm = RotatingLLM()
+    llm = get_llm() or RotatingLLM()
     created = existing = failed = 0
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

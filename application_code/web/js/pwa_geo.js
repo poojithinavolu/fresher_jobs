@@ -679,7 +679,7 @@ function useAdminCurrentLocation() {
   );
 }
 
-function openGeofenceModal(batchIdx) {
+async function openGeofenceModal(batchIdx) {
   const b = adminCache.batches[batchIdx];
   if (!b) return;
   const g = b.geofence || {};
@@ -707,6 +707,15 @@ function openGeofenceModal(batchIdx) {
 
   document.getElementById("geofenceModal").classList.remove("hidden");
   updateGeoWindowPreview();
+  if (!window.L) {
+    try {
+      loadCssOnce("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+      await loadScriptOnce("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js");
+    } catch {
+      showAlert("geoModalFeedback", "Map library failed to load. You can still type Lat/Lng manually.", true);
+      return;
+    }
+  }
   initOrMoveGeoMap(
     g.lat !== null && g.lat !== undefined ? Number(g.lat) : 12.9716,
     g.lng !== null && g.lng !== undefined ? Number(g.lng) : 77.5946,

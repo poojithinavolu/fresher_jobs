@@ -420,6 +420,7 @@ def sync_to_live_google_sheet(
     hr_leads: Optional[List[Dict[str, Any]]] = None,
     require_salary: bool = False,
     newly_added_out: Optional[List[Dict[str, Any]]] = None,
+    session: Any = None,
 ) -> bool:
     """
     Syncs verified jobs and HR leads directly to the live Google Sheet via Google API.
@@ -432,16 +433,19 @@ def sync_to_live_google_sheet(
         return False
 
     try:
-        import gspread
-        from google.oauth2.service_account import Credentials
+        if session is not None:
+            sheet = session.open_spreadsheet(spreadsheet_id)
+        else:
+            import gspread
+            from google.oauth2.service_account import Credentials
 
-        scopes = [
-            "https://www.googleapis.com/auth/spreadsheets",
-            "https://www.googleapis.com/auth/drive"
-        ]
-        creds = Credentials.from_service_account_file(credentials_path, scopes=scopes)
-        client = gspread.authorize(creds)
-        sheet = client.open_by_key(spreadsheet_id)
+            scopes = [
+                "https://www.googleapis.com/auth/spreadsheets",
+                "https://www.googleapis.com/auth/drive"
+            ]
+            creds = Credentials.from_service_account_file(credentials_path, scopes=scopes)
+            client = gspread.authorize(creds)
+            sheet = client.open_by_key(spreadsheet_id)
 
         # 1. Sync 02_Jobs
         if jobs is None:
@@ -467,10 +471,15 @@ def sync_to_live_google_sheet(
             print("    Reason: Every candidate job failed one or more mandatory quality gates.")
             print("    No row changes written to Google Sheet '02_Jobs'.")
 
-        ws_jobs = _get_jobs_worksheet(sheet)
-        header_row = _find_jobs_header_row(ws_jobs) or 3
-        data_start_row = header_row + 1
-            
+        if session is not None:
+            ws_jobs, header_row, existing_rows = session.get_jobs_sheet_and_rows(spreadsheet_id)
+            data_start_row = header_row + 1
+        else:
+            ws_jobs = _get_jobs_worksheet(sheet)
+            header_row = _find_jobs_header_row(ws_jobs) or 3
+            data_start_row = header_row + 1
+            existing_rows = ws_jobs.get(f"A{data_start_row}:R")
+
         job_headers = [[
             "Job Title", "Company", "Location", "Role", "Date Posted", "Experience",
             "Min Salary", "Max Salary", "Apply URL", "Source", "Last Updated",
@@ -481,7 +490,6 @@ def sync_to_live_google_sheet(
             values=job_headers,
             range_name=f"A{header_row}:R{header_row}",
         )
-        existing_rows = ws_jobs.get(f"A{data_start_row}:R")
         merged_rows = merge_job_rows(existing_rows, jobs_rows) if (jobs_rows or existing_rows) else existing_rows
 
         if newly_added_out is not None and jobs_rows:
@@ -550,18 +558,21 @@ def sync_to_live_google_sheet(
                     values=merged_rows,
                     range_name=f"A{data_start_row}:R{last_row}",
                 )
-        # Remove legacy columns beyond column R (18th column).
-        trailing_headers = [
-            str(value).strip().casefold()
-            for value in ws_jobs.row_values(header_row)[18:24]
-        ]
-        legacy_columns = {
-            "score", "job requirement", "fresher/exp",
-            "passouts (2024/2025/2026)", "technology / skillset",
-            "prior experience required",
-        }
-        if any(value in legacy_columns for value in trailing_headers):
-            ws_jobs.delete_columns(19, 24)
+            if session is not None:
+                session.set_jobs_rows(spreadsheet_id, merged_rows)
+        # Remove legacy columns beyond column R (skip redundant row read when SheetSession is active).
+        if session is None:
+            trailing_headers = [
+                str(value).strip().casefold()
+                for value in ws_jobs.row_values(header_row)[18:24]
+            ]
+            legacy_columns = {
+                "score", "job requirement", "fresher/exp",
+                "passouts (2024/2025/2026)", "technology / skillset",
+                "prior experience required",
+            }
+            if any(value in legacy_columns for value in trailing_headers):
+                ws_jobs.delete_columns(19, 24)
         print(
             f"[✓] Direct Sync: Upserted {len(jobs_rows)} incoming jobs; "
             f"{len(merged_rows)} total rows in tab '{ws_jobs.title}'."
@@ -614,22 +625,32 @@ def get_configured_spreadsheet_ids() -> List[str]:
     return ids
 
 
-def get_existing_sheet_job_urls() -> set:
+def get_existing_sheet_job_urls(session: Any = None) -> set:
     """Return normalized lowercase Apply URLs already present in primary Sheet1, or empty set on skip/error."""
     ids = get_configured_spreadsheet_ids()
     if not ids:
         return set()
     spreadsheet_id = ids[0]
-    if not os.path.exists(CREDENTIALS_FILE):
+    cred_path = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE") or CREDENTIALS_FILE
+    if not os.path.isabs(cred_path):
+        cred_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), cred_path)
+    if not os.path.exists(cred_path):
         return set()
     try:
+        if session is not None:
+            _, _, rows = session.get_jobs_sheet_and_rows(spreadsheet_id)
+            return {
+                str(r[8]).strip().casefold()
+                for r in rows
+                if len(r) > 8 and str(r[8]).strip().startswith("http")
+            }
         import gspread
         from google.oauth2.service_account import Credentials
         scopes = [
             "https://www.googleapis.com/auth/spreadsheets.readonly",
             "https://www.googleapis.com/auth/drive.readonly",
         ]
-        creds = Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=scopes)
+        creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
         client = gspread.authorize(creds)
         sheet = client.open_by_key(spreadsheet_id)
         ws_jobs = _get_jobs_worksheet(sheet)
@@ -646,6 +667,7 @@ def sync_configured_google_sheet(
     hr_leads: Optional[List[Dict[str, Any]]] = None,
     require_salary: bool = False,
     newly_added_out: Optional[List[Dict[str, Any]]] = None,
+    session: Any = None,
 ) -> Optional[bool]:
     """Sync the latest run to all configured spreadsheet IDs; None means disabled."""
     ids = get_configured_spreadsheet_ids()
@@ -660,6 +682,7 @@ def sync_configured_google_sheet(
             hr_leads=hr_leads,
             require_salary=require_salary,
             newly_added_out=newly_added_out if idx == 0 else None,
+            session=session,
         )
         if ok:
             any_success = True
@@ -709,6 +732,7 @@ def export_portal_feeds(
     new_urls: Optional[set] = None,
     max_hours: int = 72,
     github_dir: Optional[str] = None,
+    session: Any = None,
 ) -> Dict[str, int]:
     """
     Reads Sheet1 from Google Sheets (with up-to-date Prep Links and RocketReach HR details),
@@ -727,30 +751,37 @@ def export_portal_feeds(
 
     rows = None
     last_exc = None
-    for attempt in range(1, 5):
+    if session is not None:
         try:
-            import gspread
-            from google.oauth2.service_account import Credentials
-
-            scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
-            creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
-            gc = gspread.authorize(creds)
-            sheet = gc.open_by_key(ids[0])
-            ws = _get_jobs_worksheet(sheet)
-            header_row = _find_jobs_header_row(ws) or 3
-            rows = ws.get(f"A{header_row + 1}:R")
-            break
+            _, _, rows = session.get_jobs_sheet_and_rows(ids[0])
         except Exception as exc:
             last_exc = exc
-            msg = str(exc)
-            if attempt < 4 and ("429" in msg or "Quota exceeded" in msg or "503" in msg or "500" in msg):
-                wait_s = [15, 30, 65][attempt - 1]
-                import time
-                print(f"[!] export_portal_feeds: Sheets API transient error (attempt {attempt}/4): {exc}. Retrying in {wait_s}s...")
-                time.sleep(wait_s)
-                continue
-            print(f"[!] export_portal_feeds: could not read Sheet1: {exc}")
-            return {"student_count": 0, "hr_count": 0}
+            rows = None
+    if rows is None:
+        for attempt in range(1, 5):
+            try:
+                import gspread
+                from google.oauth2.service_account import Credentials
+
+                scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+                creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
+                gc = gspread.authorize(creds)
+                sheet = gc.open_by_key(ids[0])
+                ws = _get_jobs_worksheet(sheet)
+                header_row = _find_jobs_header_row(ws) or 3
+                rows = ws.get(f"A{header_row + 1}:R")
+                break
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc)
+                if attempt < 4 and ("429" in msg or "Quota exceeded" in msg or "503" in msg or "500" in msg):
+                    wait_s = [15, 30, 65][attempt - 1]
+                    import time
+                    print(f"[!] export_portal_feeds: Sheets API transient error (attempt {attempt}/4): {exc}. Retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                print(f"[!] export_portal_feeds: could not read Sheet1: {exc}")
+                return {"student_count": 0, "hr_count": 0}
     if rows is None:
         print(f"[!] export_portal_feeds: exhausted retries reading Sheet1: {last_exc}")
         return {"student_count": 0, "hr_count": 0}
@@ -890,6 +921,7 @@ def export_portal_feeds(
 def get_todays_sheet_jobs(
     spreadsheet_id: Optional[str] = None,
     target_date_ist: Optional[date] = None,
+    session: Any = None,
 ) -> List[Dict[str, Any]]:
     """
     Returns all verified jobs in Sheet1 whose Last Updated (Col K) falls on today's IST date.
@@ -906,16 +938,19 @@ def get_todays_sheet_jobs(
         return []
 
     try:
-        import gspread
-        from google.oauth2.service_account import Credentials
+        if session is not None:
+            _, _, rows = session.get_jobs_sheet_and_rows(ids[0])
+        else:
+            import gspread
+            from google.oauth2.service_account import Credentials
 
-        scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
-        creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
-        gc = gspread.authorize(creds)
-        sheet = gc.open_by_key(ids[0])
-        ws = _get_jobs_worksheet(sheet)
-        header_row = _find_jobs_header_row(ws) or 3
-        rows = ws.get(f"A{header_row + 1}:R")
+            scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+            creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
+            gc = gspread.authorize(creds)
+            sheet = gc.open_by_key(ids[0])
+            ws = _get_jobs_worksheet(sheet)
+            header_row = _find_jobs_header_row(ws) or 3
+            rows = ws.get(f"A{header_row + 1}:R")
     except Exception as exc:
         print(f"[!] get_todays_sheet_jobs: could not read Sheet1: {exc}")
         return []
@@ -970,6 +1005,7 @@ def ensure_per_job_sheets(
     spreadsheet_id: Optional[str] = None,
     max_hours: int = 72,
     github_dir: Optional[str] = None,
+    session: Any = None,
 ) -> Dict[str, int]:
     """
     Ensures every Sheet1 job within `max_hours` (default 72h) has a dedicated per-job Google Sheet
@@ -991,17 +1027,20 @@ def ensure_per_job_sheets(
         return {"created": 0, "existing": 0, "failed": 0}
 
     try:
-        import gspread
-        from google.oauth2.service_account import Credentials
+        if session is not None:
+            _, _, rows = session.get_jobs_sheet_and_rows(ids[0])
+        else:
+            import gspread
+            from google.oauth2.service_account import Credentials
 
-        creds = Credentials.from_service_account_file(
-            cred_path,
-            scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"],
-        )
-        gc = gspread.authorize(creds)
-        ws = _get_jobs_worksheet(gc.open_by_key(ids[0]))
-        header_row = _find_jobs_header_row(ws) or 3
-        rows = ws.get(f"A{header_row + 1}:R")
+            creds = Credentials.from_service_account_file(
+                cred_path,
+                scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"],
+            )
+            gc = gspread.authorize(creds)
+            ws = _get_jobs_worksheet(gc.open_by_key(ids[0]))
+            header_row = _find_jobs_header_row(ws) or 3
+            rows = ws.get(f"A{header_row + 1}:R")
     except Exception as exc:
         print(f"[!] ensure_per_job_sheets: could not read Sheet1: {exc}")
         return {"created": 0, "existing": 0, "failed": 0}

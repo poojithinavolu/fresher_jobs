@@ -288,3 +288,6 @@ CREATE TABLE IF NOT EXISTS curriculum_subtopics (
 );
 CREATE INDEX IF NOT EXISTS idx_curr_batch ON curriculum_subtopics(batch_name);
 CREATE INDEX IF NOT EXISTS idx_curr_faculty ON curriculum_subtopics(faculty_email);
+CREATE INDEX IF NOT EXISTS idx_curr_fac_course_batch ON curriculum_subtopics(faculty_email, course_name, batch_name);
+CREATE INDEX IF NOT EXISTS idx_assessments_batch ON assessments(batch);
+CREATE INDEX IF NOT EXISTS idx_assessments_faculty ON assessments(faculty_email);

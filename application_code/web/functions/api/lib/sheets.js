@@ -292,46 +292,63 @@ async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToke
 }
 
 
-async function fetchGithubJsonFile(owner, repo, filePath, env, ttlSeconds = 60) {
+async function fetchGithubJsonFile(owner, repo, filePath, env, ttlSeconds = 60, context = null, staleSeconds = 3600) {
   const ghUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=main`;
   const cacheKey = new Request(`https://cache.quantum.internal/gh/${owner}/${repo}/${filePath}`);
+
+  const refreshFromOrigin = async () => {
+    const res = await fetch(ghUrl, {
+      headers: {
+        ...githubHeaders(env),
+        Accept: "application/vnd.github.raw+json",
+      },
+    });
+    if (res.status === 404) return { notFound: true };
+    if (!res.ok) {
+      const errText = await res.text();
+      return { error: `GitHub API returned ${res.status}: ${errText}`, status: res.status };
+    }
+    const data = await res.json();
+    try {
+      if (typeof caches !== "undefined" && caches.default && (ttlSeconds > 0 || staleSeconds > 0)) {
+        const stored = { _cachedAt: Date.now(), _ttlMs: ttlSeconds * 1000, data };
+        await caches.default.put(
+          cacheKey,
+          new Response(JSON.stringify(stored), {
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": `public, max-age=${Math.max(ttlSeconds, staleSeconds)}`,
+            },
+          })
+        );
+      }
+    } catch {
+      // non-fatal
+    }
+    return { data };
+  };
+
   try {
     if (typeof caches !== "undefined" && caches.default) {
       const hit = await caches.default.match(cacheKey);
       if (hit) {
-        const data = await hit.json();
-        return { data, cached: true };
+        const parsed = await hit.json();
+        // Support both wrapped SWR format and legacy cached raw payloads
+        if (parsed && typeof parsed === "object" && "_cachedAt" in parsed && "data" in parsed) {
+          const ageMs = Date.now() - Number(parsed._cachedAt || 0);
+          if (ageMs > Number(parsed._ttlMs || ttlSeconds * 1000) && context && typeof context.waitUntil === "function") {
+            context.waitUntil(refreshFromOrigin().catch(() => {}));
+          }
+          return { data: parsed.data, cached: true, stale: ageMs > Number(parsed._ttlMs || ttlSeconds * 1000) };
+        }
+        return { data: parsed, cached: true };
       }
     }
   } catch {
     // proceed to origin fetch
   }
 
-  const res = await fetch(ghUrl, {
-    headers: {
-      ...githubHeaders(env),
-      Accept: "application/vnd.github.raw+json",
-    },
-  });
-  if (res.status === 404) return { notFound: true };
-  if (!res.ok) {
-    const errText = await res.text();
-    return { error: `GitHub API returned ${res.status}: ${errText}`, status: res.status };
-  }
-  const data = await res.json();
-  try {
-    if (typeof caches !== "undefined" && caches.default && ttlSeconds > 0) {
-      await caches.default.put(
-        cacheKey,
-        new Response(JSON.stringify(data), {
-          headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${ttlSeconds}` },
-        })
-      );
-    }
-  } catch {
-    // non-fatal
-  }
-  return { data };
+  return await refreshFromOrigin();
 }
 
 

@@ -72,6 +72,7 @@ def load_jobs_from_json(json_path: Union[str, Path]) -> List[Dict[str, Any]]:
 def load_jobs_from_sheet(
     spreadsheet_id: Optional[str] = None,
     credentials_path: Optional[str] = None,
+    session: Any = None,
 ) -> List[Dict[str, Any]]:
     """Loads verified fresher jobs directly from the Google Sheet."""
     sid = spreadsheet_id or os.getenv("GOOGLE_SPREADSHEET_ID")
@@ -88,22 +89,24 @@ def load_jobs_from_sheet(
         return []
 
     try:
-        import gspread
-        from google.oauth2.service_account import Credentials
-        from google_sheets_sync import _get_jobs_worksheet, _find_jobs_header_row
+        if session is not None:
+            ws, _, all_values = session.get_jobs_sheet_and_rows(sid)
+        else:
+            import gspread
+            from google.oauth2.service_account import Credentials
+            from google_sheets_sync import _get_jobs_worksheet, _find_jobs_header_row
 
-        scopes = [
-            "https://www.googleapis.com/auth/spreadsheets",
-            "https://www.googleapis.com/auth/drive",
-        ]
-        creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
-        client = gspread.authorize(creds)
-        spreadsheet = client.open_by_key(sid)
-        ws = _get_jobs_worksheet(spreadsheet)
-        header_row = _find_jobs_header_row(ws) or 3
-        data_start_row = header_row + 1
-
-        all_values = ws.get(f"A{data_start_row}:M")
+            scopes = [
+                "https://www.googleapis.com/auth/spreadsheets",
+                "https://www.googleapis.com/auth/drive",
+            ]
+            creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
+            client = gspread.authorize(creds)
+            spreadsheet = client.open_by_key(sid)
+            ws = _get_jobs_worksheet(spreadsheet)
+            header_row = _find_jobs_header_row(ws) or 3
+            data_start_row = header_row + 1
+            all_values = ws.get(f"A{data_start_row}:M")
         jobs: List[Dict[str, Any]] = []
         for row in all_values:
             if not row or len(row) < 9:
@@ -150,6 +153,7 @@ def sync_interview_docs_to_sheet(
     jobs_with_docs: List[Dict[str, Any]],
     spreadsheet_id: Optional[str] = None,
     credentials_path: Optional[str] = None,
+    session: Any = None,
 ) -> int:
     """Batch-updates Column M ('Interview QnA doc') in Sheet1 for jobs that now have Drive URLs."""
     updates_by_url: Dict[str, str] = {}
@@ -190,23 +194,27 @@ def sync_interview_docs_to_sheet(
     total_updated = 0
     for sid in sids:
         try:
-            import gspread
-            from google.oauth2.service_account import Credentials
-            from google_sheets_sync import _get_jobs_worksheet, _find_jobs_header_row
+            if session is not None:
+                ws, header_row, all_values = session.get_jobs_sheet_and_rows(sid)
+                data_start_row = header_row + 1
+            else:
+                import gspread
+                from google.oauth2.service_account import Credentials
+                from google_sheets_sync import _get_jobs_worksheet, _find_jobs_header_row
 
-            scopes = [
-                "https://www.googleapis.com/auth/spreadsheets",
-                "https://www.googleapis.com/auth/drive",
-            ]
-            creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
-            client = gspread.authorize(creds)
-            spreadsheet = client.open_by_key(sid)
-            ws = _get_jobs_worksheet(spreadsheet)
-            header_row = _find_jobs_header_row(ws) or 3
-            data_start_row = header_row + 1
-
-            all_values = ws.get(f"A{data_start_row}:M")
+                scopes = [
+                    "https://www.googleapis.com/auth/spreadsheets",
+                    "https://www.googleapis.com/auth/drive",
+                ]
+                creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
+                client = gspread.authorize(creds)
+                spreadsheet = client.open_by_key(sid)
+                ws = _get_jobs_worksheet(spreadsheet)
+                header_row = _find_jobs_header_row(ws) or 3
+                data_start_row = header_row + 1
+                all_values = ws.get(f"A{data_start_row}:M")
             batch_cells = []
+            patched_offsets = []
             for offset, row in enumerate(all_values):
                 row_num = data_start_row + offset
                 title = str(row[0] or "").strip().casefold() if len(row) > 0 else ""
@@ -220,9 +228,13 @@ def sync_interview_docs_to_sheet(
                 new_url = updates_by_url.get(apply_url) or updates_by_key.get((title, company))
                 if new_url:
                     batch_cells.append({"range": f"M{row_num}", "values": [[new_url]]})
+                    patched_offsets.append((offset, new_url))
 
             if batch_cells:
                 ws.batch_update(batch_cells, value_input_option="USER_ENTERED")
+                if session is not None:
+                    for off, nu in patched_offsets:
+                        session.patch_doc_url(sid, off, nu)
                 logger.info("[✓] Updated %d 'Interview QnA doc' link(s) in Google Sheet '%s' (%s).", len(batch_cells), ws.title, sid)
                 total_updated += len(batch_cells)
         except Exception as exc:
@@ -241,6 +253,7 @@ def run_interview_docs(
     llm: Optional[Any] = None,
     pending_only: bool = False,
     max_workers: int = 3,
+    session: Any = None,
 ) -> Dict[str, Any]:
     """Runs the interview prep document generator for verified fresher jobs.
 
@@ -270,7 +283,7 @@ def run_interview_docs(
 
     # 1. Acquire target jobs
     if from_sheet:
-        job_list = load_jobs_from_sheet()
+        job_list = load_jobs_from_sheet(session=session)
     elif jobs is not None:
         job_list = list(jobs)
     else:
@@ -506,7 +519,7 @@ def run_interview_docs(
             list(executor.map(_process_one, enumerate(job_list, 1)))
 
     if sync_sheet:
-        updated_rows = sync_interview_docs_to_sheet(job_list)
+        updated_rows = sync_interview_docs_to_sheet(job_list, session=session)
         stats["sheet_rows_updated"] = updated_rows
 
     logger.info(

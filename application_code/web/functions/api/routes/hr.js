@@ -64,24 +64,51 @@ export async function handleHrRoutes(context, url, path, cfg) {
     if (role !== "hr") {
       return jsonResponse({ ok: false, error: "Unauthorized (HR access required)" }, 401);
     }
-    const ghUrl = `https://api.github.com/repos/${owner}/${repo}/actions/runs?per_page=5`;
-    const res = await fetch(ghUrl, { headers: githubHeaders(env) });
-    const data = await res.json();
-    if (!res.ok) {
-      return jsonResponse({ ok: false, error: data.message || "GitHub API error" }, res.status);
-    }
-    const runs = (data.workflow_runs || []).map((r) => ({
-      id: r.id,
-      run_number: r.run_number,
-      name: r.name,
-      status: r.status,
-      conclusion: r.conclusion,
-      event: r.event,
-      created_at: r.created_at,
-      updated_at: r.updated_at,
-      html_url: r.html_url,
-    }));
-    return jsonResponse({ ok: true, runs });
+    const statusCacheKey = new Request(`https://cache.quantum.internal/gh-status/${owner}/${repo}`);
+    const fetchRuns = async () => {
+      const ghUrl = `https://api.github.com/repos/${owner}/${repo}/actions/runs?per_page=5`;
+      const res = await fetch(ghUrl, { headers: githubHeaders(env) });
+      const data = await res.json();
+      if (!res.ok) return { error: data.message || "GitHub API error", status: res.status };
+      const runs = (data.workflow_runs || []).map((r) => ({
+        id: r.id,
+        run_number: r.run_number,
+        name: r.name,
+        status: r.status,
+        conclusion: r.conclusion,
+        event: r.event,
+        created_at: r.created_at,
+        updated_at: r.updated_at,
+        html_url: r.html_url,
+      }));
+      try {
+        if (typeof caches !== "undefined" && caches.default) {
+          await caches.default.put(
+            statusCacheKey,
+            new Response(JSON.stringify({ _cachedAt: Date.now(), runs }), {
+              headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=120" },
+            })
+          );
+        }
+      } catch { /* ignore */ }
+      return { runs };
+    };
+    try {
+      if (typeof caches !== "undefined" && caches.default) {
+        const hit = await caches.default.match(statusCacheKey);
+        if (hit) {
+          const parsed = await hit.json();
+          const ageMs = Date.now() - Number(parsed._cachedAt || 0);
+          if (ageMs > 20000 && typeof context.waitUntil === "function") {
+            context.waitUntil(fetchRuns().catch(() => {}));
+          }
+          return jsonResponse({ ok: true, runs: parsed.runs || [] });
+        }
+      }
+    } catch { /* miss */ }
+    const fresh = await fetchRuns();
+    if (fresh.error) return jsonResponse({ ok: false, error: fresh.error }, fresh.status || 500);
+    return jsonResponse({ ok: true, runs: fresh.runs });
   }
 
   if (path === "/api/trigger" && request.method === "POST") {
@@ -166,10 +193,13 @@ export async function handleHrRoutes(context, url, path, cfg) {
       owner,
       repo,
       isStudentView ? ".github/student_jobs.json" : ".github/latest_jobs.json",
-      env
+      env,
+      60,
+      context,
+      3600
     );
     if (isStudentView && fileRes.notFound) {
-      fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env);
+      fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env, 60, context, 3600);
     }
 
     if (fileRes.notFound) {
@@ -236,13 +266,23 @@ export async function handleHrRoutes(context, url, path, cfg) {
   if (path === "/api/hot-topics" && request.method === "GET") {
     const role = await resolveRole(request, env);
     if (!role) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
-    const fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env);
+    const fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env, 60, context, 3600);
     if (fileRes.notFound) {
       return jsonResponse({ ok: true, total_jobs: 0, updated_at: null, hot_skills: [], top_categories: [] });
     }
     if (fileRes.error) {
       return jsonResponse({ ok: false, error: fileRes.error }, fileRes.status || 500);
     }
+    const htStamp = encodeURIComponent(String(fileRes.data.updated_at || "0"));
+    const htCacheKey = new Request(`https://cache.quantum.internal/hot-topics/${htStamp}`);
+    try {
+      if (typeof caches !== "undefined" && caches.default) {
+        const hit = await caches.default.match(htCacheKey);
+        if (hit) {
+          return new Response(hit.body, { headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=60" } });
+        }
+      }
+    } catch { /* compute */ }
 
     const jobs = Array.isArray(fileRes.data.jobs) ? fileRes.data.jobs : [];
     const ALIAS_MAP = {
@@ -334,14 +374,24 @@ export async function handleHrRoutes(context, url, path, cfg) {
       .slice(0, 8)
       .map(([name, count]) => ({ name, count, pct: Math.round((count / total) * 100) }));
 
-    return jsonResponse({
+    const htPayload = {
       ok: true,
       total_jobs: jobs.length,
       updated_at: fileRes.data.updated_at || null,
       hot_skills: hotSkills,
       extra_session_picks: hotSkills.slice(0, 5),
       top_categories: topCategories,
-    });
+    };
+    const htJson = JSON.stringify(htPayload);
+    try {
+      if (typeof caches !== "undefined" && caches.default) {
+        await caches.default.put(
+          htCacheKey,
+          new Response(htJson, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } })
+        );
+      }
+    } catch { /* non-fatal */ }
+    return new Response(htJson, { headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=60" } });
   }
 
   // =========================================================================
@@ -352,10 +402,27 @@ export async function handleHrRoutes(context, url, path, cfg) {
     if (!role) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
     const skill = String(url.searchParams.get("skill") || "").trim();
     if (!skill) return jsonResponse({ ok: false, error: "skill parameter required" }, 400);
-    const fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env);
+    const fileRes = await fetchGithubJsonFile(owner, repo, ".github/latest_jobs.json", env, 60, context, 3600);
     const jobs = Array.isArray(fileRes.data?.jobs) ? fileRes.data.jobs : [];
+    const htStamp = encodeURIComponent(String(fileRes.data?.updated_at || "0"));
+    const detKey = new Request(`https://cache.quantum.internal/hot-topic-detail/${htStamp}/${encodeURIComponent(skill.toLowerCase())}`);
+    try {
+      if (typeof caches !== "undefined" && caches.default) {
+        const hit = await caches.default.match(detKey);
+        if (hit) return new Response(hit.body, { headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=60" } });
+      }
+    } catch { /* compute */ }
     const detail = buildHotTopicDetail(skill, jobs);
-    return jsonResponse({ ok: true, ...detail });
+    const detJson = JSON.stringify({ ok: true, ...detail });
+    try {
+      if (typeof caches !== "undefined" && caches.default) {
+        await caches.default.put(
+          detKey,
+          new Response(detJson, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } })
+        );
+      }
+    } catch { /* non-fatal */ }
+    return new Response(detJson, { headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=60" } });
   }
 
   // =========================================================================

@@ -163,8 +163,21 @@ function renderHrJobsTable() {
     : `<tr><td colspan="5" style="color:var(--muted);">No jobs match filters.</td></tr>`;
 }
 
-function downloadExcel() {
-  if (!window.XLSX || !hrJobsCache.length) return;
+async function downloadExcel() {
+  if (!hrJobsCache.length) return;
+  const btn = document.getElementById("downloadExcelBtn");
+  if (!window.XLSX) {
+    if (btn) { btn.disabled = true; btn.textContent = "Loading Excel..."; }
+    try {
+      await loadScriptOnce("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js");
+    } catch (err) {
+      alert("Could not load Excel library: " + err.message);
+      if (btn) { btn.disabled = false; btn.textContent = "📥 Download Excel"; }
+      return;
+    }
+    if (btn) { btn.disabled = false; btn.textContent = "📥 Download Excel"; }
+  }
+  if (!window.XLSX) return;
   const exportRows = hrJobsCache.map((j, i) => ({
     "#": i + 1,
     "Job Title": j.title || "",

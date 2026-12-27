@@ -86,7 +86,9 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
           }
         }
         const batches = (batRes.results || []).map((b) => ({ name: b.name, donor: b.donor || "", faculty_name: b.faculty_name || "" }));
-        return jsonResponse({ ok: true, ...cfg, batches });
+        return new Response(JSON.stringify({ ok: true, ...cfg, batches }), {
+          headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=180, stale-while-revalidate=600" },
+        });
       }
       if (!env.GOOGLE_SERVICE_ACCOUNT_JSON) {
         return jsonResponse({ ok: true, ...DEFAULT_CONFIG });

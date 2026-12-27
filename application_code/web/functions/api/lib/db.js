@@ -5,6 +5,19 @@ let _geoTablesReady = false;
 
 async function ensureGeoTables(env) {
   if (!isD1Enabled(env) || _geoTablesReady) return;
+  try {
+    // Fast single-read probe: skip 22-statement DDL batch on already-migrated DBs (saves ~100-250ms per cold isolate)
+    await env.DB.batch([
+      env.DB.prepare("SELECT 1 FROM batch_geofences LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM curriculum_subtopics LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM weekly_feedback LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM admin_users LIMIT 1"),
+    ]);
+    _geoTablesReady = true;
+    return;
+  } catch {
+    // Table missing on fresh DB — run full idempotent schema bootstrap below
+  }
   await env.DB.batch([
     env.DB.prepare(
       `CREATE TABLE IF NOT EXISTS batch_geofences (

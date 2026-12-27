@@ -67,7 +67,7 @@ class RotatingLLM:
 
     GROQ_LARGE_OUTPUT_FALLBACKS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
 
-    def __init__(self, cooldown_seconds: float = 65.0, max_cooldown_wait: float = 70.0):
+    def __init__(self, cooldown_seconds: float = 65.0, max_cooldown_wait: float = 70.0, provider_breaker_seconds: Optional[float] = None):
         self.openrouter_keys = get_openrouter_keys()
         self.groq_keys = get_groq_keys()
         self.active_openrouter_idx = 0
@@ -78,10 +78,49 @@ class RotatingLLM:
         self.groq_model = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
         self.cooldown_seconds = cooldown_seconds
         self.max_cooldown_wait = max_cooldown_wait
+        if provider_breaker_seconds is None:
+            self.provider_breaker_seconds = 900.0 if cooldown_seconds >= 10.0 else cooldown_seconds
+        else:
+            self.provider_breaker_seconds = provider_breaker_seconds
         self._lock = threading.Lock()
         self._openrouter_cooldowns: Dict[int, float] = {}
         self._groq_cooldowns: Dict[int, float] = {}
+        self._openrouter_trip_until: float = 0.0
+        self._openrouter_trip_count: int = 0
+        self._openrouter_probe_in_flight: bool = False
         self._client_cache: Dict[tuple, Any] = {}
+        self.telemetry: Dict[str, int] = {
+            "requests": 0,
+            "openrouter_200": 0,
+            "openrouter_429": 0,
+            "groq_200": 0,
+            "groq_429": 0,
+            "breaker_trips": 0,
+            "breaker_skips": 0,
+        }
+
+    def get_telemetry(self) -> Dict[str, int]:
+        with self._lock:
+            return dict(self.telemetry)
+
+    @staticmethod
+    def _is_rate_limit_error(exc: Exception) -> bool:
+        msg = str(exc).lower()
+        return any(tok in msg for tok in ("429", "rate limit", "too many requests", "quota"))
+
+    @staticmethod
+    def _parse_retry_after(exc: Exception, default_s: float) -> float:
+        msg = str(exc)
+        m = re.search(r"try again in\s+([0-9]+(?:\.[0-9]+)?)\s*(ms|s|m)?", msg, re.I)
+        if m:
+            val = float(m.group(1))
+            unit = (m.group(2) or "s").lower()
+            if unit == "ms":
+                val /= 1000.0
+            elif unit == "m":
+                val *= 60.0
+            return max(2.0, min(120.0, val + 0.5))
+        return default_s
 
     def _get_client(self, provider: str, api_key: str, base_url: str, model: str, max_tokens: int, model_kwargs: Dict[str, Any], default_headers: Optional[Dict[str, str]] = None) -> Any:
         from langchain_openai import ChatOpenAI
@@ -95,6 +134,8 @@ class RotatingLLM:
                     "model": model,
                     "temperature": 0.1,
                     "max_tokens": max_tokens,
+                    "max_retries": 0,
+                    "timeout": 45.0,
                     "model_kwargs": model_kwargs,
                 }
                 if default_headers:
@@ -126,62 +167,99 @@ class RotatingLLM:
         return models
 
     def invoke(self, messages: Any, max_tokens: Optional[int] = None) -> Any:
-        from langchain_openai import ChatOpenAI
-
         def _extract_text(resp: Any) -> str:
             content = getattr(resp, "content", resp)
             if isinstance(content, (list, tuple)):
                 content = " ".join(str(p) for p in content)
             return str(content or "").strip()
 
+        with self._lock:
+            self.telemetry["requests"] += 1
+
         last_exception = None
 
         for round_num in range(2):
             now = time.time()
 
-            # 1. Try OpenRouter keys not currently in cooldown
+            # 1. Try OpenRouter keys (guarded by provider-level circuit breaker + single-flight probe)
             if self.openrouter_keys and not self.openrouter_exhausted:
                 with self._lock:
-                    start_idx = self.active_openrouter_idx % len(self.openrouter_keys)
-                    candidate_indices = [
-                        (start_idx + attempt) % len(self.openrouter_keys)
-                        for attempt in range(len(self.openrouter_keys))
-                        if self._openrouter_cooldowns.get((start_idx + attempt) % len(self.openrouter_keys), 0.0) <= now
-                    ]
+                    breaker_open = now < self._openrouter_trip_until or self._openrouter_probe_in_flight
+                    if breaker_open:
+                        self.telemetry["breaker_skips"] += 1
+                        candidate_indices = []
+                    else:
+                        is_probe = self._openrouter_trip_count > 0
+                        if is_probe:
+                            self._openrouter_probe_in_flight = True
+                        start_idx = self.active_openrouter_idx % len(self.openrouter_keys)
+                        candidate_indices = [
+                            (start_idx + attempt) % len(self.openrouter_keys)
+                            for attempt in range(len(self.openrouter_keys))
+                            if self._openrouter_cooldowns.get((start_idx + attempt) % len(self.openrouter_keys), 0.0) <= now
+                        ]
+                        if is_probe:
+                            candidate_indices = candidate_indices[:1]
+                            if not candidate_indices:
+                                self._openrouter_probe_in_flight = False
 
-                for idx in candidate_indices:
-                    curr_key = self.openrouter_keys[idx]
-                    key_id = f"OpenRouter Key #{idx + 1}"
-                    try:
-                        client = self._get_client(
-                            provider="openrouter",
-                            api_key=curr_key,
-                            base_url="https://openrouter.ai/api/v1",
-                            model=self.openrouter_model,
-                            max_tokens=max_tokens or 600,
-                            model_kwargs={"reasoning": {"enabled": False}},
-                            default_headers={
-                                "HTTP-Referer": "https://github.com/placement-prep/fresher-job-scraper",
-                                "X-Title": "Fresher Job Intelligence Scraper",
-                            },
-                        )
-                        res = client.invoke(messages)
-                        if not _extract_text(res):
-                            raise ValueError("OpenRouter returned empty response body")
+                rate_limited_in_sweep = 0
+                try:
+                    for idx in candidate_indices:
+                        curr_key = self.openrouter_keys[idx]
+                        key_id = f"OpenRouter Key #{idx + 1}"
+                        try:
+                            client = self._get_client(
+                                provider="openrouter",
+                                api_key=curr_key,
+                                base_url="https://openrouter.ai/api/v1",
+                                model=self.openrouter_model,
+                                max_tokens=max_tokens or 600,
+                                model_kwargs={"reasoning": {"enabled": False}},
+                                default_headers={
+                                    "HTTP-Referer": "https://github.com/placement-prep/fresher-job-scraper",
+                                    "X-Title": "Fresher Job Intelligence Scraper",
+                                },
+                            )
+                            res = client.invoke(messages)
+                            if not _extract_text(res):
+                                raise ValueError("OpenRouter returned empty response body")
+                            with self._lock:
+                                self.active_openrouter_idx = (idx + 1) % len(self.openrouter_keys)
+                                self._openrouter_cooldowns.pop(idx, None)
+                                self._openrouter_trip_until = 0.0
+                                self._openrouter_trip_count = 0
+                                self.telemetry["openrouter_200"] += 1
+                            return res
+                        except Exception as exc:
+                            last_exception = exc
+                            is_rl = self._is_rate_limit_error(exc)
+                            if is_rl:
+                                rate_limited_in_sweep += 1
+                                with self._lock:
+                                    self.telemetry["openrouter_429"] += 1
+                            logger.warning(
+                                "[%s] Request failed: %s. Rotating to next key...",
+                                key_id, exc
+                            )
+                            cd = 3600.0 if self._is_permanent_auth_error(exc) else self._parse_retry_after(exc, self.cooldown_seconds)
+                            with self._lock:
+                                self._openrouter_cooldowns[idx] = time.time() + cd
+                                self.active_openrouter_idx = (idx + 1) % len(self.openrouter_keys)
+                    # Trip OpenRouter provider circuit breaker when an entire sweep (or probe) hits 429
+                    if candidate_indices and rate_limited_in_sweep == len(candidate_indices):
                         with self._lock:
-                            self.active_openrouter_idx = (idx + 1) % len(self.openrouter_keys)
-                            self._openrouter_cooldowns.pop(idx, None)
-                        return res
-                    except Exception as exc:
-                        last_exception = exc
+                            self._openrouter_trip_count += 1
+                            trip_dur = min(3600.0, self.provider_breaker_seconds * self._openrouter_trip_count)
+                            self._openrouter_trip_until = time.time() + trip_dur
+                            self.telemetry["breaker_trips"] += 1
                         logger.warning(
-                            "[%s] Request failed: %s. Rotating to next key...",
-                            key_id, exc
+                            "OpenRouter circuit breaker tripped for %.0fs after %d/%d 429s — routing directly to Groq.",
+                            trip_dur, rate_limited_in_sweep, len(candidate_indices),
                         )
-                        cd = 3600.0 if self._is_permanent_auth_error(exc) else self.cooldown_seconds
-                        with self._lock:
-                            self._openrouter_cooldowns[idx] = time.time() + cd
-                            self.active_openrouter_idx = (idx + 1) % len(self.openrouter_keys)
+                finally:
+                    with self._lock:
+                        self._openrouter_probe_in_flight = False
 
             # 2. Try Groq keys not currently in cooldown (with OTPM model fallback)
             if self.groq_keys and not self.groq_exhausted:
@@ -215,9 +293,13 @@ class RotatingLLM:
                             with self._lock:
                                 self.active_groq_idx = (idx + 1) % len(self.groq_keys)
                                 self._groq_cooldowns.pop(idx, None)
+                                self.telemetry["groq_200"] += 1
                             return res
                         except Exception as exc:
                             last_exception = exc
+                            if self._is_rate_limit_error(exc):
+                                with self._lock:
+                                    self.telemetry["groq_429"] += 1
                             if self._is_otpm_or_model_error(exc) and g_model != groq_models[-1]:
                                 logger.warning("[%s] Model %s hit OTPM/model limit (%s). Trying fallback model...", key_id, g_model, exc)
                                 continue
@@ -225,7 +307,7 @@ class RotatingLLM:
                                 "[%s] Request failed: %s. Rotating to next key...",
                                 key_id, exc
                             )
-                            cd = 3600.0 if self._is_permanent_auth_error(exc) else self.cooldown_seconds
+                            cd = 3600.0 if self._is_permanent_auth_error(exc) else self._parse_retry_after(exc, self.cooldown_seconds)
                             with self._lock:
                                 self._groq_cooldowns[idx] = time.time() + cd
                                 self.active_groq_idx = (idx + 1) % len(self.groq_keys)

@@ -392,11 +392,34 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
       return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
     }
     try {
-      const accessToken = await getGoogleAccessToken(env);
-      await ensureSheetTab(studentSheetId, SHEET_TABS.topics, accessToken);
       if (request.method === "GET") {
-        const rows = await sheetsGetValues(studentSheetId, "Topics!A2:K", accessToken);
         const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
+        if (isD1Enabled(env)) {
+          await ensureGeoTables(env);
+          const tRes = isGeneric
+            ? await env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id FROM topics ORDER BY rowid DESC").all()
+            : await env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id FROM topics WHERE LOWER(faculty_email) = ? ORDER BY rowid DESC").bind(auth.email.toLowerCase()).all();
+          const tRows = tRes.results || [];
+          return jsonResponse({
+            ok: true,
+            topics: tRows.map((r, idx) => ({
+              row_index: idx + 2,
+              id: r.id || "",
+              subject: r.subject || "",
+              topic: r.topic || "",
+              donor: r.donor || "",
+              batch: r.batch || "",
+              faculty_email: r.faculty_email || "",
+              faculty_name: r.faculty_name || "",
+              status: r.status || "Pending",
+              covered_at: r.covered_at || "",
+              assessment_id: r.assessment_id || "",
+            })),
+          });
+        }
+        const accessToken = await getGoogleAccessToken(env);
+        await ensureSheetTab(studentSheetId, SHEET_TABS.topics, accessToken);
+        const rows = await sheetsGetValues(studentSheetId, "Topics!A2:K", accessToken);
         const topics = rows
           .filter((r) => r[2] && (isGeneric || String(r[5] || "").trim().toLowerCase() === auth.email))
           .map((r, idx) => ({
@@ -414,6 +437,8 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
           }));
         return jsonResponse({ ok: true, topics });
       }
+      const accessToken = await getGoogleAccessToken(env);
+      await ensureSheetTab(studentSheetId, SHEET_TABS.topics, accessToken);
       const body = await request.json();
       const subject = String(body.subject || "").trim();
       const topic = String(body.topic || "").trim();
@@ -575,12 +600,15 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
       if (isD1Enabled(env)) {
         const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
         const [asmRes, resRes, stuRes] = await Promise.all([
-          env.DB.prepare("SELECT * FROM assessments ORDER BY rowid DESC").all(),
-          env.DB.prepare("SELECT * FROM assessment_results ORDER BY id DESC").all(),
+          env.DB.prepare(
+            isGeneric
+              ? "SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, title, created_at FROM assessments ORDER BY rowid DESC"
+              : "SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, title, created_at FROM assessments WHERE LOWER(faculty_email) = ? ORDER BY rowid DESC"
+          ).bind(...(isGeneric ? [] : [auth.email.toLowerCase()])).all(),
+          env.DB.prepare("SELECT submitted_at, assessment_id, student_email, student_name, score, total, percentage, status FROM assessment_results ORDER BY id DESC").all(),
           env.DB.prepare("SELECT email, batch, donor FROM students").all(),
         ]);
         const assessments = (asmRes.results || [])
-          .filter((a) => isGeneric || String(a.faculty_email || "").trim().toLowerCase() === auth.email)
           .map((a) => {
             const batch = a.batch || "";
             const donor = a.donor || "";
@@ -769,13 +797,15 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
       await ensureGeoTables(env);
       const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
       const batchFilter = String(url.searchParams.get("batch") || "").trim().toLowerCase();
-      const res = await env.DB.prepare("SELECT * FROM curriculum_subtopics ORDER BY course_name ASC, batch_name ASC, main_topic ASC, rowid ASC").all();
-      const items = (res.results || []).filter((r) => {
-        if (!isGeneric && String(r.faculty_email || "").toLowerCase() !== auth.email.toLowerCase()) return false;
-        if (batchFilter && String(r.batch_name || "").toLowerCase() !== batchFilter) return false;
-        return true;
-      });
-      return jsonResponse({ ok: true, items });
+      let sql = "SELECT id, batch_name, donor, course_name, main_topic, subtopic_name, faculty_email, faculty_name, status, completion_pct, covered_at, assessment_id FROM curriculum_subtopics";
+      const binds = [];
+      const conds = [];
+      if (!isGeneric) { conds.push("LOWER(faculty_email) = ?"); binds.push(auth.email.toLowerCase()); }
+      if (batchFilter) { conds.push("LOWER(batch_name) = ?"); binds.push(batchFilter); }
+      if (conds.length) sql += " WHERE " + conds.join(" AND ");
+      sql += " ORDER BY course_name ASC, batch_name ASC, main_topic ASC, rowid ASC";
+      const res = await env.DB.prepare(sql).bind(...binds).all();
+      return jsonResponse({ ok: true, items: res.results || [] });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
     }

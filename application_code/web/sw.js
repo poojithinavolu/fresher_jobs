@@ -1,16 +1,16 @@
-const CACHE_NAME = "ql-portal-shell-v28";
+const CACHE_NAME = "ql-portal-shell-v29";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
-  "/styles.css?v=28",
-  "/js/core.js?v=27",
+  "/styles.css?v=29",
+  "/js/core.js?v=29",
   "/js/auth.js?v=27",
   "/js/student.js?v=24",
   "/js/faculty.js?v=27",
-  "/js/hr.js?v=24",
+  "/js/hr.js?v=29",
   "/js/admin.js?v=27",
   "/js/curriculum.js?v=27",
-  "/js/pwa_geo.js?v=27",
+  "/js/pwa_geo.js?v=29",
   "/js/boot.js?v=27",
   "/logo.png",
   "/icon-192.png",
@@ -40,18 +40,36 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || url.pathname.startsWith("/api/")) {
     return;
   }
-  // Network-first for HTML/CSS/JS so portal updates land immediately
-  if (url.origin === self.location.origin) {
+  if (url.origin !== self.location.origin) return;
+
+  // Cache-first ONLY for ?v= versioned assets & static icons (0ms repeat mobile load, safe on deploy!)
+  const isVersionedAsset = url.searchParams.has("v") || /\.(png|jpg|svg|webp|woff2?)$/i.test(url.pathname);
+  if (isVersionedAsset) {
     event.respondWith(
-      fetch(event.request)
-        .then((res) => {
+      caches.match(event.request).then((hit) => {
+        if (hit) return hit;
+        return fetch(event.request).then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
           }
           return res;
-        })
-        .catch(() => caches.match(event.request))
+        });
+      })
     );
+    return;
   }
+
+  // Network-first for HTML shell so deploys land immediately
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
+  );
 });
