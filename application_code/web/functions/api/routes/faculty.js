@@ -1,39 +1,15 @@
 import {
-  SEVENTY_TWO_HOURS_MS,
-  DEFAULT_CONFIG,
-  DEFAULT_WEBAPP_URL,
-  DEFAULT_PROOF_FOLDER_ID,
   SHEET_TABS,
-  MAX_GPS_ACCURACY_M,
-  DEFAULT_ACTIVE_DAYS,
   getIstParts,
   getIstWeekKey,
   summarizeFeedbackRows,
-  parseHhMm,
-  haversineMeters,
-  computeGeoWindow,
-  computeGeoStatus,
   normalizeGeoConfigRow,
-  generateRandomSecretHex,
   computeClassroomPin,
-  verifyClassroomPin,
-  isAllowedGoogleMapsHost,
-  extractCoordsFromMapsText,
   istNowStr,
   makeId,
   jsonResponse,
-  sha256Hex,
-  normalizePhone,
-  parseJobTimestampMs,
 } from "../lib/config.js";
-import {
-  signRoleToken,
-  signStudentToken,
-  verifyStudentToken,
-  resolveAuth,
-  resolveRole,
-  githubHeaders,
-} from "../lib/auth.js";
+import { resolveAuth } from "../lib/auth.js";
 import {
   getGoogleAccessToken,
   sheetsGetValues,
@@ -44,17 +20,8 @@ import {
   sheetsUpsertRow,
   sendBrevoEmail,
   pickMcqsForTopic,
-  fetchGithubJsonFile,
 } from "../lib/sheets.js";
-import {
-  isD1Enabled,
-  bgMirror,
-  ensureGeoTables,
-  checkAndBindStudentDevice,
-  getGeoConfigMapFromD1,
-  getBatchRowsHybrid,
-  syncSheetsToD1,
-} from "../lib/db.js";
+import { isD1Enabled, bgMirror, ensureGeoTables, getBatchRowsHybrid } from "../lib/db.js";
 
 export async function handleFacultyRoutes(context, url, path, cfg) {
   const { request, env } = context;

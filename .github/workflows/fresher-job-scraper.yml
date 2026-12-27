@@ -224,63 +224,6 @@ jobs:
         if: success()
         run: |
           date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/last-successful-run.txt
-          python - << 'PY'
-          import json
-          from datetime import datetime, timezone
-          from pathlib import Path
-          from llm_verifier import clean_skills_text
-
-          def clean_salary(min_v, max_v):
-              ignore = {"", "none", "nan", "n/a", "null", "not mentioned", "not disclosed"}
-              a = str(min_v or "").strip()
-              b = str(max_v or "").strip()
-              a_ok = a.lower() not in ignore
-              b_ok = b.lower() not in ignore
-              if a_ok and b_ok:
-                  return a if a.lower() == b.lower() else f"{a} - {b}"
-              return a if a_ok else (b if b_ok else "Not Disclosed")
-
-          src = Path("output/fresher_jobs_latest.json")
-          dst = Path(".github/latest_jobs.json")
-          if not dst.exists():
-              jobs = []
-          if not dst.exists() and src.exists():
-              try:
-                  raw = json.loads(src.read_text(encoding="utf-8"))
-                  for j in raw:
-                      if not isinstance(j, dict):
-                          continue
-                      title = str(j.get("title") or "")
-                      role = str(j.get("tech_category") or j.get("role") or "")
-                      skills = clean_skills_text(
-                          j.get("skills_requirements") or j.get("required_skills") or j.get("skills"),
-                          title=title,
-                          role=role,
-                      )
-                      jobs.append({
-                          "title": title,
-                          "company": str(j.get("company") or ""),
-                          "location": str(j.get("location") or ""),
-                          "tech_category": role,
-                          "site": str(j.get("site") or ""),
-                          "date_posted": str(j.get("date_posted") or ""),
-                          "experience_range": str(j.get("experience_range") or "Fresher"),
-                          "salary": clean_salary(j.get("min_amount"), j.get("max_amount")),
-                          "required_skills": skills,
-                          "eligible_passout_years": str(j.get("eligible_passout_years") or ""),
-                          "apply_url": str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or ""),
-                      })
-              except Exception as exc:
-                  print(f"Warning: could not parse {src}: {exc}")
-
-              payload = {
-                  "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                  "count": len(jobs),
-                  "jobs": jobs,
-              }
-              dst.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-              print(f"Wrote {len(jobs)} jobs to {dst}")
-          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .github/last-successful-run.txt

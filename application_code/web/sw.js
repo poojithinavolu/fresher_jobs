@@ -1,4 +1,4 @@
-const CACHE_NAME = "ql-portal-shell-v29";
+const CACHE_NAME = "ql-portal-shell-v30";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -9,7 +9,7 @@ const SHELL_ASSETS = [
   "/js/faculty.js?v=27",
   "/js/hr.js?v=29",
   "/js/admin.js?v=27",
-  "/js/curriculum.js?v=27",
+  "/js/curriculum.js?v=30",
   "/js/pwa_geo.js?v=29",
   "/js/boot.js?v=27",
   "/logo.png",

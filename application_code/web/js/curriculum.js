@@ -326,8 +326,3 @@ async function openHotTopicDetail(skillName, updateHash = true) {
     bodyEl.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
   }
 }
-
-function closeHotTopicDetailModal() {
-  const role = getRole() === "faculty" ? "faculty" : "student";
-  switchPortalTab(role, "dashboard");
-}
