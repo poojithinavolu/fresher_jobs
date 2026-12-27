@@ -1,9 +1,45 @@
 {
-  "updated_at": "2026-12-27T07:19:26Z",
-  "count": 19,
+  "updated_at": "2026-12-27T11:22:02Z",
+  "count": 21,
   "jobs": [
     {
       "is_new": true,
+      "title": "Software Developer",
+      "company": "Aarveta",
+      "location": "Pune City, Maharashtra, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-27",
+      "uploaded_at": "2026-12-27T05:49:02Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "Programming fundamentals, API integration, database management, software debugging",
+      "apply_url": "https://www.linkedin.com/jobs/view/4504712948",
+      "prep_url": "",
+      "applicant_sheet_id": "1hSELttmsMHdKcdIIvzZ5Xn6SSvwyDTHOSNxa6G64VKw",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1hSELttmsMHdKcdIIvzZ5Xn6SSvwyDTHOSNxa6G64VKw/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Business Analyst",
+      "company": "Infosys",
+      "location": "Bengaluru East, Karnataka, India",
+      "tech_category": "Business Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-27",
+      "uploaded_at": "2026-12-27T05:49:01Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "Business Process Analysis, Requirements Documentation, Data Quality, Communication",
+      "apply_url": "https://www.linkedin.com/jobs/view/4505297916",
+      "prep_url": "",
+      "applicant_sheet_id": "1jwD08LsK4OzMKFQCqjSeu2mi1QanIatDYI_bL91PiNA",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1jwD08LsK4OzMKFQCqjSeu2mi1QanIatDYI_bL91PiNA/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
       "title": "American Express Hiring Freshers 2026: Analyst –  Data Analytics & Data Science| Freshers Eligible | Apply Now",
       "company": "American Express",
       "location": "Pan India / Multiple",
@@ -21,7 +57,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior AI Developer - Computer Vision and Web",
       "company": "CittaAI",
       "location": "Hyderabad, Telangana, India",

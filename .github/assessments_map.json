@@ -24218,5 +24218,367 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4505297916": {
+    "title": "Business Analyst",
+    "company": "Infosys",
+    "updated_at": "2026-12-27T11:21:47Z",
+    "questions": [
+      {
+        "q": "Which of the following diagrams is most commonly used to model the sequence of activities in a business process?",
+        "options": [
+          "Use Case Diagram",
+          "Data Flow Diagram",
+          "BPMN Flowchart",
+          "Entity-Relationship Diagram"
+        ],
+        "answer": 2,
+        "explanation": "BPMN Flowcharts are standard for depicting business process sequences.",
+        "topic": "Business Process Analysis"
+      },
+      {
+        "q": "In a Software Requirements Specification (SRS), which section typically contains functional requirements?",
+        "options": [
+          "Glossary",
+          "System Overview",
+          "Functional Requirements",
+          "Non‑functional Requirements"
+        ],
+        "answer": 2,
+        "explanation": "Functional requirements are listed in the dedicated Functional Requirements section.",
+        "topic": "Requirements Documentation"
+      },
+      {
+        "q": "Which data quality dimension measures the extent to which data values are accurate and free from error?",
+        "options": [
+          "Completeness",
+          "Timeliness",
+          "Validity",
+          "Accuracy"
+        ],
+        "answer": 3,
+        "explanation": "Accuracy assesses how close data values are to the true values.",
+        "topic": "Data Quality"
+      },
+      {
+        "q": "When presenting a requirement to a stakeholder, the most effective way to ensure understanding is to:",
+        "options": [
+          "Read the document verbatim",
+          "Use technical jargon",
+          "Provide visual mock‑ups and summarize key points",
+          "Send a lengthy email"
+        ],
+        "answer": 2,
+        "explanation": "Visual mock‑ups and concise summaries aid stakeholder comprehension.",
+        "topic": "Communication"
+      },
+      {
+        "q": "A 'gap analysis' primarily helps a Business Analyst to:",
+        "options": [
+          "Identify missing stakeholders",
+          "Compare current vs. desired state",
+          "Calculate project cost",
+          "Define database schema"
+        ],
+        "answer": 1,
+        "explanation": "Gap analysis compares the current state with the desired future state.",
+        "topic": "Business Process Analysis"
+      },
+      {
+        "q": "Which technique is best for eliciting requirements from a large group of users quickly?",
+        "options": [
+          "One‑on‑one interview",
+          "Focus group",
+          "Survey questionnaire",
+          "Observation"
+        ],
+        "answer": 2,
+        "explanation": "Surveys can gather input from many users efficiently.",
+        "topic": "Requirements Documentation"
+      },
+      {
+        "q": "Duplicate records in a customer database primarily affect which data quality dimension?",
+        "options": [
+          "Consistency",
+          "Uniqueness",
+          "Integrity",
+          "Relevancy"
+        ],
+        "answer": 1,
+        "explanation": "Uniqueness ensures each entity appears only once.",
+        "topic": "Data Quality"
+      },
+      {
+        "q": "Active listening includes all EXCEPT:",
+        "options": [
+          "Paraphrasing the speaker's points",
+          "Interrupting to correct errors",
+          "Asking clarifying questions",
+          "Maintaining eye contact"
+        ],
+        "answer": 1,
+        "explanation": "Interrupting is not part of active listening.",
+        "topic": "Communication"
+      },
+      {
+        "q": "In a SIPOC diagram, the 'I' stands for:",
+        "options": [
+          "Inputs",
+          "Interfaces",
+          "Indicators",
+          "Initiatives"
+        ],
+        "answer": 0,
+        "explanation": "SIPOC: Suppliers, Inputs, Process, Outputs, Customers.",
+        "topic": "Business Process Analysis"
+      },
+      {
+        "q": "A 'use case' primarily describes:",
+        "options": [
+          "System architecture",
+          "User interactions with the system to achieve a goal",
+          "Database tables",
+          "Network protocols"
+        ],
+        "answer": 1,
+        "explanation": "Use cases capture functional interactions between actors and the system.",
+        "topic": "Requirements Documentation"
+      },
+      {
+        "q": "If the average rating of 5 projects is 78 and a new project receives a rating of 90, what is the new average?",
+        "options": [
+          "80",
+          "81",
+          "82",
+          "83"
+        ],
+        "answer": 2,
+        "explanation": "New average = (5*78 + 90) / 6 = 492 / 6 = 82.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which statement best reflects Infosys' core value of 'Client Value Creation'?",
+        "options": [
+          "Delivering solutions on time regardless of quality",
+          "Focusing on cost reduction only",
+          "Understanding client needs and delivering measurable business benefits",
+          "Prioritizing internal processes over client feedback"
+        ],
+        "answer": 2,
+        "explanation": "Client Value Creation means delivering solutions that generate measurable benefits for the client.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A Business Analyst receives conflicting requirements from two stakeholders. The most appropriate first step is to:",
+        "options": [
+          "Choose the requirement from the senior stakeholder",
+          "Escalate to management immediately",
+          "Facilitate a joint meeting to clarify and prioritize",
+          "Ignore the conflict and proceed"
+        ],
+        "answer": 2,
+        "explanation": "Facilitating a joint meeting helps resolve conflicts through consensus.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Infosys follows an Agile delivery model. In Scrum, the artifact that captures all agreed‑upon work items for a sprint is called:",
+        "options": [
+          "Product Backlog",
+          "Sprint Backlog",
+          "Burndown Chart",
+          "Definition of Done"
+        ],
+        "answer": 1,
+        "explanation": "The Sprint Backlog lists the items selected for the current sprint.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504712948": {
+    "title": "Software Developer",
+    "company": "Aarveta",
+    "updated_at": "2026-12-27T11:21:47Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed a JavaScript file into a web page?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<embed>",
+          "<link>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to include external JavaScript files.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'display: flex' primarily enable?",
+        "options": [
+          "Grid layout",
+          "Flexbox layout",
+          "Absolute positioning",
+          "Inline-block behavior"
+        ],
+        "answer": 1,
+        "explanation": "display: flex activates the Flexbox layout model.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet x = 5;\nfunction foo() { console.log(x); let x = 10; }\nfoo();",
+        "options": [
+          "5",
+          "10",
+          "undefined",
+          "ReferenceError"
+        ],
+        "answer": 3,
+        "explanation": "Accessing a let variable before its declaration throws a ReferenceError due to temporal dead zone.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of the following is the correct way to create an HTTP GET request using the built‑in 'http' module?",
+        "options": [
+          "http.get('http://example.com', (res) => {});",
+          "http.request('GET', 'http://example.com');",
+          "http.fetch('http://example.com');",
+          "http.create('GET', 'http://example.com');"
+        ],
+        "answer": 0,
+        "explanation": "http.get() is the shortcut method for simple GET requests in Node's http module.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "When designing a RESTful API, which HTTP method should be used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is intended for partial updates, whereas PUT replaces the entire resource.",
+        "topic": "REST API"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups created by GROUP BY, after aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the following query return?\nSELECT COUNT(*), city FROM users GROUP BY city HAVING COUNT(*) > 5;",
+        "options": [
+          "Cities with exactly 5 users",
+          "Cities with more than 5 users",
+          "All cities regardless of user count",
+          "The total number of users in the table"
+        ],
+        "answer": 1,
+        "explanation": "HAVING COUNT(*) > 5 selects groups (cities) that have more than five users.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In MongoDB, which operator is used to match documents where the field 'age' is greater than 30?",
+        "options": [
+          "$gt",
+          "$lt",
+          "$eq",
+          "$ne"
+        ],
+        "answer": 0,
+        "explanation": "$gt stands for 'greater than' in MongoDB query operators.",
+        "topic": "NoSQL"
+      },
+      {
+        "q": "A JavaScript function is returning 'undefined' unexpectedly. Which of the following is the most likely cause?",
+        "options": [
+          "Missing return statement",
+          "Using var instead of let",
+          "Incorrect console.log placement",
+          "Syntax error in the function name"
+        ],
+        "answer": 0,
+        "explanation": "If a function lacks a return statement, it returns undefined by default.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which Git command creates a new branch and switches to it in a single step?",
+        "options": [
+          "git branch new-branch",
+          "git checkout new-branch",
+          "git switch -c new-branch",
+          "git merge new-branch"
+        ],
+        "answer": 2,
+        "explanation": "git switch -c creates and checks out a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Aarveta wants to allocate 4 developers to 2 projects such that each project gets at least one developer. How many possible allocations are there?",
+        "options": [
+          "6",
+          "8",
+          "12",
+          "14"
+        ],
+        "answer": 2,
+        "explanation": "Each developer can go to either project (2^4 = 16); subtract the 2 cases where all go to one project, leaving 14 valid allocations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a teammate suggests refactoring a function that has a cyclomatic complexity of 12. Which statement best reflects the impact of this suggestion?",
+        "options": [
+          "Higher complexity improves performance.",
+          "Lower complexity usually leads to easier testing and maintenance.",
+          "Complexity does not affect readability.",
+          "Cyclomatic complexity only matters for compiled languages."
+        ],
+        "answer": 1,
+        "explanation": "Reducing cyclomatic complexity makes code easier to understand, test, and maintain.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Aarveta’s client reports that a newly deployed API returns a 500 error only when the request payload contains a null value for 'email'. What is the most appropriate first step?",
+        "options": [
+          "Deploy a hotfix that removes the 'email' field.",
+          "Check server logs to identify the exact exception.",
+          "Ask the client to stop sending null values.",
+          "Increase the server timeout setting."
+        ],
+        "answer": 1,
+        "explanation": "Inspecting server logs will reveal the root cause of the 500 error.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "In Aarveta’s agile sprint, the team has completed 60% of story points but 30% of tasks are still blocked. What should the Scrum Master prioritize?",
+        "options": [
+          "Add more story points to the sprint.",
+          "Remove the blocked tasks from the backlog.",
+          "Facilitate removal of blockers to unblock tasks.",
+          "Extend the sprint duration."
+        ],
+        "answer": 2,
+        "explanation": "The Scrum Master should work to unblock tasks so the team can continue progress.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Aarveta’s codebase follows a layered architecture (Presentation → Business → Data). Where should input validation be performed for maximum security?",
+        "options": [
+          "Only in the Presentation layer.",
+          "Only in the Business layer.",
+          "Both Presentation and Business layers.",
+          "Only in the Data layer."
+        ],
+        "answer": 2,
+        "explanation": "Validating at both Presentation and Business layers ensures defense‑in‑depth.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
