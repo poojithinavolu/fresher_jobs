@@ -55,17 +55,25 @@ def test_sync_question_bank_deduplicates_and_groups_by_topic(tmp_path, monkeypat
     monkeypatch.setenv("GOOGLE_SERVICE_ACCOUNT_FILE", str(cred_file))
 
     ws_py = MagicMock()
+    ws_py.id = 101
     ws_py.title = "Python"
     ws_py.row_values.return_value = ["Question"]
     ws_py.col_values.return_value = ["Question"]
 
     ws_code = MagicMock()
+    ws_code.id = 102
     ws_code.title = "Coding Questions"
     ws_code.row_values.return_value = ["Topic"]
     ws_code.col_values.return_value = ["Topic"]
 
     mock_sh = MagicMock()
     mock_sh.worksheets.return_value = [ws_py, ws_code]
+    mock_sh.values_batch_get.return_value = {
+        "valueRanges": [
+            {"values": [["Question"]]},
+            {"values": [["Topic"]]},
+        ]
+    }
 
     mock_gc = MagicMock()
     mock_gc.open_by_key.return_value = mock_sh
@@ -90,5 +98,7 @@ def test_sync_question_bank_deduplicates_and_groups_by_topic(tmp_path, monkeypat
     assert res["synced"] is True
     assert res["mcqs_added"] == 1
     assert res["coding_added"] == 1
-    assert ws_py.append_rows.call_count == 1
-    assert ws_code.append_rows.call_count == 1
+    assert mock_sh.batch_update.call_count == 1
+    reqs = mock_sh.batch_update.call_args[0][0]["requests"]
+    sheet_ids = {r["appendCells"]["sheetId"] for r in reqs}
+    assert sheet_ids == {101, 102}

@@ -166,7 +166,16 @@ def search_hits(query: str, max_results: int = 5) -> list[SourceHit]:
     """One DDG web search, filtered to approved public domains."""
     hits: list[SourceHit] = []
     try:
-        raw = list(DDGS().text(query, max_results=max_results * 3))
+        try:
+            raw = list(
+                DDGS().text(
+                    query,
+                    max_results=max_results * 3,
+                    backend="duckduckgo,startpage,yahoo,wikipedia,grokipedia",
+                )
+            )
+        except TypeError:
+            raw = list(DDGS().text(query, max_results=max_results * 3))
     except Exception as exc:  # noqa: BLE001
         logger.warning("DDG search failed for '%s': %s", query, exc)
         return hits

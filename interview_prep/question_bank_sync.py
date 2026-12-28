@@ -327,24 +327,39 @@ def sync_question_bank(
                 vals = vr.get("values") or []
                 batched_cols[r_key] = [str(r[0]) if r else "" for r in vals]
 
+    def _to_cell_data(val: Any) -> Dict[str, Any]:
+        if isinstance(val, bool):
+            return {"userEnteredValue": {"boolValue": val}}
+        if isinstance(val, (int, float)):
+            return {"userEnteredValue": {"numberValue": val}}
+        return {"userEnteredValue": {"stringValue": str("" if val is None else val)}}
+
+    def _is_real_sheet_id(ws_obj: Any) -> bool:
+        sid_val = getattr(ws_obj, "id", None)
+        return isinstance(sid_val, int) and not isinstance(sid_val, bool)
+
+    pending_header_updates: List[Dict[str, Any]] = []
+
     def _ensure_tab_fast(tab_title: str, headers: List[str], preloaded_col: Optional[List[str]]):
         if tab_title in existing_ws:
             ws = existing_ws[tab_title]
             has_header = bool(preloaded_col and preloaded_col[0].strip()) if preloaded_col is not None else bool(ws.row_values(1))
             if not has_header:
-                retry_sheets_call(lambda: ws.update(values=[headers], range_name="A1"), f"QB header {tab_title}")
+                pending_header_updates.append({"range": f"'{tab_title}'!A1", "values": [headers]})
             return ws
         ws = retry_sheets_call(
             lambda: sh.add_worksheet(title=tab_title, rows=1000, cols=len(headers) + 2),
             f"QB add_worksheet {tab_title}",
         )
-        retry_sheets_call(lambda: ws.update(values=[headers], range_name="A1"), f"QB header {tab_title}")
+        pending_header_updates.append({"range": f"'{tab_title}'!A1", "values": [headers]})
         try:
             ws.freeze(rows=1)
         except Exception:
             pass
         existing_ws[tab_title] = ws
         return ws
+
+    pending_appends: List[Tuple[str, Any, List[List[Any]]]] = []
 
     for topic, rows in mcqs_by_topic.items():
         tab_title = sanitize_tab_name(topic)
@@ -360,10 +375,7 @@ def sync_question_bank(
                 seen_keys.add(qk)
                 to_append.append(row)
         if to_append:
-            retry_sheets_call(
-                lambda w=ws, data=to_append: w.append_rows(data, value_input_option="USER_ENTERED"),
-                f"QB append {tab_title}",
-            )
+            pending_appends.append((tab_title, ws, to_append))
             mcqs_added += len(to_append)
             tabs_updated += 1
 
@@ -380,12 +392,64 @@ def sync_question_bank(
                 seen_code.add(qk)
                 code_append.append(row)
         if code_append:
-            retry_sheets_call(
-                lambda w=ws_code, data=code_append: w.append_rows(data, value_input_option="USER_ENTERED"),
-                "QB append Coding Questions",
-            )
+            pending_appends.append(("Coding Questions", ws_code, code_append))
             coding_added += len(code_append)
             tabs_updated += 1
+
+    # Flush all missing headers in a single batched write call
+    if pending_header_updates:
+        if hasattr(sh, "values_batch_update"):
+            retry_sheets_call(
+                lambda data=pending_header_updates: sh.values_batch_update(
+                    {"valueInputOption": "RAW", "data": data}
+                ),
+                f"QB headers batch ({len(pending_header_updates)} tabs)",
+            )
+        else:
+            for item in pending_header_updates:
+                tab = item["range"].split("!")[0].strip("'")
+                ws_h = existing_ws[tab]
+                retry_sheets_call(lambda w=ws_h, vals=item["values"]: w.update(values=vals, range_name="A1"), f"QB header {tab}")
+
+    # Flush all tab row appends in batched appendCells requests (1 write call instead of N)
+    if pending_appends:
+        use_batch = hasattr(sh, "batch_update") and all(_is_real_sheet_id(ws_obj) for _, ws_obj, _ in pending_appends)
+        if use_batch:
+            chunk_reqs: List[Dict[str, Any]] = []
+            chunk_rows = 0
+            chunk_idx = 0
+            for tab_title, ws_obj, data in pending_appends:
+                req = {
+                    "appendCells": {
+                        "sheetId": ws_obj.id,
+                        "rows": [{"values": [_to_cell_data(v) for v in row]} for row in data],
+                        "fields": "userEnteredValue",
+                    }
+                }
+                if chunk_reqs and (len(chunk_reqs) >= 20 or chunk_rows + len(data) > 500):
+                    chunk_idx += 1
+                    payload = {"requests": chunk_reqs}
+                    retry_sheets_call(
+                        lambda b=payload: sh.batch_update(b),
+                        f"QB batch_update chunk #{chunk_idx} ({len(chunk_reqs)} tabs, {chunk_rows} rows)",
+                    )
+                    chunk_reqs = []
+                    chunk_rows = 0
+                chunk_reqs.append(req)
+                chunk_rows += len(data)
+            if chunk_reqs:
+                chunk_idx += 1
+                payload = {"requests": chunk_reqs}
+                retry_sheets_call(
+                    lambda b=payload: sh.batch_update(b),
+                    f"QB batch_update chunk #{chunk_idx} ({len(chunk_reqs)} tabs, {chunk_rows} rows)",
+                )
+        else:
+            for tab_title, ws_obj, data in pending_appends:
+                retry_sheets_call(
+                    lambda w=ws_obj, d=data: w.append_rows(d, value_input_option="RAW"),
+                    f"QB append {tab_title}",
+                )
 
     # Remove empty default Sheet1 if topic tabs exist
     if "Sheet1" in existing_ws and len(existing_ws) > 1:

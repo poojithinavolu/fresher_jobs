@@ -128,6 +128,8 @@ class RotatingLLM:
         with self._lock:
             client = self._client_cache.get(cache_key)
             if client is None:
+                clean_kwargs = dict(model_kwargs)
+                reasoning_effort = clean_kwargs.pop("reasoning_effort", None)
                 kwargs: Dict[str, Any] = {
                     "api_key": api_key,
                     "base_url": base_url,
@@ -136,8 +138,10 @@ class RotatingLLM:
                     "max_tokens": max_tokens,
                     "max_retries": 0,
                     "timeout": 45.0,
-                    "model_kwargs": model_kwargs,
+                    "model_kwargs": clean_kwargs,
                 }
+                if reasoning_effort is not None:
+                    kwargs["reasoning_effort"] = reasoning_effort
                 if default_headers:
                     kwargs["default_headers"] = default_headers
                 client = ChatOpenAI(**kwargs)

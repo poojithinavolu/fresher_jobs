@@ -23,6 +23,7 @@ import re
 import csv
 import json
 import html
+import shutil
 import subprocess
 import logging
 from urllib.parse import urlparse
@@ -658,18 +659,48 @@ def harvest_freshersdunia_jobs(
     if not posts:
         logger.info("Requests blocked or failed. Invoking browser-grade curl pipeline for WordPress REST API...")
         query_str = "?" + "&".join(f"{k}={v}" for k, v in params.items())
-        curl_cmd = [
-            'curl.exe', '-s',
-            '-H', 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            '-H', 'Accept: application/json',
-            f"{WP_API_URL}{query_str}"
-        ]
-        res = subprocess.run(curl_cmd, capture_output=True, text=True, encoding='utf-8')
-        try:
-            posts = json.loads(res.stdout)
-        except Exception as e:
-            logger.error(f"Failed to fetch posts via curl: {e}")
-            return [], {"total_posts_fetched": 0, "accepted_jobs": 0, "rejected_experienced": 0, "rejected_expired_deadline": 0, "error": str(e)}
+        api_url = f"{WP_API_URL}{query_str}"
+        last_err = None
+        curl_bin = shutil.which("curl") or shutil.which("curl.exe")
+        if curl_bin:
+            curl_cmd = [
+                curl_bin, '-s', '-L', '--max-time', '20',
+                '-H', 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                '-H', 'Accept: application/json',
+                api_url,
+            ]
+            try:
+                res = subprocess.run(curl_cmd, capture_output=True, text=True, encoding='utf-8', timeout=25)
+                parsed = json.loads(res.stdout)
+                if isinstance(parsed, list):
+                    posts = parsed
+                else:
+                    last_err = RuntimeError(f"curl returned non-list JSON: {str(parsed)[:160]}")
+            except Exception as e:
+                last_err = e
+                logger.warning(f"curl fallback failed ({curl_bin}): {e}")
+        else:
+            logger.info("curl binary not found on PATH; trying curl_cffi fallback...")
+
+        if not posts or not isinstance(posts, list):
+            try:
+                from curl_cffi import requests as cffi_requests
+                r = cffi_requests.get(
+                    api_url,
+                    headers={"Accept": "application/json"},
+                    impersonate="chrome",
+                    timeout=20,
+                )
+                if r.status_code == 200:
+                    posts = r.json()
+                else:
+                    last_err = RuntimeError(f"curl_cffi HTTP {r.status_code}")
+            except Exception as e:
+                last_err = e
+
+        if not posts or not isinstance(posts, list):
+            logger.error(f"Failed to fetch posts via curl/curl_cffi fallback: {last_err}")
+            return [], {"total_posts_fetched": 0, "accepted_jobs": 0, "rejected_experienced": 0, "rejected_expired_deadline": 0, "error": str(last_err)}
 
     stats = {
         "total_posts_fetched": len(posts),

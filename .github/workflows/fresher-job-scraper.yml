@@ -121,20 +121,20 @@ jobs:
           python-version: "3.11"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: requirements.txt
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
 
       - name: Cache interview prep documents
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: output/interview_docs
           key: interview-docs-${{ github.run_id }}
@@ -237,7 +237,7 @@ jobs:
 
       - name: Upload scraper artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fresher-jobs-run-${{ github.run_id }}
           path: |
