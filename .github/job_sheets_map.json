@@ -1391,5 +1391,26 @@
     "company": "Aarveta",
     "title": "Software Developer",
     "created_at": "2026-12-27T11:21:38Z"
+  },
+  "https://in.indeed.com/viewjob?jk=7f623928553d2bab": {
+    "sheet_id": "1r5P46j2xbQ--ZJtelERMdmORUOsIJY2fOWeR-eK0w4o",
+    "sheet_url": "https://docs.google.com/spreadsheets/d/1r5P46j2xbQ--ZJtelERMdmORUOsIJY2fOWeR-eK0w4o/edit",
+    "company": "SpinXhire",
+    "title": "FirstHyre AI is hiring for Full Stack Developer (Fresher)",
+    "created_at": "2026-12-28T07:20:22Z"
+  },
+  "https://www.linkedin.com/jobs/view/4504779361": {
+    "sheet_id": "1xUIVlsAtSJc8sNUQqR98Sc7vct8cScPDYmR6ZpYOfFU",
+    "sheet_url": "https://docs.google.com/spreadsheets/d/1xUIVlsAtSJc8sNUQqR98Sc7vct8cScPDYmR6ZpYOfFU/edit",
+    "company": "TalentRabbit",
+    "title": "Associate Software Engineer",
+    "created_at": "2026-12-28T07:20:22Z"
+  },
+  "https://www.linkedin.com/jobs/view/4504778362": {
+    "sheet_id": "1_4qENI90-Ui60d3Qf2reoncOKTP9bd_91A5UPZnEIKk",
+    "sheet_url": "https://docs.google.com/spreadsheets/d/1_4qENI90-Ui60d3Qf2reoncOKTP9bd_91A5UPZnEIKk/edit",
+    "company": "Miamin Systems",
+    "title": "Associate Software Engineer",
+    "created_at": "2026-12-28T07:20:22Z"
   }
 }

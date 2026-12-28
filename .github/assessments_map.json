@@ -24580,5 +24580,530 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=7f623928553d2bab": {
+    "title": "FirstHyre AI is hiring for Full Stack Developer (Fresher)",
+    "company": "SpinXhire",
+    "updated_at": "2026-12-28T07:20:40Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed JavaScript code directly into a web page?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<code>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to embed or reference JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element on the page",
+          "Removes the element's margin"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook should you use to perform a side‑effect after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once after mount.",
+        "topic": "React"
+      },
+      {
+        "q": "Which module in Node.js is used to create an HTTP server?",
+        "options": [
+          "fs",
+          "http",
+          "url",
+          "path"
+        ],
+        "answer": 1,
+        "explanation": "The 'http' module provides server creation functionality.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "In Express, which method is used to serve static files from a directory named 'public'?",
+        "options": [
+          "app.use('/static', express.static('public'))",
+          "app.static('public')",
+          "app.use(express.static('public'))",
+          "app.get('/public', ... )"
+        ],
+        "answer": 2,
+        "explanation": "app.use(express.static('public')) serves static assets from the folder.",
+        "topic": "Express"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after grouping?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups, while WHERE filters rows before grouping.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In MongoDB, which command creates an index on the 'email' field of the 'users' collection?",
+        "options": [
+          "db.users.createIndex({email: 1})",
+          "db.users.ensureIndex(email)",
+          "db.createIndex('users', 'email')",
+          "db.users.index({email: 'asc'})"
+        ],
+        "answer": 0,
+        "explanation": "createIndex with field specification creates the index.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "What does the command 'git merge feature-branch' do?",
+        "options": [
+          "Deletes feature-branch",
+          "Creates a new branch named feature-branch",
+          "Integrates changes from feature-branch into the current branch",
+          "Shows differences between branches"
+        ],
+        "answer": 2,
+        "explanation": "git merge incorporates commits from the specified branch into the current one.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is intended for partial updates.",
+        "topic": "REST API"
+      },
+      {
+        "q": "If the first three letters of a company's name are 'SPX', which of the following could be a valid 5‑letter abbreviation for the same company?",
+        "options": [
+          "SPXHR",
+          "SPXIE",
+          "SPXAI",
+          "SPXFT"
+        ],
+        "answer": 0,
+        "explanation": "Abbreviation should start with the given letters; SPXHR follows that rule.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "SpinXhire wants to schedule 3 interview rounds each lasting 30 minutes with a 10‑minute buffer between rounds. What is the total time needed for one candidate?",
+        "options": [
+          "1 hour 30 minutes",
+          "1 hour 40 minutes",
+          "2 hours",
+          "2 hours 10 minutes"
+        ],
+        "answer": 1,
+        "explanation": "3×30 = 90 minutes + 2×10 = 20 minutes buffer = 110 minutes = 1 hour 40 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a dashboard that updates in real‑time when new data is added to the database. Which technology pair is most suitable for this requirement?",
+        "options": [
+          "React + REST API",
+          "Angular + Cron jobs",
+          "Vue.js + WebSockets",
+          "jQuery + AJAX polling"
+        ],
+        "answer": 2,
+        "explanation": "Vue.js can render UI and WebSockets provide real‑time push updates.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a junior developer has written a function that makes two separate database calls sequentially. Which improvement yields the greatest performance gain?",
+        "options": [
+          "Convert the function to use async/await",
+          "Combine the two calls into a single batch query",
+          "Add console.log statements for debugging",
+          "Increase the server's RAM"
+        ],
+        "answer": 1,
+        "explanation": "Batching reduces round‑trip latency, giving the biggest speed improvement.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504779361": {
+    "title": "Associate Software Engineer",
+    "company": "TalentRabbit",
+    "updated_at": "2026-12-28T07:20:40Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It can be used to change the value of a variable after initialization"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(list(map(lambda x: x*x, [2, 3, 4])))?",
+        "options": [
+          "[4, 9, 16]",
+          "[2, 3, 4]",
+          "[8, 27, 64]",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "The lambda squares each element, producing [4, 9, 16].",
+        "topic": "Python"
+      },
+      {
+        "q": "Which header must be included to use std::vector?",
+        "options": [
+          "<vector>",
+          "<list>",
+          "<array>",
+          "<map>"
+        ],
+        "answer": 0,
+        "explanation": "std::vector is defined in the <vector> header.",
+        "topic": "C++"
+      },
+      {
+        "q": "What will be logged to the console?\nlet a = [1, 2, 3];\na[10] = 99;\nconsole.log(a.length);",
+        "options": [
+          "11",
+          "3",
+          "10",
+          "undefined"
+        ],
+        "answer": 0,
+        "explanation": "Assigning to index 10 creates empty slots up to 9, so length becomes 11.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In Go, which statement correctly creates a map from string to int?",
+        "options": [
+          "m := make(map[string]int)",
+          "var m map[string]int = {}",
+          "m := map[string]int{}",
+          "Both A and C"
+        ],
+        "answer": 3,
+        "explanation": "Both make(map[string]int) and map[string]int{} are valid ways to create a map.",
+        "topic": "Golang"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only updating a couple of pointers, which is constant time.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average-case time complexity?",
+        "options": [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Merge Sort",
+          "Selection Sort"
+        ],
+        "answer": 2,
+        "explanation": "Merge Sort consistently runs in O(n log n) average case, better than the O(n^2) of the others.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "In object-oriented programming, which principle is demonstrated by a subclass overriding a method of its superclass?",
+        "options": [
+          "Encapsulation",
+          "Abstraction",
+          "Polymorphism",
+          "Inheritance"
+        ],
+        "answer": 2,
+        "explanation": "Method overriding is a form of runtime polymorphism.",
+        "topic": "OOP"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "The WHERE clause filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In relational databases, what does ACID stand for?",
+        "options": [
+          "Atomicity, Consistency, Isolation, Durability",
+          "Accuracy, Concurrency, Integrity, Dependency",
+          "Availability, Consistency, Isolation, Durability",
+          "Atomicity, Concurrency, Integrity, Durability"
+        ],
+        "answer": 0,
+        "explanation": "ACID properties ensure reliable transaction processing.",
+        "topic": "DBMS"
+      },
+      {
+        "q": "TalentRabbit receives 120 applications for 15 positions. If each applicant is equally likely to be selected, what is the probability that a particular applicant gets a job?",
+        "options": [
+          "1/8",
+          "1/15",
+          "1/120",
+          "15/120"
+        ],
+        "answer": 0,
+        "explanation": "Probability = positions/applicants = 15/120 = 1/8.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that runs in O(n^2) time but processes at most 100 items. Which statement best describes the impact?",
+        "options": [
+          "It will always cause performance issues.",
+          "It is acceptable because n is bounded and small.",
+          "It should be replaced with O(n) regardless of n.",
+          "It will cause memory leaks."
+        ],
+        "answer": 1,
+        "explanation": "With a small, fixed upper bound, the quadratic cost is unlikely to be problematic.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "TalentRabbit wants to prioritize bug fixes. Which factor should be considered first?",
+        "options": [
+          "The developer who reported the bug.",
+          "The severity and impact on users.",
+          "The size of the code file containing the bug.",
+          "The programming language used."
+        ],
+        "answer": 1,
+        "explanation": "Severity and user impact determine the urgency of fixing a bug.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a feature that adds 2 seconds to page load time. Which approach aligns with TalentRabbit's performance standards?",
+        "options": [
+          "Implement it immediately; feature requests are top priority.",
+          "Reject the request outright.",
+          "Assess trade‑offs and propose optimizations to keep load time acceptable.",
+          "Add the feature and inform the client it may cause delays."
+        ],
+        "answer": 2,
+        "explanation": "Balancing client needs with performance by evaluating trade‑offs is the professional approach.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4504778362": {
+    "title": "Associate Software Engineer",
+    "company": "Miamin Systems",
+    "updated_at": "2026-12-28T07:20:40Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked by the programmer using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It frees memory only for objects that implement the Disposable interface",
+          "It runs only when the JVM is shutting down"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collection reclaims memory of objects that are no longer reachable.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of: print(list(map(lambda x: x*x, range(3))))",
+        "options": [
+          "[0, 1, 4]",
+          "[1, 2, 3]",
+          "(0, 1, 4)",
+          "[0, 1, 2]"
+        ],
+        "answer": 0,
+        "explanation": "map applies the lambda to each element of range(3) producing squares 0,1,4.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which header must be included to use std::vector?",
+        "options": [
+          "<list>",
+          "<vector>",
+          "<array>",
+          "<deque>"
+        ],
+        "answer": 1,
+        "explanation": "std::vector is defined in the <vector> header.",
+        "topic": "C++"
+      },
+      {
+        "q": "What will be logged by the following code?\nlet a = [1,2,3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);",
+        "options": [
+          "3",
+          "4",
+          "undefined",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "b references the same array as a, so pushing adds an element to both.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In Go, which statement correctly creates a buffered channel of integers with capacity 5?",
+        "options": [
+          "ch := make(chan int, 5)",
+          "ch := make(chan int)",
+          "var ch = make(chan int, 5)",
+          "Both A and C"
+        ],
+        "answer": 3,
+        "explanation": "Both syntaxes A and C create a buffered channel with capacity 5.",
+        "topic": "Golang"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only updating a couple of pointers.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average-case time complexity?",
+        "options": [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Merge Sort",
+          "Selection Sort"
+        ],
+        "answer": 2,
+        "explanation": "Merge Sort consistently runs in O(n log n) average case.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "In object-oriented design, which principle states that a class should have only one reason to change?",
+        "options": [
+          "Open/Closed Principle",
+          "Liskov Substitution Principle",
+          "Single Responsibility Principle",
+          "Interface Segregation Principle"
+        ],
+        "answer": 2,
+        "explanation": "The Single Responsibility Principle defines one reason to change per class.",
+        "topic": "OOP"
+      },
+      {
+        "q": "Which SQL clause is used to restrict the rows returned by a query?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "WHERE filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In relational databases, what does ACID stand for?",
+        "options": [
+          "Atomicity, Consistency, Isolation, Durability",
+          "Accuracy, Concurrency, Integrity, Dependency",
+          "Atomicity, Concurrency, Isolation, Dependency",
+          "Availability, Consistency, Isolation, Durability"
+        ],
+        "answer": 0,
+        "explanation": "ACID properties ensure reliable transaction processing.",
+        "topic": "DBMS"
+      },
+      {
+        "q": "Miamin Systems wants to schedule 3 developers for a 5‑day sprint such that each developer works exactly 2 days and no two developers share a day. How many valid schedules exist?",
+        "options": [
+          "10",
+          "15",
+          "20",
+          "30"
+        ],
+        "answer": 1,
+        "explanation": "Choose 2 days for Dev A (C(5,2)=10), then 2 of remaining 3 for Dev B (C(3,2)=3); Dev C gets the last day, total 10*3=30, but each schedule counted 2! times for swapping A and B, so 30/2=15.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If the codebase size grows by 40% each year, what is the approximate factor increase after 3 years?",
+        "options": [
+          "2.74",
+          "3.34",
+          "4.00",
+          "5.00"
+        ],
+        "answer": 0,
+        "explanation": "Factor = 1.4³ ≈ 2.744.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports intermittent latency spikes in a microservice written in Go. Which first step should you take?",
+        "options": [
+          "Rewrite the service in Java",
+          "Add more CPU cores to the server",
+          "Enable and examine profiling/trace logs",
+          "Increase the request timeout value"
+        ],
+        "answer": 2,
+        "explanation": "Profiling helps identify the root cause before making architectural changes.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, you notice a function that violates the Single Responsibility Principle. What is the best corrective action?",
+        "options": [
+          "Delete the function and ask the author to rewrite it",
+          "Refactor the function into smaller, cohesive functions",
+          "Leave it as is; SRP is optional for freshers",
+          "Move the function to a separate repository"
+        ],
+        "answer": 1,
+        "explanation": "Refactoring aligns the code with SRP without discarding functionality.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
