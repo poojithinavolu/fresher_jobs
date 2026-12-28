@@ -50,10 +50,12 @@ async function loadAttendanceRoster() {
     document.getElementById("facAttBody").innerHTML = `<tr><td colspan="5">Select a batch to load students.</td></tr>`;
     document.getElementById("facAttCountBadge").textContent = "Present: 0 / 0";
     if (summaryEl) summaryEl.className = "alert alert-info";
+    loadFacultyClassPhotos("", dateVal);
     stopFacultyLivePin();
     return;
   }
   refreshFacultyLivePin(batch);
+  loadFacultyClassPhotos(batch, dateVal);
   try {
     const data = await apiFetch(`/api/faculty/attendance?batch=${encodeURIComponent(batch)}&date=${encodeURIComponent(dateVal)}`);
     const students = data.students || [];
@@ -431,6 +433,157 @@ async function loadFacultyFeedback() {
     el.innerHTML = byBatch.map((b) => renderFeedbackSummaryHtml(b, `${b.batch_name} (${b.donor || "Batch"})`)).join("");
   } catch (err) {
     el.innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
+  }
+}
+
+// =========================================================
+// CSR DAILY BATCH PHOTO PROOF (Faculty Upload + Watermark)
+// =========================================================
+async function loadFacultyClassPhotos(batch, dateVal) {
+  const badge = document.getElementById("facPhotoStatusBadge");
+  const listEl = document.getElementById("facPhotoList");
+  if (!badge || !listEl) return;
+  if (!batch) {
+    badge.textContent = "Select a batch";
+    badge.className = "badge badge-neutral";
+    listEl.innerHTML = "";
+    return;
+  }
+  try {
+    const data = await apiFetch(`/api/faculty/class-photos?batch=${encodeURIComponent(batch)}&date=${encodeURIComponent(dateVal)}`);
+    const photos = data.photos || [];
+    if (!photos.length) {
+      badge.textContent = "⚠️ Missing Proof (0)";
+      badge.className = "badge badge-warn";
+      listEl.innerHTML = `<span style="font-size:0.8rem;color:#b45309;">No classroom photo uploaded for ${esc(dateVal)} yet.</span>`;
+      return;
+    }
+    badge.textContent = `✓ Uploaded (${photos.length})`;
+    badge.className = "badge badge-success";
+    const folderBtn = data.folder_url
+      ? `<a href="${esc(data.folder_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="font-size:0.74rem;padding:4px 8px;">📁 Open Batch Folder</a>`
+      : "";
+    listEl.innerHTML =
+      photos.map((p) => {
+        const gpsTag = p.inside_geofence === 1 ? " · GPS ✓" : p.inside_geofence === 0 ? ` · GPS ${p.dist_m}m` : "";
+        return `<a href="${esc(p.file_url)}" target="_blank" rel="noopener" class="badge badge-info" style="text-decoration:none;padding:6px 10px;font-size:0.76rem;">🖼️ ${esc(p.session_slot || "Photo")} (${esc((p.uploaded_at || "").slice(11, 16))}${esc(gpsTag)}) ↗</a>`;
+      }).join("") + folderBtn;
+  } catch (err) {
+    badge.textContent = "Load failed";
+    badge.className = "badge badge-warn";
+    listEl.innerHTML = `<span style="font-size:0.78rem;color:var(--muted);">${esc(err.message)}</span>`;
+  }
+}
+
+function triggerClassPhotoUpload() {
+  const batch = document.getElementById("facAttBatch")?.value || "";
+  if (!batch) {
+    showAlert("facPhotoFeedback", "Please select a batch first.", true);
+    return;
+  }
+  clearAlert("facPhotoFeedback");
+  const input = document.getElementById("facPhotoInput");
+  if (input) { input.value = ""; input.click(); }
+}
+
+function getOptionalBrowserGps() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve({ lat: null, lng: null });
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      () => resolve({ lat: null, lng: null }),
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
+    );
+  });
+}
+
+function compressAndWatermarkPhoto(file, metaLines) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read selected image."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Invalid image file."));
+      img.onload = () => {
+        const maxW = 1400;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+
+        // CSR Audit Watermark Strip at bottom
+        const fontSize = Math.max(14, Math.round(w * 0.018));
+        const lineH = Math.round(fontSize * 1.4);
+        const pad = Math.round(fontSize * 0.7);
+        const barH = pad * 2 + lineH * metaLines.length;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+        ctx.fillRect(0, h - barH, w, barH);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = `600 ${fontSize}px system-ui, -apple-system, sans-serif`;
+        metaLines.forEach((line, i) => {
+          ctx.fillText(line, pad, h - barH + pad + fontSize + i * lineH, w - pad * 2);
+        });
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        resolve(dataUrl.split(",")[1] || "");
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleClassPhotoSelected(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const sel = document.getElementById("facAttBatch");
+  const batch = sel?.value || "";
+  const donor = sel?.selectedOptions?.[0]?.getAttribute("data-donor") || "CSR";
+  const dateVal = document.getElementById("facAttDate")?.value || new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  const slot = document.getElementById("facPhotoSlot")?.value || "Full Day";
+  const note = (document.getElementById("facPhotoNote")?.value || "").trim();
+  const checks = [...document.querySelectorAll(".att-check")];
+  const presentCount = checks.filter((c) => c.checked).length;
+  const totalCount = checks.length;
+  const user = getUser() || {};
+  const btn = document.getElementById("facPhotoUploadBtn");
+
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading..."; }
+  clearAlert("facPhotoFeedback");
+  try {
+    const gps = await getOptionalBrowserGps();
+    const istNow = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 16) + " IST";
+    const gpsTxt = gps.lat !== null && gps.lng !== null
+      ? `GPS: ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}`
+      : "GPS: Unavailable";
+    const lines = [
+      `${donor}  |  ${batch}  |  ${slot}`,
+      `${istNow}  |  Trainer: ${user.name || user.email || "Faculty"}  |  Present: ${presentCount}/${totalCount}`,
+      note ? `${gpsTxt}  |  Note: ${note}` : gpsTxt,
+    ];
+    const base64 = await compressAndWatermarkPhoto(file, lines);
+    const res = await apiFetch("/api/faculty/class-photos", {
+      method: "POST",
+      body: JSON.stringify({
+        batch, donor, att_date: dateVal, session_slot: slot, note,
+        mimeType: "image/jpeg", base64,
+        lat: gps.lat, lng: gps.lng,
+        present_count: presentCount, total_count: totalCount,
+      }),
+    });
+    const noteEl = document.getElementById("facPhotoNote");
+    if (noteEl) noteEl.value = "";
+    const gpsMsg = res.inside_geofence === 1 ? " (GPS Verified ✓)" : res.inside_geofence === 0 ? ` (GPS ${res.dist_m}m from class)` : "";
+    showAlert("facPhotoFeedback", `${res.message}${gpsMsg}`);
+    await loadFacultyClassPhotos(batch, dateVal);
+  } catch (err) {
+    showAlert("facPhotoFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "📷 Capture / Upload Photo"; }
   }
 }
 

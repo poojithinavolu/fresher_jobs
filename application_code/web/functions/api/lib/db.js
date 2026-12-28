@@ -12,6 +12,7 @@ async function ensureGeoTables(env) {
       env.DB.prepare("SELECT 1 FROM curriculum_subtopics LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM weekly_feedback LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM admin_users LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM batch_daily_photos LIMIT 1"),
     ]);
     _geoTablesReady = true;
     return;
@@ -190,6 +191,30 @@ async function ensureGeoTables(env) {
     ),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_curr_batch ON curriculum_subtopics(batch_name)`),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_curr_faculty ON curriculum_subtopics(faculty_email)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS batch_daily_photos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        att_date TEXT NOT NULL,
+        batch_name TEXT NOT NULL,
+        donor TEXT,
+        faculty_email TEXT NOT NULL,
+        faculty_name TEXT,
+        session_slot TEXT DEFAULT 'Full Day',
+        note TEXT,
+        file_id TEXT,
+        file_url TEXT NOT NULL,
+        folder_url TEXT,
+        lat REAL,
+        lng REAL,
+        dist_m INTEGER,
+        inside_geofence INTEGER,
+        present_count INTEGER DEFAULT 0,
+        total_count INTEGER DEFAULT 0,
+        uploaded_at TEXT NOT NULL
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_bdp_date_batch ON batch_daily_photos(att_date, batch_name)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_bdp_donor_date ON batch_daily_photos(donor, att_date)`),
   ]);
   _geoTablesReady = true;
 }

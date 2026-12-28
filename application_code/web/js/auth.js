@@ -216,7 +216,7 @@ function switchPortalTab(role, tab, setHash = true) {
     document.getElementById("stuMobMoreBtn")?.classList.toggle("active", ["jobtests", "feedback", "profile"].includes(tab));
   }
   if (role === "admin") {
-    document.getElementById("admMobMoreBtn")?.classList.toggle("active", ["usage", "feedback", "admins", "settings"].includes(tab));
+    document.getElementById("admMobMoreBtn")?.classList.toggle("active", ["usage", "proofs", "feedback", "admins", "settings"].includes(tab));
   }
   document.querySelectorAll(`#${role}View section[id^="${prefix}-tab-"]`).forEach((sec) => {
     sec.classList.toggle("hidden", sec.id !== `${prefix}-tab-${tab}`);
@@ -228,7 +228,7 @@ function switchPortalTab(role, tab, setHash = true) {
     student: { dashboard: "Student Dashboard", jobs: "Verified Job Board", assessments: "Topic Tests (Course → Subtopic)", jobtests: "Job-Specific Assessments", applications: "Scores & Job Applications", feedback: "Anonymous Weekly Feedback", profile: "My Profile", hottopic: "Hot Topic Breakdown" },
     faculty: { dashboard: "Faculty Dashboard", attendance: "Mark Batch Attendance", topics: "Topics & Auto-Assessment", results: "Student Marks & Weak Topics", feedback: "Anonymous Batch Feedback", hottopic: "Hot Topic Breakdown" },
     hr: { scraper: "Run Job Scraper", runs: "Recent Scrape Runs", jobs: "Scraped Jobs & HR Contacts" },
-    admin: { overview: "Admin Overview", topics: "Donors & Subject Topics", batches: "Batches & Student Upload", faculty: "Faculty Directory", usage: "Daily Usage Tracker & Alerts", feedback: "Weekly Feedback Analytics", admins: "Admin Accounts (1 Master + 2 Sub)", settings: "Portal Settings" },
+    admin: { overview: "Admin Overview", topics: "Donors & Subject Topics", batches: "Batches & Student Upload", faculty: "Faculty Directory", usage: "Daily Usage Tracker & Alerts", proofs: "CSR Daily Batch Photo Proofs", feedback: "Weekly Feedback Analytics", admins: "Admin Accounts (1 Master + 2 Sub)", settings: "Portal Settings" },
   };
   const topEl = document.getElementById(`${prefix}TopTitle`);
   if (topEl && titles[role]?.[tab]) topEl.textContent = titles[role][tab];
@@ -240,6 +240,7 @@ function switchPortalTab(role, tab, setHash = true) {
   if (role === "faculty" && tab === "feedback" && typeof loadFacultyFeedback === "function") loadFacultyFeedback();
   if (role === "admin" && tab === "admins" && typeof loadAdminUsers === "function") loadAdminUsers();
   if (role === "admin" && tab === "usage" && typeof loadAdminUsage === "function") { loadAdminUsage(); loadAdminInactive(); }
+  if (role === "admin" && tab === "proofs" && typeof loadAdminClassPhotos === "function") loadAdminClassPhotos();
   if (role === "admin" && tab === "feedback" && typeof loadAdminFeedback === "function") loadAdminFeedback();
 }
 

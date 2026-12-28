@@ -1,8 +1,11 @@
 import {
+  DEFAULT_WEBAPP_URL,
+  DEFAULT_PROOF_FOLDER_ID,
   SHEET_TABS,
   getIstParts,
   getIstWeekKey,
   summarizeFeedbackRows,
+  haversineMeters,
   normalizeGeoConfigRow,
   computeClassroomPin,
   istNowStr,
@@ -824,6 +827,127 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
       });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // CSR Daily Batch Classroom Photo Proof (list + upload)
+  if (path === "/api/faculty/class-photos" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    const batch = String(url.searchParams.get("batch") || "").trim();
+    const attDate = String(url.searchParams.get("date") || getIstParts().dateStr).trim();
+    if (!batch || !isD1Enabled(env)) {
+      return jsonResponse({ ok: true, batch, att_date: attDate, photos: [] });
+    }
+    try {
+      await ensureGeoTables(env);
+      const { results } = await env.DB.prepare(
+        `SELECT * FROM batch_daily_photos
+         WHERE LOWER(batch_name) = ? AND att_date = ?
+         ORDER BY id DESC`
+      ).bind(batch.toLowerCase(), attDate).all();
+      return jsonResponse({
+        ok: true,
+        batch,
+        att_date: attDate,
+        photos: results || [],
+        folder_url: (results && results[0] && results[0].folder_url) || "",
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/faculty/class-photos" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    let body = {};
+    try { body = await request.json(); } catch { return jsonResponse({ ok: false, error: "Invalid JSON body" }, 400); }
+
+    const batch = String(body.batch || "").trim();
+    const donor = String(body.donor || "CSR").trim();
+    const attDate = String(body.att_date || getIstParts().dateStr).trim();
+    const sessionSlot = String(body.session_slot || "Full Day").trim().slice(0, 32);
+    const note = String(body.note || "").trim().slice(0, 200);
+    const mimeType = String(body.mimeType || "image/jpeg").trim();
+    const base64 = String(body.base64 || "").trim();
+    const presentCount = Math.max(0, Number(body.present_count) || 0);
+    const totalCount = Math.max(0, Number(body.total_count) || 0);
+    const lat = Number.isFinite(Number(body.lat)) && body.lat !== null && body.lat !== "" ? Number(body.lat) : null;
+    const lng = Number.isFinite(Number(body.lng)) && body.lng !== null && body.lng !== "" ? Number(body.lng) : null;
+
+    if (!batch) return jsonResponse({ ok: false, error: "Select a batch first." }, 400);
+    if (!base64) return jsonResponse({ ok: false, error: "Missing photo image data." }, 400);
+    if (!mimeType.startsWith("image/")) return jsonResponse({ ok: false, error: "Only image files are allowed." }, 400);
+    if (base64.length > 4.5 * 1024 * 1024) return jsonResponse({ ok: false, error: "Compressed image is too large (max ~3 MB)." }, 400);
+
+    try {
+      await ensureGeoTables(env);
+      let distM = null;
+      let insideGeo = null;
+      if (lat !== null && lng !== null && isD1Enabled(env)) {
+        const gf = await env.DB.prepare("SELECT lat, lng, radius_m, geo_enabled FROM batch_geofences WHERE LOWER(batch_name) = ? LIMIT 1")
+          .bind(batch.toLowerCase()).first();
+        if (gf && gf.geo_enabled && Number.isFinite(Number(gf.lat)) && Number.isFinite(Number(gf.lng))) {
+          distM = Math.round(haversineMeters(lat, lng, Number(gf.lat), Number(gf.lng)));
+          insideGeo = distM <= (Number(gf.radius_m) || 150) ? 1 : 0;
+        }
+      }
+
+      const facName = String(auth.name || auth.email || "Trainer").trim();
+      const facEmail = String(auth.email || "faculty@quantumlearnings.in").trim().toLowerCase();
+      const safeSlot = sessionSlot.replace(/[^a-zA-Z0-9]+/g, "_");
+      const safeFac = facName.replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 24);
+      const stamp = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(11, 16).replace(":", "");
+      const ext = mimeType.includes("png") ? "png" : "jpg";
+      const fileName = `${attDate}_${safeSlot}_${safeFac}_${stamp}.${ext}`;
+
+      const webappUrl = (env.NEW_DRIVE_WEBAPP_URL || DEFAULT_WEBAPP_URL).trim();
+      const upRes = await fetch(webappUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "upload_proof",
+          folderId: (env.CLASS_PROOF_FOLDER_ID || env.PROOF_FOLDER_ID || DEFAULT_PROOF_FOLDER_ID).trim(),
+          company: `CSR_ClassProof_${donor}`,
+          title: batch,
+          fileName,
+          mimeType,
+          base64,
+        }),
+      });
+      const upData = await upRes.json();
+      if (!upData.ok || !upData.file_url) {
+        return jsonResponse({ ok: false, error: upData.error || "Drive upload failed." }, 500);
+      }
+
+      const now = istNowStr();
+      const insertRes = await env.DB.prepare(
+        `INSERT INTO batch_daily_photos
+         (att_date, batch_name, donor, faculty_email, faculty_name, session_slot, note, file_id, file_url, folder_url, lat, lng, dist_m, inside_geofence, present_count, total_count, uploaded_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(
+        attDate, batch, donor, facEmail, facName, sessionSlot, note,
+        upData.file_id || "", upData.file_url, upData.folder_url || "",
+        lat, lng, distM, insideGeo, presentCount, totalCount, now
+      ).run();
+
+      return jsonResponse({
+        ok: true,
+        id: insertRes?.meta?.last_row_id || null,
+        file_url: upData.file_url,
+        folder_url: upData.folder_url || "",
+        dist_m: distM,
+        inside_geofence: insideGeo,
+        uploaded_at: now,
+        message: "Daily batch photo uploaded and logged for CSR audit!",
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: "Class photo upload failed: " + err.message }, 500);
     }
   }
 

@@ -291,3 +291,27 @@ CREATE INDEX IF NOT EXISTS idx_curr_faculty ON curriculum_subtopics(faculty_emai
 CREATE INDEX IF NOT EXISTS idx_curr_fac_course_batch ON curriculum_subtopics(faculty_email, course_name, batch_name);
 CREATE INDEX IF NOT EXISTS idx_assessments_batch ON assessments(batch);
 CREATE INDEX IF NOT EXISTS idx_assessments_faculty ON assessments(faculty_email);
+
+-- CSR Daily Batch Classroom Photo Proof (uploaded by Trainers for Donor Audits)
+CREATE TABLE IF NOT EXISTS batch_daily_photos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  att_date TEXT NOT NULL,
+  batch_name TEXT NOT NULL,
+  donor TEXT,
+  faculty_email TEXT NOT NULL,
+  faculty_name TEXT,
+  session_slot TEXT DEFAULT 'Full Day',
+  note TEXT,
+  file_id TEXT,
+  file_url TEXT NOT NULL,
+  folder_url TEXT,
+  lat REAL,
+  lng REAL,
+  dist_m INTEGER,
+  inside_geofence INTEGER,
+  present_count INTEGER DEFAULT 0,
+  total_count INTEGER DEFAULT 0,
+  uploaded_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_bdp_date_batch ON batch_daily_photos(att_date, batch_name);
+CREATE INDEX IF NOT EXISTS idx_bdp_donor_date ON batch_daily_photos(donor, att_date);

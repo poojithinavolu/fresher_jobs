@@ -493,4 +493,109 @@ async function shareFeedbackWithFaculty(batchName, weekKey, facultyEmail) {
   }
 }
 
+// =========================================================
+// CSR DAILY BATCH PHOTO PROOFS (Admin Audit & Export)
+// =========================================================
+let _admClassPhotosCache = [];
+
+async function loadAdminClassPhotos() {
+  const dateInput = document.getElementById("admProofDate");
+  const donorSel = document.getElementById("admProofDonor");
+  const batchSel = document.getElementById("admProofBatch");
+  const sumEl = document.getElementById("admProofSummary");
+  const missEl = document.getElementById("admProofMissing");
+  const gridEl = document.getElementById("admProofGrid");
+  if (!gridEl) return;
+
+  if (dateInput && !dateInput.dataset.init) {
+    dateInput.value = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+    dateInput.dataset.init = "1";
+  }
+  if (donorSel && donorSel.options.length <= 1) {
+    const donors = [...new Set([...(adminCache.batches || []).map((b) => b.donor), ...(portalConfig.projects || [])].filter(Boolean))].sort();
+    donorSel.innerHTML = `<option value="">All Donors</option>` + donors.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+  }
+  if (batchSel && batchSel.options.length <= 1) {
+    const batches = [...new Set((adminCache.batches || []).map((b) => b.name).filter(Boolean))].sort();
+    batchSel.innerHTML = `<option value="">All Batches</option>` + batches.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  }
+
+  const dateVal = dateInput?.value || "all";
+  const donorVal = donorSel?.value || "";
+  const batchVal = batchSel?.value || "";
+  gridEl.innerHTML = `<p style="color:var(--muted);">Loading class proofs...</p>`;
+
+  try {
+    const qs = new URLSearchParams({ date: dateVal });
+    if (donorVal) qs.set("donor", donorVal);
+    if (batchVal) qs.set("batch", batchVal);
+    const data = await apiFetch(`/api/admin/class-photos?${qs.toString()}`);
+    const photos = data.photos || [];
+    const missing = data.missing_batches || [];
+    const s = data.summary || {};
+    _admClassPhotosCache = photos;
+
+    if (sumEl) {
+      sumEl.innerHTML =
+        `<span class="badge badge-info">Batches Covered: ${s.uploaded_batches || 0} / ${s.total_batches || 0}</span>` +
+        `<span class="badge ${s.missing_batches ? "badge-warn" : "badge-success"}">Missing Proof: ${s.missing_batches || 0}</span>` +
+        `<span class="badge badge-success">Photos Logged: ${s.total_photos || 0}</span>`;
+    }
+    if (missEl) {
+      if (missing.length && dateVal !== "all") {
+        missEl.className = "alert alert-err show";
+        missEl.innerHTML = `<strong>⚠️ Missing Daily Proof (${missing.length}) on ${esc(dateVal)}:</strong> ` +
+          missing.map((b) => `${esc(b.name)} (${esc(b.donor || "CSR")} · ${esc(b.faculty_name || b.faculty_email || "Unassigned")})`).join(" · ");
+      } else {
+        missEl.className = "alert";
+        missEl.innerHTML = "";
+      }
+    }
+    gridEl.innerHTML = photos.length
+      ? photos.map((p) => {
+          const gpsBadge = p.inside_geofence === 1
+            ? `<span class="badge badge-success">GPS ✓ (${p.dist_m}m)</span>`
+            : p.inside_geofence === 0
+              ? `<span class="badge badge-warn">GPS ${p.dist_m}m</span>`
+              : p.lat !== null && p.lat !== undefined
+                ? `<span class="badge badge-info">GPS Tagged</span>`
+                : `<span class="badge badge-neutral">No GPS</span>`;
+          return `
+            <div style="border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:0.88rem;">${esc(p.batch_name)}</strong>
+                ${gpsBadge}
+              </div>
+              <div style="font-size:0.78rem;color:var(--muted);">${esc(p.donor || "CSR")} · ${esc(p.session_slot || "Full Day")} · ${esc(p.att_date)}</div>
+              <div style="font-size:0.8rem;">Trainer: <strong>${esc(p.faculty_name || p.faculty_email)}</strong> · Present: <strong>${p.present_count || 0}/${p.total_count || 0}</strong></div>
+              ${p.note ? `<div style="font-size:0.78rem;color:#334155;">📝 ${esc(p.note)}</div>` : ""}
+              <div style="font-size:0.72rem;color:var(--muted);">Uploaded: ${esc(p.uploaded_at || "")}</div>
+              <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                <a href="${esc(p.file_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🖼️ Open Photo</a>
+                ${p.folder_url ? `<a href="${esc(p.folder_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📁 Folder</a>` : ""}
+              </div>
+            </div>`;
+        }).join("")
+      : `<p style="color:var(--muted);margin:0;">No class proof photos uploaded for the selected filters.</p>`;
+  } catch (err) {
+    gridEl.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
+  }
+}
+
+function exportAdminClassPhotosCsv() {
+  if (!_admClassPhotosCache.length) {
+    alert("No photos to export for the current filter.");
+    return;
+  }
+  const cols = ["att_date", "donor", "batch_name", "session_slot", "faculty_name", "faculty_email", "present_count", "total_count", "lat", "lng", "dist_m", "inside_geofence", "note", "uploaded_at", "file_url", "folder_url"];
+  const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = [cols.join(","), ..._admClassPhotosCache.map((r) => cols.map((c) => escCsv(r[c])).join(","))].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `csr_class_proofs_${document.getElementById("admProofDate")?.value || "all"}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 

@@ -1251,5 +1251,51 @@ export async function handleAdminRoutes(context, url, path, cfg) {
     }
   }
 
+  // CSR Daily Batch Photo Proofs — Client Audit & Missing Proof Compliance View
+  if (path === "/api/admin/class-photos" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    const attDate = String(url.searchParams.get("date") || getIstParts().dateStr).trim();
+    const donorF = String(url.searchParams.get("donor") || "").trim().toLowerCase();
+    const batchF = String(url.searchParams.get("batch") || "").trim().toLowerCase();
+    try {
+      await ensureGeoTables(env);
+      const clauses = [];
+      const binds = [];
+      if (attDate && attDate !== "all") { clauses.push("att_date = ?"); binds.push(attDate); }
+      if (donorF) { clauses.push("LOWER(donor) = ?"); binds.push(donorF); }
+      if (batchF) { clauses.push("LOWER(batch_name) = ?"); binds.push(batchF); }
+      const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";
+      const [photosRes, batRes] = await Promise.all([
+        env.DB.prepare(`SELECT * FROM batch_daily_photos ${where} ORDER BY att_date DESC, id DESC LIMIT 300`).bind(...binds).all(),
+        env.DB.prepare("SELECT name, donor, faculty_name, faculty_email FROM batches ORDER BY donor, name").all(),
+      ]);
+      const photos = photosRes.results || [];
+      const allBatches = (batRes.results || []).filter((b) => {
+        if (donorF && String(b.donor || "").toLowerCase() !== donorF) return false;
+        if (batchF && String(b.name || "").toLowerCase() !== batchF) return false;
+        return true;
+      });
+      const uploadedSet = new Set(photos.map((p) => String(p.batch_name || "").toLowerCase()));
+      const missingBatches = attDate !== "all"
+        ? allBatches.filter((b) => !uploadedSet.has(String(b.name || "").toLowerCase()))
+        : [];
+      return jsonResponse({
+        ok: true,
+        att_date: attDate,
+        photos,
+        missing_batches: missingBatches,
+        summary: {
+          total_batches: allBatches.length,
+          uploaded_batches: allBatches.length - missingBatches.length,
+          missing_batches: missingBatches.length,
+          total_photos: photos.length,
+        },
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
   return null;
 }
