@@ -138,6 +138,17 @@ function toggleAllAttendance(checked) {
   updateAttendanceSummary();
 }
 
+let _facBatchGeoPhotoOk = false;
+
+function syncFacSaveAttLock() {
+  const btn = document.getElementById("facSaveAttBtn");
+  if (!btn) return;
+  const isAdmin = getRole() === "admin";
+  const locked = !isAdmin && !_facBatchGeoPhotoOk;
+  btn.disabled = locked;
+  btn.title = locked ? "Upload a geotagged classroom photo first to unlock attendance saving" : "";
+}
+
 async function saveAttendance() {
   const sel = document.getElementById("facAttBatch");
   const batch = sel.value;
@@ -146,6 +157,10 @@ async function saveAttendance() {
   const allRows = [...document.querySelectorAll("#facAttBody tr[data-att-email]")];
   const modifiedRows = allRows.filter((tr) => tr.getAttribute("data-touched") === "1");
   if (!batch || !allRows.length) return showAlert("facAttFeedback", "Select a batch with students first.", true);
+  if (getRole() !== "admin" && !_facBatchGeoPhotoOk) {
+    document.getElementById("facClassPhotoCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    return showAlert("facAttFeedback", "Hard Block: Upload at least 1 geotagged classroom photo (with GPS) for this batch and date before saving attendance.", true);
+  }
   if (!modifiedRows.length) {
     return showAlert("facAttFeedback", "No attendance checkboxes were changed — existing GPS statuses (including Half Day) are untouched.");
   }
@@ -444,6 +459,8 @@ async function loadFacultyClassPhotos(batch, dateVal) {
   const listEl = document.getElementById("facPhotoList");
   if (!badge || !listEl) return;
   if (!batch) {
+    _facBatchGeoPhotoOk = false;
+    syncFacSaveAttLock();
     badge.textContent = "Select a batch";
     badge.className = "badge badge-neutral";
     listEl.innerHTML = "";
@@ -452,14 +469,21 @@ async function loadFacultyClassPhotos(batch, dateVal) {
   try {
     const data = await apiFetch(`/api/faculty/class-photos?batch=${encodeURIComponent(batch)}&date=${encodeURIComponent(dateVal)}`);
     const photos = data.photos || [];
+    _facBatchGeoPhotoOk = photos.some((p) => p.lat !== null && p.lat !== undefined && p.lng !== null && p.lng !== undefined);
+    syncFacSaveAttLock();
     if (!photos.length) {
-      badge.textContent = "⚠️ Missing Proof (0)";
+      badge.textContent = "🔒 Photo Required (Attendance Locked)";
       badge.className = "badge badge-warn";
-      listEl.innerHTML = `<span style="font-size:0.8rem;color:#b45309;">No classroom photo uploaded for ${esc(dateVal)} yet.</span>`;
+      listEl.innerHTML = `<span style="font-size:0.8rem;color:#b45309;">Upload a <strong>geotagged photo (with GPS)</strong> for ${esc(dateVal)} to unlock attendance saving.</span>`;
       return;
     }
-    badge.textContent = `✓ Uploaded (${photos.length})`;
-    badge.className = "badge badge-success";
+    if (!_facBatchGeoPhotoOk) {
+      badge.textContent = "🔒 Geotagged Photo Required";
+      badge.className = "badge badge-warn";
+    } else {
+      badge.textContent = `✓ Geotagged Proof (${photos.length}) · Unlocked`;
+      badge.className = "badge badge-success";
+    }
     const folderBtn = data.folder_url
       ? `<a href="${esc(data.folder_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="font-size:0.74rem;padding:4px 8px;">📁 Open Batch Folder</a>`
       : "";
@@ -556,10 +580,11 @@ async function handleClassPhotoSelected(input) {
   clearAlert("facPhotoFeedback");
   try {
     const gps = await getOptionalBrowserGps();
+    if (gps.lat === null || gps.lng === null) {
+      throw new Error("GPS location is required for CSR geotagged batch proof. Enable Location permission in your browser settings and try again.");
+    }
     const istNow = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 16) + " IST";
-    const gpsTxt = gps.lat !== null && gps.lng !== null
-      ? `GPS: ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}`
-      : "GPS: Unavailable";
+    const gpsTxt = `GPS: ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}`;
     const lines = [
       `${donor}  |  ${batch}  |  ${slot}`,
       `${istNow}  |  Trainer: ${user.name || user.email || "Faculty"}  |  Present: ${presentCount}/${totalCount}`,

@@ -291,6 +291,23 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
       ]);
       if (isD1Enabled(env)) {
         await ensureGeoTables(env);
+        if (auth.role === "faculty") {
+          const proofRow = await env.DB.prepare(
+            `SELECT id FROM batch_daily_photos
+             WHERE LOWER(batch_name) = ? AND att_date = ? AND lat IS NOT NULL AND lng IS NOT NULL
+             LIMIT 1`
+          ).bind(batch.toLowerCase(), date).first();
+          if (!proofRow) {
+            return jsonResponse(
+              {
+                ok: false,
+                code: "GEO_PHOTO_REQUIRED",
+                error: "Mandatory CSR Proof Missing: Upload at least 1 geotagged classroom photo (with GPS location) for this batch and date before saving attendance.",
+              },
+              400
+            );
+          }
+        }
         const stmts = [];
         for (const rec of records) {
           const email = String(rec.email || "").trim().toLowerCase();
@@ -884,6 +901,16 @@ export async function handleFacultyRoutes(context, url, path, cfg) {
     if (!base64) return jsonResponse({ ok: false, error: "Missing photo image data." }, 400);
     if (!mimeType.startsWith("image/")) return jsonResponse({ ok: false, error: "Only image files are allowed." }, 400);
     if (base64.length > 4.5 * 1024 * 1024) return jsonResponse({ ok: false, error: "Compressed image is too large (max ~3 MB)." }, 400);
+    if (lat === null || lng === null) {
+      return jsonResponse(
+        {
+          ok: false,
+          code: "GPS_REQUIRED",
+          error: "GPS location is required for geotagged CSR classroom proof. Enable Location permission in your browser and try again.",
+        },
+        400
+      );
+    }
 
     try {
       await ensureGeoTables(env);
