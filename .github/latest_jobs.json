@@ -1,9 +1,32 @@
 {
-  "updated_at": "2026-12-28T07:20:47Z",
-  "count": 492,
+  "updated_at": "2026-12-28T11:20:14Z",
+  "count": 493,
   "jobs": [
     {
       "is_new": true,
+      "title": "Software Engineer",
+      "company": "design tokri",
+      "location": "Bengaluru, India",
+      "tech_category": "Web Developer",
+      "site": "monsterindia",
+      "date_posted": "2026-12-27",
+      "uploaded_at": "2026-12-28T05:48:40Z",
+      "experience_range": "0-0 Yrs",
+      "salary": "",
+      "required_skills": "Metrics Tracking, Product Engineering, Chrome Extension Development, Feature Development, Web Development, Mobile Development, User Research",
+      "apply_url": "https://www.linkedin.com/jobs/view/4505291134/",
+      "prep_url": "https://drive.google.com/file/d/1NAGyCPnad9i9lwwawhS8s3OmLQyk-I6e/view",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "",
+      "applicant_sheet_id": "1OUNiu-woqvOrla70q-g4yIcoypTDpujAsi3e6aa1Jmg",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1OUNiu-woqvOrla70q-g4yIcoypTDpujAsi3e6aa1Jmg/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Miamin Systems",
       "location": "Mumbai, Maharashtra, India",
@@ -26,7 +49,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Mumbai, Maharashtra, India",
@@ -49,7 +72,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "FirstHyre AI is hiring for Full Stack Developer (Fresher)",
       "company": "SpinXhire",
       "location": "Hyderabad, Telangana, India",

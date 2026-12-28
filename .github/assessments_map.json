@@ -25105,5 +25105,180 @@
         "topic": "Company Scenario"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4505291134/": {
+    "title": "Software Engineer",
+    "company": "design tokri",
+    "updated_at": "2026-12-28T11:20:12Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a Chrome extension background script that listens for a click on the extension's browser action?",
+        "options": [
+          "chrome.browserAction.onClicked.addListener(() => { console.log('clicked'); });",
+          "chrome.action.onClicked.addListener(() => { console.log('clicked'); });",
+          "chrome.extension.onClicked.addListener(() => { console.log('clicked'); });",
+          "chrome.runtime.onClicked.addListener(() => { console.log('clicked'); });"
+        ],
+        "answer": 0,
+        "explanation": "chrome.browserAction.onClicked is the correct API for a background script to handle browser‑action clicks.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In an HTML5 page, which attribute is used to make an input field mandatory?",
+        "options": [
+          "required",
+          "mandatory",
+          "validate",
+          "must"
+        ],
+        "answer": 0,
+        "explanation": "The `required` attribute enforces that the field must be filled before form submission.",
+        "topic": "Web Development"
+      },
+      {
+        "q": "What will be the output of the following React code?\n\njs\nconst [count, setCount] = useState(0);\nsetCount(count + 1);\nconsole.log(count);",
+        "options": [
+          "0",
+          "1",
+          "undefined",
+          "Throws an error"
+        ],
+        "answer": 0,
+        "explanation": "State updates are asynchronous; `count` remains 0 during the same render cycle.",
+        "topic": "React"
+      },
+      {
+        "q": "Which metric is most appropriate to measure the performance impact of a newly released feature on page load time?",
+        "options": [
+          "Bounce Rate",
+          "Time to First Byte (TTFB)",
+          "Conversion Rate",
+          "Daily Active Users"
+        ],
+        "answer": 1,
+        "explanation": "TTFB directly reflects server‑side latency and is ideal for assessing load‑time changes.",
+        "topic": "Metrics Tracking"
+      },
+      {
+        "q": "During sprint planning, the team estimates a user story at 8 story points. Which of the following is the best interpretation?",
+        "options": [
+          "The story will take exactly 8 days to complete.",
+          "The story is relatively complex and will require significant effort.",
+          "The story is low priority.",
+          "The story must be split into smaller tasks."
+        ],
+        "answer": 1,
+        "explanation": "Story points represent relative effort and complexity, not exact time.",
+        "topic": "Product Engineering"
+      },
+      {
+        "q": "In a responsive web app, which CSS unit is most suitable for scaling font size relative to the viewport width?",
+        "options": [
+          "px",
+          "em",
+          "rem",
+          "vw"
+        ],
+        "answer": 3,
+        "explanation": "`vw` (viewport width) scales proportionally with the browser window size.",
+        "topic": "Mobile Development"
+      },
+      {
+        "q": "Which research method is best for uncovering users' unmet needs during the early discovery phase?",
+        "options": [
+          "A/B testing",
+          "Usability testing",
+          "Contextual inquiry",
+          "Surveys"
+        ],
+        "answer": 2,
+        "explanation": "Contextual inquiry observes users in their natural environment, revealing hidden needs.",
+        "topic": "User Research"
+      },
+      {
+        "q": "What does the `async` keyword before a function declaration guarantee?",
+        "options": [
+          "The function runs on a separate thread.",
+          "The function returns a Promise.",
+          "The function executes synchronously.",
+          "The function cannot use `await`."
+        ],
+        "answer": 1,
+        "explanation": "`async` functions always return a Promise, regardless of explicit return value.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which manifest version introduced the `action` key to replace `browser_action` and `page_action`?",
+        "options": [
+          "manifest_version 1",
+          "manifest_version 2",
+          "manifest_version 3",
+          "manifest_version 4"
+        ],
+        "answer": 2,
+        "explanation": "Manifest V3 uses the unified `action` key for toolbar UI.",
+        "topic": "Chrome Extension Development"
+      },
+      {
+        "q": "Which HTTP status code indicates that the client should repeat the request with a different method?",
+        "options": [
+          "301",
+          "307",
+          "404",
+          "500"
+        ],
+        "answer": 1,
+        "explanation": "307 Temporary Redirect preserves the original HTTP method on the subsequent request.",
+        "topic": "Web Development"
+      },
+      {
+        "q": "Design Tokri wants to prioritize features that maximize user engagement while staying within a development budget of 120 story points. Feature A = 30 points, 40% engagement lift; Feature B = 50 points, 55% lift; Feature C = 70 points, 70% lift. Which combination yields the highest total lift without exceeding the budget?",
+        "options": [
+          "A + B",
+          "A + C",
+          "B + C",
+          "A + B + C"
+        ],
+        "answer": 1,
+        "explanation": "A (30) + C (70) = 100 points, total lift = 40% + 70% = 110%, which is the highest feasible sum.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a user research session reveals that 60% of users drop off after step 3 of a 5‑step onboarding, which metric should the team improve first?",
+        "options": [
+          "Conversion Rate",
+          "Drop‑off Rate at Step 3",
+          "Net Promoter Score",
+          "Daily Active Users"
+        ],
+        "answer": 1,
+        "explanation": "Targeting the specific drop‑off point directly addresses the biggest friction.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Design Tokri plans to launch a Chrome extension that tracks page load times. Which data privacy principle must be ensured before collecting user data?",
+        "options": [
+          "Data minimization",
+          "Data redundancy",
+          "Data duplication",
+          "Data warehousing"
+        ],
+        "answer": 0,
+        "explanation": "Collect only the data necessary for the purpose (data minimization) to comply with privacy regulations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint retrospective, the team identifies that 25% of tasks are blocked due to missing API specifications. What is the most effective immediate action?",
+        "options": [
+          "Increase sprint length.",
+          "Add more developers.",
+          "Create a shared API spec document and involve the backend team early.",
+          "Postpone the sprint."
+        ],
+        "answer": 2,
+        "explanation": "Providing a clear, shared specification prevents blockers and improves cross‑team coordination.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
