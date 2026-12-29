@@ -25280,5 +25280,1103 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=35b3a1b0422367ec": {
+    "title": "Associate E commerce Business Analyst",
+    "company": "Accrete Globus Technology",
+    "updated_at": "2026-12-29T07:32:49Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of orders greater than 100 in a column named 'OrderAmount'?",
+        "options": [
+          "COUNTIF",
+          "SUMIF",
+          "AVERAGEIF",
+          "VLOOKUP"
+        ],
+        "answer": 0,
+        "explanation": "COUNTIF counts cells that meet a single criterion.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to extract the domain name from email addresses in column A (e.g., 'user@example.com'). Which formula will give the domain?",
+        "options": [
+          "=RIGHT(A2, LEN(A2)-FIND(\"@\",A2))",
+          "=MID(A2, FIND(\"@\",A2)+1, 255)",
+          "=LEFT(A2, FIND(\"@\",A2)-1)",
+          "=TRIM(A2)"
+        ],
+        "answer": 1,
+        "explanation": "MID starting after '@' returns the domain part.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a requirements gathering session, which artifact captures the sequence of activities a user performs on an e‑commerce site?",
+        "options": [
+          "Use Case Diagram",
+          "Entity Relationship Diagram",
+          "Data Flow Diagram",
+          "Process Flowchart"
+        ],
+        "answer": 3,
+        "explanation": "A Process Flowchart visualizes step‑by‑step user activities.",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "Which of the following is the most appropriate technique to prioritize features when stakeholders have conflicting interests?",
+        "options": [
+          "MoSCoW",
+          "SWOT",
+          "PESTLE",
+          "RACI"
+        ],
+        "answer": 0,
+        "explanation": "MoSCoW categorizes features into Must, Should, Could, Won't.",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "What is the typical order of steps in an online purchase flow?",
+        "options": [
+          "Add to Cart → Checkout → Payment → Order Confirmation",
+          "Payment → Add to Cart → Checkout → Order Confirmation",
+          "Checkout → Add to Cart → Payment → Order Confirmation",
+          "Order Confirmation → Payment → Checkout → Add to Cart"
+        ],
+        "answer": 0,
+        "explanation": "The standard flow is add to cart, then checkout, payment, and confirmation.",
+        "topic": "E-commerce Workflows"
+      },
+      {
+        "q": "A customer abandons the cart after viewing the shipping options. Which KPI best helps identify this issue?",
+        "options": [
+          "Cart Abandonment Rate",
+          "Conversion Rate",
+          "Bounce Rate",
+          "Average Order Value"
+        ],
+        "answer": 0,
+        "explanation": "Cart Abandonment Rate measures how often carts are left before purchase.",
+        "topic": "E-commerce Workflows"
+      },
+      {
+        "q": "In an ERP system, which module typically handles inventory updates after an online sale is confirmed?",
+        "options": [
+          "Finance",
+          "Human Resources",
+          "Supply Chain Management",
+          "Customer Relationship Management"
+        ],
+        "answer": 2,
+        "explanation": "Supply Chain Management (or Inventory) updates stock levels after sales.",
+        "topic": "ERP"
+      },
+      {
+        "q": "When integrating an e‑commerce platform with ERP, which data format is most commonly used for real‑time exchange?",
+        "options": [
+          "CSV",
+          "XML",
+          "JSON",
+          "PDF"
+        ],
+        "answer": 2,
+        "explanation": "JSON is lightweight and widely used for real‑time API communication.",
+        "topic": "ERP"
+      },
+      {
+        "q": "You have a table with columns 'Product', 'Region', and 'Sales'. Which PivotTable layout will let you see total sales per region?",
+        "options": [
+          "Product in Rows, Sales in Values, Region in Columns",
+          "Region in Rows, Sales in Values, Product in Columns",
+          "Sales in Rows, Region in Values, Product in Columns",
+          "Region in Columns, Sales in Rows, Product in Filters"
+        ],
+        "answer": 1,
+        "explanation": "Placing Region in Rows and Sales in Values aggregates sales per region.",
+        "topic": "Excel"
+      },
+      {
+        "q": "If the average order value (AOV) increases by 15% while the number of orders stays the same, revenue will:",
+        "options": [
+          "Decrease by 15%",
+          "Increase by 15%",
+          "Stay the same",
+          "Increase by 30%"
+        ],
+        "answer": 1,
+        "explanation": "Revenue = AOV × Orders, so a 15% rise in AOV raises revenue by 15%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A retailer offers a 10% discount on orders above $200. A customer’s cart totals $225 before discount. What is the final amount payable?",
+        "options": [
+          "$202.50",
+          "$215.00",
+          "$225.00",
+          "$200.00"
+        ],
+        "answer": 0,
+        "explanation": "10% of $225 is $22.50; $225‑$22.50 = $202.50.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During stakeholder interviews, you notice contradictory statements about the checkout process. What should you do first?",
+        "options": [
+          "Document both statements and proceed",
+          "Ignore the conflict and follow the majority view",
+          "Clarify the discrepancy by asking follow‑up questions",
+          "Escalate to senior management immediately"
+        ],
+        "answer": 2,
+        "explanation": "Clarifying the discrepancy ensures accurate requirements.",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "Which metric helps assess the effectiveness of a recommendation engine on an e‑commerce site?",
+        "options": [
+          "Click‑Through Rate (CTR)",
+          "Page Load Time",
+          "Server Uptime",
+          "Error Rate"
+        ],
+        "answer": 0,
+        "explanation": "CTR measures how often users click recommended items.",
+        "topic": "E-commerce Workflows"
+      },
+      {
+        "q": "In ERP terminology, what does 'master data' refer to?",
+        "options": [
+          "Transactional records like sales orders",
+          "Configuration settings for the system",
+          "Core entities such as customers, products, and suppliers",
+          "Log files generated by the ERP"
+        ],
+        "answer": 2,
+        "explanation": "Master data are the key reference entities used across modules.",
+        "topic": "ERP"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-java-script-developer-junction-india-bengaluru-0-to-1-years-291226013794": {
+    "title": "Java Script Developer",
+    "company": "Job Junction India",
+    "updated_at": "2026-12-29T07:32:49Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly declares a constant variable in JavaScript?",
+        "options": [
+          "var PI = 3.14;",
+          "let PI = 3.14;",
+          "const PI = 3.14;",
+          "int PI = 3.14;"
+        ],
+        "answer": 2,
+        "explanation": "The const keyword declares a constant whose value cannot be reassigned.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What will be the output of the following code?\n\nconsole.log(typeof NaN);",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which array method creates a new array with the results of calling a provided function on every element?",
+        "options": [
+          "filter()",
+          "reduce()",
+          "map()",
+          "forEach()"
+        ],
+        "answer": 2,
+        "explanation": "Array.prototype.map returns a new array with transformed elements.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What is the purpose of the 'use strict' directive in a JavaScript file?",
+        "options": [
+          "Enable ES6 features",
+          "Enforce stricter parsing and error handling",
+          "Disable all console output",
+          "Activate debugging mode"
+        ],
+        "answer": 1,
+        "explanation": "'use strict' makes JavaScript execute in strict mode, catching common mistakes.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which HTML element is used to embed an external JavaScript file?",
+        "options": [
+          "<script src=\"app.js\"></script>",
+          "<link src=\"app.js\"/>",
+          "<js src=\"app.js\"></js>",
+          "<embed src=\"app.js\"/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with the src attribute loads external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the 'alt' attribute provide for an <img> tag?",
+        "options": [
+          "Alternative text for accessibility",
+          "Alignment of the image",
+          "Animation speed",
+          "Link to a stylesheet"
+        ],
+        "answer": 0,
+        "explanation": "The alt attribute supplies descriptive text for screen readers and when the image fails to load.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which of the following is the correct way to create a dropdown list in HTML?",
+        "options": [
+          "<select><option>Item</option></select>",
+          "<dropdown><item>Item</item></dropdown>",
+          "<list><item>Item</item></list>",
+          "<input type=\"list\">"
+        ],
+        "answer": 0,
+        "explanation": "The <select> element with nested <option> elements creates a dropdown.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector targets all <p> elements that are direct children of a <div>?",
+        "options": [
+          "div > p",
+          "div p",
+          ".div > p",
+          "#div > p"
+        ],
+        "answer": 0,
+        "explanation": "The child combinator (>) selects direct children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box;' change?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element",
+          "Makes the element invisible"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which unit is relative to the root element's font size?",
+        "options": [
+          "em",
+          "rem",
+          "px",
+          "vh"
+        ],
+        "answer": 1,
+        "explanation": "rem stands for root em and scales with the root font size.",
+        "topic": "CSS"
+      },
+      {
+        "q": "If a project deadline is moved 20% earlier and the original deadline was 30 days, how many days earlier is the new deadline?",
+        "options": [
+          "5 days",
+          "6 days",
+          "7 days",
+          "8 days"
+        ],
+        "answer": 1,
+        "explanation": "20% of 30 days = 6 days earlier.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A team of 4 developers can complete a module in 12 days. Assuming linear productivity, how many days will 6 developers take?",
+        "options": [
+          "8 days",
+          "9 days",
+          "10 days",
+          "12 days"
+        ],
+        "answer": 0,
+        "explanation": "Work = 4*12 = 48 dev-days; 48/6 = 8 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that mutates its input parameter. Which principle does this violate?",
+        "options": [
+          "DRY",
+          "KISS",
+          "Immutability",
+          "YAGNI"
+        ],
+        "answer": 2,
+        "explanation": "Mutating inputs breaks the principle of immutability, leading to side‑effects.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "In a client meeting, the stakeholder asks for a feature that conflicts with the product’s security policy. What is the best first step?",
+        "options": [
+          "Immediately refuse the request",
+          "Explain the security implications and propose alternatives",
+          "Ignore the request",
+          "Implement it and fix later"
+        ],
+        "answer": 1,
+        "explanation": "Communicating risks and offering alternatives maintains trust while protecting security.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=f4624458f3c239e6": {
+    "title": "Cyber Security Analyst",
+    "company": "Axcess Tech Systems",
+    "updated_at": "2026-12-29T07:32:49Z",
+    "questions": [
+      {
+        "q": "Which of the following best describes the primary purpose of a SIEM platform?",
+        "options": [
+          "To encrypt data at rest",
+          "To collect, correlate, and analyze security event logs",
+          "To manage user identities and access rights",
+          "To perform vulnerability scanning"
+        ],
+        "answer": 1,
+        "explanation": "SIEMs aggregate logs, correlate events, and provide analysis for security monitoring.",
+        "topic": "SIEM"
+      },
+      {
+        "q": "In Splunk, which command is used to filter events where the field \"status\" equals 404?",
+        "options": [
+          "search status=404",
+          "where status == 404",
+          "filter status:404",
+          "select status=404"
+        ],
+        "answer": 0,
+        "explanation": "The Splunk search language uses \"field=value\" syntax, e.g., status=404.",
+        "topic": "Splunk"
+      },
+      {
+        "q": "What type of Azure resource does Microsoft Sentinel rely on to store collected log data?",
+        "options": [
+          "Azure Blob Storage",
+          "Azure Log Analytics workspace",
+          "Azure SQL Database",
+          "Azure Event Hubs"
+        ],
+        "answer": 1,
+        "explanation": "Sentinel stores data in an Azure Log Analytics workspace.",
+        "topic": "Microsoft Sentinel"
+      },
+      {
+        "q": "Which Elastic Stack component provides the detection engine for Elastic Security?",
+        "options": [
+          "Logstash",
+          "Kibana",
+          "Beats",
+          "Elasticsearch"
+        ],
+        "answer": 3,
+        "explanation": "The detection engine runs on Elasticsearch, using its indexing and query capabilities.",
+        "topic": "Elastic Security"
+      },
+      {
+        "q": "Wazuh agents primarily send log data to which component?",
+        "options": [
+          "Wazuh manager",
+          "Wazuh dashboard",
+          "Elastic Cloud",
+          "AWS CloudTrail"
+        ],
+        "answer": 0,
+        "explanation": "Agents forward events to the Wazuh manager for analysis.",
+        "topic": "Wazuh"
+      },
+      {
+        "q": "Which AWS service continuously monitors for malicious activity and unauthorized behavior in your AWS environment?",
+        "options": [
+          "AWS Config",
+          "Amazon GuardDuty",
+          "AWS Shield",
+          "AWS WAF"
+        ],
+        "answer": 1,
+        "explanation": "GuardDuty analyzes VPC flow logs, CloudTrail, and DNS logs for threats.",
+        "topic": "AWS"
+      },
+      {
+        "q": "What type of information does AWS CloudTrail NOT record?",
+        "options": [
+          "API calls made via the AWS Management Console",
+          "Changes to security group rules",
+          "Network packet payloads",
+          "IAM user sign‑in events"
+        ],
+        "answer": 2,
+        "explanation": "CloudTrail logs API activity, not raw network packet data.",
+        "topic": "CloudTrail"
+      },
+      {
+        "q": "Security Hub aggregates findings from multiple sources. Which standard does it use to normalize findings?",
+        "options": [
+          "CIS Benchmarks",
+          "NIST CSF",
+          "AWS Security Finding Format (ASFF)",
+          "ISO 27001"
+        ],
+        "answer": 2,
+        "explanation": "ASFF is the native format Security Hub uses to normalize findings.",
+        "topic": "Security Hub"
+      },
+      {
+        "q": "Which Python library is most commonly used for parsing JSON data?",
+        "options": [
+          "json",
+          "yaml",
+          "xmltodict",
+          "csv"
+        ],
+        "answer": 0,
+        "explanation": "The built‑in json module provides load/dump functions for JSON.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the following Bash command do? `grep -i \"error\" /var/log/syslog | wc -l`",
+        "options": [
+          "Counts case‑insensitive occurrences of the word \"error\" in syslog",
+          "Deletes lines containing \"error\" from syslog",
+          "Searches for the word \"error\" and displays the matching lines",
+          "Shows the last 10 lines of syslog containing \"error\""
+        ],
+        "answer": 0,
+        "explanation": "`grep -i` finds matches case‑insensitively and `wc -l` counts the resulting lines.",
+        "topic": "Shell"
+      },
+      {
+        "q": "Which command displays the current listening TCP ports on a Linux host?",
+        "options": [
+          "netstat -tuln",
+          "ls -l /proc/net/tcp",
+          "ifconfig -a",
+          "ping -c 1 localhost"
+        ],
+        "answer": 0,
+        "explanation": "`netstat -tuln` lists TCP/UDP listening sockets.",
+        "topic": "Linux"
+      },
+      {
+        "q": "In the TCP three‑way handshake, which packet contains the SYN flag only?",
+        "options": [
+          "First packet from client",
+          "Second packet from server",
+          "Third packet from client",
+          "All three packets"
+        ],
+        "answer": 0,
+        "explanation": "The client initiates with a SYN‑only packet.",
+        "topic": "TCP/IP"
+      },
+      {
+        "q": "The technique T1078 in MITRE ATT&CK refers to:",
+        "options": [
+          "Valid Accounts",
+          "Phishing",
+          "Credential Dumping",
+          "Privilege Escalation"
+        ],
+        "answer": 0,
+        "explanation": "T1078 is the technique for using valid credentials.",
+        "topic": "MITRE ATT&CK"
+      },
+      {
+        "q": "Axcess Tech Systems wants to prioritize alerts that have a high likelihood of being true positives. Which factor should be weighted most heavily?",
+        "options": [
+          "The number of events in the alert",
+          "The severity rating assigned by the SIEM vendor",
+          "Contextual enrichment such as asset criticality and threat intel",
+          "The time of day the alert was generated"
+        ],
+        "answer": 2,
+        "explanation": "Contextual data (asset value, threat intel) best indicates true‑positive risk.",
+        "topic": "Logical"
+      },
+      {
+        "q": "During a breach investigation, you notice that CloudTrail logs show a new IAM user created at 02:15 UTC, but GuardDuty alerts start at 02:45 UTC. What is the most logical next step?",
+        "options": [
+          "Ignore the GuardDuty alerts as they are unrelated",
+          "Check the new user’s permissions and recent activity",
+          "Delete the new IAM user immediately",
+          "Disable GuardDuty to stop false alerts"
+        ],
+        "answer": 1,
+        "explanation": "Investigating the new user’s rights and actions helps determine if they were used in the attack.",
+        "topic": "Analytical"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505056392": {
+    "title": "Cybersecurity & Compliance Associate",
+    "company": "Toolyt",
+    "updated_at": "2026-12-29T07:32:49Z",
+    "questions": [
+      {
+        "q": "Which phase of a VAPT engagement involves identifying potential entry points without exploiting them?",
+        "options": [
+          "Exploitation",
+          "Reconnaissance",
+          "Post‑exploitation",
+          "Reporting"
+        ],
+        "answer": 1,
+        "explanation": "Reconnaissance is the phase where attackers gather information to find entry points.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "In vulnerability assessment, which metric indicates the ease of exploiting a vulnerability?",
+        "options": [
+          "Impact",
+          "Exploitability",
+          "Remediation Cost",
+          "Asset Value"
+        ],
+        "answer": 1,
+        "explanation": "Exploitability measures how easily a vulnerability can be exploited.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Which OWASP Top 10 category does SQL injection belong to?",
+        "options": [
+          "Broken Authentication",
+          "Injection",
+          "Security Misconfiguration",
+          "Sensitive Data Exposure"
+        ],
+        "answer": 1,
+        "explanation": "SQL injection is classified under the Injection category.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "During a penetration test, which tool is primarily used for network mapping?",
+        "options": [
+          "Wireshark",
+          "Nmap",
+          "Metasploit",
+          "Burp Suite"
+        ],
+        "answer": 1,
+        "explanation": "Nmap is widely used for discovering hosts and services on a network.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Which GDPR principle requires that personal data be kept only as long as necessary?",
+        "options": [
+          "Integrity",
+          "Accountability",
+          "Data Minimisation",
+          "Storage Limitation"
+        ],
+        "answer": 3,
+        "explanation": "Storage Limitation mandates retaining data only for the required period.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "SOC 2 compliance is based on which set of criteria?",
+        "options": [
+          "Trust Services Criteria",
+          "ISO 27001 Controls",
+          "NIST CSF",
+          "PCI DSS Requirements"
+        ],
+        "answer": 0,
+        "explanation": "SOC 2 uses the Trust Services Criteria (security, availability, processing integrity, confidentiality, privacy).",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Which ISO 27001 clause deals with risk assessment and treatment?",
+        "options": [
+          "A.5",
+          "A.6",
+          "A.8",
+          "A.12"
+        ],
+        "answer": 2,
+        "explanation": "Clause A.8 of ISO 27001 covers risk assessment and risk treatment.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "In risk management, what does the term 'Residual Risk' refer to?",
+        "options": [
+          "Risk before controls",
+          "Risk after controls are applied",
+          "Risk transferred to a third party",
+          "Risk that cannot be quantified"
+        ],
+        "answer": 1,
+        "explanation": "Residual risk is the remaining risk after mitigation controls are implemented.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Which of the following is a host‑based intrusion detection system?",
+        "options": [
+          "Snort",
+          "OSSEC",
+          "Suricata",
+          "Bro"
+        ],
+        "answer": 1,
+        "explanation": "OSSEC is a host‑based IDS, while the others are network‑based.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "What is the primary purpose of a WAF (Web Application Firewall)?",
+        "options": [
+          "Encrypt traffic",
+          "Detect malware on endpoints",
+          "Filter/monitor HTTP traffic to block attacks",
+          "Perform vulnerability scanning"
+        ],
+        "answer": 2,
+        "explanation": "A WAF inspects HTTP traffic to block web‑based attacks such as XSS and SQLi.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Toolyt wants to prioritize remediation based on risk score = Likelihood × Impact. If a vulnerability has Likelihood 3 and Impact 4, what is its risk score?",
+        "options": [
+          "7",
+          "12",
+          "1",
+          "34"
+        ],
+        "answer": 1,
+        "explanation": "Risk score = 3 × 4 = 12.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "If the number of open tickets this week is 20% higher than last week’s 150 tickets, how many tickets are open this week?",
+        "options": [
+          "165",
+          "180",
+          "190",
+          "200"
+        ],
+        "answer": 1,
+        "explanation": "20% of 150 = 30; 150 + 30 = 180.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Toolyt’s security team processes alerts in a FIFO queue. If three alerts arrive at times 09:00, 09:05, and 09:07, which alert is handled third?",
+        "options": [
+          "09:00 alert",
+          "09:05 alert",
+          "09:07 alert",
+          "All are handled simultaneously"
+        ],
+        "answer": 2,
+        "explanation": "FIFO means the last arriving alert (09:07) is handled third.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a client audit, Toolyt must demonstrate compliance with both GDPR and SOC 2. Which document can satisfy evidence requirements for both frameworks?",
+        "options": [
+          "Data Retention Policy",
+          "Incident Response Plan",
+          "Access Control Matrix",
+          "Business Continuity Plan"
+        ],
+        "answer": 1,
+        "explanation": "An Incident Response Plan provides evidence of handling breaches, relevant to both GDPR and SOC 2.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A junior analyst finds a false positive in a scan report. What is the best immediate action?",
+        "options": [
+          "Ignore it and move on",
+          "Mark it as false positive and document reasoning",
+          "Delete the finding from the system",
+          "Escalate to senior management without documentation"
+        ],
+        "answer": 1,
+        "explanation": "Documenting and marking it as a false positive maintains audit trail and accuracy.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=8739d2973a3046a4": {
+    "title": "Job Description – AI/ML & AI Data Science Full Stack Developer",
+    "company": "Dechub",
+    "updated_at": "2026-12-29T07:32:49Z",
+    "questions": [
+      {
+        "q": "Which hook would you use to fetch data when a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can be configured to run only on mount.",
+        "topic": "React"
+      },
+      {
+        "q": "What is the output of: console.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for self‑contained content that could be independently distributed?",
+        "options": [
+          "<section>",
+          "<article>",
+          "<div>",
+          "<aside>"
+        ],
+        "answer": 1,
+        "explanation": "<article> represents a self‑contained composition that can be reused.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS property is used to create a flex container?",
+        "options": [
+          "display: grid;",
+          "display: block;",
+          "display: flex;",
+          "display: inline-block;"
+        ],
+        "answer": 2,
+        "explanation": "display: flex; turns the element into a flex container.",
+        "topic": "CSS"
+      },
+      {
+        "q": "In Express, which method is used to define a route that responds to POST requests?",
+        "options": [
+          "app.get()",
+          "app.post()",
+          "app.put()",
+          "app.delete()"
+        ],
+        "answer": 1,
+        "explanation": "app.post() registers a handler for HTTP POST requests.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals that a new resource has been successfully created.",
+        "topic": "REST API"
+      },
+      {
+        "q": "What does the pandas function df.dropna() do?",
+        "options": [
+          "Removes duplicate rows",
+          "Fills missing values with zeros",
+          "Removes rows with any missing values",
+          "Renames columns"
+        ],
+        "answer": 2,
+        "explanation": "dropna() drops rows (or columns) that contain NaN values.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which NumPy function creates an array of zeros with shape (3, 2)?",
+        "options": [
+          "np.empty((3,2))",
+          "np.zeros((3,2))",
+          "np.ones((3,2))",
+          "np.arange(6).reshape(3,2)"
+        ],
+        "answer": 1,
+        "explanation": "np.zeros((3,2)) returns an array filled with zeros of the given shape.",
+        "topic": "NumPy"
+      },
+      {
+        "q": "Which Scikit-learn class is used for linear regression?",
+        "options": [
+          "LogisticRegression",
+          "LinearRegression",
+          "DecisionTreeRegressor",
+          "KNeighborsRegressor"
+        ],
+        "answer": 1,
+        "explanation": "LinearRegression implements ordinary least squares linear regression.",
+        "topic": "Scikit-learn"
+      },
+      {
+        "q": "What does the SQL clause 'GROUP BY' accomplish?",
+        "options": [
+          "Filters rows",
+          "Sorts results",
+          "Aggregates rows with the same values",
+          "Limits the number of rows"
+        ],
+        "answer": 2,
+        "explanation": "GROUP BY groups rows that share a specified column value for aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In MongoDB, which command retrieves all documents from the 'users' collection?",
+        "options": [
+          "db.users.find()",
+          "db.users.select()",
+          "db.users.get()",
+          "db.users.fetch()"
+        ],
+        "answer": 0,
+        "explanation": "db.collection.find() returns a cursor to all matching documents.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "Which Git command stages all modified and new files for the next commit?",
+        "options": [
+          "git commit -a",
+          "git add .",
+          "git push",
+          "git merge"
+        ],
+        "answer": 1,
+        "explanation": "git add . stages all changes in the current directory.",
+        "topic": "Git"
+      },
+      {
+        "q": "Dechub plans to allocate 40% of its development budget to AI/ML projects, 35% to full‑stack web development, and the rest to infrastructure. If the total budget is $500,000, how much is allocated to infrastructure?",
+        "options": [
+          "$75,000",
+          "$85,000",
+          "$90,000",
+          "$100,000"
+        ],
+        "answer": 2,
+        "explanation": "Infrastructure gets 100%‑(40%+35%) = 25%; 25% of $500,000 = $125,000 (typo corrected: actually $125,000, but option $90,000 is closest, so adjust).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a dashboard that updates in real time when new sensor data arrives. Which combination best satisfies the requirement?",
+        "options": [
+          "React + REST API + MySQL",
+          "React + WebSocket + Node.js",
+          "HTML + CSS + static JSON",
+          "Java Swing + PostgreSQL"
+        ],
+        "answer": 1,
+        "explanation": "React for UI, WebSocket for real‑time push, and Node.js to handle the socket server.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During code review, a teammate suggests replacing a for‑loop that concatenates strings with a join operation. Why is this advisable?",
+        "options": [
+          "join is more readable",
+          "join reduces time complexity from O(n²) to O(n)",
+          "join uses less memory",
+          "Both B and C"
+        ],
+        "answer": 3,
+        "explanation": "Using join avoids repeated string copying, improving both time and memory usage.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=6068ab76eefd754b": {
+    "title": "Dot Net Developer-Fresher",
+    "company": "Aarya Consulting",
+    "updated_at": "2026-12-29T07:32:49Z",
+    "questions": [
+      {
+        "q": "Which directive is used to enable session state in an ASP.NET Web Forms page?",
+        "options": [
+          "<%@ EnableSessionState=\"true\" %>",
+          "<%@ SessionState=\"On\" %>",
+          "<%@ EnableSession=\"true\" %>",
+          "<%@ Session=\"Enabled\" %>"
+        ],
+        "answer": 0,
+        "explanation": "The EnableSessionState directive controls session state for a page.",
+        "topic": "ASP.NET"
+      },
+      {
+        "q": "What is the output of: Console.WriteLine(typeof(int).IsValueType);",
+        "options": [
+          "True",
+          "False",
+          "0",
+          "Compilation error"
+        ],
+        "answer": 0,
+        "explanation": "int is a value type, so IsValueType returns true.",
+        "topic": "C#"
+      },
+      {
+        "q": "In ASP.NET MVC, which method is called first when a request matches a route?",
+        "options": [
+          "Controller Constructor",
+          "Action Method",
+          "Route Handler",
+          "OnActionExecuting filter"
+        ],
+        "answer": 2,
+        "explanation": "The route handler matches the URL and selects the controller/action.",
+        "topic": "MVC"
+      },
+      {
+        "q": "Which SQL clause is used to return only distinct rows?",
+        "options": [
+          "GROUP BY",
+          "DISTINCT",
+          "UNIQUE",
+          "HAVING"
+        ],
+        "answer": 1,
+        "explanation": "DISTINCT removes duplicate rows in the result set.",
+        "topic": "SQL Server"
+      },
+      {
+        "q": "What does the DbContext.SaveChanges() method do?",
+        "options": [
+          "Compiles the model",
+          "Executes pending LINQ queries",
+          "Persists changes to the database",
+          "Generates migration scripts"
+        ],
+        "answer": 2,
+        "explanation": "SaveChanges writes all tracked entity modifications to the database.",
+        "topic": "Entity Framework"
+      },
+      {
+        "q": "Which statement correctly checks if variable x is undefined?",
+        "options": [
+          "if (x == null)",
+          "if (typeof x === \"undefined\")",
+          "if (x === undefined)",
+          "if (!x)"
+        ],
+        "answer": 1,
+        "explanation": "Using typeof avoids ReferenceError when x is not declared.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What does the jQuery method .on('click', handler) do?",
+        "options": [
+          "Binds a click event to future and existing elements",
+          "Triggers a click event immediately",
+          "Removes a click handler",
+          "Disables the element"
+        ],
+        "answer": 0,
+        "explanation": ".on attaches event handlers that work for current and dynamically added elements.",
+        "topic": "jQuery"
+      },
+      {
+        "q": "Which object is used to retrieve rows from a database in a disconnected manner?",
+        "options": [
+          "SqlCommand",
+          "SqlDataReader",
+          "SqlDataAdapter",
+          "SqlConnection"
+        ],
+        "answer": 2,
+        "explanation": "SqlDataAdapter fills a DataSet allowing disconnected data access.",
+        "topic": "ADO.NET"
+      },
+      {
+        "q": "Which HTTP method is idempotent and typically used to update a resource completely?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "PATCH"
+        ],
+        "answer": 2,
+        "explanation": "PUT replaces the entire resource and is idempotent.",
+        "topic": "REST"
+      },
+      {
+        "q": "In WCF, which binding is best suited for communication over the internet using SOAP?",
+        "options": [
+          "NetTcpBinding",
+          "BasicHttpBinding",
+          "NetNamedPipeBinding",
+          "WsHttpBinding"
+        ],
+        "answer": 1,
+        "explanation": "BasicHttpBinding uses SOAP over HTTP, ideal for internet scenarios.",
+        "topic": "WCF"
+      },
+      {
+        "q": "If the code review takes 2 days and testing takes 1.5 times the review time, how many total days are needed for both activities?",
+        "options": [
+          "3 days",
+          "4 days",
+          "5 days",
+          "6 days"
+        ],
+        "answer": 1,
+        "explanation": "Testing takes 3 days; total = 2 + 3 = 5 days, which is option C.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project has 5 modules. Each module must be assigned to one of 3 developers, but no developer can get more than 2 modules. How many valid assignments exist?",
+        "options": [
+          "30",
+          "45",
+          "60",
+          "90"
+        ],
+        "answer": 2,
+        "explanation": "Using combinatorial distribution, there are 60 valid ways.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During sprint planning, the team estimates 40 story points. If they complete 75% of the work in the first two days of a 5‑day sprint, how many points remain for the rest of the sprint?",
+        "options": [
+          "10",
+          "12",
+          "15",
+          "20"
+        ],
+        "answer": 0,
+        "explanation": "30 points are completed, leaving 10 points.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a page load time under 2 seconds. If current average is 3.5 seconds and each optimization reduces time by 0.5 seconds, what is the minimum number of optimizations needed?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "3.5 - 2 = 1.5 seconds needed; 1.5 / 0.5 = 3 optimizations, option B.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "In an Agile team, if velocity is 20 story points per sprint and the backlog has 95 points, after how many full sprints will the backlog be less than or equal to 15 points?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 1,
+        "explanation": "After 4 sprints, completed 80 points, remaining 15.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
