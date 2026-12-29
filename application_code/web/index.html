@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Quantum Learnings — Placement, Training &amp; Assessment Portal</title>
-  <link rel="stylesheet" href="/styles.css?v=29" />
+  <link rel="stylesheet" href="/styles.css?v=33" />
 </head>
 <body>
 
@@ -328,10 +328,20 @@
               <span id="studentUpdatedAt" style="font-size:0.8rem;color:var(--muted);"></span>
             </div>
             <div class="filter-bar">
-              <input id="stuSearchInput" type="text" placeholder="Search job title or company..." oninput="renderStudentCards()" />
+              <input id="stuSearchInput" type="text" placeholder="Search job title, company, or skill..." oninput="renderStudentCards()" />
               <select id="stuCityFilter" onchange="renderStudentCards()"><option value="">All Cities</option></select>
               <select id="stuRoleFilter" onchange="renderStudentCards()"><option value="">All Roles</option></select>
+              <select id="stuMatchFilter" onchange="renderStudentCards()">
+                <option value="0">All Match %</option>
+                <option value="50">Match ≥ 50%</option>
+                <option value="70">Strong Match ≥ 70%</option>
+              </select>
+              <select id="stuSortFilter" onchange="renderStudentCards()">
+                <option value="newest">Sort: Newest</option>
+                <option value="match">Sort: Best Match %</option>
+              </select>
             </div>
+            <div id="stuMatchHint" style="font-size:0.76rem;color:var(--muted);margin-top:6px;"></div>
           </div>
           <div id="studentCardsGrid" class="cards-grid"></div>
         </section>
@@ -374,9 +384,12 @@
         <section id="stu-tab-applications" class="hidden">
           <div id="stuAppsResultBanner" class="alert" style="margin-top:0;margin-bottom:14px;"></div>
           <div id="stuTopicPieCard" class="panel-card">
-            <div class="panel-header" style="margin-bottom:10px;">
-              <h2>📊 Topic Assessments Overview</h2>
-              <span style="font-size:0.78rem;color:var(--muted);">Topics only (excludes job tests)</span>
+            <div class="panel-header" style="margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h2>📊 Topic Assessments Overview</h2>
+                <span style="font-size:0.78rem;color:var(--muted);">Topics only (excludes job tests)</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-practice-weak" onclick="openWeakTopicPractice()">🎯 Practice Weak Topics</button>
             </div>
             <div id="stuTopicPieBody"><p style="color:var(--muted);margin:0;">Loading topic performance...</p></div>
           </div>
@@ -399,10 +412,14 @@
             </div>
           </div>
           <div class="panel-card">
-            <div class="panel-header"><h2>✅ Job Applications &amp; Uploaded Proofs</h2></div>
+            <div class="panel-header">
+              <h2>✅ Placement Funnel &amp; Applications</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentApplications()">↻ Refresh</button>
+            </div>
+            <div id="stuFunnelBar" class="funnel-bar"></div>
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>Date</th><th>Job Title</th><th>Company</th><th>Status</th><th>Proof</th></tr></thead>
+                <thead><tr><th>Date</th><th>Job Title</th><th>Company</th><th>Stage</th><th>Proof</th></tr></thead>
                 <tbody id="stuAppsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
               </table>
             </div>
@@ -1387,8 +1404,10 @@
       </div>
       <div id="assessScoreBanner" class="alert" style="margin-top:0;margin-bottom:14px;"></div>
       <div id="assessBody"></div>
-      <div id="assessFooter" class="hidden" style="display:flex;gap:10px;margin-top:16px;">
+      <div id="assessFooter" class="hidden" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center;">
         <button id="assessSubmitBtn" type="button" class="btn btn-primary" onclick="submitAssessment()">Submit Assessment</button>
+        <button id="assessPracticeRefreshBtn" type="button" class="btn btn-outline hidden" onclick="openWeakTopicPractice()">↻ New Practice Set</button>
+        <span id="assessPracticeScore" class="hidden" style="font-size:0.86rem;font-weight:700;color:var(--text);margin-left:auto;"></span>
       </div>
     </div>
   </div>
@@ -1507,7 +1526,7 @@
 
   <script src="/js/core.js?v=29"></script>
   <script src="/js/auth.js?v=31"></script>
-  <script src="/js/student.js?v=24"></script>
+  <script src="/js/student.js?v=33"></script>
   <script src="/js/faculty.js?v=32"></script>
   <script src="/js/hr.js?v=29"></script>
   <script src="/js/admin.js?v=31"></script>

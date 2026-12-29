@@ -374,6 +374,123 @@ function parseJobTimestampMs(job) {
   return Number.isNaN(ms) ? 0 : ms;
 }
 
+const FUNNEL_STAGE_RANKS = {
+  Viewed: 1,
+  "Prep Opened": 2,
+  "Assessment Taken": 3,
+  Applied: 4,
+  Shortlisted: 5,
+  Interview: 6,
+  Offered: 7,
+  Rejected: 0,
+};
+
+const SKILL_TOKEN_ALIASES = {
+  js: "javascript",
+  ts: "typescript",
+  py: "python",
+  node: "node.js",
+  nodejs: "node.js",
+  react: "react",
+  reactjs: "react",
+  "react.js": "react",
+  postgres: "postgresql",
+  mssql: "sql server",
+  powerbi: "power bi",
+  "ms power bi": "power bi",
+  "ms excel": "excel",
+  "advanced excel": "excel",
+  "amazon web services": "aws",
+  "microsoft azure": "azure",
+  "google cloud": "gcp",
+  ml: "machine learning",
+  ai: "ai / genai",
+  genai: "ai / genai",
+  "generative ai": "ai / genai",
+  "artificial intelligence": "ai / genai",
+  dsa: "data structures",
+  cpp: "c++",
+  html5: "html",
+  css3: "css",
+  k8s: "kubernetes",
+  github: "git",
+  "rest api": "rest apis",
+  restful: "rest apis",
+  sklearn: "scikit-learn",
+  mongo: "mongodb",
+  "core java": "java",
+  springboot: "spring boot",
+};
+
+function tokenizeSkills(raw) {
+  const stop = new Set(["and", "or", "with", "in", "of", "for", "to", "a", "an", "the", "good", "strong", "knowledge", "experience", "basic", "skills", "tools", "etc", "n/a", "none", "-", "fresher"]);
+  const out = new Map();
+  for (const part of String(raw || "").split(/[,;|/•\n]+/)) {
+    const cleaned = part.trim().replace(/^[•\-–*\s]+|[.\s]+$/g, "");
+    if (!cleaned || cleaned.length > 40) continue;
+    const low = cleaned.toLowerCase();
+    if (stop.has(low) || (cleaned.length < 2 && low !== "c")) continue;
+    const key = SKILL_TOKEN_ALIASES[low] || low;
+    if (!out.has(key)) out.set(key, cleaned);
+  }
+  return out;
+}
+
+function makeJobKey(applyUrl, title, company) {
+  const u = String(applyUrl || "").trim().toLowerCase().replace(/\/+$/, "");
+  if (u) return u.slice(0, 180);
+  return `${String(company || "").trim().toLowerCase()}|${String(title || "").trim().toLowerCase()}`.slice(0, 180);
+}
+
+function computeJobMatch(student, job) {
+  if (!student) return { match_score: null, matched_skills: [], missing_skills: [], location_match: false };
+  const stuSkills = tokenizeSkills(`${student.skills || ""}, ${student.stream || ""}`);
+  const stuLoc = String(student.location || "").trim().toLowerCase();
+  const jobLoc = String(job.location || "").trim().toLowerCase();
+  const jobSkills = tokenizeSkills(job.required_skills || job.tech_category || "");
+  const jobHay = `${job.title || ""} ${job.tech_category || ""} ${job.required_skills || ""}`.toLowerCase();
+
+  const matched = [];
+  const missing = [];
+  for (const [k, label] of jobSkills.entries()) {
+    let hit = stuSkills.has(k);
+    if (!hit && k.length >= 3) {
+      for (const sk of stuSkills.keys()) {
+        if (sk.length >= 3 && (sk.includes(k) || k.includes(sk))) {
+          hit = true;
+          break;
+        }
+      }
+    }
+    if (hit) matched.push(label);
+    else missing.push(label);
+  }
+
+  // Also check if any student skill appears in the job title/category when jobSkills is sparse
+  if (!matched.length && jobSkills.size <= 2) {
+    for (const [sk, label] of stuSkills.entries()) {
+      if (sk.length >= 3 && jobHay.includes(sk)) matched.push(label);
+    }
+  }
+
+  const totalSkills = Math.max(1, jobSkills.size);
+  const skillRatio = jobSkills.size > 0
+    ? Math.min(1, matched.length / totalSkills)
+    : (matched.length > 0 ? 0.65 : 0.35);
+
+  const isRemote = /remote|wfh|work from home|pan india|anywhere/.test(jobLoc);
+  const locTokens = stuLoc.split(/[,;/\s]+/).filter((t) => t.length >= 3);
+  const locationMatch = isRemote || (locTokens.length > 0 && locTokens.some((t) => jobLoc.includes(t)));
+
+  const score = Math.round(skillRatio * 80 + (locationMatch ? 20 : 0));
+  return {
+    match_score: Math.max(5, Math.min(100, stuSkills.size > 0 || locTokens.length > 0 ? score : 0)),
+    matched_skills: matched.slice(0, 6),
+    missing_skills: missing.slice(0, 4),
+    location_match: locationMatch,
+  };
+}
+
 
 
 export {
@@ -416,4 +533,7 @@ export {
   shuffleArray,
   parseRepoMcqRows,
   parseJobTimestampMs,
+  FUNNEL_STAGE_RANKS,
+  makeJobKey,
+  computeJobMatch,
 };

@@ -2,6 +2,9 @@ import {
   DEFAULT_WEBAPP_URL,
   DEFAULT_PROOF_FOLDER_ID,
   SHEET_TABS,
+  FUNNEL_STAGE_RANKS,
+  makeJobKey,
+  shuffleArray,
   getIstParts,
   getIstWeekKey,
   istNowStr,
@@ -18,6 +21,7 @@ import {
   sheetsUpdateValues,
   ensureSheetTab,
   fetchGithubJsonFile,
+  pickMcqsForTopic,
 } from "../lib/sheets.js";
 import { isD1Enabled, bgMirror, ensureGeoTables, getBatchRowsHybrid } from "../lib/db.js";
 
@@ -71,10 +75,23 @@ export async function handleStudentRoutes(context, url, path, cfg) {
       }
 
       if (isD1Enabled(env)) {
-        await env.DB.prepare(
-          `INSERT INTO student_applications (applied_at, student_email, student_name, batch, donor, job_title, company, apply_url, proof_url, assessment_score, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', '', 'Applied')`
-        ).bind(istNow, stuEmail, stuProfile.name || "", stuProfile.batch || "", stuProfile.donor || "", jobTitle, company, applyUrl).run();
+        await ensureGeoTables(env);
+        const jKey = makeJobKey(applyUrl, jobTitle, company);
+        const appliedRank = FUNNEL_STAGE_RANKS.Applied;
+        await env.DB.batch([
+          env.DB.prepare(
+            `INSERT INTO student_applications (applied_at, student_email, student_name, batch, donor, job_title, company, apply_url, proof_url, assessment_score, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', '', 'Applied')`
+          ).bind(istNow, stuEmail, stuProfile.name || "", stuProfile.batch || "", stuProfile.donor || "", jobTitle, company, applyUrl),
+          env.DB.prepare(
+            `INSERT INTO student_job_funnel (student_email, job_key, job_title, company, apply_url, stage, stage_rank, updated_at)
+             VALUES (?, ?, ?, ?, ?, 'Applied', ?, ?)
+             ON CONFLICT(student_email, job_key) DO UPDATE SET
+               stage = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage ELSE student_job_funnel.stage END,
+               stage_rank = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage_rank ELSE student_job_funnel.stage_rank END,
+               updated_at = excluded.updated_at`
+          ).bind(stuEmail.toLowerCase(), jKey, jobTitle, company, applyUrl, appliedRank, istNow),
+        ]);
       }
 
       const studentPayload = {
@@ -449,6 +466,22 @@ export async function handleStudentRoutes(context, url, path, cfg) {
           .bind(now, asmId, asmType, title, topicOrCompany, sEmail, stuName, stuBatch, stuDonor, score, total, pct, status)
           .run();
 
+        if (auth.email && String(asmType).toLowerCase() === "job") {
+          try {
+            await ensureGeoTables(env);
+            const cleanTitle = String(title || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+            const jKey = makeJobKey(body.apply_url || "", cleanTitle, topicOrCompany);
+            await env.DB.prepare(
+              `INSERT INTO student_job_funnel (student_email, job_key, job_title, company, apply_url, stage, stage_rank, updated_at)
+               VALUES (?, ?, ?, ?, ?, 'Assessment Taken', ?, ?)
+               ON CONFLICT(student_email, job_key) DO UPDATE SET
+                 stage = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage ELSE student_job_funnel.stage END,
+                 stage_rank = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage_rank ELSE student_job_funnel.stage_rank END,
+                 updated_at = excluded.updated_at`
+            ).bind(auth.email.toLowerCase(), jKey, cleanTitle, topicOrCompany, String(body.apply_url || "").trim(), FUNNEL_STAGE_RANKS["Assessment Taken"], now).run();
+          } catch { /* non-fatal funnel update */ }
+        }
+
         if (env.GOOGLE_SERVICE_ACCOUNT_JSON) {
           bgMirror(
             context,
@@ -509,6 +542,7 @@ export async function handleStudentRoutes(context, url, path, cfg) {
           env.DB.prepare("SELECT * FROM assessment_results WHERE student_email = ? ORDER BY id DESC").bind(email).all(),
         ]);
         const applications = (appRes.results || []).map((r) => ({
+          id: r.id,
           applied_at: r.applied_at,
           job_title: r.job_title,
           company: r.company,
@@ -798,6 +832,255 @@ export async function handleStudentRoutes(context, url, path, cfg) {
       ]);
 
       return jsonResponse({ ok: true, week_key: weekKey, message: `Anonymous feedback submitted for ${batchName} (${weekKey}). Your identity is completely concealed.` });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // STUDENT PLACEMENT FUNNEL (4.1)
+  // =========================================================================
+  if (path === "/api/student/funnel" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student") return jsonResponse({ ok: false, error: "Student access required" }, 401);
+    const counts = {
+      Viewed: 0,
+      "Prep Opened": 0,
+      "Assessment Taken": 0,
+      Applied: 0,
+      Shortlisted: 0,
+      Interview: 0,
+      Offered: 0,
+      Rejected: 0,
+    };
+    if (!auth.email || !isD1Enabled(env)) {
+      return jsonResponse({ ok: true, counts, items: [] });
+    }
+    try {
+      await ensureGeoTables(env);
+      const stuEmail = auth.email.toLowerCase();
+      const [funRes, appRes] = await Promise.all([
+        env.DB.prepare("SELECT job_key, job_title, company, apply_url, stage, stage_rank, updated_at FROM student_job_funnel WHERE student_email = ? ORDER BY updated_at DESC LIMIT 200")
+          .bind(stuEmail).all(),
+        env.DB.prepare("SELECT status, COUNT(*) as cnt FROM student_applications WHERE LOWER(student_email) = ? GROUP BY status")
+          .bind(stuEmail).all(),
+      ]);
+      const items = funRes.results || [];
+      for (const it of items) {
+        if (it.stage in counts) counts[it.stage]++;
+      }
+      // Ensure Applied / later stages from student_applications are reflected even for legacy rows
+      let appTotal = 0;
+      for (const a of appRes.results || []) {
+        const st = String(a.status || "Applied");
+        appTotal += Number(a.cnt || 0);
+        if (st in counts && counts[st] === 0) counts[st] = Number(a.cnt || 0);
+      }
+      if (counts.Applied < appTotal && items.length === 0) counts.Applied = appTotal;
+      return jsonResponse({ ok: true, counts, items });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/student/funnel" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student" || !auth.email) {
+      return jsonResponse({ ok: false, error: "Individual student login required." }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: true, skipped: true });
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const stage = String(body.stage || "Viewed").trim();
+      if (!(stage in FUNNEL_STAGE_RANKS)) {
+        return jsonResponse({ ok: false, error: "Invalid funnel stage." }, 400);
+      }
+      const title = String(body.title || "").trim();
+      const company = String(body.company || "").trim();
+      const applyUrl = String(body.apply_url || "").trim();
+      const jKey = makeJobKey(applyUrl, title, company);
+      const stuEmail = auth.email.toLowerCase();
+      const now = istNowStr();
+      const rank = FUNNEL_STAGE_RANKS[stage];
+      const force = Boolean(body.force);
+
+      if (force) {
+        await env.DB.prepare(
+          `INSERT INTO student_job_funnel (student_email, job_key, job_title, company, apply_url, stage, stage_rank, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(student_email, job_key) DO UPDATE SET
+             stage = excluded.stage,
+             stage_rank = excluded.stage_rank,
+             updated_at = excluded.updated_at`
+        ).bind(stuEmail, jKey, title, company, applyUrl, stage, rank, now).run();
+      } else {
+        await env.DB.prepare(
+          `INSERT INTO student_job_funnel (student_email, job_key, job_title, company, apply_url, stage, stage_rank, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(student_email, job_key) DO UPDATE SET
+             stage = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage ELSE student_job_funnel.stage END,
+             stage_rank = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage_rank ELSE student_job_funnel.stage_rank END,
+             updated_at = excluded.updated_at`
+        ).bind(stuEmail, jKey, title, company, applyUrl, stage, rank, now).run();
+      }
+      return jsonResponse({ ok: true, job_key: jKey, stage });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/student/application-status" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student" || !auth.email) {
+      return jsonResponse({ ok: false, error: "Individual student login required." }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const appId = Number(body.id || 0);
+      const status = String(body.status || "").trim();
+      const allowed = ["Applied", "Shortlisted", "Interview", "Offered", "Rejected"];
+      if (!appId || !allowed.includes(status)) {
+        return jsonResponse({ ok: false, error: "Valid application id and status are required." }, 400);
+      }
+      const stuEmail = auth.email.toLowerCase();
+      const appRow = await env.DB.prepare(
+        "SELECT id, job_title, company, apply_url FROM student_applications WHERE id = ? AND LOWER(student_email) = ? LIMIT 1"
+      ).bind(appId, stuEmail).first();
+      if (!appRow) {
+        return jsonResponse({ ok: false, error: "Application not found." }, 404);
+      }
+      const now = istNowStr();
+      const jKey = makeJobKey(appRow.apply_url, appRow.job_title, appRow.company);
+      const rank = FUNNEL_STAGE_RANKS[status] ?? 4;
+      await env.DB.batch([
+        env.DB.prepare("UPDATE student_applications SET status = ? WHERE id = ?").bind(status, appId),
+        env.DB.prepare(
+          `INSERT INTO student_job_funnel (student_email, job_key, job_title, company, apply_url, stage, stage_rank, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(student_email, job_key) DO UPDATE SET
+             stage = excluded.stage,
+             stage_rank = excluded.stage_rank,
+             updated_at = excluded.updated_at`
+        ).bind(stuEmail, jKey, appRow.job_title || "", appRow.company || "", appRow.apply_url || "", status, rank, now),
+      ]);
+      return jsonResponse({ ok: true, id: appId, status });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // ADAPTIVE WEAK-TOPIC PRACTICE QUIZ (4.3) — Untimed, unscored, instant feedback
+  // =========================================================================
+  if (path === "/api/student/practice-weak-topics" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student") return jsonResponse({ ok: false, error: "Student access required" }, 401);
+    try {
+      let body = {};
+      try { body = await request.json(); } catch { body = {}; }
+      const targetCount = Math.min(15, Math.max(5, Number(body.count) || 10));
+      const requestedTopics = Array.isArray(body.topics)
+        ? body.topics.map((t) => String(t || "").trim()).filter(Boolean)
+        : [];
+
+      let targetTopics = requestedTopics.slice(0, 5);
+      let isWeakDetected = false;
+
+      if (isD1Enabled(env) && !targetTopics.length && auth.email) {
+        const resRes = await env.DB.prepare(
+          "SELECT title, topic_or_company, assessment_type, percentage FROM assessment_results WHERE LOWER(student_email) = ? AND LOWER(COALESCE(assessment_type, '')) != 'job' ORDER BY id DESC LIMIT 100"
+        ).bind(auth.email.toLowerCase()).all();
+        const topicScores = new Map();
+        for (const r of resRes.results || []) {
+          const tName = String(r.topic_or_company || r.title || "").trim();
+          if (!tName) continue;
+          const pct = Number(r.percentage || 0);
+          const cur = topicScores.get(tName) || { sum: 0, cnt: 0 };
+          cur.sum += pct;
+          cur.cnt++;
+          topicScores.set(tName, cur);
+        }
+        const ranked = [...topicScores.entries()]
+          .map(([topic, s]) => ({ topic, avg: s.sum / s.cnt }))
+          .sort((a, b) => a.avg - b.avg);
+        const weakOnes = ranked.filter((x) => x.avg < 60).map((x) => x.topic);
+        if (weakOnes.length) {
+          targetTopics = weakOnes.slice(0, 4);
+          isWeakDetected = true;
+        } else if (ranked.length) {
+          targetTopics = ranked.slice(0, 3).map((x) => x.topic);
+        }
+      }
+
+      if (!targetTopics.length) {
+        targetTopics = ["Python", "SQL", "Data Analytics"];
+      }
+
+      const pool = [];
+      const seenQ = new Set();
+      const pushUnique = (qObj, topicLabel) => {
+        if (!qObj || !qObj.q || !Array.isArray(qObj.options) || qObj.options.length !== 4) return;
+        const ans = Number(qObj.answer);
+        if (![0, 1, 2, 3].includes(ans)) return;
+        const key = String(qObj.q).trim().toLowerCase();
+        if (seenQ.has(key)) return;
+        seenQ.add(key);
+        pool.push({
+          topic: qObj.topic || topicLabel,
+          q: String(qObj.q).trim(),
+          options: qObj.options.map((o) => String(o).trim()),
+          answer: ans,
+          explanation: String(qObj.explanation || "").trim(),
+        });
+      };
+
+      // Fast path: draw matching MCQs from D1 cached assessments first
+      if (isD1Enabled(env)) {
+        const asmRows = await env.DB.prepare(
+          "SELECT subject, topic, title, questions_json FROM assessments ORDER BY rowid DESC LIMIT 60"
+        ).all();
+        const topicLowers = targetTopics.map((t) => t.toLowerCase());
+        for (const a of asmRows.results || []) {
+          const hay = `${a.subject || ""} ${a.topic || ""} ${a.title || ""}`.toLowerCase();
+          const matchedTopic = targetTopics.find((t, idx) => hay.includes(topicLowers[idx]));
+          if (!matchedTopic) continue;
+          try {
+            const qs = JSON.parse(a.questions_json || "[]");
+            for (const qObj of shuffleArray(Array.isArray(qs) ? qs : [])) {
+              pushUnique(qObj, matchedTopic);
+            }
+          } catch { /* skip malformed JSON */ }
+        }
+      }
+
+      // Top up from Central MCQ Bank Sheets if we still need questions
+      if (pool.length < targetCount && env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+        try {
+          const accessToken = await getGoogleAccessToken(env);
+          const perTopic = Math.max(4, Math.ceil((targetCount - pool.length) / targetTopics.length) + 2);
+          for (const t of targetTopics.slice(0, 3)) {
+            if (pool.length >= targetCount * 2) break;
+            const picked = await pickMcqsForTopic(env, t, t, perTopic, accessToken);
+            for (const qObj of picked.questions || []) {
+              pushUnique(qObj, t);
+            }
+          }
+        } catch { /* fall back to D1 pool */ }
+      }
+
+      const selected = shuffleArray(pool).slice(0, targetCount);
+      return jsonResponse({
+        ok: true,
+        mode: "practice",
+        weak_detected: isWeakDetected,
+        topics: targetTopics,
+        count: selected.length,
+        questions: selected,
+        source: pool.length > 0 ? "Adaptive Bank" : "Empty",
+      });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
     }

@@ -315,3 +315,17 @@ CREATE TABLE IF NOT EXISTS batch_daily_photos (
 );
 CREATE INDEX IF NOT EXISTS idx_bdp_date_batch ON batch_daily_photos(att_date, batch_name);
 CREATE INDEX IF NOT EXISTS idx_bdp_donor_date ON batch_daily_photos(donor, att_date);
+
+-- Student Placement Funnel (tracks Viewed -> Prep Opened -> Assessment Taken -> Applied -> Shortlisted -> Interview -> Offered)
+CREATE TABLE IF NOT EXISTS student_job_funnel (
+  student_email TEXT NOT NULL,
+  job_key TEXT NOT NULL,
+  job_title TEXT,
+  company TEXT,
+  apply_url TEXT,
+  stage TEXT NOT NULL DEFAULT 'Viewed',
+  stage_rank INTEGER NOT NULL DEFAULT 1,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (student_email, job_key)
+);
+CREATE INDEX IF NOT EXISTS idx_funnel_stu ON student_job_funnel(student_email);

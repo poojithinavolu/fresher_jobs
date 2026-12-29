@@ -1491,3 +1491,164 @@ input:focus, select:focus, textarea:focus {
     min-width: 0 !important;
   }
 }
+
+/* =========================================================
+   4.1 SMART JOB MATCHING & PLACEMENT FUNNEL
+   ========================================================= */
+.match-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.match-pill.match-high {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+.match-pill.match-med {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.match-pill.match-low {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+.job-match-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 0.71rem;
+  line-height: 1.3;
+}
+.skill-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+}
+.skill-chip.matched {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+.skill-chip.missing {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+.funnel-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+.funnel-stage-pill.stage-offered { background: #dcfce7; color: #166534; border-color: #86efac; }
+.funnel-stage-pill.stage-interview,
+.funnel-stage-pill.stage-shortlisted { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+.funnel-stage-pill.stage-rejected { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+.funnel-bar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(84px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.funnel-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.funnel-step.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+.funnel-step.highlight {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+.funnel-step strong {
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+.funnel-step span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.app-stage-select {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* =========================================================
+   4.3 ADAPTIVE PRACTICE MODE
+   ========================================================= */
+.practice-exp-box {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border-left: 3px solid #3b82f6;
+  font-size: 0.8rem;
+  color: #334155;
+  line-height: 1.45;
+}
+.practice-exp-box.correct { border-left-color: #16a34a; background: #f0fdf4; color: #166534; }
+.practice-exp-box.wrong { border-left-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.mcq-topic-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #3730a3;
+  margin-bottom: 6px;
+}
+.mcq-opt.opt-correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #166534; font-weight: 700; }
+.mcq-opt.opt-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+.btn-practice-weak {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  border: none;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+}
+.btn-practice-weak:hover { filter: brightness(1.06); }
+@media (max-width: 720px) {
+  .funnel-bar { grid-template-columns: repeat(7, 92px); }
+}

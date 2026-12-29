@@ -1,6 +1,7 @@
-import { SEVENTY_TWO_HOURS_MS, jsonResponse, parseJobTimestampMs } from "../lib/config.js";
-import { resolveRole, githubHeaders } from "../lib/auth.js";
+import { SEVENTY_TWO_HOURS_MS, jsonResponse, parseJobTimestampMs, makeJobKey, computeJobMatch } from "../lib/config.js";
+import { resolveAuth, resolveRole, githubHeaders } from "../lib/auth.js";
 import { fetchGithubJsonFile } from "../lib/sheets.js";
+import { isD1Enabled, ensureGeoTables } from "../lib/db.js";
 import { buildHotTopicDetail, getSampleSubtopics } from "../lib/hot_topics_map.js";
 
 export async function handleHrRoutes(context, url, path, cfg) {
@@ -131,7 +132,8 @@ export async function handleHrRoutes(context, url, path, cfg) {
 
 
   if (path === "/api/jobs" && request.method === "GET") {
-    const role = await resolveRole(request, env);
+    const auth = await resolveAuth(request, env);
+    const role = auth.role;
     if (!role) {
       return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
     }
@@ -160,6 +162,25 @@ export async function handleHrRoutes(context, url, path, cfg) {
     const rawJobs = Array.isArray(fileRes.data.jobs) ? fileRes.data.jobs : [];
 
     if (isStudentView) {
+      let stuProfile = null;
+      const funnelMap = new Map();
+      if (role === "student" && auth.email && isD1Enabled(env)) {
+        try {
+          await ensureGeoTables(env);
+          const stuEmail = auth.email.toLowerCase();
+          const [profRow, funRes] = await Promise.all([
+            env.DB.prepare("SELECT skills, stream, location FROM students WHERE LOWER(email) = ? LIMIT 1").bind(stuEmail).first(),
+            env.DB.prepare("SELECT job_key, stage FROM student_job_funnel WHERE student_email = ?").bind(stuEmail).all().catch(() => ({ results: [] })),
+          ]);
+          stuProfile = profRow || null;
+          for (const f of funRes.results || []) {
+            if (f.job_key && f.stage) funnelMap.set(f.job_key, f.stage);
+          }
+        } catch {
+          // non-fatal enrichment
+        }
+      }
+
       const nowMs = Date.now();
       const freshJobs = rawJobs
         .filter((j) => {
@@ -171,28 +192,38 @@ export async function handleHrRoutes(context, url, path, cfg) {
           if (newDiff !== 0) return newDiff;
           return parseJobTimestampMs(b) - parseJobTimestampMs(a);
         })
-        .map((j) => ({
-          is_new: Boolean(j.is_new),
-          title: j.title || "",
-          company: j.company || "",
-          location: j.location || "",
-          tech_category: j.tech_category || "",
-          site: j.site || "",
-          date_posted: j.date_posted || "",
-          uploaded_at: j.uploaded_at || "",
-          experience_range: j.experience_range || "Fresher",
-          salary: j.salary || "",
-          required_skills: j.required_skills || "",
-          apply_url: j.apply_url || "",
-          prep_url: j.prep_url || "",
-          applicant_sheet_id: j.applicant_sheet_id || "",
-          applicant_sheet_url: j.applicant_sheet_url || "",
-          has_assessment: Boolean(j.has_assessment),
-        }));
+        .map((j) => {
+          const jKey = makeJobKey(j.apply_url, j.title, j.company);
+          const match = computeJobMatch(stuProfile, j);
+          return {
+            is_new: Boolean(j.is_new),
+            title: j.title || "",
+            company: j.company || "",
+            location: j.location || "",
+            tech_category: j.tech_category || "",
+            site: j.site || "",
+            date_posted: j.date_posted || "",
+            uploaded_at: j.uploaded_at || "",
+            experience_range: j.experience_range || "Fresher",
+            salary: j.salary || "",
+            required_skills: j.required_skills || "",
+            apply_url: j.apply_url || "",
+            prep_url: j.prep_url || "",
+            applicant_sheet_id: j.applicant_sheet_id || "",
+            applicant_sheet_url: j.applicant_sheet_url || "",
+            has_assessment: Boolean(j.has_assessment),
+            match_score: match.match_score,
+            matched_skills: match.matched_skills,
+            missing_skills: match.missing_skills,
+            location_match: match.location_match,
+            funnel_stage: funnelMap.get(jKey) || "",
+          };
+        });
 
       return jsonResponse({
         ok: true,
         role,
+        has_profile_match: Boolean(stuProfile && (stuProfile.skills || stuProfile.location)),
         updated_at: fileRes.data.updated_at || null,
         count: freshJobs.length,
         jobs: freshJobs,

@@ -13,6 +13,7 @@ async function ensureGeoTables(env) {
       env.DB.prepare("SELECT 1 FROM weekly_feedback LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM admin_users LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM batch_daily_photos LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM student_job_funnel LIMIT 1"),
     ]);
     _geoTablesReady = true;
     return;
@@ -215,6 +216,20 @@ async function ensureGeoTables(env) {
     ),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_bdp_date_batch ON batch_daily_photos(att_date, batch_name)`),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_bdp_donor_date ON batch_daily_photos(donor, att_date)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS student_job_funnel (
+        student_email TEXT NOT NULL,
+        job_key TEXT NOT NULL,
+        job_title TEXT,
+        company TEXT,
+        apply_url TEXT,
+        stage TEXT NOT NULL DEFAULT 'Viewed',
+        stage_rank INTEGER NOT NULL DEFAULT 1,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (student_email, job_key)
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_funnel_stu ON student_job_funnel(student_email)`),
   ]);
   _geoTablesReady = true;
 }

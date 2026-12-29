@@ -99,6 +99,16 @@ async function loadStudentJobs() {
     document.getElementById("stuCityFilter").innerHTML = `<option value="">All Cities</option>${cities.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}`;
     document.getElementById("stuRoleFilter").innerHTML = `<option value="">All Roles</option>${roles.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join("")}`;
 
+    const hintEl = document.getElementById("stuMatchHint");
+    if (hintEl) {
+      if (data.has_profile_match) {
+        const strong = studentJobsCache.filter((j) => Number(j.match_score || 0) >= 70).length;
+        hintEl.innerHTML = `✨ Smart Match active from your profile skills &amp; city — <strong>${strong}</strong> strong match${strong === 1 ? "" : "es"} (≥70%).`;
+      } else {
+        hintEl.innerHTML = `💡 Add your <strong>skills</strong> and <strong>preferred city</strong> in <em>My Profile</em> to unlock personalized Skill Match %.`;
+      }
+    }
+
     renderStudentCards();
     document.getElementById("stuDashJobsPreview").innerHTML = studentJobsCache.length
       ? studentJobsCache
@@ -130,16 +140,40 @@ async function loadStudentJobs() {
 }
 
 function buildJobCardHtml(j) {
+  const hasMatch = typeof j.match_score === "number" && Number.isFinite(j.match_score);
+  const matchCls = hasMatch
+    ? j.match_score >= 70 ? "match-high" : j.match_score >= 40 ? "match-med" : "match-low"
+    : "";
+  const matchBadge = hasMatch
+    ? `<span class="match-pill ${matchCls}" title="Skill &amp; location match against your profile">${j.match_score}% match</span>`
+    : "";
+  const stageSlug = String(j.funnel_stage || "").toLowerCase().replace(/\s+/g, "-");
+  const stageBadge = j.funnel_stage
+    ? `<span class="funnel-stage-pill stage-${esc(stageSlug)}">${esc(j.funnel_stage)}</span>`
+    : "";
+  const matchedChips = (Array.isArray(j.matched_skills) ? j.matched_skills : []).slice(0, 3)
+    .map((s) => `<span class="skill-chip matched">✓ ${esc(s)}</span>`).join("");
+  const missingChips = (Array.isArray(j.missing_skills) ? j.missing_skills : []).slice(0, 2)
+    .map((s) => `<span class="skill-chip missing">+ ${esc(s)}</span>`).join("");
+  const skillStrip = matchedChips || missingChips
+    ? `<div class="job-match-strip">${matchedChips}${missingChips}</div>`
+    : "";
+
   return `
     <div class="job-card">
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-          <span class="badge badge-info">${esc(j.tech_category || "Fresher")}</span>
-          ${j.is_new ? '<span class="badge badge-success">NEW</span>' : ""}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <span class="badge badge-info">${esc(j.tech_category || "Fresher")}</span>
+            ${j.is_new ? '<span class="badge badge-success">NEW</span>' : ""}
+            ${stageBadge}
+          </div>
+          ${matchBadge}
         </div>
         <h3>${esc(j.title)}</h3>
         <div class="job-company">${esc(j.company)}</div>
-        <div class="job-meta">📍 ${esc(j.location || "India")} · 💼 ${esc(j.experience_range || "Fresher")}</div>
+        <div class="job-meta">📍 ${esc(j.location || "India")}${j.location_match ? " · 🎯 City Match" : ""} · 💼 ${esc(j.experience_range || "Fresher")}</div>
+        ${skillStrip}
       </div>
       <div class="job-actions">
         <a class="btn-card" target="_blank" rel="noopener" href="${esc(j.apply_url)}"
@@ -148,7 +182,11 @@ function buildJobCardHtml(j) {
            data-company="${esc(j.company || "")}"
            data-url="${esc(j.apply_url || "")}"
            onclick="trackJobApply(this)">Apply Now ↗</a>
-        ${j.prep_url ? `<a class="btn-card" target="_blank" rel="noopener" href="${esc(j.prep_url)}">Interview Prep 📄</a>` : `<span class="btn-card" style="opacity:0.5;cursor:default;">Prep N/A</span>`}
+        ${j.prep_url ? `<a class="btn-card" target="_blank" rel="noopener" href="${esc(j.prep_url)}"
+           data-title="${esc(j.title || "")}"
+           data-company="${esc(j.company || "")}"
+           data-url="${esc(j.apply_url || "")}"
+           onclick="trackJobFunnelStage(this, 'Prep Opened')">Interview Prep 📄</a>` : `<span class="btn-card" style="opacity:0.5;cursor:default;">Prep N/A</span>`}
         <label class="btn-card" style="margin:0;">
           <span class="proof-btn-label">Upload Proof 📸</span>
           <input type="file" accept="image/*" class="hidden"
@@ -170,15 +208,41 @@ function renderStudentCards() {
   const q = (document.getElementById("stuSearchInput")?.value || "").toLowerCase();
   const city = document.getElementById("stuCityFilter")?.value || "";
   const role = document.getElementById("stuRoleFilter")?.value || "";
+  const minMatch = Number(document.getElementById("stuMatchFilter")?.value || 0);
+  const sortMode = document.getElementById("stuSortFilter")?.value || "newest";
   const filtered = studentJobsCache.filter((j) => {
     if (city && j.location !== city) return false;
     if (role && j.tech_category !== role) return false;
+    if (minMatch > 0 && Number(j.match_score ?? -1) < minMatch) return false;
     if (q && !`${j.title} ${j.company} ${j.required_skills}`.toLowerCase().includes(q)) return false;
     return true;
   });
+  if (sortMode === "match") {
+    filtered.sort((a, b) => Number(b.match_score ?? -1) - Number(a.match_score ?? -1));
+  }
   document.getElementById("studentCardsGrid").innerHTML = filtered.length
     ? filtered.map(buildJobCardHtml).join("")
-    : `<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No matching jobs found.</div>`;
+    : `<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No matching jobs found. Try clearing filters or lowering the Match % threshold.</div>`;
+}
+
+async function trackJobFunnelStage(el, stage) {
+  try {
+    await apiFetch("/api/student/funnel", {
+      method: "POST",
+      body: JSON.stringify({
+        stage,
+        title: el.dataset.title || "",
+        company: el.dataset.company || "",
+        apply_url: el.dataset.url || "",
+      }),
+    });
+    const urlLow = String(el.dataset.url || "").trim().toLowerCase();
+    const hit = studentJobsCache.find((x) => String(x.apply_url || "").trim().toLowerCase() === urlLow);
+    if (hit && !hit.funnel_stage) {
+      hit.funnel_stage = stage;
+      renderStudentCards();
+    }
+  } catch { /* non-blocking */ }
 }
 
 async function trackJobApply(el) {
@@ -367,9 +431,50 @@ function renderStudentTopicPie(assessments) {
     </div>`;
 }
 
+function renderFunnelBar(counts) {
+  const host = document.getElementById("stuFunnelBar");
+  if (!host) return;
+  const c = counts || {};
+  const steps = [
+    { key: "Viewed", label: "Viewed", cls: "" },
+    { key: "Prep Opened", label: "Prep Opened", cls: "" },
+    { key: "Assessment Taken", label: "Assessed", cls: "" },
+    { key: "Applied", label: "Applied", cls: "active" },
+    { key: "Shortlisted", label: "Shortlisted", cls: "active" },
+    { key: "Interview", label: "Interview", cls: "active" },
+    { key: "Offered", label: "Offered", cls: "highlight" },
+  ];
+  host.innerHTML = steps
+    .map((s) => {
+      const val = Number(c[s.key] || 0);
+      return `<div class="funnel-step ${val > 0 ? s.cls || "active" : ""}"><strong>${val}</strong><span>${esc(s.label)}</span></div>`;
+    })
+    .join("");
+}
+
+async function updateApplicationStage(selectEl, appId) {
+  const status = selectEl.value;
+  selectEl.disabled = true;
+  try {
+    await apiFetch("/api/student/application-status", {
+      method: "POST",
+      body: JSON.stringify({ id: Number(appId), status }),
+    });
+    const fData = await apiFetch("/api/student/funnel").catch(() => null);
+    if (fData && fData.counts) renderFunnelBar(fData.counts);
+  } catch (err) {
+    alert("Could not update stage: " + err.message);
+  } finally {
+    selectEl.disabled = false;
+  }
+}
+
 async function loadStudentApplications() {
   try {
-    const data = await apiFetch("/api/student/applications");
+    const [data, funnelData] = await Promise.all([
+      apiFetch("/api/student/applications"),
+      apiFetch("/api/student/funnel").catch(() => ({ counts: {} })),
+    ]);
     const apps = data.applications || [];
     const scores = data.assessments || [];
     document.getElementById("stuKpiApplied").textContent = apps.length;
@@ -377,9 +482,17 @@ async function loadStudentApplications() {
       const avg = Math.round(scores.reduce((acc, x) => acc + Number(x.percentage || 0), 0) / scores.length);
       document.getElementById("stuKpiAvgScore").textContent = `${avg}%`;
     }
+    renderFunnelBar(funnelData?.counts || { Applied: apps.length });
 
+    const stageOptions = ["Applied", "Shortlisted", "Interview", "Offered", "Rejected"];
     document.getElementById("stuAppsBody").innerHTML = apps.length
-      ? apps.map((a) => `<tr><td>${esc(a.applied_at)}</td><td><strong>${esc(a.job_title)}</strong></td><td>${esc(a.company)}</td><td><span class="badge badge-info">${esc(a.status)}</span></td><td>${a.proof_url ? `<a target="_blank" href="${esc(a.proof_url)}">View Proof ↗</a>` : "—"}</td></tr>`).join("")
+      ? apps.map((a) => {
+          const curSt = stageOptions.includes(a.status) ? a.status : "Applied";
+          const stageCell = a.id
+            ? `<select class="app-stage-select" onchange="updateApplicationStage(this, ${Number(a.id)})">${stageOptions.map((st) => `<option value="${st}"${st === curSt ? " selected" : ""}>${st}</option>`).join("")}</select>`
+            : `<span class="badge badge-info">${esc(a.status || "Applied")}</span>`;
+          return `<tr><td>${esc(a.applied_at)}</td><td><strong>${esc(a.job_title)}</strong></td><td>${esc(a.company)}</td><td>${stageCell}</td><td>${a.proof_url ? `<a target="_blank" href="${esc(a.proof_url)}">View Proof ↗</a>` : "—"}</td></tr>`;
+        }).join("")
       : `<tr><td colspan="5" style="color:var(--muted);">No tracked applications yet.</td></tr>`;
 
     const topicScores = scores.filter((s) => String(s.type || "").toLowerCase() !== "job");
@@ -444,6 +557,7 @@ async function openJobAssessment(btn) {
       assessment_type: "Job",
       title: `${title} (${company})`,
       topic_or_company: company,
+      apply_url: applyUrl,
       questions: data.questions || [],
     };
     renderAssessmentModal(title, `${company} · ${activeAssessmentCtx.questions.length} MCQs`, activeAssessmentCtx.questions);
@@ -462,7 +576,10 @@ function renderAssessmentModal(title, subtitle, questions) {
     return;
   }
   document.getElementById("assessFooter").classList.remove("hidden");
+  document.getElementById("assessSubmitBtn").classList.remove("hidden");
   document.getElementById("assessSubmitBtn").disabled = false;
+  document.getElementById("assessPracticeRefreshBtn")?.classList.add("hidden");
+  document.getElementById("assessPracticeScore")?.classList.add("hidden");
   document.getElementById("assessBody").innerHTML = questions
     .map(
       (q, qi) => `
@@ -516,6 +633,7 @@ async function submitAssessment() {
         assessment_type: ctx.assessment_type,
         title: ctx.title,
         topic_or_company: ctx.topic_or_company,
+        apply_url: ctx.apply_url || "",
         score,
         total: qs.length,
       }),
@@ -573,6 +691,97 @@ function renderAvailableJobTests() {
 
 function closeAssessmentModal() {
   document.getElementById("assessmentModal").classList.add("hidden");
+}
+
+// =========================================================
+// 4.3 ADAPTIVE WEAK-TOPIC PRACTICE QUIZ (Instant Feedback)
+// =========================================================
+let activePracticeState = { questions: [], answered: {} };
+
+async function openWeakTopicPractice(explicitTopics = null) {
+  renderAssessmentModal("🎯 Adaptive Weak-Topic Practice", "Loading targeted questions...", []);
+  document.getElementById("assessBody").innerHTML = `<p style="color:var(--muted);">Building a personalized practice set from your weak topics...</p>`;
+  document.getElementById("assessFooter").classList.add("hidden");
+  try {
+    const data = await apiFetch("/api/student/practice-weak-topics", {
+      method: "POST",
+      body: JSON.stringify({ count: 10, topics: Array.isArray(explicitTopics) ? explicitTopics : [] }),
+    });
+    const qs = data.questions || [];
+    if (!qs.length) {
+      document.getElementById("assessBody").innerHTML = `<div class="alert alert-warn show">No practice questions are available yet for your topics. Complete a topic assessment or check back once the Question Bank syncs.</div>`;
+      return;
+    }
+    activePracticeState = { questions: qs, answered: {} };
+    const topicsLabel = (data.topics || []).join(", ");
+    const subtitle = `${data.weak_detected ? "Weak Areas" : "Focus Topics"}: ${topicsLabel} · ${qs.length} MCQs (Untimed & Unscored)`;
+    document.getElementById("assessTitle").textContent = "🎯 Adaptive Weak-Topic Practice";
+    document.getElementById("assessSubtitle").textContent = subtitle;
+    document.getElementById("assessScoreBanner").className = "alert alert-ok show";
+    document.getElementById("assessScoreBanner").textContent = "Click any option to see instant feedback and explanation. Practice sessions do not affect your graded scores.";
+
+    document.getElementById("assessBody").innerHTML = qs
+      .map(
+        (q, qi) => `
+      <div class="mcq-block" id="pmcq_${qi}">
+        ${q.topic ? `<span class="mcq-topic-tag">${esc(q.topic)}</span>` : ""}
+        <div style="font-weight:700;margin-bottom:6px;">Q${qi + 1}. ${esc(q.q)}</div>
+        ${q.options
+          .map(
+            (opt, oi) => `<label class="mcq-opt" id="pmcq_${qi}_opt_${oi}" onclick="answerPracticeMcq(${qi}, ${oi})" style="cursor:pointer;">
+              <input type="radio" name="pmcq_ans_${qi}" value="${oi}" style="width:auto;" /> ${esc(opt)}
+            </label>`
+          )
+          .join("")}
+        <div id="pmcq_exp_${qi}" class="hidden"></div>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("assessFooter").classList.remove("hidden");
+    document.getElementById("assessSubmitBtn").classList.add("hidden");
+    document.getElementById("assessPracticeRefreshBtn")?.classList.remove("hidden");
+    const scEl = document.getElementById("assessPracticeScore");
+    if (scEl) {
+      scEl.classList.remove("hidden");
+      scEl.textContent = `Practice Progress: 0 / ${qs.length} answered`;
+    }
+  } catch (err) {
+    document.getElementById("assessBody").innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
+  }
+}
+
+function answerPracticeMcq(qi, pickedIdx) {
+  const q = activePracticeState.questions[qi];
+  if (!q || qi in activePracticeState.answered) return;
+  const isCorrect = Number(pickedIdx) === Number(q.answer);
+  activePracticeState.answered[qi] = isCorrect;
+
+  // Lock radios & highlight right/wrong
+  q.options.forEach((_, oi) => {
+    const lbl = document.getElementById(`pmcq_${qi}_opt_${oi}`);
+    if (!lbl) return;
+    const inp = lbl.querySelector("input");
+    if (inp) inp.disabled = true;
+    if (oi === Number(q.answer)) lbl.classList.add("opt-correct");
+    else if (oi === Number(pickedIdx) && !isCorrect) lbl.classList.add("opt-wrong");
+  });
+
+  const block = document.getElementById(`pmcq_${qi}`);
+  if (block) block.style.borderColor = isCorrect ? "#22c55e" : "#ef4444";
+
+  const expEl = document.getElementById(`pmcq_exp_${qi}`);
+  if (expEl) {
+    expEl.className = `practice-exp-box ${isCorrect ? "correct" : "wrong"}`;
+    const prefix = isCorrect ? "✓ Correct!" : `✗ Correct answer: ${q.options[q.answer] || "Option " + (q.answer + 1)}`;
+    expEl.innerHTML = `<strong>${esc(prefix)}</strong>${q.explanation ? ` — ${esc(q.explanation)}` : ""}`;
+  }
+
+  const total = activePracticeState.questions.length;
+  const vals = Object.values(activePracticeState.answered);
+  const right = vals.filter(Boolean).length;
+  const scEl = document.getElementById("assessPracticeScore");
+  if (scEl) scEl.textContent = `Practice Score: ${right} / ${vals.length} correct (${vals.length}/${total} answered)`;
 }
 
 // =========================================================
