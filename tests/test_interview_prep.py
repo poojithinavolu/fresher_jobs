@@ -296,7 +296,7 @@ def test_runner_pending_only_and_sync_sheet(tmp_path, monkeypatch):
     synced_calls = []
     monkeypatch.setattr(
         "interview_prep.runner.sync_interview_docs_to_sheet",
-        lambda job_list: synced_calls.append(list(job_list)) or len(job_list),
+        lambda job_list, session=None: synced_calls.append(list(job_list)) or len(job_list),
     )
 
     jobs = [
