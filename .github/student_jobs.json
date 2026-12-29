@@ -1,9 +1,81 @@
 {
-  "updated_at": "2026-12-29T07:33:02Z",
-  "count": 14,
+  "updated_at": "2026-12-29T11:31:16Z",
+  "count": 18,
   "jobs": [
     {
       "is_new": true,
+      "title": "Associate Engineer",
+      "company": "Qualcomm",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-29",
+      "uploaded_at": "2026-12-29T05:59:02Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Software Development, Embedded Software, Cloud Edge Software, Unit Testing, Debugging, Code Reviews, Regression Testing, Technical Documentation",
+      "apply_url": "https://app.eightfold.ai/careers/job/446722447362?domain=qualcomm.com",
+      "prep_url": "https://drive.google.com/file/d/1QY2o4xRJiyoGyhybC-duBt9xQXeUpRsp/view",
+      "applicant_sheet_id": "1L94jhd7zQNd3VQmyv9ZRorUM9AyA0ttd0lbGSjnHXd8",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1L94jhd7zQNd3VQmyv9ZRorUM9AyA0ttd0lbGSjnHXd8/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Software Developer Trainee",
+      "company": "Mahity Systems",
+      "location": "Navi Mumbai, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-29",
+      "uploaded_at": "2026-12-29T05:59:00Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "HTML, CSS, JavaScript, React, Node.js, Git, REST APIs",
+      "apply_url": "https://www.apprenticeshipindia.gov.in/apprenticeship/opportunity-view/6b2906338db0bad2af023d67",
+      "prep_url": "https://drive.google.com/file/d/1THVQWoWxENeqOqoI1SrZeAsSHub3XxQg/view",
+      "applicant_sheet_id": "1CPn5Pm-7Uu10gyhPQ1M1SRVwj9jq3lN_9GLE15eryFI",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1CPn5Pm-7Uu10gyhPQ1M1SRVwj9jq3lN_9GLE15eryFI/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Assoc Developer Analyst IT",
+      "company": "Medline",
+      "location": "Pune Division, Maharashtra, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-29",
+      "uploaded_at": "2026-12-29T05:58:58Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "Software Development, Software Design, Testing, Programming Languages",
+      "apply_url": "https://www.linkedin.com/jobs/view/4505062948",
+      "prep_url": "https://drive.google.com/file/d/15sotezoXEwL5YvK3Zv2OzpOWycc7xQnc/view",
+      "applicant_sheet_id": "1tzLU8C3FCMHk85ESZ53PAeX6-Ctu4J0kBZvqVDe5HmA",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1tzLU8C3FCMHk85ESZ53PAeX6-Ctu4J0kBZvqVDe5HmA/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Walk-in || Customer Operations International Voice Process - Analyst",
+      "company": "eClerx",
+      "location": "Pune(Hinjewadi Phase 2), India",
+      "tech_category": "Analyst",
+      "site": "naukri",
+      "date_posted": "2026-12-29",
+      "uploaded_at": "2026-12-29T05:58:58Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "Analytical Problem Solving, Microsoft Excel, Data Validation, Reporting, Process Documentation",
+      "apply_url": "https://www.naukri.com/job-listings-customer-operations-international-voice-process-analyst-eclerx-pune-0-to-1-years-291226019980",
+      "prep_url": "https://drive.google.com/file/d/1e9Gf_MzngTo8teLc1VippejldXgaU0K0/view",
+      "applicant_sheet_id": "18CEbzCzQntL7dGvJaO9xG0BMN6Obqj_5bycKeVFSU9Y",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/18CEbzCzQntL7dGvJaO9xG0BMN6Obqj_5bycKeVFSU9Y/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
       "title": "Dot Net Developer-Fresher",
       "company": "Aarya Consulting",
       "location": "Hyderabad, Telangana, India",
@@ -21,7 +93,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Job Description – AI/ML & AI Data Science Full Stack Developer",
       "company": "Dechub",
       "location": "KA, India",
@@ -39,7 +111,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Cybersecurity & Compliance Associate",
       "company": "Toolyt",
       "location": "Bengaluru, Karnataka, India",
@@ -57,7 +129,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Cyber Security Analyst",
       "company": "Axcess Tech Systems",
       "location": "KA, India",
@@ -75,7 +147,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Java Script Developer",
       "company": "Job Junction India",
       "location": "Bengaluru, India",
@@ -93,7 +165,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate E commerce Business Analyst",
       "company": "Accrete Globus Technology",
       "location": "KA, India",

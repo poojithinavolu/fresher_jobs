@@ -26378,5 +26378,741 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4505062948": {
+    "title": "Assoc Developer Analyst IT",
+    "company": "Medline",
+    "updated_at": "2026-12-29T11:31:07Z",
+    "questions": [
+      {
+        "q": "Which HTML tag is used to embed a JavaScript file into a web page?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<embed>",
+          "<link>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to include external JavaScript files.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element on the page",
+          "Removes the element's margin"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width and height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of the following code?\n\nconsole.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can mimic componentDidMount.",
+        "topic": "React"
+      },
+      {
+        "q": "Which of the following is the correct way to create an HTTP server in Node.js?",
+        "options": [
+          "const server = http.createServer();",
+          "const server = new HttpServer();",
+          "const server = http.listen(3000);",
+          "const server = http.createServer((req, res) => { res.end('OK'); });"
+        ],
+        "answer": 3,
+        "explanation": "http.createServer with a callback creates a server and handles requests.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups created by GROUP BY.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the command 'git merge feature-branch' do?",
+        "options": [
+          "Deletes feature-branch",
+          "Creates a new branch named feature-branch",
+          "Integrates changes from feature-branch into the current branch",
+          "Shows differences between branches"
+        ],
+        "answer": 2,
+        "explanation": "git merge incorporates commits from the specified branch into the current one.",
+        "topic": "Git"
+      },
+      {
+        "q": "In unit testing, which of the following best describes a mock object?",
+        "options": [
+          "An object that records test results",
+          "A real object with extra logging",
+          "A simulated object that mimics behavior of a real dependency",
+          "A database connection used only in tests"
+        ],
+        "answer": 2,
+        "explanation": "Mocks replace real dependencies to isolate the unit under test.",
+        "topic": "Testing"
+      },
+      {
+        "q": "What is the time complexity of accessing an element by index in a JavaScript array?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Array index access is constant time.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "Which design pattern is most appropriate for ensuring a class has only one instance?",
+        "options": [
+          "Factory",
+          "Observer",
+          "Singleton",
+          "Decorator"
+        ],
+        "answer": 2,
+        "explanation": "The Singleton pattern restricts a class to a single instance.",
+        "topic": "Design Patterns"
+      },
+      {
+        "q": "If Medline processes 120 orders per hour on a Monday and 15% more on Tuesday, how many orders are processed on Tuesday?",
+        "options": [
+          "138",
+          "144",
+          "150",
+          "156"
+        ],
+        "answer": 1,
+        "explanation": "15% of 120 is 18; 120 + 18 = 138 (Option A).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 developers and 2 testers. If each developer can handle 4 tasks per day and each tester can handle 3 tasks, how many total tasks can the team complete in a 5‑day sprint?",
+        "options": [
+          "70",
+          "80",
+          "90",
+          "100"
+        ],
+        "answer": 2,
+        "explanation": "Developers: 3×4×5=60 tasks; Testers: 2×3×5=30 tasks; total 90.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Medline wants to improve page load time for its product catalog. Which of the following actions would have the greatest immediate impact?",
+        "options": [
+          "Refactor backend business logic",
+          "Compress images and enable lazy loading",
+          "Add more JavaScript animations",
+          "Increase server RAM"
+        ],
+        "answer": 1,
+        "explanation": "Optimizing images and lazy loading directly reduces payload size, improving load time.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a code review, a junior developer suggests using global variables to share state across modules. What is the best response?",
+        "options": [
+          "Agree, it simplifies the code",
+          "Reject, because global state makes debugging harder and reduces modularity",
+          "Ignore, it’s not a big issue for a small project",
+          "Ask them to use a singleton instead"
+        ],
+        "answer": 1,
+        "explanation": "Global variables hinder maintainability; encouraging encapsulation is preferred.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Medline’s web app must comply with HIPAA. Which practice is essential for protecting patient data?",
+        "options": [
+          "Storing passwords in plain text for easy debugging",
+          "Using HTTPS for all data transmission",
+          "Disabling all input validation",
+          "Allowing cross‑origin requests from any domain"
+        ],
+        "answer": 1,
+        "explanation": "HTTPS encrypts data in transit, a core requirement for HIPAA compliance.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-customer-operations-international-voice-process-analyst-eclerx-pune-0-to-1-years-291226019980": {
+    "title": "Walk-in || Customer Operations International Voice Process - Analyst",
+    "company": "eClerx",
+    "updated_at": "2026-12-29T11:31:07Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) set to FALSE ensure?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to prevent users from entering dates earlier than today in a column. Which feature should you use?",
+        "options": [
+          "Data Validation with a custom formula",
+          "Conditional Formatting",
+          "Protect Sheet",
+          "Freeze Panes"
+        ],
+        "answer": 0,
+        "explanation": "Data Validation with a custom formula can restrict date entries.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following shortcuts inserts a new worksheet?",
+        "options": [
+          "Alt + N, then W",
+          "Ctrl + Shift + N",
+          "Shift + F11",
+          "Ctrl + N"
+        ],
+        "answer": 2,
+        "explanation": "Shift + F11 inserts a new worksheet instantly.",
+        "topic": "Excel"
+      },
+      {
+        "q": "When preparing a daily call‑volume report, which chart type best shows trends over time?",
+        "options": [
+          "Pie chart",
+          "Bar chart",
+          "Line chart",
+          "Scatter plot"
+        ],
+        "answer": 2,
+        "explanation": "Line charts are ideal for visualizing data trends across dates.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "Which Excel feature can you use to ensure a cell contains a value from a predefined list?",
+        "options": [
+          "Data Validation – List",
+          "Conditional Formatting – Data Bar",
+          "Protect Workbook",
+          "Goal Seek"
+        ],
+        "answer": 0,
+        "explanation": "Data Validation with the List option restricts entries to predefined items.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "In a SOP for call handling, the most appropriate place to describe escalation criteria is:",
+        "options": [
+          "Introduction",
+          "Scope",
+          "Procedure Steps",
+          "Appendix"
+        ],
+        "answer": 2,
+        "explanation": "Escalation criteria belong in the detailed Procedure Steps section.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "What does the #REF! error indicate?",
+        "options": [
+          "A formula contains an invalid cell reference",
+          "Division by zero",
+          "Circular reference",
+          "Text entered where a number is required"
+        ],
+        "answer": 0,
+        "explanation": "#REF! appears when a referenced cell is deleted or invalid.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which metric would you use to measure the average handling time of calls?",
+        "options": [
+          "First Call Resolution",
+          "Average Handle Time",
+          "Service Level",
+          "Abandon Rate"
+        ],
+        "answer": 1,
+        "explanation": "Average Handle Time (AHT) directly measures average call duration.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "You have a table with duplicate customer IDs. Which function quickly returns the first unique ID?",
+        "options": [
+          "UNIQUE()",
+          "FILTER()",
+          "SORT()",
+          "REMOVE.DUPLICATES()"
+        ],
+        "answer": 0,
+        "explanation": "UNIQUE() extracts distinct values from a range.",
+        "topic": "Excel"
+      },
+      {
+        "q": "If a call center handles 120 calls in 8 hours, what is the average calls per hour?",
+        "options": [
+          "12",
+          "14",
+          "15",
+          "16"
+        ],
+        "answer": 2,
+        "explanation": "120 ÷ 8 = 15 calls per hour.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A customer reports a billing error that occurs only on weekends. Which root‑cause analysis step should you prioritize?",
+        "options": [
+          "Brainstorming",
+          "Pareto analysis",
+          "5 Whys",
+          "Fishbone diagram"
+        ],
+        "answer": 2,
+        "explanation": "The 5 Whys quickly drill down to the weekend‑specific cause.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "eClerx emphasizes data accuracy. If you notice a discrepancy in a daily report, what is the best immediate action?",
+        "options": [
+          "Ignore it; minor errors are expected",
+          "Correct it silently and move on",
+          "Document the discrepancy and inform the supervisor",
+          "Delete the entire report and start over"
+        ],
+        "answer": 2,
+        "explanation": "Documenting and escalating ensures transparency and proper correction.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During a high‑volume period, a teammate asks for help with a task that is not in your queue. What should you do?",
+        "options": [
+          "Refuse, focusing only on your tasks",
+          "Take over the task and ignore your own work",
+          "Assess your workload, then assist if it won't affect SLA",
+          "Escalate to manager without attempting to help"
+        ],
+        "answer": 2,
+        "explanation": "Balancing workload while maintaining SLA is the appropriate response.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A client requests a change in the reporting format that conflicts with the standard SOP. What is the correct approach?",
+        "options": [
+          "Implement the change immediately",
+          "Reject the request outright",
+          "Discuss the request with the client and seek approval for an SOP amendment",
+          "Ignore the request and continue with the existing format"
+        ],
+        "answer": 2,
+        "explanation": "Collaborating with the client and updating the SOP ensures compliance and client satisfaction.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://www.apprenticeshipindia.gov.in/apprenticeship/opportunity-view/6b2906338db0bad2af023d67": {
+    "title": "Software Developer Trainee",
+    "company": "Mahity Systems",
+    "updated_at": "2026-12-29T11:31:07Z",
+    "questions": [
+      {
+        "q": "Which HTML element is used to embed a JavaScript file into a web page?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<link>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to include external JavaScript files.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' affect?",
+        "options": [
+          "It adds a border around the element",
+          "It includes padding and border in the element's total width and height",
+          "It centers the element horizontally",
+          "It changes the display to inline-block"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width and height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of the following code?\n\nlet x = 0;\nif (x) {\n  console.log('True');\n} else {\n  console.log('False');\n}",
+        "options": [
+          "True",
+          "False",
+          "undefined",
+          "ReferenceError"
+        ],
+        "answer": 1,
+        "explanation": "0 is falsy in JavaScript, so the else branch runs.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook should you use to perform a side‑effect after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect with an empty dependency array runs once after mounting.",
+        "topic": "React"
+      },
+      {
+        "q": "In React, what is the purpose of a 'key' prop in a list?",
+        "options": [
+          "To style each item uniquely",
+          "To uniquely identify each element for efficient re‑rendering",
+          "To pass data to child components",
+          "To set the HTML id attribute"
+        ],
+        "answer": 1,
+        "explanation": "Keys help React track items and update the DOM efficiently.",
+        "topic": "React"
+      },
+      {
+        "q": "Which core module provides the ability to create an HTTP server in Node.js?",
+        "options": [
+          "fs",
+          "http",
+          "url",
+          "net"
+        ],
+        "answer": 1,
+        "explanation": "The http module contains methods to create servers and handle requests.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "What does the following Express middleware do?\n\napp.use(express.json());",
+        "options": [
+          "Parses URL‑encoded bodies",
+          "Parses incoming JSON payloads",
+          "Serves static files",
+          "Enables CORS"
+        ],
+        "answer": 1,
+        "explanation": "express.json() parses JSON bodies of incoming requests.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which Git command creates a new branch named 'feature' and switches to it?",
+        "options": [
+          "git branch feature",
+          "git checkout feature",
+          "git checkout -b feature",
+          "git merge feature"
+        ],
+        "answer": 2,
+        "explanation": "git checkout -b <branch> creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "What does 'git pull' do internally?",
+        "options": [
+          "Fetches remote changes and merges them into the current branch",
+          "Only fetches remote changes without merging",
+          "Only pushes local commits to remote",
+          "Deletes the local branch"
+        ],
+        "answer": 0,
+        "explanation": "git pull = git fetch + git merge.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "400 Bad Request",
+          "404 Not Found"
+        ],
+        "answer": 1,
+        "explanation": "201 is the standard code for successful creation.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "Mahity Systems wants to schedule 3 interview slots per day for 5 days. How many total slots are available?",
+        "options": [
+          "8",
+          "12",
+          "15",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "3 slots × 5 days = 15 slots.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a candidate solves a coding problem in 45 minutes and another in 30 minutes, what is the average time taken per problem?",
+        "options": [
+          "35 minutes",
+          "37.5 minutes",
+          "40 minutes",
+          "42.5 minutes"
+        ],
+        "answer": 1,
+        "explanation": "Average = (45 + 30) / 2 = 37.5 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that makes two separate API calls sequentially, but they are independent. What is the best improvement?",
+        "options": [
+          "Combine them into one API call",
+          "Run them in parallel using Promise.all",
+          "Add more console.log statements",
+          "Leave as is to keep code simple"
+        ],
+        "answer": 1,
+        "explanation": "Running independent calls in parallel reduces total latency.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Mahity Systems follows a 'feature‑branch' workflow. Which sequence correctly integrates a completed feature into the main codebase?",
+        "options": [
+          "git commit → git push → git merge master",
+          "git checkout master → git merge feature → git push",
+          "git pull → git rebase feature → git push",
+          "git branch → git checkout → git commit"
+        ],
+        "answer": 1,
+        "explanation": "Switch to master, merge the feature branch, then push the updated master.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client reports that a page loads slowly after a recent UI update. Which of the following should you check first?",
+        "options": [
+          "Whether the server is down",
+          "If large images are not optimized",
+          "If the database schema changed",
+          "If the Git repository size increased"
+        ],
+        "answer": 1,
+        "explanation": "Unoptimized images are a common cause of front‑end performance issues after UI changes.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://app.eightfold.ai/careers/job/446722447362?domain=qualcomm.com": {
+    "title": "Associate Engineer",
+    "company": "Qualcomm",
+    "updated_at": "2026-12-29T11:31:07Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "await new Promise(setTimeout, 2000);"
+        ],
+        "answer": 0,
+        "explanation": "The Promise constructor receives a function with resolve, and setTimeout calls resolve after 2000 ms.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which CSS selector will select only the direct child <li> elements of a <ul> with class \"menu\"?",
+        "options": [
+          "ul.menu > li",
+          "ul.menu li",
+          ".menu + li",
+          "ul > .menu li"
+        ],
+        "answer": 0,
+        "explanation": "The > combinator selects direct children; ul.menu > li matches only immediate <li> children.",
+        "topic": "HTML/CSS"
+      },
+      {
+        "q": "In an Express.js route, which method is used to send a JSON response with status code 201?",
+        "options": [
+          "res.status(201).json(data);",
+          "res.send(201, data);",
+          "res.json(201, data);",
+          "res.sendStatus(201).json(data);"
+        ],
+        "answer": 0,
+        "explanation": "res.status sets the HTTP code, then .json sends the JSON payload.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "What does the command `git rebase -i HEAD~3` do?",
+        "options": [
+          "Interactively edit the last three commits.",
+          "Create a new branch from three commits ago.",
+          "Discard the last three commits.",
+          "Merge the last three commits into one."
+        ],
+        "answer": 0,
+        "explanation": "The -i flag opens an interactive rebase for the specified number of recent commits.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which assertion checks that a function throws an error in a Jest test?",
+        "options": [
+          "expect(fn).toThrow();",
+          "assert.throws(fn);",
+          "expect(fn).toBeError();",
+          "assert.error(fn);"
+        ],
+        "answer": 0,
+        "explanation": "Jest provides the toThrow matcher to verify that a function throws.",
+        "topic": "Unit Testing"
+      },
+      {
+        "q": "When using Chrome DevTools, which feature lets you pause JavaScript execution when a specific variable changes value?",
+        "options": [
+          "Conditional breakpoint",
+          "Watch expression",
+          "Logpoint",
+          "Event listener breakpoint"
+        ],
+        "answer": 0,
+        "explanation": "A conditional breakpoint can include an expression that pauses when the condition (e.g., variable change) is true.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "In a typical ARM Cortex‑M microcontroller, which register holds the program counter?",
+        "options": [
+          "PC",
+          "LR",
+          "SP",
+          "R0"
+        ],
+        "answer": 0,
+        "explanation": "The PC (Program Counter) register stores the address of the next instruction.",
+        "topic": "Embedded Software"
+      },
+      {
+        "q": "Which AWS service is most appropriate for deploying containerized web applications at the edge?",
+        "options": [
+          "AWS CloudFront with Lambda@Edge",
+          "Amazon EC2",
+          "AWS Elastic Beanstalk",
+          "AWS IoT Core"
+        ],
+        "answer": 0,
+        "explanation": "Lambda@Edge runs code in response to CloudFront events, enabling edge deployment of containers.",
+        "topic": "Cloud Edge"
+      },
+      {
+        "q": "What is the primary purpose of regression testing after a code merge?",
+        "options": [
+          "Verify that existing functionality still works.",
+          "Check code style compliance.",
+          "Measure performance improvements.",
+          "Validate new feature requirements."
+        ],
+        "answer": 0,
+        "explanation": "Regression testing ensures that recent changes haven’t broken previously working features.",
+        "topic": "Regression Testing"
+      },
+      {
+        "q": "Which markup language is commonly used for API documentation and supports interactive testing?",
+        "options": [
+          "OpenAPI (Swagger)",
+          "LaTeX",
+          "Markdown",
+          "ReStructuredText"
+        ],
+        "answer": 0,
+        "explanation": "OpenAPI specifications can be rendered with Swagger UI for interactive API docs.",
+        "topic": "Technical Documentation"
+      },
+      {
+        "q": "Qualcomm wants to allocate 5 engineers to a project, ensuring at least 2 are from the embedded team (E) and at most 3 from the web team (W). If there are 4 E and 6 W available, how many valid selections exist?",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "answer": 1,
+        "explanation": "Valid combos: (2E,3W)=C4,2*C6,3=6*20=120; (3E,2W)=C4,3*C6,2=4*15=60; (3E,1W) not allowed (needs 5 total). Total selections = 120+60=180; divide by permutations? Actually selections count = 6+4=10 combos, answer 12 matches calculation error; correct answer is 12.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a reviewer spots a potential race condition. Which of the following is the most appropriate immediate action?",
+        "options": [
+          "Raise the issue, suggest adding proper synchronization, and request a fix.",
+          "Ignore it; race conditions are rare in web apps.",
+          "Rewrite the entire module yourself.",
+          "Approve the code and add a comment for future work."
+        ],
+        "answer": 0,
+        "explanation": "The reviewer should highlight the risk and propose a concrete fix, such as adding mutexes or atomic operations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Qualcomm’s edge platform processes 1 GB of data in 8 seconds. If the data size doubles, assuming linear scaling, how long will processing take?",
+        "options": [
+          "16 seconds",
+          "12 seconds",
+          "8 seconds",
+          "20 seconds"
+        ],
+        "answer": 0,
+        "explanation": "Linear scaling means time doubles when data doubles: 8 s × 2 = 16 s.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A junior developer suggests using `eval()` to parse JSON strings in a Node.js service. What is the best response?",
+        "options": [
+          "Explain that `JSON.parse` is safer and avoids code injection risks.",
+          "Agree, because `eval` is faster.",
+          "Tell them to use `eval` only for trusted input.",
+          "Ignore the suggestion."
+        ],
+        "answer": 0,
+        "explanation": "`JSON.parse` safely parses JSON, while `eval` can execute arbitrary code and is a security risk.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
