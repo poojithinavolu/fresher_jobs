@@ -49,6 +49,15 @@ function renderStudentProfile(u) {
   document.getElementById("profNewPassword").value = "";
 }
 
+function addQuickSkill(inputId, skill) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  const cur = el.value.split(",").map((s) => s.trim()).filter(Boolean);
+  if (!cur.some((x) => x.toLowerCase() === skill.toLowerCase())) cur.push(skill);
+  el.value = cur.join(", ");
+  el.focus();
+}
+
 document.getElementById("stuProfileForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert("stuProfileFeedback");
@@ -75,9 +84,13 @@ document.getElementById("stuProfileForm").addEventListener("submit", async (e) =
     if (data.student) {
       saveAuthSession(getToken(), getRole(), data.student);
       document.getElementById("stuSidebarUser").textContent = `${data.student.name || "Student"}${data.student.batch ? ` (${data.student.batch})` : ""}`;
+      const greetEl = document.getElementById("stuMobGreeting");
+      if (greetEl) greetEl.textContent = `Hi, ${String(data.student.name || "Student").trim().split(/\s+/)[0]} 👋`;
       renderStudentProfile(data.student);
+      // Immediately recalculate Job Match % & skill chips from the updated skills/city/stream!
+      await loadStudentJobs();
     }
-    showAlert("stuProfileFeedback", data.message || "Profile updated successfully!");
+    showAlert("stuProfileFeedback", (data.message || "Profile updated successfully!") + " Your Job Match % has been refreshed.");
   } catch (err) {
     showAlert("stuProfileFeedback", err.message, true);
   } finally {

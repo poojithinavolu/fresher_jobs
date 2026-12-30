@@ -92,18 +92,30 @@
               <div class="field"><label>College *</label><input id="regCollege" type="text" required /></div>
               <div class="field"><label>Location *</label><input id="regLocation" type="text" placeholder="City" required /></div>
             </div>
-            <div class="grid-2">
-              <div class="field"><label>Skills *</label><input id="regSkills" type="text" placeholder="Python, SQL, Excel..." required /></div>
-              <div class="field"><label>Graduation Stream *</label><input id="regStream" type="text" placeholder="B.Tech CSE, MCA..." required /></div>
+            <div class="field">
+              <label>Skills * <span style="font-weight:500;color:var(--muted);font-size:0.75rem;">(Powers your Job Match % — edit anytime in My Profile)</span></label>
+              <input id="regSkills" type="text" placeholder="e.g. Python, SQL, Excel, Power BI, React..." required />
+              <div style="margin-top:2px;">
+                <span class="chip-add" onclick="addQuickSkill('regSkills','Python')">+ Python</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','SQL')">+ SQL</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','Excel')">+ Excel</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','Power BI')">+ Power BI</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','Java')">+ Java</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','JavaScript')">+ JavaScript</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','React')">+ React</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','HTML/CSS')">+ HTML/CSS</span>
+                <span class="chip-add" onclick="addQuickSkill('regSkills','Git')">+ Git</span>
+              </div>
             </div>
             <div class="grid-2">
+              <div class="field"><label>Graduation Stream *</label><input id="regStream" type="text" placeholder="B.Tech CSE, MCA..." required /></div>
               <div class="field"><label>Graduation Year *</label><select id="regGradYear" required></select></div>
-              <div class="field">
-                <label>Experience Type *</label>
-                <div class="radio-cards">
-                  <label class="radio-card"><input type="radio" name="regExpType" value="Fresher" checked /> Fresher</label>
-                  <label class="radio-card"><input type="radio" name="regExpType" value="Experienced" /> Experienced</label>
-                </div>
+            </div>
+            <div class="field">
+              <label>Experience Type *</label>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="regExpType" value="Fresher" checked /> Fresher</label>
+                <label class="radio-card"><input type="radio" name="regExpType" value="Experienced" /> Experienced</label>
               </div>
             </div>
             <button type="submit" class="btn-brand">Create Student Account</button>
@@ -480,7 +492,24 @@
                 <div class="field"><label>Phone Number *</label><input id="profPhone" type="text" required /></div>
                 <div class="field"><label>Donor / Project Enrolled In</label><select id="profProject"></select></div>
                 <div class="field"><label>College</label><input id="profCollege" type="text" /></div>
-                <div class="field"><label>Skills</label><input id="profSkills" type="text" placeholder="Python, SQL, React..." /></div>
+                <div class="field" style="grid-column:1/-1;">
+                  <label>Skills <span style="font-weight:500;color:var(--muted);font-size:0.75rem;">(Comma-separated — saving immediately updates your Job Match %)</span></label>
+                  <input id="profSkills" type="text" placeholder="Python, SQL, React, Power BI..." />
+                  <div style="margin-top:2px;">
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Python')">+ Python</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','SQL')">+ SQL</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Excel')">+ Excel</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Power BI')">+ Power BI</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Tableau')">+ Tableau</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Java')">+ Java</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','JavaScript')">+ JavaScript</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','React')">+ React</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Node.js')">+ Node.js</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','HTML/CSS')">+ HTML/CSS</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Machine Learning')">+ Machine Learning</span>
+                    <span class="chip-add" onclick="addQuickSkill('profSkills','Git')">+ Git</span>
+                  </div>
+                </div>
                 <div class="field"><label>Graduation Stream</label><input id="profStream" type="text" /></div>
                 <div class="field"><label>Graduation Year</label><select id="profGradYear"></select></div>
                 <div class="field"><label>Experience Type</label><select id="profExpType"></select></div>
@@ -1533,7 +1562,7 @@
 
   <script src="/js/core.js?v=34"></script>
   <script src="/js/auth.js?v=31"></script>
-  <script src="/js/student.js?v=35"></script>
+  <script src="/js/student.js?v=36"></script>
   <script src="/js/faculty.js?v=34"></script>
   <script src="/js/hr.js?v=34"></script>
   <script src="/js/admin.js?v=35"></script>
