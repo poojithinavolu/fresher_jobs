@@ -548,8 +548,13 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="switchPortalTab('student','dashboard')">← Back to Dashboard</button>
           </div>
           <div class="panel-card" style="margin-bottom:14px;">
-            <h2 id="stuHtPageTitle" style="margin:0;font-size:1.35rem;">🔥 Hot Topic</h2>
-            <p id="stuHtPageSub" style="margin:4px 0 0;font-size:0.86rem;color:var(--muted);"></p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div style="min-width:0;flex:1;">
+                <h2 id="stuHtPageTitle" style="margin:0;font-size:1.35rem;">🔥 Hot Topic</h2>
+                <p id="stuHtPageSub" style="margin:4px 0 0;font-size:0.86rem;color:var(--muted);"></p>
+              </div>
+              <button type="button" id="stuHtPracticeBtn" class="btn btn-practice-weak btn-sm" style="white-space:nowrap;" onclick="prepareActiveHotTopic()">🎯 Prepare for this Topic (MCQ Test)</button>
+            </div>
           </div>
           <div id="stuHtPageBody"></div>
         </section>
@@ -1624,11 +1629,11 @@
 
   <script src="/js/core.js?v=38"></script>
   <script src="/js/auth.js?v=31"></script>
-  <script src="/js/student.js?v=37"></script>
+  <script src="/js/student.js?v=41"></script>
   <script src="/js/faculty.js?v=40"></script>
   <script src="/js/hr.js?v=34"></script>
   <script src="/js/admin.js?v=38"></script>
-  <script src="/js/curriculum.js?v=37"></script>
+  <script src="/js/curriculum.js?v=41"></script>
   <script src="/js/pwa_geo.js?v=35"></script>
   <script src="/js/boot.js?v=35"></script>
 </body>

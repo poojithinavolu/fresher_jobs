@@ -1109,6 +1109,7 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         { test: /\bgit\b/i, kw: /\b(git|commit|branch|merge|rebase|cherry-pick|stash|pull\s+request|git\s+reset|git\s+revert|staging\s+area|merge\s+conflict|git\s+clone|git\s+fetch)\b/i },
         { test: /\bcloud\b|\baws\b|\bazure\b|\bgcp\b/i, kw: /\b(aws|azure|gcp|ec2|s3|lambda|iam|vpc|rds|kubernetes|docker|container|iaas|paas|saas|load\s+balancer|auto[- ]?scaling|cloud\s+computing|serverless|cdn)\b/i },
         { test: /\bc\+\+|\bcpp\b|\bc\s+programming\b/i, kw: /\b(c\+\+|pointer|malloc|calloc|free\(|struct\b|virtual\s+function|destructor|constructor|raii|smart\s+pointer|stl|std::|namespace|header\s+file|printf|scanf)\b/i },
+        { test: /\brest\b|restful|\bapi\b/i, kw: /\b(rest(?:ful)?\s*api|\bapi\b|endpoint|http\s+(?:get|post|put|patch|delete|method|status|header)|status\s+code|\b(?:200|201|204|400|401|403|404|409|429|500|502|503)\b|idempotent|stateless|cors|jwt|oauth|bearer\s+token|openapi|swagger|graphql|rate\s+limit\w*|webhook|pagination|json\s+response|request\s+body)\b/i },
         { test: /\bdsa\b|data\s+structure|algorithm/i, kw: /\b(time\s+complexity|space\s+complexity|big[- ]?o|binary\s+search|linked\s+list|fifo\s+queue|lifo|stack|hash\s*table|binary\s+tree|bst|heap|graph|dfs|bfs|dynamic\s+programming|quicksort|mergesort|recursion|two[- ]?pointer)\b/i },
       ];
       const expandTopicTerms = (topicStr) => {

@@ -846,23 +846,29 @@ function closeAssessmentModal() {
 let activePracticeState = { questions: [], answered: {} };
 
 async function openWeakTopicPractice(explicitTopics = null) {
-  renderAssessmentModal("🎯 Adaptive Weak-Topic Practice", "Loading targeted questions...", []);
-  document.getElementById("assessBody").innerHTML = `<p style="color:var(--muted);">Building a personalized practice set from your weak topics...</p>`;
+  const customList = Array.isArray(explicitTopics) ? explicitTopics.map((t) => String(t || "").trim()).filter(Boolean) : [];
+  const isSingleTopic = customList.length === 1;
+  const modalTitle = isSingleTopic ? `🎯 ${customList[0]} — Practice MCQ Test` : "🎯 Adaptive Weak-Topic Practice";
+  const loadMsg = isSingleTopic
+    ? `Setting up a targeted ${esc(customList[0])} MCQ practice test...`
+    : "Building a personalized practice set from your weak topics...";
+  renderAssessmentModal(modalTitle, "Loading targeted questions...", []);
+  document.getElementById("assessBody").innerHTML = `<p style="color:var(--muted);">${loadMsg}</p>`;
   document.getElementById("assessFooter").classList.add("hidden");
   try {
     const data = await apiFetch("/api/student/practice-weak-topics", {
       method: "POST",
-      body: JSON.stringify({ count: 10, topics: Array.isArray(explicitTopics) ? explicitTopics : [] }),
+      body: JSON.stringify({ count: 10, topics: customList }),
     });
     const qs = data.questions || [];
     if (!qs.length) {
-      document.getElementById("assessBody").innerHTML = `<div class="alert alert-warn show">No practice questions are available yet for your topics. Complete a topic assessment or check back once the Question Bank syncs.</div>`;
+      document.getElementById("assessBody").innerHTML = `<div class="alert alert-warn show">No practice questions are available yet for ${isSingleTopic ? esc(customList[0]) : "your topics"}. Complete a topic assessment or check back once the Question Bank syncs.</div>`;
       return;
     }
     activePracticeState = { questions: qs, answered: {} };
     const topicsLabel = (data.topics || []).join(", ");
-    const subtitle = `${data.weak_detected ? "Weak Areas" : "Focus Topics"}: ${topicsLabel} · ${qs.length} MCQs (Untimed & Unscored)`;
-    document.getElementById("assessTitle").textContent = "🎯 Adaptive Weak-Topic Practice";
+    const subtitle = `${isSingleTopic ? "Topic Prep" : (data.weak_detected ? "Weak Areas" : "Focus Topics")}: ${topicsLabel} · ${qs.length} MCQs (Untimed & Unscored)`;
+    document.getElementById("assessTitle").textContent = modalTitle;
     document.getElementById("assessSubtitle").textContent = subtitle;
     document.getElementById("assessScoreBanner").className = "alert alert-ok show";
     document.getElementById("assessScoreBanner").textContent = "Click any option to see instant feedback and explanation. Practice sessions do not affect your graded scores.";

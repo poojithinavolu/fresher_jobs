@@ -1,15 +1,15 @@
-const CACHE_NAME = "ql-portal-shell-v40";
+const CACHE_NAME = "ql-portal-shell-v41";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/styles.css?v=39",
   "/js/core.js?v=38",
   "/js/auth.js?v=31",
-  "/js/student.js?v=37",
+  "/js/student.js?v=41",
   "/js/faculty.js?v=40",
   "/js/hr.js?v=34",
   "/js/admin.js?v=38",
-  "/js/curriculum.js?v=37",
+  "/js/curriculum.js?v=41",
   "/js/pwa_geo.js?v=35",
   "/js/boot.js?v=35",
   "/logo.png",

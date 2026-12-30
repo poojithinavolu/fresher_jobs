@@ -240,6 +240,13 @@ function renderStudentTopicTestsGrouped(assessments) {
 // =========================================================
 let _activeHotTopicSkill = "";
 
+function prepareActiveHotTopic() {
+  if (!_activeHotTopicSkill) return;
+  if (typeof openWeakTopicPractice === "function") {
+    openWeakTopicPractice([_activeHotTopicSkill]);
+  }
+}
+
 async function openHotTopicDetail(skillName, updateHash = true) {
   const role = getRole() === "faculty" ? "faculty" : "student";
   const prefix = role === "faculty" ? "fac" : "stu";
@@ -259,6 +266,10 @@ async function openHotTopicDetail(skillName, updateHash = true) {
   if (!bodyEl) return;
 
   if (titleEl) titleEl.textContent = `🔥 ${skillName}`;
+  const prepBtn = document.getElementById("stuHtPracticeBtn");
+  if (prepBtn && role === "student") {
+    prepBtn.textContent = `🎯 Prepare for ${skillName} (MCQ Test)`;
+  }
   if (subEl) subEl.textContent = "Analyzing matching scraped job requirements...";
   bodyEl.innerHTML = `<div class="panel-card"><p style="color:var(--muted);margin:0;">Loading role-wise breakdown for ${esc(skillName)}...</p></div>`;
 
