@@ -193,17 +193,29 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
         ).bind(now, assessmentId, topicId).run();
       }
 
-      // Find students in target Batch (or Donor if batch is blank)
-      const stuRows = await sheetsGetValues(studentSheetId, "Sheet1!A2:N", accessToken);
-      const targetStudents = stuRows
-        .filter((r) => {
-          const email = String(r[2] || "").trim();
-          if (!email) return false;
-          if (batch) return String(r[13] || "").trim().toLowerCase() === batch.toLowerCase();
-          if (donor) return String(r[5] || "").trim().toLowerCase() === donor.toLowerCase();
-          return false;
-        })
-        .map((r) => ({ name: r[1] || "Student", email: String(r[2] || "").trim() }));
+      // Find students in target Batch (or Donor if batch is blank) — D1 primary, Sheets fallback
+      let targetStudents = [];
+      if (isD1Enabled(env)) {
+        const bKey = String(batch || "").trim().toLowerCase();
+        const dKey = String(donor || "").trim().toLowerCase();
+        const stuRes = bKey
+          ? await env.DB.prepare("SELECT name, email FROM students WHERE LOWER(TRIM(batch)) = ? AND email IS NOT NULL AND TRIM(email) != ''").bind(bKey).all()
+          : dKey
+            ? await env.DB.prepare("SELECT name, email FROM students WHERE LOWER(TRIM(donor)) = ? AND email IS NOT NULL AND TRIM(email) != ''").bind(dKey).all()
+            : { results: [] };
+        targetStudents = (stuRes.results || []).map((s) => ({ name: s.name || "Student", email: String(s.email).trim() }));
+      } else {
+        const stuRows = await sheetsGetValues(studentSheetId, "Sheet1!A2:N", accessToken);
+        targetStudents = stuRows
+          .filter((r) => {
+            const email = String(r[2] || "").trim();
+            if (!email) return false;
+            if (batch) return String(r[13] || "").trim().toLowerCase() === batch.toLowerCase();
+            if (donor) return String(r[5] || "").trim().toLowerCase() === donor.toLowerCase();
+            return false;
+          })
+          .map((r) => ({ name: r[1] || "Student", email: String(r[2] || "").trim() }));
+      }
 
       const portalOrigin = new URL(request.url).origin;
       const emailRes = await sendBrevoEmail(
@@ -389,26 +401,49 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
         return jsonResponse({ ok: false, error: "Subtopic is already marked Covered and its test is live." }, 409);
       }
 
-      const accessToken = env.GOOGLE_SERVICE_ACCOUNT_JSON ? await getGoogleAccessToken(env) : null;
+      // Try Google Sheets token gracefully — if unavailable/expired, pickMcqsForTopic still generates via LLM!
+      let accessToken = null;
+      if (env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+        try {
+          accessToken = await getGoogleAccessToken(env);
+        } catch {
+          accessToken = null;
+        }
+      }
       const subjectLabel = `${row.course_name} — ${row.main_topic}`;
-      const { questions, source } = accessToken
-        ? await pickMcqsForTopic(env, row.main_topic || row.course_name, row.subtopic_name, 15, accessToken)
-        : { questions: [], source: "No Sheets Token" };
+      const { questions, source } = await pickMcqsForTopic(env, row.main_topic || row.course_name, row.subtopic_name, 15, accessToken);
       if (!questions.length) {
-        return jsonResponse({ ok: false, error: "Could not find matching MCQs in the Central Repository for this subtopic." }, 500);
+        return jsonResponse({ ok: false, error: "Could not find matching MCQs in the Central Repository or generate them via AI right now. Please retry shortly." }, 503);
       }
 
       const assessmentId = makeId("ASM");
       const now = istNowStr();
       const title = `${row.main_topic}: ${row.subtopic_name}`;
+      const qJson = JSON.stringify(questions);
       await env.DB.batch([
         env.DB.prepare(
           `INSERT INTO assessments (id, topic_id, subject, topic, donor, batch, faculty_email, faculty_name, title, questions_json, created_at, status)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Active')`
-        ).bind(assessmentId, row.id, subjectLabel, row.subtopic_name, row.donor || "", row.batch_name, row.faculty_email || "", row.faculty_name || "", title, JSON.stringify(questions), now),
+        ).bind(assessmentId, row.id, subjectLabel, row.subtopic_name, row.donor || "", row.batch_name, row.faculty_email || "", row.faculty_name || "", title, qJson, now),
         env.DB.prepare("UPDATE curriculum_subtopics SET status='Covered', covered_at=?, assessment_id=? WHERE id=?")
           .bind(now, assessmentId, row.id),
       ]);
+
+      // Mirror generated assessment to Google Sheets in the background (non-blocking)
+      if (accessToken) {
+        bgMirror(
+          context,
+          (async () => {
+            await ensureSheetTab(studentSheetId, SHEET_TABS.assessments, accessToken);
+            await sheetsAppendRow(
+              studentSheetId,
+              "Assessments!A:L",
+              [assessmentId, row.id, subjectLabel, row.subtopic_name, row.donor || "", row.batch_name, row.faculty_email || "", row.faculty_name || "", title, qJson, now, "Active"],
+              accessToken
+            );
+          })()
+        );
+      }
 
       // Notify batch students via Brevo email (matching manual mark-covered behavior)
       let emailRes = { sent: 0 };

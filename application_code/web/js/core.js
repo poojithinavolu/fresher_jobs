@@ -395,6 +395,11 @@ function renderCompletedTopicsWidget(bodyEl, payload, activeRange, setRangeFnNam
             it.faculty_name ? `Trainer: ${esc(it.faculty_name)}` : "",
             timeTxt ? esc(timeTxt) : "",
           ].filter(Boolean).join(" · ");
+          const actionHtml = !isFaculty && it.assessment_id
+            ? (it.result
+                ? `<span class="badge badge-success" style="font-size:0.7rem;white-space:nowrap;flex-shrink:0;align-self:center;">✓ Completed (${Math.round(Number(it.result.percentage || 0))}%)</span>`
+                : `<button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px;font-size:0.72rem;white-space:nowrap;flex-shrink:0;align-self:center;" onclick="openTopicAssessment('${escJs(it.assessment_id)}')">Take Test →</button>`)
+            : "";
           return `
             <div class="ct-item">
               <div class="ct-item-dot">✓</div>
@@ -402,6 +407,7 @@ function renderCompletedTopicsWidget(bodyEl, payload, activeRange, setRangeFnNam
                 <div class="ct-item-title">${it.main_topic ? `<span class="ct-main-topic">${esc(it.main_topic)}</span> → ` : ""}${esc(it.title)} ${srcTag}</div>
                 <div class="ct-item-meta">${metaParts}</div>
               </div>
+              ${actionHtml}
             </div>`;
         })
         .join("");

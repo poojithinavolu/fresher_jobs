@@ -641,9 +641,16 @@ async function loadStudentApplications() {
 // =========================================================
 // SHARED ASSESSMENT MODAL (Job & Topic MCQs)
 // =========================================================
-function openTopicAssessment(assessmentId) {
-  const asm = studentAssessmentsCache.find((a) => a.id === assessmentId);
-  if (!asm) return;
+async function openTopicAssessment(assessmentId) {
+  let asm = studentAssessmentsCache.find((a) => a.id === assessmentId);
+  if (!asm) {
+    await loadStudentAssessments();
+    asm = studentAssessmentsCache.find((a) => a.id === assessmentId);
+  }
+  if (!asm) {
+    alert("This assessment is still syncing or unavailable. Please click Refresh Data and try again.");
+    return;
+  }
   activeAssessmentCtx = {
     assessment_id: asm.id,
     assessment_type: "Topic",

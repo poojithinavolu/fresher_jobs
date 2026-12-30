@@ -371,7 +371,7 @@ export async function handleStudentRoutes(context, url, path, cfg) {
     try {
       if (isD1Enabled(env)) {
         const stu = auth.email
-          ? await env.DB.prepare("SELECT batch, donor FROM students WHERE email = ? LIMIT 1").bind(auth.email).first()
+          ? await env.DB.prepare("SELECT batch, donor FROM students WHERE LOWER(TRIM(email)) = ? LIMIT 1").bind(auth.email.toLowerCase()).first()
           : null;
         const stuBatch = stu ? String(stu.batch || "").trim().toLowerCase() : "";
         const stuDonor = stu ? String(stu.donor || "").trim().toLowerCase() : "";
@@ -379,7 +379,7 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         const [asmRes, resRes] = await Promise.all([
           env.DB.prepare("SELECT * FROM assessments ORDER BY rowid DESC").all(),
           auth.email
-            ? env.DB.prepare("SELECT * FROM assessment_results WHERE student_email = ?").bind(auth.email).all()
+            ? env.DB.prepare("SELECT * FROM assessment_results WHERE LOWER(TRIM(student_email)) = ?").bind(auth.email.toLowerCase()).all()
             : Promise.resolve({ results: [] }),
         ]);
 
@@ -1234,7 +1234,7 @@ export async function handleStudentRoutes(context, url, path, cfg) {
 
       const bKey = stuBatch.toLowerCase();
       const dKey = stuDonor.toLowerCase();
-      const [currRes, topRes] = await Promise.all([
+      const [currRes, topRes, resRes] = await Promise.all([
         (bKey
           ? env.DB.prepare(
               `SELECT id, batch_name, donor, course_name, main_topic, subtopic_name, faculty_name, covered_at, assessment_id
@@ -1263,12 +1263,31 @@ export async function handleStudentRoutes(context, url, path, cfg) {
                ORDER BY covered_at DESC LIMIT 100`
             ).bind(dKey).all()
         ).catch(() => ({ results: [] })),
+        auth.email
+          ? env.DB.prepare(
+              "SELECT assessment_id, score, total, percentage, status FROM assessment_results WHERE LOWER(TRIM(student_email)) = ?"
+            ).bind(auth.email.toLowerCase()).all().catch(() => ({ results: [] }))
+          : Promise.resolve({ results: [] }),
       ]);
+
+      const resultByAsm = new Map();
+      for (const rs of resRes.results || []) {
+        const aid = String(rs.assessment_id || "").trim();
+        if (aid) {
+          resultByAsm.set(aid, {
+            score: Number(rs.score || 0),
+            total: Number(rs.total || 0),
+            percentage: Number(rs.percentage || 0),
+            status: rs.status || "Completed",
+          });
+        }
+      }
 
       const allItems = [];
       for (const r of currRes.results || []) {
         const coveredAt = String(r.covered_at || "").trim();
         const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        const aid = String(r.assessment_id || "").trim();
         allItems.push({
           id: r.id || "",
           source: "curriculum",
@@ -1280,12 +1299,14 @@ export async function handleStudentRoutes(context, url, path, cfg) {
           covered_at: coveredAt,
           date_str: dateStr,
           days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
-          assessment_id: r.assessment_id || "",
+          assessment_id: aid,
+          result: aid ? (resultByAsm.get(aid) || null) : null,
         });
       }
       for (const r of topRes.results || []) {
         const coveredAt = String(r.covered_at || "").trim();
         const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        const aid = String(r.assessment_id || "").trim();
         allItems.push({
           id: r.id || "",
           source: "custom",
@@ -1297,7 +1318,8 @@ export async function handleStudentRoutes(context, url, path, cfg) {
           covered_at: coveredAt,
           date_str: dateStr,
           days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
-          assessment_id: r.assessment_id || "",
+          assessment_id: aid,
+          result: aid ? (resultByAsm.get(aid) || null) : null,
         });
       }
 

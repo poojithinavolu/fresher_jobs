@@ -191,7 +191,15 @@ async function sendBrevoEmail(env, recipients, subject, htmlContent) {
 async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToken, opts = {}) {
   const strict = Boolean(opts && opts.strict);
   const qbSheetId = (env.QUESTION_BANK_SHEET_ID || DEFAULT_QUESTION_BANK_SHEET_ID).trim();
-  const tabs = await getSpreadsheetTabs(qbSheetId, accessToken);
+  let tabs = [];
+  if (accessToken) {
+    try {
+      tabs = await getSpreadsheetTabs(qbSheetId, accessToken);
+    } catch {
+      // Sheets unavailable / rate-limited — continue cleanly to LLM fallback below
+      tabs = [];
+    }
+  }
   const queryTerms = [subject, topicName]
     .map((s) => String(s || "").trim().toLowerCase())
     .filter(Boolean);
@@ -258,41 +266,48 @@ async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToke
     return { questions: unique.slice(0, Math.min(targetCount, 20)), source: matchedTabs[0] || "Central Repo" };
   }
 
-  // LLM fallback if central repo didn't have enough
+  // LLM fallback if central repo didn't have enough (or if Sheets token/API was unavailable)
+  const llmProviders = [];
   const groqKey = (env.GROQ_API_KEY || "").trim();
   const orKey = (env.OPENROUTER_API_KEY || "").trim();
-  if (groqKey || orKey) {
+  if (groqKey) llmProviders.push({ endpoint: "https://api.groq.com/openai/v1/chat/completions", key: groqKey, model: "llama-3.3-70b-versatile" });
+  if (orKey) llmProviders.push({ endpoint: "https://openrouter.ai/api/v1/chat/completions", key: orKey, model: "google/gemma-4-26b-a4b-it:free" });
+
+  for (const prov of llmProviders) {
     try {
-      const apiEndpoint = groqKey ? "https://api.groq.com/openai/v1/chat/completions" : "https://openrouter.ai/api/v1/chat/completions";
-      const apiKey = groqKey || orKey;
-      const model = groqKey ? "llama-3.3-70b-versatile" : "google/gemma-4-26b-a4b-it:free";
-      const llmRes = await fetch(apiEndpoint, {
+      const llmRes = await fetch(prov.endpoint, {
         method: "POST",
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${prov.key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          model,
+          model: prov.model,
           messages: [
-            { role: "system", content: "Return ONLY a valid JSON array of 18 MCQs." },
+            { role: "system", content: "Return ONLY a valid JSON array of 15 MCQs." },
             {
               role: "user",
-              content: `Generate 18 multiple-choice questions on Subject: ${subject}, Topic: ${topicName}. Return ONLY JSON array: [{"q":"...","options":["A","B","C","D"],"answer":0,"explanation":"..."}].`,
+              content: `Generate 15 multiple-choice questions on Subject: ${subject}, Topic: ${topicName}. Return ONLY JSON array: [{"q":"...","options":["A","B","C","D"],"answer":0,"explanation":"..."}].`,
             },
           ],
           temperature: 0.4,
         }),
       });
+      if (!llmRes.ok) continue;
       const llmData = await llmRes.json();
       let content = (llmData.choices?.[0]?.message?.content || "").replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
       const m = content.match(/\[[\s\S]*\]/);
       const parsed = JSON.parse(m ? m[0] : content);
       const valid = (Array.isArray(parsed) ? parsed : []).filter(
-        (x) => x && x.q && Array.isArray(x.options) && x.options.length === 4 && [0, 1, 2, 3].includes(x.answer)
-      );
-      if (valid.length >= 10) {
+        (x) => x && x.q && Array.isArray(x.options) && x.options.length === 4 && [0, 1, 2, 3].includes(Number(x.answer))
+      ).map((x) => ({
+        q: String(x.q).trim(),
+        options: x.options.map((o) => String(o).trim()),
+        answer: Number(x.answer),
+        explanation: String(x.explanation || "").trim(),
+      }));
+      if (valid.length >= 5) {
         return { questions: valid.slice(0, 20), source: "AI Generated" };
       }
     } catch {
-      // fall through to whatever unique questions we have
+      // try next LLM provider or fall through to whatever unique questions we have
     }
   }
 
