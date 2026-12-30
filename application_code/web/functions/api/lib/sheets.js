@@ -188,7 +188,8 @@ async function sendBrevoEmail(env, recipients, subject, htmlContent) {
 }
 
 
-async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToken) {
+async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToken, opts = {}) {
+  const strict = Boolean(opts && opts.strict);
   const qbSheetId = (env.QUESTION_BANK_SHEET_ID || DEFAULT_QUESTION_BANK_SHEET_ID).trim();
   const tabs = await getSpreadsheetTabs(qbSheetId, accessToken);
   const queryTerms = [subject, topicName]
@@ -198,11 +199,11 @@ async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToke
   // Alias map for common subjects
   const aliasTabs = [];
   const joined = queryTerms.join(" ");
-  if (/\bc\b|c programming|c\+\+/.test(joined)) aliasTabs.push("C++", "DSA & Coding", "Software Engineering");
+  if (/\bc\b|c programming|c\+\+/.test(joined)) aliasTabs.push("C++", ...(strict ? [] : ["DSA & Coding", "Software Engineering"]));
   if (/python/.test(joined)) aliasTabs.push("Python");
   if (/sql|mysql|postgres|database/.test(joined)) aliasTabs.push("SQL");
   if (/java\b/.test(joined)) aliasTabs.push("Java");
-  if (/javascript|js\b|node/.test(joined)) aliasTabs.push("JavaScript");
+  if (/javascript|js\b|node/.test(joined)) aliasTabs.push("JavaScript", "Node.js");
   if (/react/.test(joined)) aliasTabs.push("React");
   if (/cloud|aws|azure|gcp/.test(joined)) aliasTabs.push("Cloud Computing", "AWS");
   if (/data|analytics|power bi|tableau|excel/.test(joined)) aliasTabs.push("Data Analytics", "Power BI", "Excel");
@@ -214,13 +215,16 @@ async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToke
   for (const t of tabs) {
     const tl = t.toLowerCase();
     if (t === "Sheet1") continue;
-    if (queryTerms.some((qt) => tl === qt || tl.includes(qt) || qt.includes(tl)) || aliasTabs.includes(t)) {
+    const isExactOrWordMatch = queryTerms.some((qt) => tl === qt || (qt.length >= 3 && (tl.includes(qt) || qt.includes(tl))));
+    if (isExactOrWordMatch || aliasTabs.includes(t)) {
       matchedTabs.push(t);
     }
   }
-  // Fallback tabs if specific subject has fewer questions
-  for (const fb of ["General Tech", "DSA & Coding", "Aptitude & Logic"]) {
-    if (tabs.includes(fb) && !matchedTabs.includes(fb)) matchedTabs.push(fb);
+  // Strict mode (Adaptive Weak-Topic Practice): NEVER pollute with unrelated fallback tabs
+  if (!strict) {
+    for (const fb of ["General Tech", "DSA & Coding", "Aptitude & Logic"]) {
+      if (tabs.includes(fb) && !matchedTabs.includes(fb)) matchedTabs.push(fb);
+    }
   }
 
   let pool = [];
@@ -244,6 +248,10 @@ async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToke
       seen.add(key);
       unique.push(item);
     }
+  }
+
+  if (strict) {
+    return { questions: unique.slice(0, Math.min(targetCount, 20)), source: matchedTabs[0] || "Central Repo" };
   }
 
   if (unique.length >= 15) {

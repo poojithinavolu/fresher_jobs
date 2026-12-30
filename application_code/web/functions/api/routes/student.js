@@ -1091,8 +1091,25 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         });
       };
 
-      // Helper: strict word-boundary topic matcher so "SQL" never pulls C#/ASP.NET questions
+      // Helper: strict word-boundary + curated domain keyword matcher (100% pure single-topic practice sets)
       const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const DOMAIN_FINGERPRINTS = [
+        { test: /\bsql\b|mysql|postgres|rdbms|database/i, kw: /\b(sql|select\s+|insert\s+into|update\s+\w+\s+set|delete\s+from|join|left\s+join|inner\s+join|right\s+join|group\s+by|having\b|order\s+by|where\s+|primary\s+key|foreign\s+key|index(?:es)?|normaliz\w*|acid|cte|subquery|rdbms|mysql|postgres(?:ql)?|mssql|table\s+schema|ddl|dml|truncat\w*|coalesce)\b/i },
+        { test: /\bpython\b/i, kw: /\b(python|def\s+|pandas|numpy|dataframe|tuple|list\s+comprehension|dict(?:ionary)?|decorator|generator|yield|lambda|pip|venv|__init__|self\.|len\(|range\(|gil|pep\s*8)\b/i },
+        { test: /\bexcel\b/i, kw: /\b(excel|vlookup|xlookup|hlookup|index.?match|pivot\s*table|sumifs?|countifs?|conditional\s+formatting|spreadsheet|workbook|worksheet|cell\s+referenc\w*|formula|macro|power\s+query)\b/i },
+        { test: /\bpower\s*bi\b/i, kw: /\b(power\s*bi|dax|power\s+query|slicer|calculated\s+column|measure|star\s+schema|relationship|pbix|workspace|dashboard|drill[- ]?through|row[- ]?level\s+security)\b/i },
+        { test: /data\s+analy|analytics|statistics/i, kw: /\b(data\s+analy\w*|kpi|metric|dashboard|visualization|median|mean|mode|standard\s+deviation|variance|correlation|outlier|hypothesis|p[- ]value|a\/b\s+test|cohort|funnel|etl|data\s+clean\w*|missing\s+values|pivot|groupby|sql|excel|power\s*bi|tableau|pandas)\b/i },
+        { test: /machine\s+learning|\bml\b|deep\s+learning|\bai\b|genai/i, kw: /\b(machine\s+learning|regression|classification|overfitting|underfitting|cross[- ]?validation|random\s+forest|decision\s+tree|knn|k-means|gradient\s+descent|neural\s+network|transformer|llm|precision|recall|f1|roc|auc|confusion\s+matrix|scikit|sklearn|pytorch|tensorflow|torch\.nn|embedding|feature\s+scaling|regularization)\b/i },
+        { test: /\bjava\b(?!script)/i, kw: /\b(java|jvm|jdk|jre|spring\s*boot|hashmap|arraylist|hashset|interface|abstract\s+class|synchronized|garbage\s+collect\w*|stream\s+api|generics|checked\s+exception|unchecked\s+exception|public\s+static\s+void)\b/i },
+        { test: /javascript|\bjs\b|node\.?js|typescript/i, kw: /\b(javascript|typescript|ecmascript|es6|promise|async\/await|event\s+loop|closure|hoisting|prototype|const\b|let\b|var\b|===|arrow\s+function|callback|node\.js|express|npm|json\.parse|dom)\b/i },
+        { test: /\breact\b/i, kw: /\b(react|jsx|usestate|useeffect|usememo|usecallback|usecontext|useref|virtual\s+dom|props|state|redux|component|hook|reconciliation|key\s+prop)\b/i },
+        { test: /\bhtml\b/i, kw: /\b(html5?|semantic|<div>|<section>|<article>|<header>|<nav>|<footer>|aria-|doctype|canvas|meta\s+tag|attribute|hyperlink|form\s+element)\b/i },
+        { test: /\bcss\b/i, kw: /\b(css3?|flexbox|css\s+grid|box\s+model|z-index|specificity|media\s+query|pseudo-class|pseudo-element|selector|position:\s*(?:relative|absolute|fixed|sticky)|margin|padding|display:\s*flex)\b/i },
+        { test: /\bgit\b/i, kw: /\b(git|commit|branch|merge|rebase|cherry-pick|stash|pull\s+request|git\s+reset|git\s+revert|staging|repository|conflict|clone|fetch)\b/i },
+        { test: /\bcloud\b|\baws\b|\bazure\b|\bgcp\b/i, kw: /\b(aws|azure|gcp|ec2|s3|lambda|iam|vpc|rds|kubernetes|docker|container|iaas|paas|saas|load\s+balancer|auto[- ]?scaling|cloud\s+computing|serverless|cdn)\b/i },
+        { test: /\bc\+\+|\bcpp\b|\bc\s+programming\b/i, kw: /\b(c\+\+|pointer|malloc|calloc|free\(|struct|virtual\s+function|destructor|constructor|raii|smart\s+pointer|stl|vector|namespace|reference|header\s+file|printf|scanf)\b/i },
+        { test: /\bdsa\b|data\s+structure|algorithm/i, kw: /\b(time\s+complexity|space\s+complexity|big[- ]?o|binary\s+search|linked\s+list|stack|queue|hash\s*table|binary\s+tree|bst|heap|graph|dfs|bfs|dynamic\s+programming|sorting|quicksort|mergesort|recursion|two[- ]?pointer)\b/i },
+      ];
       const expandTopicTerms = (topicStr) => {
         const parts = String(topicStr || "")
           .split(/[—–:,/&|]+/)
@@ -1102,28 +1119,39 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         const list = full ? [full, ...parts] : parts;
         return [...new Set(list)].filter((t) => !["core", "topics", "basics", "advanced", "introduction", "intro", "fundamentals", "general", "module", "course"].includes(t));
       };
-      const termRegexes = targetTopics.map((t) => {
+      const termEntries = targetTopics.map((t) => {
         const terms = expandTopicTerms(t);
         const regs = terms.map((term) => new RegExp(`(^|[^a-z0-9])${escapeRe(term)}([^a-z0-9]|$)`, "i"));
-        return { topic: t, regs };
+        const fps = DOMAIN_FINGERPRINTS.filter((d) => d.test.test(t)).map((d) => d.kw);
+        return { topic: t, regs, fps };
       });
-      const matchTopicLabel = (text) => {
-        const txt = String(text || "");
-        if (!txt.trim()) return null;
-        for (const entry of termRegexes) {
-          if (entry.regs.some((re) => re.test(txt))) return entry.topic;
+      const matchStrictQuestionTopic = (qTopicRaw, qText) => {
+        const tRaw = String(qTopicRaw || "").trim();
+        if (tRaw) {
+          for (const e of termEntries) {
+            if (e.regs.some((re) => re.test(tRaw))) return e.topic;
+          }
+          return null;
+        }
+        // Untagged question: require positive domain fingerprint OR direct word-boundary topic match in question text
+        const text = String(qText || "");
+        if (!text.trim()) return null;
+        for (const e of termEntries) {
+          if (e.fps.length > 0) {
+            if (e.fps.some((kw) => kw.test(text))) return e.topic;
+          } else if (e.regs.some((re) => re.test(text))) {
+            return e.topic;
+          }
         }
         return null;
       };
 
-      // Fast path: draw matching MCQs from D1 cached assessments first (prefer exact question-level topic tag!)
+      // Fast path: draw strictly matching pure MCQs from D1 cached assessments first
       if (isD1Enabled(env)) {
         const asmRows = await env.DB.prepare(
-          "SELECT subject, topic, title, questions_json FROM assessments ORDER BY rowid DESC LIMIT 120"
+          "SELECT subject, topic, title, questions_json FROM assessments ORDER BY rowid DESC LIMIT 200"
         ).all();
         for (const a of asmRows.results || []) {
-          const asmHay = `${a.topic || ""} ${a.title || ""} ${a.subject || ""}`;
-          const asmMatch = matchTopicLabel(asmHay);
           let qs = [];
           try {
             const parsed = JSON.parse(a.questions_json || "[]");
@@ -1131,38 +1159,30 @@ export async function handleStudentRoutes(context, url, path, cfg) {
           } catch { continue; }
 
           for (const qObj of shuffleArray(qs)) {
-            if (!qObj) continue;
-            const qTopicRaw = String(qObj.topic || "").trim();
-            if (qTopicRaw) {
-              // Strict check against the question's own topic tag
-              const qMatch = matchTopicLabel(qTopicRaw);
-              if (qMatch) pushUnique(qObj, qMatch);
-            } else if (asmMatch) {
-              // Fallback only when the question carries no topic tag itself — verify question text isn't obviously unrelated for single-skill queries
-              const qTextMatch = matchTopicLabel(String(qObj.q || ""));
-              if (qTextMatch) {
-                pushUnique(qObj, qTextMatch);
-              } else if (!/controller|asp\.net|cshtml|razor|spring\s*boot|react\s*hook|html5|semantic\s+element|jquery|css\s+selector|dom\s+manipulation|flexbox|css\s+grid/i.test(String(qObj.q || "")) || /asp\.net|\.net|c#|spring|react|html|css|javascript|web/i.test(asmMatch)) {
-                pushUnique(qObj, asmMatch);
-              }
+            if (!qObj || !qObj.q) continue;
+            const matchedTopic = matchStrictQuestionTopic(qObj.topic, `${qObj.q} ${Array.isArray(qObj.options) ? qObj.options.join(" ") : ""}`);
+            if (matchedTopic) {
+              pushUnique(qObj, matchedTopic);
             }
           }
         }
       }
 
-      // Top up from Central MCQ Bank Sheets if we still need questions
+      // Top up strictly from matching Central MCQ Bank Sheet tabs if we still need questions
       if (pool.length < targetCount && env.GOOGLE_SERVICE_ACCOUNT_JSON) {
         try {
           const accessToken = await getGoogleAccessToken(env);
-          const perTopic = Math.max(4, Math.ceil((targetCount - pool.length) / targetTopics.length) + 2);
+          const perTopic = Math.max(5, Math.ceil((targetCount - pool.length) / targetTopics.length) + 3);
           for (const t of targetTopics.slice(0, 3)) {
             if (pool.length >= targetCount * 2) break;
-            const picked = await pickMcqsForTopic(env, t, t, perTopic, accessToken);
+            const picked = await pickMcqsForTopic(env, t, t, perTopic, accessToken, { strict: true });
             for (const qObj of picked.questions || []) {
-              pushUnique(qObj, t);
+              // Sheet tab is dedicated to this canonical topic, still guard against stray off-topic rows
+              const okStrict = matchStrictQuestionTopic(qObj.topic || t, `${qObj.q} ${Array.isArray(qObj.options) ? qObj.options.join(" ") : ""}`);
+              if (okStrict) pushUnique(qObj, t);
             }
           }
-        } catch { /* fall back to D1 pool */ }
+        } catch { /* fall back to pure D1 pool */ }
       }
 
       const selected = shuffleArray(pool).slice(0, targetCount);
