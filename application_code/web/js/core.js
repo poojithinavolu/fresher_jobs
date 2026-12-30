@@ -270,7 +270,7 @@ function parseToIstDateStr(raw) {
 }
 
 function formatJobAge(j) {
-  const raw = j?.uploaded_at || j?.date_posted || "";
+  const raw = j?.date_posted || j?.uploaded_at || "";
   const jobDate = parseToIstDateStr(raw);
   if (!jobDate) return { label: "Recent", cls: "age-old", title: "Posted date unavailable" };
   const todayStr = getIstDateStr();

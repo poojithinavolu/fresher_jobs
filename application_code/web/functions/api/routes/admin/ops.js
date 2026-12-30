@@ -670,12 +670,32 @@ export async function handleAdminOps(context, url, path, cfg) {
       const overallDates = new Set();
 
       const seenBatchKeys = new Set();
-      const batchList = [...(batRes.results || [])];
-      for (const b of batchList) {
+      const batchList = [];
+      for (const b of batRes.results || []) {
         const bName = String(b.name || "").trim();
         const bKey = bName.toLowerCase();
         if (!bKey || seenBatchKeys.has(bKey)) continue;
         seenBatchKeys.add(bKey);
+        batchList.push({ name: bName, donor: b.donor || "", faculty_name: b.faculty_name || b.faculty_email || "" });
+      }
+      // Also include any batch appearing in students or attendance logs (so no student/log is ever dropped!)
+      for (const s of stuRes.results || []) {
+        const bName = String(s.batch || "").trim();
+        const bKey = bName.toLowerCase();
+        if (!bKey || seenBatchKeys.has(bKey)) continue;
+        seenBatchKeys.add(bKey);
+        batchList.push({ name: bName, donor: s.donor || "", faculty_name: "" });
+      }
+      for (const rec of allAttRecords) {
+        const bKey = rec.batch_key;
+        if (!bKey || seenBatchKeys.has(bKey)) continue;
+        seenBatchKeys.add(bKey);
+        batchList.push({ name: bKey.toUpperCase(), donor: "", faculty_name: "" });
+      }
+      for (const b of batchList) {
+        const bName = String(b.name || "").trim();
+        const bKey = bName.toLowerCase();
+        if (!bKey) continue;
 
         const allBatchStudents = stuByBatch.get(bKey) || [];
         const batchCityCounts = new Map();

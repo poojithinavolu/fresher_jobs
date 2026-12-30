@@ -828,6 +828,7 @@ function renderAdminAttSnapshot() {
           <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#f59e0b;"></span>Half Day</span><strong>${ov.half_day || 0}</strong></div>
           <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#ef4444;"></span>Absent</span><strong>${ov.absent || 0}</strong></div>
           <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#cbd5e1;"></span>Not Marked</span><strong>${ov.not_marked || 0}</strong></div>
+          ${!ov.marked_records && _admAttRange !== "all" ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;padding:3px 8px;font-size:0.7rem;" onclick="setAdminAttRange('${_admAttRange === "today" ? "7" : _admAttRange === "7" ? "15" : "all"}')">No logs here → Try ${_admAttRange === "today" ? "Weekly" : _admAttRange === "7" ? "15 Days" : "All Time"}</button>` : ""}
         </div>
       </div>
       <div>
