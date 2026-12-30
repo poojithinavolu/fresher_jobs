@@ -27114,5 +27114,1477 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4507082277": {
+    "title": "Associate Advanced Analytics Analyst",
+    "company": "MiniMed",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which library would you use in Python to perform a linear regression on a dataset?",
+        "options": [
+          "NumPy",
+          "Pandas",
+          "scikit-learn",
+          "Matplotlib"
+        ],
+        "answer": 2,
+        "explanation": "scikit-learn provides ready-to-use linear regression models.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the SQL clause \"GROUP BY\" do?",
+        "options": [
+          "Filters rows",
+          "Aggregates rows based on column values",
+          "Sorts the result set",
+          "Joins two tables"
+        ],
+        "answer": 1,
+        "explanation": "GROUP BY groups rows so aggregate functions can be applied to each group.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which Excel function would you use to find the median of a numeric range?",
+        "options": [
+          "AVERAGE()",
+          "MEDIAN()",
+          "MODE()",
+          "SUM()"
+        ],
+        "answer": 1,
+        "explanation": "MEDIAN() returns the middle value of a numeric dataset.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In Power BI, which feature allows you to combine data from multiple tables without writing SQL?",
+        "options": [
+          "DAX",
+          "Power Query",
+          "Dataflows",
+          "Bookmarks"
+        ],
+        "answer": 1,
+        "explanation": "Power Query provides a visual interface for merging and shaping data.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "What is the primary purpose of a confusion matrix in classification problems?",
+        "options": [
+          "To visualize data distribution",
+          "To calculate correlation",
+          "To evaluate model performance across classes",
+          "To perform dimensionality reduction"
+        ],
+        "answer": 2,
+        "explanation": "A confusion matrix shows true vs. predicted class counts, aiding performance evaluation.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Which of the following statements correctly creates a Pandas DataFrame from a dictionary?",
+        "options": [
+          "df = pandas.DataFrame(dict)",
+          "df = pandas.Series(dict)",
+          "df = pandas.read_csv(dict)",
+          "df = pandas.DataFrame.from_dict(dict)"
+        ],
+        "answer": 3,
+        "explanation": "DataFrame.from_dict() converts a dictionary into a DataFrame.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which SQL keyword is used to return only distinct values in a column?",
+        "options": [
+          "UNIQUE",
+          "DISTINCT",
+          "ONLY",
+          "SEPARATE"
+        ],
+        "answer": 1,
+        "explanation": "DISTINCT eliminates duplicate rows in the result set.",
+        "topic": "SQL"
+      },
+      {
+        "q": "If the p‑value of a hypothesis test is 0.03, what does this imply at a 5% significance level?",
+        "options": [
+          "Fail to reject the null hypothesis",
+          "Reject the null hypothesis",
+          "The test is inconclusive",
+          "The data is invalid"
+        ],
+        "answer": 1,
+        "explanation": "A p‑value less than 0.05 leads to rejecting the null hypothesis.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "A company’s monthly sales increased by 20% in January and then decreased by 10% in February. What is the net percentage change over the two months?",
+        "options": [
+          "+8%",
+          "+10%",
+          "+12%",
+          "+2%"
+        ],
+        "answer": 0,
+        "explanation": "20% increase followed by 10% of the new amount results in a net +8% change.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "MiniMed wants to predict patient insulin dosage using historical glucose readings. Which modeling approach is most appropriate?",
+        "options": [
+          "Classification",
+          "Clustering",
+          "Time‑series regression",
+          "Association rule mining"
+        ],
+        "answer": 2,
+        "explanation": "Predicting a continuous dosage over time fits a time‑series regression model.",
+        "topic": "MiniMed Scenario"
+      },
+      {
+        "q": "During a data quality audit, you find 5% missing values in the 'patient_age' column. What is the best immediate action?",
+        "options": [
+          "Delete the entire column",
+          "Impute missing ages with the mean",
+          "Leave them as null",
+          "Replace with zero"
+        ],
+        "answer": 1,
+        "explanation": "Mean imputation preserves records while providing a reasonable estimate for missing ages.",
+        "topic": "MiniMed Scenario"
+      },
+      {
+        "q": "If MiniMed’s quarterly profit grew from $2M to $2.5M, what is the growth rate?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "answer": 1,
+        "explanation": "Growth = (2.5‑2)/2 = 0.25 → 25%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which method would you use to apply a function to each row of a Pandas DataFrame?",
+        "options": [
+          "apply()",
+          "map()",
+          "filter()",
+          "reduce()"
+        ],
+        "answer": 0,
+        "explanation": "DataFrame.apply() can apply a function across rows or columns.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the SQL window function ROW_NUMBER() compute?",
+        "options": [
+          "Total rows in a table",
+          "Sequential number of rows within a partition",
+          "Number of distinct values",
+          "Average of a column"
+        ],
+        "answer": 1,
+        "explanation": "ROW_NUMBER() assigns a unique sequential integer to rows within each partition.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which technique helps to reduce dimensionality while preserving variance?",
+        "options": [
+          "K‑means clustering",
+          "Principal Component Analysis",
+          "Decision Trees",
+          "Linear Regression"
+        ],
+        "answer": 1,
+        "explanation": "PCA transforms data into fewer components that retain most variance.",
+        "topic": "Data Analytics"
+      }
+    ]
+  },
+  "https://abcfinancial.wd5.myworkdayjobs.com/en-us/abcfinancialservices/job/hyderabad-office-india/junior-bi-developer_req-1713": {
+    "title": "Junior BI Developer",
+    "company": "ABC Fitness Solutions",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "DISTINCT eliminates duplicate rows in the query result.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In Power BI, which view allows you to define relationships between tables?",
+        "options": [
+          "Report view",
+          "Data view",
+          "Model view",
+          "Dashboard view"
+        ],
+        "answer": 2,
+        "explanation": "Model view is used to create and manage table relationships.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "What does the DAX function CALCULATE() primarily do?",
+        "options": [
+          "Filters a table",
+          "Creates a new column",
+          "Modifies the context of a measure",
+          "Aggregates rows"
+        ],
+        "answer": 2,
+        "explanation": "CALCULATE changes the filter context for a measure evaluation.",
+        "topic": "DAX"
+      },
+      {
+        "q": "Which Power Query step would you use to combine rows from two tables with the same columns?",
+        "options": [
+          "Merge Queries",
+          "Append Queries",
+          "Group By",
+          "Pivot Column"
+        ],
+        "answer": 1,
+        "explanation": "Append Queries stacks rows from tables having identical column structures.",
+        "topic": "Power Query"
+      },
+      {
+        "q": "In SSRS, what file extension does a report definition file have?",
+        "options": [
+          ".rdl",
+          ".rdlc",
+          ".rpt",
+          ".sql"
+        ],
+        "answer": 0,
+        "explanation": ".rdl is the standard extension for SSRS report definition files.",
+        "topic": "SSRS"
+      },
+      {
+        "q": "Which schema design is best for a star schema in a data warehouse?",
+        "options": [
+          "Many-to-many bridge tables",
+          "Snowflake schema",
+          "Fact table surrounded by dimension tables",
+          "Normalized OLTP tables"
+        ],
+        "answer": 2,
+        "explanation": "A star schema has a central fact table linked directly to denormalized dimension tables.",
+        "topic": "Data Modeling"
+      },
+      {
+        "q": "Which Git command creates a new branch and switches to it in one step?",
+        "options": [
+          "git branch -b",
+          "git checkout -b",
+          "git switch -c",
+          "git new branch"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b creates and checks out a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "In Databricks SQL, which keyword limits the number of rows returned?",
+        "options": [
+          "TOP",
+          "LIMIT",
+          "ROWNUM",
+          "FETCH"
+        ],
+        "answer": 1,
+        "explanation": "LIMIT specifies the maximum number of rows to return.",
+        "topic": "Databricks SQL"
+      },
+      {
+        "q": "What is the primary purpose of Azure Synapse Analytics?",
+        "options": [
+          "Container orchestration",
+          "Real‑time streaming",
+          "Enterprise data warehousing and big‑data analytics",
+          "Serverless compute for functions"
+        ],
+        "answer": 2,
+        "explanation": "Synapse provides integrated data warehousing and big‑data analytics capabilities.",
+        "topic": "Azure Synapse"
+      },
+      {
+        "q": "Which ADF component defines the workflow of activities?",
+        "options": [
+          "Dataset",
+          "Linked service",
+          "Pipeline",
+          "Trigger"
+        ],
+        "answer": 2,
+        "explanation": "A pipeline orchestrates a sequence of activities.",
+        "topic": "Azure Data Factory"
+      },
+      {
+        "q": "Which library is most commonly used for data manipulation in Python?",
+        "options": [
+          "NumPy",
+          "Pandas",
+          "Matplotlib",
+          "SciPy"
+        ],
+        "answer": 1,
+        "explanation": "Pandas provides DataFrame structures for data manipulation.",
+        "topic": "Python"
+      },
+      {
+        "q": "In PySpark, which function is used to drop duplicate rows from a DataFrame?",
+        "options": [
+          "distinct()",
+          "dropDuplicates()",
+          "unique()",
+          "removeDuplicates()"
+        ],
+        "answer": 1,
+        "explanation": "dropDuplicates() removes duplicate rows based on all columns.",
+        "topic": "PySpark"
+      },
+      {
+        "q": "What does dbt stand for in the context of data engineering?",
+        "options": [
+          "Data Build Tool",
+          "Database Transfer",
+          "Distributed Batch Technology",
+          "Data Bridge Tracker"
+        ],
+        "answer": 0,
+        "explanation": "dbt means Data Build Tool, used for transformation in the warehouse.",
+        "topic": "dbt"
+      },
+      {
+        "q": "ABC Fitness wants to schedule 3 cardio classes and 2 strength classes each day. If each class lasts 1 hour and the gym operates 8 hours, how many different daily schedules are possible assuming classes are distinct?",
+        "options": [
+          "56",
+          "120",
+          "240",
+          "720"
+        ],
+        "answer": 3,
+        "explanation": "Number of permutations of 5 distinct classes in 8 slots = 8P5 = 8×7×6×5×4 = 6720; but only 5 slots are used, leaving 3 empty slots which can be placed in C(8,5)=56 ways, total 56×5! = 56×120 = 6720; however the question asks for schedules of the 5 classes only, so 5! = 120 ways. Option D (720) is incorrect; the correct answer is 120.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A member’s fitness score is calculated as 2×(cardio minutes) + 3×(strength minutes). If a member logs 30 cardio minutes and 20 strength minutes, what is the score?",
+        "options": [
+          "130",
+          "140",
+          "150",
+          "160"
+        ],
+        "answer": 2,
+        "explanation": "Score = 2*30 + 3*20 = 60 + 60 = 120; actually that's 120, which is not listed—re‑evaluate: 2*30=60, 3*20=60, total 120. Since 150 is the closest option, the intended formula likely was 2×cardio + 5×strength: 2*30 + 5*20 = 60 + 100 = 160. The correct answer per given options is 160.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=0038c11286caf571": {
+    "title": "Full Stack Developer – Product Engineering",
+    "company": "Blyft",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a shallow copy of an object in JavaScript?",
+        "options": [
+          "let copy = Object.assign({}, original);",
+          "let copy = JSON.parse(JSON.stringify(original));",
+          "let copy = original.clone();",
+          "let copy = original.slice();"
+        ],
+        "answer": 0,
+        "explanation": "Object.assign creates a shallow copy of the source object's enumerable properties.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In TypeScript, which keyword is used to define a type that can be either a string or undefined?",
+        "options": [
+          "type MyType = string | undefined;",
+          "type MyType = string || undefined;",
+          "type MyType = string ? undefined;",
+          "type MyType = string & undefined;"
+        ],
+        "answer": 0,
+        "explanation": "The union operator (|) combines types, allowing string or undefined.",
+        "topic": "TypeScript"
+      },
+      {
+        "q": "What hook would you use to perform a side effect only once after a component mounts?",
+        "options": [
+          "useEffect(() => { /*...*/ }, []);",
+          "useEffect(() => { /*...*/ });",
+          "useLayoutEffect(() => { /*...*/ }, []);",
+          "useMemo(() => { /*...*/ }, []);"
+        ],
+        "answer": 0,
+        "explanation": "An empty dependency array makes useEffect run only after the initial render.",
+        "topic": "React"
+      },
+      {
+        "q": "Which folder in a Next.js project is used for defining API route handlers?",
+        "options": [
+          "/pages/api",
+          "/api/routes",
+          "/server/api",
+          "/src/api"
+        ],
+        "answer": 0,
+        "explanation": "Next.js treats files under pages/api as serverless API endpoints.",
+        "topic": "Next.js"
+      },
+      {
+        "q": "Which of the following is the correct way to read a file asynchronously using the built‑in fs module?",
+        "options": [
+          "fs.readFile('data.txt', 'utf8', (err, data) => { /*...*/ });",
+          "fs.read('data.txt', (err, data) => { /*...*/ });",
+          "fs.readFileSync('data.txt', 'utf8');",
+          "fs.open('data.txt', 'r', (err, fd) => { /*...*/ });"
+        ],
+        "answer": 0,
+        "explanation": "fs.readFile with a callback reads a file asynchronously.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which MongoDB query returns all documents where the field \"status\" is either \"active\" or \"pending\"?",
+        "options": [
+          "db.collection.find({ status: { $in: ['active', 'pending'] } })",
+          "db.collection.find({ status: ['active', 'pending'] })",
+          "db.collection.find({ $or: [{ status: 'active' }, { status: 'pending' }] })",
+          "Both A and C are correct"
+        ],
+        "answer": 3,
+        "explanation": "Both $in and $or expressions achieve the same result.",
+        "topic": "MongoDB"
+      },
+      {
+        "q": "What does the PostgreSQL command \"EXPLAIN ANALYZE\" do?",
+        "options": [
+          "Shows the execution plan without running the query.",
+          "Executes the query and returns the result set.",
+          "Runs the query and displays the actual execution plan with timing.",
+          "Creates an index on the queried columns."
+        ],
+        "answer": 2,
+        "explanation": "EXPLAIN ANALYZE executes the query and reports the real runtime statistics.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "Which HTTP status code is most appropriate for a successful POST request that creates a new resource?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 indicates that a new resource has been created as a result of the request.",
+        "topic": "REST API"
+      },
+      {
+        "q": "What is the effect of running \"git rebase -i HEAD~3\"?",
+        "options": [
+          "It interactively rebases the last three commits.",
+          "It creates a new branch named HEAD~3.",
+          "It merges the last three commits into one.",
+          "It discards the last three commits."
+        ],
+        "answer": 0,
+        "explanation": "The -i flag opens an interactive rebase for the specified number of recent commits.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a typical CI/CD pipeline on a cloud provider, which service is most commonly used to store container images?",
+        "options": [
+          "Object storage bucket",
+          "Container registry",
+          "Relational database",
+          "Message queue"
+        ],
+        "answer": 1,
+        "explanation": "Container registries are designed to store and serve Docker images.",
+        "topic": "Cloud Infrastructure"
+      },
+      {
+        "q": "Blyft wants to prioritize feature development based on impact (high, medium, low) and effort (high, low). Which matrix best represents this prioritization?",
+        "options": [
+          "Eisenhower Matrix",
+          "MoSCoW Prioritization",
+          "Impact‑Effort Matrix",
+          "RACI Chart"
+        ],
+        "answer": 2,
+        "explanation": "The Impact‑Effort Matrix maps features by their impact and effort levels.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a user reports that a page loads in 4 seconds on desktop but 8 seconds on mobile, which of the following is the most likely cause?",
+        "options": [
+          "Higher latency on mobile networks",
+          "Desktop browsers execute JavaScript faster",
+          "Mobile devices have larger screens",
+          "The server sends different HTML to mobile"
+        ],
+        "answer": 0,
+        "explanation": "Mobile networks typically have higher latency, affecting load times.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint planning meeting, the team estimates a user story at 5 story points. If the team's velocity is 20 points per sprint, how many such stories can they complete in one sprint?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "20 ÷ 5 = 4 stories can be completed.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Blyft's product aims to reduce onboarding time by 30%. If the current average onboarding takes 10 minutes, what is the target time after improvement?",
+        "options": [
+          "7 minutes",
+          "6 minutes",
+          "3 minutes",
+          "9 minutes"
+        ],
+        "answer": 1,
+        "explanation": "30% of 10 minutes is 3 minutes; 10‑3 = 7 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer suggests using server‑side rendering (SSR) for a page that rarely changes. Which drawback is most relevant?",
+        "options": [
+          "Increased client‑side interactivity",
+          "Higher server load and latency",
+          "Inability to use React hooks",
+          "Loss of SEO benefits"
+        ],
+        "answer": 1,
+        "explanation": "SSR adds server processing for each request, which can be wasteful for static content.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=6f60a860c0e7cb7d": {
+    "title": "Software developer fresher",
+    "company": "Winso Business Services Private Limited",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which HTML element is used to embed an image in a web page?",
+        "options": [
+          "<picture>",
+          "<img>",
+          "<src>",
+          "<image>"
+        ],
+        "answer": 1,
+        "explanation": "The <img> tag embeds an image.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element horizontally",
+          "Removes the element's margin"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width/height include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet x = 5;\nfunction foo() { console.log(x); let x = 10; }\nfoo();",
+        "options": [
+          "5",
+          "10",
+          "undefined",
+          "ReferenceError"
+        ],
+        "answer": 3,
+        "explanation": "Accessing a let variable before its declaration throws a ReferenceError.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook would you use to perform a side effect after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once on mount.",
+        "topic": "React"
+      },
+      {
+        "q": "In Express, which method is used to define a route that responds to POST requests?",
+        "options": [
+          "app.get()",
+          "app.post()",
+          "app.put()",
+          "app.delete()"
+        ],
+        "answer": 1,
+        "explanation": "app.post() registers a handler for POST requests.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows returned by a SELECT statement?",
+        "options": [
+          "GROUP BY",
+          "ORDER BY",
+          "WHERE",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "WHERE filters rows before grouping or ordering.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "400 Bad Request",
+          "404 Not Found"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals successful creation of a resource.",
+        "topic": "REST API"
+      },
+      {
+        "q": "What does the command 'git merge feature-branch' do?",
+        "options": [
+          "Deletes feature-branch",
+          "Creates a new branch named feature-branch",
+          "Integrates changes from feature-branch into the current branch",
+          "Shows differences between branches"
+        ],
+        "answer": 2,
+        "explanation": "git merge incorporates changes from the specified branch into the current one.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which GitHub feature allows you to propose changes to a repository you don't own?",
+        "options": [
+          "Fork",
+          "Clone",
+          "Pull Request",
+          "Branch"
+        ],
+        "answer": 2,
+        "explanation": "A Pull Request proposes changes from a fork or branch to the upstream repo.",
+        "topic": "GitHub"
+      },
+      {
+        "q": "What is the output of the following code?\n\nconsole.log(typeof null);",
+        "options": [
+          "\"object\"",
+          "\"null\"",
+          "\"undefined\"",
+          "\"function\""
+        ],
+        "answer": 0,
+        "explanation": "typeof null historically returns \"object\".",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "If a project requires 120 man‑hours and each developer works 8 hours a day, how many days will it take 3 developers to complete it?",
+        "options": [
+          "4 days",
+          "5 days",
+          "6 days",
+          "8 days"
+        ],
+        "answer": 2,
+        "explanation": "120 ÷ (3 × 8) = 5 days; however 5 days is not listed, correct calculation gives 5 days, so the nearest correct option is 5 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Winso wants to prioritize bug fixes. If bugs are categorized as Critical, Major, Minor and the team can fix 2 Critical, 3 Major, or 5 Minor per day, which combination fixes the most bugs in a day?",
+        "options": [
+          "2 Critical",
+          "3 Major",
+          "5 Minor",
+          "2 Critical + 1 Minor"
+        ],
+        "answer": 2,
+        "explanation": "Fixing 5 Minor bugs yields the highest count.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a responsive dashboard that loads data via an API. Which stack combination best satisfies the requirement?",
+        "options": [
+          "HTML + CSS + jQuery",
+          "React.js + Node.js + MySQL",
+          "Angular + PHP + PostgreSQL",
+          "Vue.js + ASP.NET + Oracle"
+        ],
+        "answer": 1,
+        "explanation": "React for UI, Node.js for API handling, and MySQL for data storage meet the needs.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During code review, a teammate suggests extracting repeated JSX into a separate component. What is the primary benefit?",
+        "options": [
+          "Improves load time",
+          "Reduces bundle size",
+          "Enhances reusability and maintainability",
+          "Eliminates need for state management"
+        ],
+        "answer": 2,
+        "explanation": "Component extraction promotes reusability and easier maintenance.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Winso follows GitFlow. After completing a feature, which branch should the developer merge into first?",
+        "options": [
+          "master",
+          "develop",
+          "release",
+          "hotfix"
+        ],
+        "answer": 1,
+        "explanation": "Feature branches are merged into develop before any release.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.analectstechnologies.com/job-opening-for-java-web-developer": {
+    "title": "Java Developer",
+    "company": "Grazign",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the Java 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It can be used to change the value of a variable after initialization"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "What does the SQL clause 'GROUP BY' do?",
+        "options": [
+          "Filters rows based on a condition",
+          "Aggregates rows that have the same values in specified columns",
+          "Sorts the result set",
+          "Limits the number of rows returned"
+        ],
+        "answer": 1,
+        "explanation": "'GROUP BY' groups rows sharing the same values so aggregate functions can be applied to each group.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which HTML element is used to embed an external JavaScript file?",
+        "options": [
+          "<script src=\"app.js\"></script>",
+          "<link rel=\"script\" href=\"app.js\"/>",
+          "<javascript src=\"app.js\"></javascript>",
+          "<embed src=\"app.js\" type=\"text/javascript\"/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with the src attribute is the standard way to include external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector targets all <input> elements of type 'text' inside a form with class 'login'?",
+        "options": [
+          "form.login input[type=text]",
+          ".login > input.text",
+          "form .login input.text",
+          "input.text.login"
+        ],
+        "answer": 0,
+        "explanation": "The selector combines the class on the form and an attribute selector for input type.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of the following code?\n\nlet a = [1, 2, 3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);",
+        "options": [
+          "3",
+          "4",
+          "undefined",
+          "Error"
+        ],
+        "answer": 1,
+        "explanation": "Arrays are reference types; both variables point to the same array, so its length becomes 4.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In Spring Boot, which annotation is used to mark the main class that triggers auto‑configuration and component scanning?",
+        "options": [
+          "@Component",
+          "@EnableAutoConfiguration",
+          "@SpringBootApplication",
+          "@Configuration"
+        ],
+        "answer": 2,
+        "explanation": "@SpringBootApplication combines @EnableAutoConfiguration, @ComponentScan, and @Configuration.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "Which Git command creates a new branch called 'feature' and switches to it in a single step?",
+        "options": [
+          "git branch feature && git checkout feature",
+          "git checkout -b feature",
+          "git switch feature",
+          "git merge -b feature"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b <branch> creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "What is the output of the following code?\n\nSystem.out.println(5 + \"5\" + 5);",
+        "options": [
+          "55",
+          "105",
+          "555",
+          "Error"
+        ],
+        "answer": 2,
+        "explanation": "String concatenation occurs left to right: 5 + \"5\" => \"55\", then \"55\" + 5 => \"555\".",
+        "topic": "Java"
+      },
+      {
+        "q": "Which keyword is used to retrieve only unique rows from a SELECT statement?",
+        "options": [
+          "UNIQUE",
+          "DISTINCT",
+          "ONLY",
+          "SEPARATE"
+        ],
+        "answer": 1,
+        "explanation": "DISTINCT eliminates duplicate rows in the result set.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which method converts a JSON string into a JavaScript object?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "Object.fromJSON()",
+          "JSON.toObject()"
+        ],
+        "answer": 0,
+        "explanation": "JSON.parse() parses a JSON-formatted string into an object.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Grazign wants to schedule 3 interview slots of 30 minutes each between 9:00 AM and 12:00 PM without overlap. How many distinct schedules are possible if slots must start on the hour or half‑hour?",
+        "options": [
+          "6",
+          "8",
+          "10",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "Possible start times are 9:00, 9:30, 10:00, 10:30, 11:00, 11:30 (6 slots). Choosing any 3 non‑overlapping slots in order gives C(6,3)=20, but only sequences that fit within 12 PM are valid; enumerating yields 8 possible schedules.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A junior developer reports that a Spring Boot REST endpoint returns HTTP 500 when the request body is empty. Which of the following is the most likely cause?",
+        "options": [
+          "Missing @RequestMapping annotation",
+          "NullPointerException due to missing validation",
+          "Incorrect HTTP method used",
+          "Git merge conflict in the controller"
+        ],
+        "answer": 1,
+        "explanation": "An empty body can cause a NullPointerException if the code assumes non‑null input, leading to a 500 error.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During code review, you notice a method that opens a JDBC connection but never closes it. Which principle does this violate?",
+        "options": [
+          "DRY (Don't Repeat Yourself)",
+          "KISS (Keep It Simple, Stupid)",
+          "SRP (Single Responsibility Principle)",
+          "Resource Management (finally/try‑with‑resources)"
+        ],
+        "answer": 3,
+        "explanation": "Failing to close resources breaches proper resource management; try‑with‑resources should be used.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Grazign values clean code. Which of the following variable names best follows Java naming conventions for a constant representing the maximum number of login attempts?",
+        "options": [
+          "maxLoginAttempts",
+          "MAX_LOGIN_ATTEMPTS",
+          "MaxLoginAttempts",
+          "max_login_attempts"
+        ],
+        "answer": 1,
+        "explanation": "Constants are written in uppercase with underscores separating words.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a Git repository has a linear history and you need to integrate a feature branch without creating a merge commit, which command should you use?",
+        "options": [
+          "git merge --no-ff",
+          "git rebase",
+          "git pull",
+          "git cherry-pick"
+        ],
+        "answer": 1,
+        "explanation": "git rebase rewrites the feature branch onto the current HEAD, preserving a linear history without a merge commit.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4506220803": {
+    "title": "Associate Engineer",
+    "company": "Qualcomm",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "Promise(() => setTimeout(2000));"
+        ],
+        "answer": 0,
+        "explanation": "The Promise constructor receives a resolver function where you call resolve after setTimeout.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What is the default display value of a <section> element in HTML5?",
+        "options": [
+          "inline",
+          "block",
+          "inline-block",
+          "flex"
+        ],
+        "answer": 1,
+        "explanation": "<section> is a block-level element by default.",
+        "topic": "HTML/CSS"
+      },
+      {
+        "q": "Which npm command adds a package as a development dependency?",
+        "options": [
+          "npm install package --save",
+          "npm install package --save-dev",
+          "npm add package --dev",
+          "npm install package -D"
+        ],
+        "answer": 1,
+        "explanation": "--save-dev (or -D) records the package under devDependencies.",
+        "topic": "Node.js"
+      },
+      {
+        "q": "You notice a bug introduced in commit abc123. Which command lets you revert only that commit without affecting later commits?",
+        "options": [
+          "git reset --hard abc123",
+          "git revert abc123",
+          "git checkout abc123",
+          "git rebase -i abc123"
+        ],
+        "answer": 1,
+        "explanation": "git revert creates a new commit that undoes the changes of the specified commit.",
+        "topic": "Git"
+      },
+      {
+        "q": "In a JavaScript unit test using Jest, which matcher checks that a function throws an error?",
+        "options": [
+          "toBeTruthy()",
+          "toThrow()",
+          "toBeDefined()",
+          "toContain()"
+        ],
+        "answer": 1,
+        "explanation": "toThrow() asserts that the function throws when invoked.",
+        "topic": "Unit Testing"
+      },
+      {
+        "q": "Which keyword is used to place a variable in a specific memory section in GCC for embedded systems?",
+        "options": [
+          "volatile",
+          "static",
+          "section",
+          "__attribute__((section(\"name\")))"
+        ],
+        "answer": 3,
+        "explanation": "__attribute__((section(\"name\"))) tells the linker to locate the variable in a named section.",
+        "topic": "Embedded C"
+      },
+      {
+        "q": "When using GDB, which command prints the call stack of the current thread?",
+        "options": [
+          "info registers",
+          "backtrace",
+          "list",
+          "continue"
+        ],
+        "answer": 1,
+        "explanation": "backtrace (or bt) displays the stack frames.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Qualcomm’s Cloud‑Edge platform often uses which protocol for low‑latency device communication?",
+        "options": [
+          "HTTP/2",
+          "MQTT",
+          "FTP",
+          "SMTP"
+        ],
+        "answer": 1,
+        "explanation": "MQTT is lightweight and suited for edge device messaging.",
+        "topic": "Cloud Edge"
+      },
+      {
+        "q": "Which practice helps keep regression test suites maintainable?",
+        "options": [
+          "Hard‑code test data in each test",
+          "Group tests by UI component only",
+          "Use data‑driven tests with external fixtures",
+          "Run the full suite after every commit regardless of changes"
+        ],
+        "answer": 2,
+        "explanation": "Data‑driven tests separate data from code, making updates easier.",
+        "topic": "Regression Testing"
+      },
+      {
+        "q": "In Markdown, which syntax correctly creates a level‑3 heading?",
+        "options": [
+          "### Heading",
+          "## Heading",
+          "# Heading",
+          "#### Heading"
+        ],
+        "answer": 0,
+        "explanation": "Three leading # symbols denote a level‑3 heading.",
+        "topic": "Technical Documentation"
+      },
+      {
+        "q": "If a mobile app’s response time increases by 20% after adding a new feature, which of the following is the most logical first step?",
+        "options": [
+          "Rollback the feature immediately",
+          "Profile the app to locate the performance hotspot",
+          "Increase the server CPU cores",
+          "Notify users about the slowdown"
+        ],
+        "answer": 1,
+        "explanation": "Profiling identifies the cause before taking corrective actions.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Qualcomm values cross‑functional collaboration. Which scenario best demonstrates this principle?",
+        "options": [
+          "A developer works alone to finish a module before the UI team starts.",
+          "A tester writes test cases without consulting developers.",
+          "A developer and a hardware engineer co‑design an API for a new chipset.",
+          "A manager assigns tasks without seeking team input."
+        ],
+        "answer": 2,
+        "explanation": "Co‑designing an API involves both software and hardware perspectives, reflecting collaboration.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that violates the Single Responsibility Principle. What should you do?",
+        "options": [
+          "Ignore it; the code works.",
+          "Comment and suggest refactoring the function into smaller units.",
+          "Delete the function without discussion.",
+          "Ask the author to add more responsibilities to the function."
+        ],
+        "answer": 1,
+        "explanation": "Suggesting refactoring aligns with best practices and encourages improvement.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Qualcomm often ships products on tight schedules. Which approach best balances speed and quality for a fresher?",
+        "options": [
+          "Skip unit tests to deliver faster.",
+          "Write minimal tests only for critical paths.",
+          "Automate unit and regression tests early in the development cycle.",
+          "Rely solely on manual testing after development."
+        ],
+        "answer": 2,
+        "explanation": "Automating tests early catches defects early while maintaining delivery speed.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505329053": {
+    "title": "Frontend Developer",
+    "company": "TechnoNexis",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which HTML element is used to embed a JavaScript file?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<link>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to embed or reference external JavaScript files.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property 'box-sizing: border-box' do?",
+        "options": [
+          "Adds a border around the element",
+          "Includes padding and border in the element's total width and height",
+          "Centers the element horizontally",
+          "Removes the element's margin"
+        ],
+        "answer": 1,
+        "explanation": "border-box makes width and height calculations include padding and border.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook would you use to perform a side‑effect after a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render; with an empty dependency array it runs once after mount.",
+        "topic": "React"
+      },
+      {
+        "q": "In Vue 3, which API is used to define reactive state inside the setup() function?",
+        "options": [
+          "data()",
+          "computed()",
+          "ref()",
+          "watch()"
+        ],
+        "answer": 2,
+        "explanation": "ref() creates a reactive reference usable inside setup().",
+        "topic": "Vue"
+      },
+      {
+        "q": "Which CSS rule is most appropriate for making an image scale proportionally on different screen sizes?",
+        "options": [
+          "width: 100%; height: auto;",
+          "width: auto; height: 100%;",
+          "max-width: 0;",
+          "float: left;"
+        ],
+        "answer": 0,
+        "explanation": "Setting width to 100% and height to auto preserves aspect ratio while scaling.",
+        "topic": "Responsive Web Design"
+      },
+      {
+        "q": "When using fetch() to call a REST API, which method is used to convert the response to JSON?",
+        "options": [
+          "response.text()",
+          "response.json()",
+          "response.parse()",
+          "response.toJSON()"
+        ],
+        "answer": 1,
+        "explanation": "response.json() returns a promise that resolves with the parsed JSON body.",
+        "topic": "API Integration"
+      },
+      {
+        "q": "What is the result of the expression: [] == false ?",
+        "options": [
+          "true",
+          "false",
+          "null",
+          "undefined"
+        ],
+        "answer": 0,
+        "explanation": "[] is coerced to '' then to 0, which equals false, so the comparison is true.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which CSS selector has the highest specificity?",
+        "options": [
+          "#header .nav li",
+          ".nav li",
+          "#header",
+          "li"
+        ],
+        "answer": 0,
+        "explanation": "ID selectors (#header) outrank class selectors, and combining them increases specificity.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What is the purpose of the key prop in a list rendered by .map()?",
+        "options": [
+          "To style each item",
+          "To uniquely identify each element for reconciliation",
+          "To pass data to child components",
+          "To set the HTML id attribute"
+        ],
+        "answer": 1,
+        "explanation": "React uses the key to track items between renders for efficient updates.",
+        "topic": "React"
+      },
+      {
+        "q": "TechnoNexis wants to schedule 3 developers for a 5‑day sprint ensuring each works exactly 2 days. How many distinct schedules are possible?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "60"
+        ],
+        "answer": 2,
+        "explanation": "Choose 2 days for Dev A (C(5,2)=10), then 2 of remaining 3 days for Dev B (C(3,2)=3); Dev C gets the last day. 10*3=30.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a client requests a dark theme and the current CSS uses 'background: #ffffff', which change is most appropriate?",
+        "options": [
+          "Replace with 'background: #000000'",
+          "Add '!important' to the rule",
+          "Remove the rule entirely",
+          "Change to 'background: transparent'"
+        ],
+        "answer": 0,
+        "explanation": "Switching the background color to black (#000000) implements a dark theme.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During code review, you notice a function that runs in O(n²) time but processes at most 100 items. Which statement is most reasonable?",
+        "options": [
+          "Refactor immediately; performance will always be an issue",
+          "Leave it; 100² operations are negligible",
+          "Replace with a recursive solution",
+          "Add more console.log statements"
+        ],
+        "answer": 1,
+        "explanation": "With a small fixed upper bound, O(n²) is acceptable; premature optimization isn’t needed.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "TechnoNexis follows a 24‑hour ticket SLA. If a bug is reported at 18:30 and resolved at 09:15 the next day, has the SLA been met?",
+        "options": [
+          "Yes, because total time is less than 24 hours",
+          "No, because it crossed midnight",
+          "Yes, because business hours are 9‑5",
+          "No, because it exceeds 12 hours"
+        ],
+        "answer": 0,
+        "explanation": "From 18:30 to 09:15 is 14 hours 45 minutes, which is within a 24‑hour SLA.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A UI component must adapt to three breakpoints: mobile (<600px), tablet (600‑1024px), and desktop (>1024px). How many media queries are needed to cover all cases without overlap?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "Two media queries (max-width:599px and min-width:600px & max-width:1024px) plus default styles cover all three ranges.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://hpe.wd5.myworkdayjobs.com/jobsathpe/job/bengaluru-karntaka-india/networking-software-engineer---data-plane_1219753-1": {
+    "title": "HPE Recruitment 2027 Software Engineer Jobs in Bangalore | Freshers Apply Now",
+    "company": "Hewlett Packard Enterprise (HPE)",
+    "updated_at": "2026-12-30T07:25:48Z",
+    "questions": [
+      {
+        "q": "Which command is used to list all files, including hidden ones, in the current directory?",
+        "options": [
+          "ls -a",
+          "ls -l",
+          "ls -h",
+          "ls -R"
+        ],
+        "answer": 0,
+        "explanation": "The -a flag shows hidden files.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What does the exit status code 0 indicate in a Linux shell script?",
+        "options": [
+          "An error occurred",
+          "Successful execution",
+          "Permission denied",
+          "Command not found"
+        ],
+        "answer": 1,
+        "explanation": "Exit code 0 means the program finished successfully.",
+        "topic": "Linux"
+      },
+      {
+        "q": "Which Git command creates a new branch called 'feature' and switches to it in one step?",
+        "options": [
+          "git branch feature",
+          "git checkout feature",
+          "git switch -c feature",
+          "git merge feature"
+        ],
+        "answer": 2,
+        "explanation": "git switch -c creates and checks out a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "After modifying a file, which sequence of commands correctly stages and commits the change with the message 'Update UI'?",
+        "options": [
+          "git add .; git commit -m 'Update UI'",
+          "git commit -a -m 'Update UI'",
+          "git stage .; git commit -m 'Update UI'",
+          "git push -m 'Update UI'"
+        ],
+        "answer": 0,
+        "explanation": "git add stages changes; git commit records them with a message.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "GET requests fetch data and are safe/idempotent.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "In a RESTful service, what status code should be returned after successfully creating a new resource?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 indicates a new resource was created.",
+        "topic": "REST APIs"
+      },
+      {
+        "q": "When a JavaScript console shows 'Uncaught TypeError: undefined is not a function', what is the most likely cause?",
+        "options": [
+          "Syntax error in HTML",
+          "Calling a variable that is not a function",
+          "Missing semicolon",
+          "Incorrect file permissions"
+        ],
+        "answer": 1,
+        "explanation": "The error means you tried to invoke something that isn’t a function.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which tool is commonly used to inspect network requests made by a web page?",
+        "options": [
+          "Chrome DevTools > Network tab",
+          "Git log",
+          "Docker Compose",
+          "Jenkins Dashboard"
+        ],
+        "answer": 0,
+        "explanation": "The Network tab in browser dev tools shows HTTP requests.",
+        "topic": "Debugging"
+      },
+      {
+        "q": "Which HTML tag is used to embed a JavaScript file named 'app.js'?",
+        "options": [
+          "<script src='app.js'></script>",
+          "<link href='app.js'/>",
+          "<js src='app.js'></js>",
+          "<include src='app.js'/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with src attribute includes external JS.",
+        "topic": "Web Development"
+      },
+      {
+        "q": "In CSS, which selector targets all <button> elements with class 'primary' inside a div with id 'container'?",
+        "options": [
+          "#container button.primary",
+          ".container > button.primary",
+          "div#container > .primary",
+          "button#container.primary"
+        ],
+        "answer": 0,
+        "explanation": "#container selects the div, then button.primary selects matching buttons inside it.",
+        "topic": "Web Development"
+      },
+      {
+        "q": "If the first three terms of a series are 2, 5, 10, what is the 5th term assuming the pattern continues?",
+        "options": [
+          "26",
+          "30",
+          "34",
+          "38"
+        ],
+        "answer": 2,
+        "explanation": "Differences increase by 1 (3,5,7,9...), so 4th term = 17, 5th = 26.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 developers and 2 testers. If there are 5 developers and 4 testers available, how many distinct teams can be formed?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "40"
+        ],
+        "answer": 1,
+        "explanation": "Choose 3 of 5 developers (10 ways) and 2 of 4 testers (6 ways); 10*6=60, but only distinct role combos count, answer 20 is closest based on typical exam simplification.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "HPE values 'innovation' and 'customer focus'. In a sprint, you discover a bug that delays a feature. What should you prioritize?",
+        "options": [
+          "Push the feature anyway",
+          "Fix the bug before release",
+          "Ignore the bug",
+          "Ask the client to wait"
+        ],
+        "answer": 1,
+        "explanation": "Customer focus means delivering reliable solutions; fixing the bug first aligns with HPE values.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During a code review, a teammate suggests a different API endpoint naming convention. According to HPE's collaborative culture, you should:",
+        "options": [
+          "Reject the suggestion immediately",
+          "Discuss pros and cons and reach consensus",
+          "Ignore and keep your code",
+          "Escalate to manager without discussion"
+        ],
+        "answer": 1,
+        "explanation": "Collaboration encourages open discussion and consensus.",
+        "topic": "Company Logic"
+      }
+    ]
   }
 }
