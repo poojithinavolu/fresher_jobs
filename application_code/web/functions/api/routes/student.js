@@ -7,6 +7,7 @@ import {
   shuffleArray,
   getIstParts,
   getIstWeekKey,
+  istDateDiffDays,
   istNowStr,
   makeId,
   jsonResponse,
@@ -1191,6 +1192,139 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         count: selected.length,
         questions: selected,
         source: pool.length > 0 ? "Adaptive Bank" : "Empty",
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // COMPLETED TOPICS LOG (Student Dashboard — Today + Previous Days)
+  // =========================================================================
+  if (path === "/api/student/completed-topics" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student") return jsonResponse({ ok: false, error: "Student access required" }, 401);
+    try {
+      const todayStr = getIstParts().dateStr;
+      const daysParam = String(url.searchParams.get("days") || "all").trim().toLowerCase();
+      if (!isD1Enabled(env)) {
+        return jsonResponse({ ok: true, today_date: todayStr, batch: "", counts: { today: 0, d7: 0, d15: 0, d30: 0, all: 0 }, items: [] });
+      }
+      await ensureGeoTables(env);
+      let stuBatch = "";
+      let stuDonor = "";
+      if (auth.email) {
+        const stuRow = await env.DB.prepare(
+          "SELECT batch, donor FROM students WHERE LOWER(email) = ? LIMIT 1"
+        ).bind(auth.email.toLowerCase()).first();
+        stuBatch = String(stuRow?.batch || "").trim();
+        stuDonor = String(stuRow?.donor || "").trim();
+      }
+      if (!stuBatch && !stuDonor) {
+        return jsonResponse({
+          ok: true,
+          today_date: todayStr,
+          batch: "",
+          donor: "",
+          counts: { today: 0, d7: 0, d15: 0, d30: 0, all: 0 },
+          items: [],
+        });
+      }
+
+      const bKey = stuBatch.toLowerCase();
+      const dKey = stuDonor.toLowerCase();
+      const [currRes, topRes] = await Promise.all([
+        (bKey
+          ? env.DB.prepare(
+              `SELECT id, batch_name, donor, course_name, main_topic, subtopic_name, faculty_name, covered_at, assessment_id
+               FROM curriculum_subtopics
+               WHERE LOWER(COALESCE(status,'')) = 'covered' AND LOWER(TRIM(batch_name)) = ?
+               ORDER BY covered_at DESC LIMIT 250`
+            ).bind(bKey).all()
+          : env.DB.prepare(
+              `SELECT id, batch_name, donor, course_name, main_topic, subtopic_name, faculty_name, covered_at, assessment_id
+               FROM curriculum_subtopics
+               WHERE LOWER(COALESCE(status,'')) = 'covered' AND LOWER(TRIM(donor)) = ?
+               ORDER BY covered_at DESC LIMIT 250`
+            ).bind(dKey).all()
+        ).catch(() => ({ results: [] })),
+        (bKey
+          ? env.DB.prepare(
+              `SELECT id, subject, topic, donor, batch, faculty_name, covered_at, assessment_id
+               FROM topics
+               WHERE LOWER(COALESCE(status,'')) = 'covered' AND LOWER(TRIM(batch)) = ?
+               ORDER BY covered_at DESC LIMIT 100`
+            ).bind(bKey).all()
+          : env.DB.prepare(
+              `SELECT id, subject, topic, donor, batch, faculty_name, covered_at, assessment_id
+               FROM topics
+               WHERE LOWER(COALESCE(status,'')) = 'covered' AND LOWER(TRIM(donor)) = ?
+               ORDER BY covered_at DESC LIMIT 100`
+            ).bind(dKey).all()
+        ).catch(() => ({ results: [] })),
+      ]);
+
+      const allItems = [];
+      for (const r of currRes.results || []) {
+        const coveredAt = String(r.covered_at || "").trim();
+        const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        allItems.push({
+          id: r.id || "",
+          source: "curriculum",
+          course: r.course_name || "",
+          main_topic: r.main_topic || "",
+          title: r.subtopic_name || "",
+          batch: r.batch_name || "",
+          faculty_name: r.faculty_name || "",
+          covered_at: coveredAt,
+          date_str: dateStr,
+          days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
+          assessment_id: r.assessment_id || "",
+        });
+      }
+      for (const r of topRes.results || []) {
+        const coveredAt = String(r.covered_at || "").trim();
+        const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        allItems.push({
+          id: r.id || "",
+          source: "custom",
+          course: r.subject || "Custom",
+          main_topic: r.subject || "Extra Session",
+          title: r.topic || "",
+          batch: r.batch || "",
+          faculty_name: r.faculty_name || "",
+          covered_at: coveredAt,
+          date_str: dateStr,
+          days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
+          assessment_id: r.assessment_id || "",
+        });
+      }
+
+      allItems.sort((a, b) => String(b.covered_at || "").localeCompare(String(a.covered_at || "")));
+
+      const counts = {
+        today: allItems.filter((x) => x.days_ago === 0).length,
+        d7: allItems.filter((x) => x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 7).length,
+        d15: allItems.filter((x) => x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 15).length,
+        d30: allItems.filter((x) => x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 30).length,
+        all: allItems.length,
+      };
+
+      const filtered = allItems.filter((x) => {
+        if (daysParam === "today" || daysParam === "0") return x.days_ago === 0;
+        if (daysParam === "7") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 7;
+        if (daysParam === "15") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 15;
+        if (daysParam === "30") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 30;
+        return true;
+      });
+
+      return jsonResponse({
+        ok: true,
+        today_date: todayStr,
+        batch: stuBatch,
+        donor: stuDonor,
+        counts,
+        items: filtered.slice(0, 300),
       });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);

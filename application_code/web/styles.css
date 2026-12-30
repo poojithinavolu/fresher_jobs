@@ -1724,3 +1724,277 @@ button:disabled,
 @media (max-width: 720px) {
   .funnel-bar { grid-template-columns: repeat(7, 92px); }
 }
+
+/* =========================================================
+   COMPLETED TOPICS, JOB AGE & ATTENDANCE / PERF PIE CHARTS
+   ========================================================= */
+.age-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.age-today { background: #dcfce7; color: #166534; }
+.age-1d { background: #dbeafe; color: #1e40af; }
+.age-2d { background: #fef3c7; color: #92400e; }
+.age-old { background: #f1f5f9; color: #475569; }
+
+.ct-range-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ct-range-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ct-range-pill:hover { background: #eef2ff; border-color: #c7d2fe; }
+.ct-range-pill.active {
+  background: var(--brand, #0a558c);
+  border-color: var(--brand, #0a558c);
+  color: #fff;
+}
+.ct-range-pill .ct-cnt {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  background: rgba(15, 23, 42, 0.08);
+}
+.ct-range-pill.active .ct-cnt {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+.ct-empty {
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  text-align: center;
+}
+.ct-groups-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.ct-day-group {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fff;
+  overflow: hidden;
+}
+.ct-day-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #f8fafc;
+  list-style: none;
+  user-select: none;
+}
+.ct-day-summary::-webkit-details-marker { display: none; }
+.ct-day-title::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 7px;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.ct-day-group[open] .ct-day-title::before {
+  transform: rotate(90deg);
+}
+.ct-day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+.ct-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 13px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ct-item:last-child { border-bottom: none; }
+.ct-item-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ct-item-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.ct-main-topic {
+  color: #0a558c;
+  font-weight: 700;
+}
+.ct-item-meta {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Performance band cards (Faculty Student Marks Pie) */
+.perf-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.perf-tier-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.perf-tier-summary {
+  padding: 9px 11px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.perf-tier-summary::-webkit-details-marker { display: none; }
+.perf-tier-names {
+  padding: 7px 11px 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.75rem;
+  color: #334155;
+  line-height: 1.45;
+  background: #f8fafc;
+}
+
+/* Admin Attendance Snapshot */
+.adm-att-top-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.adm-att-overall-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8fafc;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.adm-city-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 9px;
+}
+.adm-city-pill {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.adm-city-pill:hover { border-color: #6366f1; }
+.adm-city-pill.active {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+.adm-mini-stack {
+  display: flex;
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #e2e8f0;
+  margin-top: 6px;
+}
+.adm-batch-snap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 12px;
+}
+.adm-batch-snap-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.adm-batch-snap-card.has-data {
+  border-color: #c7d2fe;
+}
+.adm-snap-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.adm-snap-legend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+}
+.adm-snap-leg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.adm-snap-leg-row span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #334155;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .adm-att-top-grid {
+    grid-template-columns: 1fr;
+  }
+}

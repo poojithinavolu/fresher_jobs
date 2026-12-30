@@ -3,6 +3,8 @@ import {
   DEFAULT_ACTIVE_DAYS,
   getIstParts,
   getIstWeekKey,
+  istDateOffsetStr,
+  normalizeCityLabel,
   summarizeFeedbackRows,
   parseHhMm,
   computeGeoWindow,
@@ -525,6 +527,246 @@ export async function handleAdminOps(context, url, path, cfg) {
           missing_batches: missingBatches.length,
           total_photos: photos.length,
         },
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // ADMIN ATTENDANCE SNAPSHOT (Batch-wise + City-wise, Today/7d/15d/30d/All)
+  // =========================================================================
+  if (path === "/api/admin/attendance-snapshot" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "admin") return jsonResponse({ ok: false, error: "Admin access required" }, 401);
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const todayStr = getIstParts().dateStr;
+      const rangeParam = String(url.searchParams.get("range") || "7").trim().toLowerCase();
+      const cityFilter = normalizeCityLabel(url.searchParams.get("city") || "");
+      let startDate = "";
+      let rangeLabel = "All Time";
+      if (rangeParam === "today" || rangeParam === "1") {
+        startDate = todayStr;
+        rangeLabel = `Today (${todayStr})`;
+      } else if (rangeParam === "7" || rangeParam === "week") {
+        startDate = istDateOffsetStr(6, todayStr);
+        rangeLabel = "Last 7 Days (Weekly)";
+      } else if (rangeParam === "15") {
+        startDate = istDateOffsetStr(14, todayStr);
+        rangeLabel = "Last 15 Days";
+      } else if (rangeParam === "30" || rangeParam === "month") {
+        startDate = istDateOffsetStr(29, todayStr);
+        rangeLabel = "Last 30 Days (1 Month)";
+      }
+
+      const [batRes, stuRes, geoCfgRes, geoAttRes, manAttRes] = await Promise.all([
+        env.DB.prepare("SELECT name, donor, faculty_name, faculty_email FROM batches WHERE name IS NOT NULL AND TRIM(name) != '' ORDER BY name ASC").all(),
+        env.DB.prepare("SELECT email, name, batch, donor, location FROM students WHERE email IS NOT NULL AND TRIM(email) != ''").all(),
+        env.DB.prepare("SELECT batch_name, location_label FROM batch_geofences").all().catch(() => ({ results: [] })),
+        (startDate
+          ? env.DB.prepare("SELECT att_date, batch_name, user_email, status FROM geo_attendance WHERE LOWER(COALESCE(role,'student')) = 'student' AND att_date >= ? AND att_date <= ?").bind(startDate, todayStr).all()
+          : env.DB.prepare("SELECT att_date, batch_name, user_email, status FROM geo_attendance WHERE LOWER(COALESCE(role,'student')) = 'student'").all()
+        ).catch(() => ({ results: [] })),
+        (startDate
+          ? env.DB.prepare("SELECT att_date, batch, student_email, status FROM attendance WHERE att_date >= ? AND att_date <= ?").bind(startDate, todayStr).all()
+          : env.DB.prepare("SELECT att_date, batch, student_email, status FROM attendance").all()
+        ).catch(() => ({ results: [] })),
+      ]);
+
+      const geoLabelMap = new Map();
+      for (const g of geoCfgRes.results || []) {
+        const k = String(g.batch_name || "").trim().toLowerCase();
+        if (k) geoLabelMap.set(k, normalizeCityLabel(g.location_label));
+      }
+
+      // Deduplicate attendance records: geo_attendance takes precedence over manual attendance log
+      const attMap = new Map();
+      for (const r of geoAttRes.results || []) {
+        const d = String(r.att_date || "").trim();
+        const b = String(r.batch_name || "").trim().toLowerCase();
+        const e = String(r.user_email || "").trim().toLowerCase();
+        if (!d || !b || !e) continue;
+        attMap.set(`${d}|${b}|${e}`, { date: d, batch_key: b, email: e, status: String(r.status || "Absent").trim() });
+      }
+      for (const r of manAttRes.results || []) {
+        const d = String(r.att_date || "").trim();
+        const b = String(r.batch || "").trim().toLowerCase();
+        const e = String(r.student_email || "").trim().toLowerCase();
+        const key = `${d}|${b}|${e}`;
+        if (!d || !b || !e || attMap.has(key)) continue;
+        attMap.set(key, { date: d, batch_key: b, email: e, status: String(r.status || "Absent").trim() });
+      }
+
+      const stuByEmail = new Map();
+      const stuByBatch = new Map();
+      for (const s of stuRes.results || []) {
+        const email = String(s.email || "").trim().toLowerCase();
+        const bKey = String(s.batch || "").trim().toLowerCase();
+        const city = normalizeCityLabel(s.location) || geoLabelMap.get(bKey) || "Unspecified";
+        const entry = { email, batch_key: bKey, batch: s.batch || "", city };
+        if (email) stuByEmail.set(email, entry);
+        if (bKey) {
+          if (!stuByBatch.has(bKey)) stuByBatch.set(bKey, []);
+          stuByBatch.get(bKey).push(entry);
+        }
+      }
+
+      // City-wise aggregate (unfiltered by cityFilter so all city chips always show)
+      const cityStatsMap = new Map();
+      const ensureCity = (cName) => {
+        const k = cName || "Unspecified";
+        if (!cityStatsMap.has(k)) {
+          cityStatsMap.set(k, { city: k, students: 0, present: 0, half_day: 0, absent: 0, marked_records: 0, dates: new Set() });
+        }
+        return cityStatsMap.get(k);
+      };
+      for (const s of stuByEmail.values()) {
+        if (!s.batch_key) continue;
+        ensureCity(s.city).students++;
+      }
+      const allAttRecords = [...attMap.values()];
+      for (const rec of allAttRecords) {
+        const stu = stuByEmail.get(rec.email);
+        const cName = stu ? stu.city : (geoLabelMap.get(rec.batch_key) || "Unspecified");
+        const cs = ensureCity(cName);
+        cs.marked_records++;
+        cs.dates.add(rec.date);
+        const stLow = rec.status.toLowerCase();
+        if (stLow === "present") cs.present++;
+        else if (stLow.includes("half")) cs.half_day++;
+        else cs.absent++;
+      }
+      const cities = [...cityStatsMap.values()]
+        .map((c) => {
+          const daysTracked = c.dates.size;
+          const expected = c.students * Math.max(1, daysTracked);
+          const notMarked = Math.max(0, expected - c.marked_records);
+          const rate = c.marked_records > 0 ? Math.round(((c.present + c.half_day * 0.5) / c.marked_records) * 100) : 0;
+          return {
+            city: c.city,
+            students: c.students,
+            present: c.present,
+            half_day: c.half_day,
+            absent: c.absent,
+            not_marked: notMarked,
+            marked_records: c.marked_records,
+            days_tracked: daysTracked,
+            attendance_rate_pct: rate,
+          };
+        })
+        .filter((c) => c.students > 0 || c.marked_records > 0)
+        .sort((a, b) => (b.marked_records - a.marked_records) || (b.students - a.students) || a.city.localeCompare(b.city));
+
+      // Batch-wise breakdown (respects cityFilter)
+      const batchStats = [];
+      let overallPresent = 0;
+      let overallHalf = 0;
+      let overallAbsent = 0;
+      let overallNotMarked = 0;
+      let overallStudents = 0;
+      let overallMarked = 0;
+      const overallDates = new Set();
+
+      const seenBatchKeys = new Set();
+      const batchList = [...(batRes.results || [])];
+      for (const b of batchList) {
+        const bName = String(b.name || "").trim();
+        const bKey = bName.toLowerCase();
+        if (!bKey || seenBatchKeys.has(bKey)) continue;
+        seenBatchKeys.add(bKey);
+
+        const allBatchStudents = stuByBatch.get(bKey) || [];
+        const batchCityCounts = new Map();
+        for (const s of allBatchStudents) {
+          batchCityCounts.set(s.city, (batchCityCounts.get(s.city) || 0) + 1);
+        }
+        const geoCity = geoLabelMap.get(bKey) || "";
+        const topStuCity = [...batchCityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "";
+        const displayCity = geoCity || (batchCityCounts.size === 1 ? topStuCity : (batchCityCounts.size > 1 ? "Multi-City" : "Unspecified"));
+
+        const matchingStudents = cityFilter
+          ? allBatchStudents.filter((s) => s.city.toLowerCase() === cityFilter.toLowerCase())
+          : allBatchStudents;
+        const matchingBatchRecords = allAttRecords.filter((rec) => {
+          if (rec.batch_key !== bKey) return false;
+          if (!cityFilter) return true;
+          const stu = stuByEmail.get(rec.email);
+          const recCity = stu ? stu.city : (geoCity || "Unspecified");
+          return recCity.toLowerCase() === cityFilter.toLowerCase();
+        });
+
+        if (cityFilter && matchingStudents.length === 0 && matchingBatchRecords.length === 0 && geoCity.toLowerCase() !== cityFilter.toLowerCase()) {
+          continue;
+        }
+
+        let present = 0;
+        let halfDay = 0;
+        let absent = 0;
+        const dates = new Set();
+        for (const rec of matchingBatchRecords) {
+          dates.add(rec.date);
+          overallDates.add(rec.date);
+          const stLow = rec.status.toLowerCase();
+          if (stLow === "present") present++;
+          else if (stLow.includes("half")) halfDay++;
+          else absent++;
+        }
+        const totalStudents = matchingStudents.length;
+        const markedRecords = present + halfDay + absent;
+        const daysTracked = dates.size;
+        const expected = totalStudents * Math.max(1, daysTracked);
+        const notMarked = Math.max(0, expected - markedRecords);
+        const rate = markedRecords > 0 ? Math.round(((present + halfDay * 0.5) / markedRecords) * 100) : 0;
+
+        overallPresent += present;
+        overallHalf += halfDay;
+        overallAbsent += absent;
+        overallNotMarked += notMarked;
+        overallStudents += totalStudents;
+        overallMarked += markedRecords;
+
+        batchStats.push({
+          batch_name: bName,
+          donor: b.donor || "",
+          faculty_name: b.faculty_name || b.faculty_email || "",
+          city: cityFilter || displayCity,
+          city_list: [...batchCityCounts.keys()].sort(),
+          total_students: totalStudents,
+          marked_records: markedRecords,
+          days_tracked: daysTracked,
+          present,
+          half_day: halfDay,
+          absent,
+          not_marked: notMarked,
+          attendance_rate_pct: rate,
+          has_data: markedRecords > 0,
+        });
+      }
+
+      batchStats.sort((a, b) => (Number(b.has_data) - Number(a.has_data)) || (b.total_students - a.total_students) || a.batch_name.localeCompare(b.batch_name));
+
+      const overallRate = overallMarked > 0 ? Math.round(((overallPresent + overallHalf * 0.5) / overallMarked) * 100) : 0;
+      return jsonResponse({
+        ok: true,
+        range: rangeParam,
+        range_label: rangeLabel,
+        city_filter: cityFilter,
+        start_date: startDate,
+        end_date: todayStr,
+        overall: {
+          present: overallPresent,
+          half_day: overallHalf,
+          absent: overallAbsent,
+          not_marked: overallNotMarked,
+          total_students: overallStudents,
+          marked_records: overallMarked,
+          days_tracked: overallDates.size,
+          attendance_rate_pct: overallRate,
+        },
+        cities,
+        batches: batchStats,
       });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);

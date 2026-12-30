@@ -493,6 +493,45 @@ function computeJobMatch(student, job) {
 
 
 
+function istDateOffsetStr(daysAgo = 0, baseDateStr = getIstParts().dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(baseDateStr || "").trim());
+  const baseMs = m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : Date.now() + 5.5 * 3600 * 1000;
+  return new Date(baseMs - Number(daysAgo || 0) * 86400000).toISOString().slice(0, 10);
+}
+
+function istDateDiffDays(dateStr, todayStr = getIstParts().dateStr) {
+  const dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dateStr || "").trim());
+  const tm = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(todayStr || "").trim());
+  if (!dm || !tm) return null;
+  const dMs = Date.UTC(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3]));
+  const tMs = Date.UTC(Number(tm[1]), Number(tm[2]) - 1, Number(tm[3]));
+  return Math.round((tMs - dMs) / 86400000);
+}
+
+function normalizeCityLabel(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  const low = s.toLowerCase();
+  if (/^(n\/a|na|none|null|unknown|-+)$/.test(low)) return "";
+  if (/bengaluru|bangalore|\bblore\b|\bka,\s*india\b/.test(low)) return "Bengaluru";
+  if (/hyderabad|secunderabad|\bts,\s*india\b/.test(low)) return "Hyderabad";
+  if (/\bpune\b|hinjewadi|pimpri|chinchwad/.test(low)) return "Pune";
+  if (/mumbai|navi mumbai|thane/.test(low)) return "Mumbai";
+  if (/chennai|\btn,\s*india\b/.test(low)) return "Chennai";
+  if (/delhi|noida|gurgaon|gurugram|\bncr\b|faridabad|ghaziabad/.test(low)) return "Delhi NCR";
+  if (/kolkata/.test(low)) return "Kolkata";
+  if (/ahmedabad/.test(low)) return "Ahmedabad";
+  if (/jaipur/.test(low)) return "Jaipur";
+  if (/kochi|cochin/.test(low)) return "Kochi";
+  if (/remote|work from home|\bwfh\b|pan india|anywhere/.test(low)) return "Remote";
+  const seg = s.split(",")[0].trim();
+  if (!seg) return "";
+  return seg
+    .split(/\s+/)
+    .map((w) => (w.length <= 2 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()))
+    .join(" ");
+}
+
 export {
   CORS_HEADERS,
   SEVENTY_TWO_HOURS_MS,
@@ -536,4 +575,7 @@ export {
   FUNNEL_STAGE_RANKS,
   makeJobKey,
   computeJobMatch,
+  istDateOffsetStr,
+  istDateDiffDays,
+  normalizeCityLabel,
 };

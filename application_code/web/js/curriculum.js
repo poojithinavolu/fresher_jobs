@@ -160,7 +160,7 @@ async function markCurriculumSubtopicCovered(subId, btn) {
       body: JSON.stringify({ id: subId }),
     });
     showAlert("facTopicFeedback", res.message || "Subtopic marked Covered & test generated!");
-    await Promise.all([loadFacultyCurriculum(), loadFacultyDashboard()]);
+    await Promise.all([loadFacultyCurriculum(), loadFacultyDashboard(), (typeof loadFacultyCompletedTopics === "function" ? loadFacultyCompletedTopics() : Promise.resolve())]);
   } catch (err) {
     showAlert("facTopicFeedback", err.message, true);
     if (btn) {

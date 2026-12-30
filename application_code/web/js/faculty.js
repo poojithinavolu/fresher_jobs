@@ -1,6 +1,9 @@
 // =========================================================
 // 2. FACULTY PORTAL
 // =========================================================
+let _facCompletedTopicsCache = null;
+let _facCompletedTopicsRange = "today";
+
 async function initFacultyPortal() {
   const user = getUser() || {};
   const firstName = String(user.name || "Trainer").trim().split(/\s+/)[0];
@@ -8,7 +11,44 @@ async function initFacultyPortal() {
   const greetEl = document.getElementById("facMobGreeting");
   if (greetEl) greetEl.textContent = `Hi, ${firstName} 👋`;
   document.getElementById("facAttDate").value = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-  await Promise.all([loadGeofenceStatus("faculty", true), loadHotTopics("fac", true), loadFacultyDashboard(), loadFacultyTopics(), (typeof loadFacultyCurriculum === "function" ? loadFacultyCurriculum() : Promise.resolve())]);
+  await Promise.all([loadGeofenceStatus("faculty", true), loadFacultyCompletedTopics(), loadHotTopics("fac", true), loadFacultyDashboard(), loadFacultyTopics(), (typeof loadFacultyCurriculum === "function" ? loadFacultyCurriculum() : Promise.resolve())]);
+}
+
+function setFacultyCompletedRange(range) {
+  _facCompletedTopicsRange = range || "today";
+  renderCompletedTopicsWidget(
+    document.getElementById("facCompletedTopicsBody"),
+    _facCompletedTopicsCache,
+    _facCompletedTopicsRange,
+    "setFacultyCompletedRange",
+    true
+  );
+}
+
+async function loadFacultyCompletedTopics() {
+  const bodyEl = document.getElementById("facCompletedTopicsBody");
+  const badgeEl = document.getElementById("facCompTopicsBadge");
+  const batchSel = document.getElementById("facCompBatchFilter");
+  if (!bodyEl) return;
+  const selBatch = batchSel ? batchSel.value : "";
+  try {
+    const qs = selBatch ? `?batch=${encodeURIComponent(selBatch)}` : "";
+    const data = await apiFetch(`/api/faculty/completed-topics${qs}`);
+    _facCompletedTopicsCache = data;
+    if (batchSel && Array.isArray(data.batches)) {
+      const prev = batchSel.value;
+      batchSel.innerHTML = `<option value="">All Batches</option>` + data.batches.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+      if (data.batches.includes(prev)) batchSel.value = prev;
+    }
+    const c = data.counts || {};
+    if (badgeEl) {
+      badgeEl.textContent = `Today: ${c.today || 0}`;
+      badgeEl.className = `badge ${(c.today || 0) > 0 ? "badge-success" : "badge-info"}`;
+    }
+    renderCompletedTopicsWidget(bodyEl, data, _facCompletedTopicsRange, "setFacultyCompletedRange", true);
+  } catch (err) {
+    bodyEl.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">${esc(err.message)}</p>`;
+  }
 }
 
 async function loadFacultyDashboard() {
@@ -285,6 +325,7 @@ async function markTopicCovered(topicId, btn) {
     showAlert("facTopicFeedback", data.message);
     loadFacultyTopics();
     loadFacultyDashboard();
+    loadFacultyCompletedTopics();
   } catch (err) {
     showAlert("facTopicFeedback", err.message, true);
     btn.disabled = false;
@@ -321,6 +362,89 @@ async function loadFacultyResults() {
   }
 }
 
+function renderFacultyPerfPie() {
+  const host = document.getElementById("facPerfPieBody");
+  if (!host) return;
+  const selBatch = (document.getElementById("facResBatchFilter")?.value || "").trim().toLowerCase();
+  const selTopic = (document.getElementById("facPerfTopicFilter")?.value || "").trim();
+  let list = selBatch
+    ? _facResultsCache.filter((a) => String(a.batch || "").trim().toLowerCase() === selBatch)
+    : _facResultsCache;
+  if (selTopic) {
+    list = list.filter((a) => String(a.id || a.title || "") === selTopic);
+  }
+
+  const subs = [];
+  for (const a of list) {
+    for (const s of a.submissions || []) {
+      subs.push({
+        name: s.name || s.email || "Student",
+        email: s.email || "",
+        pct: Math.round(Number(s.percentage || 0)),
+        test: a.topic || a.title || "Test",
+      });
+    }
+  }
+
+  if (!subs.length) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">No student submissions yet for this batch / test selection.</p>`;
+    return;
+  }
+
+  const bands = [
+    { key: "vgood", label: "Very Good", range: "≥ 80%", color: "#10b981", items: subs.filter((s) => s.pct >= 80) },
+    { key: "good", label: "Good", range: "65–79%", color: "#3b82f6", items: subs.filter((s) => s.pct >= 65 && s.pct < 80) },
+    { key: "avg", label: "Avg", range: "50–64%", color: "#f59e0b", items: subs.filter((s) => s.pct >= 50 && s.pct < 65) },
+    { key: "bavg", label: "Below Avg", range: "< 50%", color: "#ef4444", items: subs.filter((s) => s.pct < 50) },
+  ];
+  const avgPct = Math.round(subs.reduce((acc, s) => acc + s.pct, 0) / subs.length);
+  const pieHtml = buildDonutPieHtml(
+    bands.map((b) => ({ label: b.label, value: b.items.length, color: b.color })),
+    `${avgPct}%`,
+    `${subs.length} Sub${subs.length === 1 ? "" : "s"}`,
+    164,
+    26
+  );
+
+  const tierCards = bands
+    .map((b) => {
+      const share = Math.round((b.items.length / subs.length) * 100);
+      const listHtml = b.items.length
+        ? b.items
+            .slice()
+            .sort((x, y) => x.pct - y.pct)
+            .slice(0, 30)
+            .map((s) => `<div><strong>${esc(s.name)}</strong> — ${s.pct}%${!selTopic ? ` <span style="color:var(--muted);">(${esc(s.test)})</span>` : ""}</div>`)
+            .join("") + (b.items.length > 30 ? `<div style="color:var(--muted);">+ ${b.items.length - 30} more…</div>` : "")
+        : `<div style="color:var(--muted);">None in this tier.</div>`;
+      return `
+        <details class="perf-tier-box">
+          <summary class="perf-tier-summary">
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:${b.color};"></span>${esc(b.label)} <span style="color:var(--muted);font-weight:500;font-size:0.72rem;">${esc(b.range)}</span></span>
+            <span>${b.items.length} <span style="color:var(--muted);font-weight:600;">(${share}%)</span></span>
+          </summary>
+          <div class="perf-tier-names">${listHtml}</div>
+        </details>`;
+    })
+    .join("");
+
+  host.innerHTML = `
+    <div class="topic-pie-layout" style="align-items:center;">
+      ${pieHtml}
+      <div class="topic-pie-details">
+        <div class="topic-legend-row" style="margin-bottom:6px;">
+          ${bands
+            .map(
+              (b) => `<span class="topic-legend-chip"><span class="legend-dot" style="background:${b.color};"></span>${esc(b.label)}: ${b.items.length} (${Math.round((b.items.length / subs.length) * 100)}%)</span>`
+            )
+            .join("")}
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:6px;">Click any tier below to view student names &amp; scores:</div>
+        <div class="perf-tier-grid">${tierCards}</div>
+      </div>
+    </div>`;
+}
+
 function renderFacultyResultsFiltered() {
   const weakEl = document.getElementById("facResWeakView");
   const stuEl = document.getElementById("facResStudentsView");
@@ -330,6 +454,21 @@ function renderFacultyResultsFiltered() {
     const list = selBatch
       ? _facResultsCache.filter((a) => String(a.batch || "").trim().toLowerCase() === selBatch)
       : _facResultsCache;
+
+    // Populate Topic/Test selector for Batch Performance Pie Chart
+    const topicSel = document.getElementById("facPerfTopicFilter");
+    if (topicSel) {
+      const prevTopic = topicSel.value;
+      const opts = list.map((a) => {
+        const subCnt = Array.isArray(a.submissions) ? a.submissions.length : 0;
+        const val = String(a.id || a.title || "");
+        const label = `${a.title || a.topic || "Test"}${!selBatch && a.batch ? ` (${a.batch})` : ""} · ${subCnt} sub${subCnt === 1 ? "" : "s"}`;
+        return `<option value="${esc(val)}">${esc(label)}</option>`;
+      });
+      topicSel.innerHTML = `<option value="">All Topics / Tests (${list.length})</option>${opts.join("")}`;
+      if (prevTopic && [...topicSel.options].some((o) => o.value === prevTopic)) topicSel.value = prevTopic;
+    }
+    renderFacultyPerfPie();
 
     // 1. Consolidated Weak Topics View (across ALL students' topic assessments)
     const topicStats = list

@@ -161,10 +161,10 @@ async function loadHotTopics(prefix, isFaculty = false) {
               : "";
             return `
               <div onclick="openHotTopicDetail('${escJs(s.name)}')" style="cursor:pointer;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent,#0a558c)'" onmouseout="this.style.borderColor='var(--border)'">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <strong style="font-size:0.86rem;">${esc(s.name)} ↗</strong>
-                  <span class="badge badge-info">${s.count} jobs · ${s.pct}%</span>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                  <strong style="font-size:0.86rem;line-height:1.25;">${esc(s.name)} ↗</strong>
                 </div>
+                <div style="font-size:0.73rem;font-weight:700;color:#0a558c;margin-top:3px;line-height:1.3;">${s.count} jobs and ${s.pct}% require this skill</div>
                 <div style="height:5px;background:#e2e8f0;border-radius:99px;margin:6px 0 4px;overflow:hidden;">
                   <div style="height:100%;width:${w}%;background:var(--accent,#0a558c);border-radius:99px;"></div>
                 </div>
@@ -247,6 +247,176 @@ function renderFeedbackSummaryHtml(summary, title, shareActionHtml = "") {
         ${sugHtml}
       </div>
     </div>`;
+}
+
+// =========================================================
+// SHARED: JOB AGE, DONUT PIE CHART & COMPLETED TOPICS
+// =========================================================
+function getIstDateStr(nowMs = Date.now()) {
+  return new Date(nowMs + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function parseToIstDateStr(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(s) && /IST/i.test(s)) return s.slice(0, 10);
+  const parsed = Date.parse(s);
+  if (Number.isFinite(parsed)) {
+    return new Date(parsed + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(s);
+  return m ? m[1] : "";
+}
+
+function formatJobAge(j) {
+  const raw = j?.uploaded_at || j?.date_posted || "";
+  const jobDate = parseToIstDateStr(raw);
+  if (!jobDate) return { label: "Recent", cls: "age-old", title: "Posted date unavailable" };
+  const todayStr = getIstDateStr();
+  const [ty, tm, td] = todayStr.split("-").map(Number);
+  const [jy, jm, jd] = jobDate.split("-").map(Number);
+  const diff = Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(jy, jm - 1, jd)) / 86400000);
+  if (diff <= 0) return { label: "Today", cls: "age-today", title: `Posted ${jobDate}` };
+  if (diff === 1) return { label: "1 day ago", cls: "age-1d", title: `Posted ${jobDate}` };
+  if (diff === 2) return { label: "2 days ago", cls: "age-2d", title: `Posted ${jobDate}` };
+  return { label: `${diff} days ago`, cls: "age-old", title: `Posted ${jobDate}` };
+}
+
+function buildDonutPieHtml(segments, centerTop, centerSub, size = 156, strokeW = 24) {
+  const r = (size - strokeW) / 2 - 4;
+  const cx = size / 2;
+  const cy = size / 2;
+  const circ = 2 * Math.PI * r;
+  const valid = (segments || []).filter((s) => Number(s.value || 0) > 0);
+  const total = valid.reduce((sum, s) => sum + Number(s.value || 0), 0);
+
+  let offset = 0;
+  const arcs = total > 0
+    ? valid
+        .map((s) => {
+          const val = Number(s.value || 0);
+          const len = valid.length === 1 ? circ : (val / total) * circ;
+          const dash = `${len.toFixed(2)} ${circ.toFixed(2)}`;
+          const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${esc(s.color)}" stroke-width="${strokeW}" stroke-dasharray="${dash}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(s.label)}: ${val} (${Math.round((val / total) * 100)}%)</title></circle>`;
+          offset += len;
+          return el;
+        })
+        .join("")
+    : "";
+
+  const fontSize = size <= 104 ? "1.05rem" : size <= 130 ? "1.22rem" : "1.5rem";
+  const subSize = size <= 104 ? "0.62rem" : "0.7rem";
+  return `
+    <div class="topic-pie-wrap" style="width:${size}px;height:${size}px;margin:0 auto;">
+      <svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${esc(centerSub || "Chart")}">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="${strokeW}" />
+        ${arcs}
+      </svg>
+      <div class="topic-pie-center">
+        <strong style="font-size:${fontSize};">${esc(String(centerTop ?? total))}</strong>
+        <span style="font-size:${subSize};">${esc(String(centerSub || ""))}</span>
+      </div>
+    </div>`;
+}
+
+function formatDayGroupLabel(dateStr, daysAgo) {
+  if (!dateStr) return "Earlier";
+  if (daysAgo === 0) return `Today · ${dateStr}`;
+  if (daysAgo === 1) return `Yesterday · ${dateStr}`;
+  if (daysAgo !== null && daysAgo > 1) return `${daysAgo} days ago · ${dateStr}`;
+  return dateStr;
+}
+
+function renderCompletedTopicsWidget(bodyEl, payload, activeRange, setRangeFnName, isFaculty = false) {
+  if (!bodyEl) return;
+  const counts = payload?.counts || { today: 0, d7: 0, d15: 0, d30: 0, all: 0 };
+  const allItems = Array.isArray(payload?.items) ? payload.items : [];
+  const filtered = allItems.filter((x) => {
+    if (activeRange === "today") return x.days_ago === 0;
+    if (activeRange === "7") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 7;
+    if (activeRange === "15") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 15;
+    if (activeRange === "30") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 30;
+    return true;
+  });
+
+  const tabs = [
+    { key: "today", label: "Today", count: counts.today },
+    { key: "7", label: "Last Week (7d)", count: counts.d7 },
+    { key: "15", label: "Last 15 Days", count: counts.d15 },
+    { key: "30", label: "Last 30 Days", count: counts.d30 },
+    { key: "all", label: "All", count: counts.all },
+  ];
+  const tabsHtml = `
+    <div class="ct-range-bar">
+      ${tabs
+        .map(
+          (t) => `<button type="button" class="ct-range-pill ${activeRange === t.key ? "active" : ""}" onclick="${setRangeFnName}('${t.key}')">${esc(t.label)} <span class="ct-cnt">${t.count}</span></button>`
+        )
+        .join("")}
+    </div>`;
+
+  if (!filtered.length) {
+    let hintHtml = "";
+    if (activeRange === "today" && counts.d7 > 0) {
+      hintHtml = `<button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="${setRangeFnName}('7')">View Last Week (${counts.d7} topics) →</button>`;
+    } else if (activeRange === "today" && counts.all > 0) {
+      hintHtml = `<button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="${setRangeFnName}('all')">View All Completed (${counts.all} topics) →</button>`;
+    } else if (activeRange !== "all" && counts.all > 0) {
+      hintHtml = `<button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="${setRangeFnName}('all')">View All Completed (${counts.all}) →</button>`;
+    }
+    const emptyMsg = activeRange === "today"
+      ? (isFaculty ? "No topics marked completed today yet. Mark a topic covered in Topics & Auto-Test to see it here." : "No topics marked completed by your trainer today yet.")
+      : "No completed topics found for this time period.";
+    bodyEl.innerHTML = `${tabsHtml}<div class="ct-empty"><p style="margin:0;color:var(--muted);font-size:0.86rem;">${esc(emptyMsg)}</p>${hintHtml}</div>`;
+    return;
+  }
+
+  // Group by date_str
+  const groupsMap = new Map();
+  for (const item of filtered) {
+    const key = item.date_str || "Unknown";
+    if (!groupsMap.has(key)) groupsMap.set(key, { date_str: item.date_str, days_ago: item.days_ago, items: [] });
+    groupsMap.get(key).items.push(item);
+  }
+  const groups = [...groupsMap.values()];
+
+  const groupsHtml = groups
+    .map((g, idx) => {
+      const label = formatDayGroupLabel(g.date_str, g.days_ago);
+      const isOpen = idx === 0 ? "open" : "";
+      const itemsHtml = g.items
+        .map((it) => {
+          const timeTxt = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(it.covered_at || "") ? `${it.covered_at.slice(11, 16)} IST` : "";
+          const srcTag = it.source === "custom" ? `<span class="badge badge-purple" style="font-size:0.66rem;">Custom</span>` : "";
+          const metaParts = [
+            it.course ? esc(it.course) : "",
+            isFaculty && it.batch ? `Batch: ${esc(it.batch)}` : "",
+            it.faculty_name ? `Trainer: ${esc(it.faculty_name)}` : "",
+            timeTxt ? esc(timeTxt) : "",
+          ].filter(Boolean).join(" · ");
+          return `
+            <div class="ct-item">
+              <div class="ct-item-dot">✓</div>
+              <div style="min-width:0;flex:1;">
+                <div class="ct-item-title">${it.main_topic ? `<span class="ct-main-topic">${esc(it.main_topic)}</span> → ` : ""}${esc(it.title)} ${srcTag}</div>
+                <div class="ct-item-meta">${metaParts}</div>
+              </div>
+            </div>`;
+        })
+        .join("");
+      return `
+        <details class="ct-day-group" ${isOpen}>
+          <summary class="ct-day-summary">
+            <span class="ct-day-title">${esc(label)}</span>
+            <span class="badge ${g.days_ago === 0 ? "badge-success" : "badge-info"}">${g.items.length} topic${g.items.length === 1 ? "" : "s"}</span>
+          </summary>
+          <div class="ct-day-list">${itemsHtml}</div>
+        </details>`;
+    })
+    .join("");
+
+  bodyEl.innerHTML = `${tabsHtml}<div class="ct-groups-wrap">${groupsHtml}</div>`;
 }
 
 

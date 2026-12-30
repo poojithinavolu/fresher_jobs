@@ -13,8 +13,46 @@ async function initStudentPortal() {
   await refreshStudentAll();
 }
 
+let _stuCompletedTopicsCache = null;
+let _stuCompletedTopicsRange = "today";
+
 async function refreshStudentAll() {
-  await Promise.all([loadGeofenceStatus("student", true), loadHotTopics("stu", false), loadStudentJobs(), loadStudentAssessments(), loadStudentApplications()]);
+  await Promise.all([loadGeofenceStatus("student", true), loadStudentCompletedTopics(), loadHotTopics("stu", false), loadStudentJobs(), loadStudentAssessments(), loadStudentApplications()]);
+}
+
+function setStudentCompletedRange(range) {
+  _stuCompletedTopicsRange = range || "today";
+  renderCompletedTopicsWidget(
+    document.getElementById("stuCompletedTopicsBody"),
+    _stuCompletedTopicsCache,
+    _stuCompletedTopicsRange,
+    "setStudentCompletedRange",
+    false
+  );
+}
+
+async function loadStudentCompletedTopics() {
+  const bodyEl = document.getElementById("stuCompletedTopicsBody");
+  const badgeEl = document.getElementById("stuCompTopicsBadge");
+  const metaEl = document.getElementById("stuCompTopicsMeta");
+  if (!bodyEl) return;
+  try {
+    const data = await apiFetch("/api/student/completed-topics");
+    _stuCompletedTopicsCache = data;
+    const c = data.counts || {};
+    if (badgeEl) {
+      badgeEl.textContent = `Today: ${c.today || 0}`;
+      badgeEl.className = `badge ${(c.today || 0) > 0 ? "badge-success" : "badge-info"}`;
+    }
+    if (metaEl) {
+      metaEl.textContent = data.batch
+        ? `Batch: ${data.batch} · ${c.all || 0} completed topic${c.all === 1 ? "" : "s"} logged`
+        : "Topics completed by your faculty — open any day to review";
+    }
+    renderCompletedTopicsWidget(bodyEl, data, _stuCompletedTopicsRange, "setStudentCompletedRange", false);
+  } catch (err) {
+    bodyEl.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">${esc(err.message)}</p>`;
+  }
 }
 
 function renderStudentProfile(u) {
@@ -152,13 +190,14 @@ async function loadStudentJobs() {
           .slice(0, 4)
           .map((j) => {
             const initial = (j.company || j.title || "Q").trim().charAt(0).toUpperCase();
+            const age = formatJobAge(j);
             return `
               <div class="job-mini-card">
                 <div class="job-mini-left">
                   <div class="job-mini-logo">${esc(initial)}</div>
                   <div style="min-width:0;">
                     <div class="job-mini-title">${esc(j.title)}</div>
-                    <div class="job-mini-meta">${esc(j.company || "Company")} · ${esc(j.location || "India")}</div>
+                    <div class="job-mini-meta">${esc(j.company || "Company")} · ${esc(j.location || "India")} · <span class="age-pill ${age.cls}" title="${esc(age.title)}">${esc(age.label)}</span></div>
                   </div>
                 </div>
                 <a class="job-mini-apply" target="_blank" rel="noopener" href="${esc(j.apply_url)}"
@@ -177,6 +216,7 @@ async function loadStudentJobs() {
 }
 
 function buildJobCardHtml(j) {
+  const age = formatJobAge(j);
   const hasMatch = typeof j.match_score === "number" && Number.isFinite(j.match_score);
   const matchCls = hasMatch
     ? j.match_score >= 70 ? "match-high" : j.match_score >= 40 ? "match-med" : "match-low"
@@ -203,6 +243,7 @@ function buildJobCardHtml(j) {
           <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
             <span class="badge badge-info">${esc(j.tech_category || "Fresher")}</span>
             ${j.is_new ? '<span class="badge badge-success">NEW</span>' : ""}
+            <span class="age-pill ${age.cls}" title="${esc(age.title)}">🕒 ${esc(age.label)}</span>
             ${stageBadge}
           </div>
           ${matchBadge}

@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Quantum Learnings — Placement, Training &amp; Assessment Portal</title>
-  <link rel="stylesheet" href="/styles.css?v=35" />
+  <link rel="stylesheet" href="/styles.css?v=37" />
 </head>
 <body>
 
@@ -271,6 +271,17 @@
             </div>
             <div id="stuGeoFeedback" class="alert" style="margin-top:0;margin-bottom:10px;"></div>
             <div id="stuGeoBody"><p style="color:var(--muted);margin:0;">Checking your assigned batch geofence...</p></div>
+          </div>
+
+          <div id="stuCompletedTopicsCard" class="panel-card">
+            <div class="panel-header" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin-bottom:2px;">📚 Completed Topics <span id="stuCompTopicsBadge" class="badge badge-info" style="vertical-align:middle;">Today: 0</span></h2>
+                <span id="stuCompTopicsMeta" style="font-size:0.76rem;color:var(--muted);">Topics completed by your faculty — open any day to review</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentCompletedTopics()">↻ Refresh</button>
+            </div>
+            <div id="stuCompletedTopicsBody"><p style="color:var(--muted);margin:0;">Loading completed topics...</p></div>
           </div>
 
           <div class="kpi-grid">
@@ -650,6 +661,20 @@
             <div id="facGeoBody"><p style="color:var(--muted);margin:0;">Checking your assigned batch geofences...</p></div>
           </div>
 
+          <div id="facCompletedTopicsCard" class="panel-card">
+            <div class="panel-header" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin-bottom:2px;">📚 Completed Topics <span id="facCompTopicsBadge" class="badge badge-info" style="vertical-align:middle;">Today: 0</span></h2>
+                <span style="font-size:0.76rem;color:var(--muted);">Track what you covered today &amp; in previous days</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="facCompBatchFilter" style="width:auto;max-width:220px;" onchange="loadFacultyCompletedTopics()"><option value="">All Batches</option></select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyCompletedTopics()">↻ Refresh</button>
+              </div>
+            </div>
+            <div id="facCompletedTopicsBody"><p style="color:var(--muted);margin:0;">Loading completed topics...</p></div>
+          </div>
+
           <div class="kpi-grid">
             <div class="kpi-card">
               <span class="kpi-icon-badge kpi-teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
@@ -796,6 +821,18 @@
                 <select id="facResBatchFilter" style="width:auto;max-width:100%;min-width:0;" onchange="renderFacultyResultsFiltered()"><option value="">All Batches</option></select>
                 <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyResults()">↻ Refresh</button>
               </div>
+            </div>
+            <div id="facPerfPieCard" style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fafc;margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <strong style="font-size:0.95rem;">📊 Batch Performance Breakdown</strong>
+                  <div style="font-size:0.76rem;color:var(--muted);">Below Avg (&lt;50%) · Avg (50–64%) · Good (65–79%) · Very Good (≥80%)</div>
+                </div>
+                <select id="facPerfTopicFilter" style="width:auto;max-width:300px;min-width:180px;" onchange="renderFacultyPerfPie()">
+                  <option value="">All Topics / Tests</option>
+                </select>
+              </div>
+              <div id="facPerfPieBody"><p style="color:var(--muted);margin:0;font-size:0.84rem;">Loading performance chart...</p></div>
             </div>
             <div class="fac-subtabs">
               <button type="button" class="fac-subtab active" data-fac-res-tab="weak" onclick="switchFacResultsTab('weak')">🔥 Weak Topics (Extra Sessions)</button>
@@ -1117,6 +1154,31 @@
               <div class="kpi-text-wrap"><div class="kpi-value" id="admKpiTopics">0 / 0</div><div class="kpi-label">Topics</div></div>
             </div>
           </div>
+          <div id="admAttSnapshotCard" class="panel-card">
+            <div class="panel-header" style="gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h2 style="margin-bottom:2px;">📊 Batch &amp; City Attendance Snapshot</h2>
+                <span id="admAttSnapMeta" style="font-size:0.76rem;color:var(--muted);">Quick visual overview across all batches and cities</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="admAttCityFilter" style="width:auto;min-width:140px;" onchange="setAdminAttCity(this.value)"><option value="">All Cities</option></select>
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;font-weight:600;color:#475569;margin:0;cursor:pointer;white-space:nowrap;">
+                  <input id="admAttOnlyActive" type="checkbox" style="width:auto;" onchange="renderAdminAttSnapshot()" />
+                  With logs only
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminAttendanceSnapshot()">↻ Refresh</button>
+              </div>
+            </div>
+            <div class="ct-range-bar" id="admAttRangeBar">
+              <button type="button" class="ct-range-pill" data-adm-att-range="today" onclick="setAdminAttRange('today')">Today</button>
+              <button type="button" class="ct-range-pill active" data-adm-att-range="7" onclick="setAdminAttRange('7')">Weekly (7d)</button>
+              <button type="button" class="ct-range-pill" data-adm-att-range="15" onclick="setAdminAttRange('15')">15 Days</button>
+              <button type="button" class="ct-range-pill" data-adm-att-range="30" onclick="setAdminAttRange('30')">1 Month</button>
+              <button type="button" class="ct-range-pill" data-adm-att-range="all" onclick="setAdminAttRange('all')">All Time</button>
+            </div>
+            <div id="admAttSnapBody"><p style="color:var(--muted);margin:0;">Loading attendance snapshot...</p></div>
+          </div>
+
           <div class="panel-card">
             <div class="panel-header"><h2>⚡ Quick Actions</h2></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -1560,13 +1622,13 @@
     </div>
   </div>
 
-  <script src="/js/core.js?v=34"></script>
+  <script src="/js/core.js?v=37"></script>
   <script src="/js/auth.js?v=31"></script>
-  <script src="/js/student.js?v=36"></script>
-  <script src="/js/faculty.js?v=34"></script>
+  <script src="/js/student.js?v=37"></script>
+  <script src="/js/faculty.js?v=37"></script>
   <script src="/js/hr.js?v=34"></script>
-  <script src="/js/admin.js?v=35"></script>
-  <script src="/js/curriculum.js?v=34"></script>
+  <script src="/js/admin.js?v=37"></script>
+  <script src="/js/curriculum.js?v=37"></script>
   <script src="/js/pwa_geo.js?v=35"></script>
   <script src="/js/boot.js?v=35"></script>
 </body>

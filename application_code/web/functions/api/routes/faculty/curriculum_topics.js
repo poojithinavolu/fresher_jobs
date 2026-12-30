@@ -4,6 +4,7 @@ import {
   SHEET_TABS,
   getIstParts,
   getIstWeekKey,
+  istDateDiffDays,
   summarizeFeedbackRows,
   haversineMeters,
   normalizeGeoConfigRow,
@@ -459,6 +460,123 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
   }
 
   // CSR Daily Batch Classroom Photo Proof (list + upload)
+
+  // =========================================================================
+  // COMPLETED TOPICS LOG (Faculty Dashboard — Today + Previous Days)
+  // =========================================================================
+  if (path === "/api/faculty/completed-topics" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    try {
+      const todayStr = getIstParts().dateStr;
+      const batchFilter = String(url.searchParams.get("batch") || "").trim().toLowerCase();
+      const daysParam = String(url.searchParams.get("days") || "all").trim().toLowerCase();
+      const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
+      if (!isD1Enabled(env)) {
+        return jsonResponse({ ok: true, today_date: todayStr, batches: [], counts: { today: 0, d7: 0, d15: 0, d30: 0, all: 0 }, items: [] });
+      }
+      await ensureGeoTables(env);
+      const facEmail = String(auth.email || "").trim().toLowerCase();
+
+      const batRes = isGeneric
+        ? await env.DB.prepare("SELECT name FROM batches WHERE name IS NOT NULL AND TRIM(name) != '' ORDER BY name ASC").all()
+        : await env.DB.prepare("SELECT name FROM batches WHERE LOWER(faculty_email) = ? ORDER BY name ASC").bind(facEmail).all();
+      const assignedBatches = (batRes.results || []).map((r) => String(r.name || "").trim()).filter(Boolean);
+      const assignedSet = new Set(assignedBatches.map((b) => b.toLowerCase()));
+
+      const [currRes, topRes] = await Promise.all([
+        env.DB.prepare(
+          `SELECT id, batch_name, donor, course_name, main_topic, subtopic_name, faculty_email, faculty_name, covered_at, assessment_id
+           FROM curriculum_subtopics
+           WHERE LOWER(COALESCE(status,'')) = 'covered'
+           ORDER BY covered_at DESC LIMIT 400`
+        ).all().catch(() => ({ results: [] })),
+        env.DB.prepare(
+          `SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, covered_at, assessment_id
+           FROM topics
+           WHERE LOWER(COALESCE(status,'')) = 'covered'
+           ORDER BY covered_at DESC LIMIT 200`
+        ).all().catch(() => ({ results: [] })),
+      ]);
+
+      const batchNamesSet = new Set(assignedBatches);
+      const allItems = [];
+      for (const r of currRes.results || []) {
+        const bName = String(r.batch_name || "").trim();
+        const fMail = String(r.faculty_email || "").trim().toLowerCase();
+        if (!isGeneric && fMail !== facEmail && !assignedSet.has(bName.toLowerCase())) continue;
+        if (bName) batchNamesSet.add(bName);
+        if (batchFilter && bName.toLowerCase() !== batchFilter) continue;
+        const coveredAt = String(r.covered_at || "").trim();
+        const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        allItems.push({
+          id: r.id || "",
+          source: "curriculum",
+          course: r.course_name || "",
+          main_topic: r.main_topic || "",
+          title: r.subtopic_name || "",
+          batch: bName,
+          faculty_name: r.faculty_name || "",
+          covered_at: coveredAt,
+          date_str: dateStr,
+          days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
+          assessment_id: r.assessment_id || "",
+        });
+      }
+      for (const r of topRes.results || []) {
+        const bName = String(r.batch || "").trim();
+        const fMail = String(r.faculty_email || "").trim().toLowerCase();
+        if (!isGeneric && fMail !== facEmail && !assignedSet.has(bName.toLowerCase())) continue;
+        if (bName) batchNamesSet.add(bName);
+        if (batchFilter && bName.toLowerCase() !== batchFilter) continue;
+        const coveredAt = String(r.covered_at || "").trim();
+        const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        allItems.push({
+          id: r.id || "",
+          source: "custom",
+          course: r.subject || "Custom",
+          main_topic: r.subject || "Extra Session",
+          title: r.topic || "",
+          batch: bName,
+          faculty_name: r.faculty_name || "",
+          covered_at: coveredAt,
+          date_str: dateStr,
+          days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
+          assessment_id: r.assessment_id || "",
+        });
+      }
+
+      allItems.sort((a, b) => String(b.covered_at || "").localeCompare(String(a.covered_at || "")));
+
+      const counts = {
+        today: allItems.filter((x) => x.days_ago === 0).length,
+        d7: allItems.filter((x) => x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 7).length,
+        d15: allItems.filter((x) => x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 15).length,
+        d30: allItems.filter((x) => x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 30).length,
+        all: allItems.length,
+      };
+
+      const filtered = allItems.filter((x) => {
+        if (daysParam === "today" || daysParam === "0") return x.days_ago === 0;
+        if (daysParam === "7") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 7;
+        if (daysParam === "15") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 15;
+        if (daysParam === "30") return x.days_ago !== null && x.days_ago >= 0 && x.days_ago <= 30;
+        return true;
+      });
+
+      return jsonResponse({
+        ok: true,
+        today_date: todayStr,
+        batches: [...batchNamesSet].sort(),
+        counts,
+        items: filtered.slice(0, 350),
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
 
   return null;
 }

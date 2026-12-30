@@ -10,7 +10,7 @@ async function initAdminPortal() {
   if (admBtn) admBtn.classList.toggle("hidden", isSub);
   const admMobBtn = document.getElementById("admMobAdminsItem");
   if (admMobBtn) admMobBtn.classList.toggle("hidden", isSub);
-  await loadAdminAll();
+  await Promise.all([loadAdminAll(), loadAdminAttendanceSnapshot()]);
   if (!isSub) loadAdminUsers();
 }
 
@@ -675,6 +675,174 @@ function exportAdminClassPhotosCsv() {
   a.download = `csr_class_proofs_${document.getElementById("admProofDate")?.value || "all"}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
+}
+
+// =========================================================
+// ADMIN ATTENDANCE SNAPSHOT (Batch-wise + City-wise Pie Charts)
+// =========================================================
+let _admAttRange = "7";
+let _admAttCity = "";
+let _admAttSnapCache = null;
+
+function setAdminAttRange(range) {
+  _admAttRange = range || "7";
+  document.querySelectorAll("[data-adm-att-range]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-adm-att-range") === _admAttRange);
+  });
+  loadAdminAttendanceSnapshot();
+}
+
+function setAdminAttCity(city) {
+  _admAttCity = city || "";
+  const sel = document.getElementById("admAttCityFilter");
+  if (sel && sel.value !== _admAttCity) sel.value = _admAttCity;
+  loadAdminAttendanceSnapshot();
+}
+
+async function loadAdminAttendanceSnapshot() {
+  const bodyEl = document.getElementById("admAttSnapBody");
+  if (!bodyEl) return;
+  try {
+    const qs = new URLSearchParams({ range: _admAttRange });
+    if (_admAttCity) qs.set("city", _admAttCity);
+    const data = await apiFetch(`/api/admin/attendance-snapshot?${qs.toString()}`);
+    _admAttSnapCache = data;
+    const citySel = document.getElementById("admAttCityFilter");
+    if (citySel && Array.isArray(data.cities)) {
+      const prev = _admAttCity;
+      citySel.innerHTML = `<option value="">All Cities</option>` +
+        data.cities.map((c) => `<option value="${esc(c.city)}">${esc(c.city)} (${c.students})</option>`).join("");
+      if (data.cities.some((c) => c.city.toLowerCase() === prev.toLowerCase())) {
+        citySel.value = data.cities.find((c) => c.city.toLowerCase() === prev.toLowerCase()).city;
+      } else {
+        citySel.value = "";
+      }
+    }
+    renderAdminAttSnapshot();
+  } catch (err) {
+    bodyEl.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
+  }
+}
+
+function renderAdminAttSnapshot() {
+  const bodyEl = document.getElementById("admAttSnapBody");
+  const metaEl = document.getElementById("admAttSnapMeta");
+  const data = _admAttSnapCache;
+  if (!bodyEl || !data) return;
+
+  const onlyActive = Boolean(document.getElementById("admAttOnlyActive")?.checked);
+  const ov = data.overall || {};
+  const cities = data.cities || [];
+  let batches = Array.isArray(data.batches) ? data.batches : [];
+  if (onlyActive) batches = batches.filter((b) => b.has_data);
+
+  if (metaEl) {
+    const cityTxt = data.city_filter ? ` · City: ${data.city_filter}` : "";
+    metaEl.textContent = `${data.range_label || ""}${cityTxt} · ${ov.days_tracked || 0} day${ov.days_tracked === 1 ? "" : "s"} tracked · ${ov.marked_records || 0} marked record${ov.marked_records === 1 ? "" : "s"}`;
+  }
+
+  const overallPie = buildDonutPieHtml(
+    [
+      { label: "Present", value: ov.present || 0, color: "#10b981" },
+      { label: "Half Day", value: ov.half_day || 0, color: "#f59e0b" },
+      { label: "Absent", value: ov.absent || 0, color: "#ef4444" },
+      { label: "Not Marked", value: ov.not_marked || 0, color: "#cbd5e1" },
+    ],
+    ov.marked_records > 0 ? `${ov.attendance_rate_pct}%` : "0%",
+    ov.marked_records > 0 ? "Att Rate" : "No Logs",
+    136,
+    22
+  );
+
+  const cityCardsHtml = cities.length
+    ? cities
+        .map((c) => {
+          const total = Math.max(1, (c.present || 0) + (c.half_day || 0) + (c.absent || 0) + (c.not_marked || 0));
+          const isActive = _admAttCity && _admAttCity.toLowerCase() === c.city.toLowerCase();
+          return `
+            <button type="button" class="adm-city-pill ${isActive ? "active" : ""}" onclick="setAdminAttCity('${escJs(isActive ? "" : c.city)}')">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="font-size:0.82rem;">📍 ${esc(c.city)}</strong>
+                <span class="badge ${c.marked_records > 0 ? (c.attendance_rate_pct >= 75 ? "badge-success" : "badge-warn") : "badge-neutral"}" style="font-size:0.68rem;">${c.marked_records > 0 ? `${c.attendance_rate_pct}%` : "—"}</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">${c.students} stu · P:${c.present} HD:${c.half_day} A:${c.absent}</div>
+              <div class="adm-mini-stack">
+                <div style="width:${((c.present || 0) / total) * 100}%;background:#10b981;"></div>
+                <div style="width:${((c.half_day || 0) / total) * 100}%;background:#f59e0b;"></div>
+                <div style="width:${((c.absent || 0) / total) * 100}%;background:#ef4444;"></div>
+              </div>
+            </button>`;
+        })
+        .join("")
+    : `<p style="color:var(--muted);font-size:0.82rem;margin:0;">No city data available yet.</p>`;
+
+  const batchCardsHtml = batches.length
+    ? batches
+        .map((b) => {
+          const pie = buildDonutPieHtml(
+            [
+              { label: "Present", value: b.present || 0, color: "#10b981" },
+              { label: "Half Day", value: b.half_day || 0, color: "#f59e0b" },
+              { label: "Absent", value: b.absent || 0, color: "#ef4444" },
+              { label: "Not Marked", value: b.not_marked || 0, color: "#cbd5e1" },
+            ],
+            b.has_data ? `${b.attendance_rate_pct}%` : "—",
+            b.has_data ? "Rate" : "No Logs",
+            96,
+            16
+          );
+          return `
+            <div class="adm-batch-snap-card ${b.has_data ? "has-data" : ""}">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                  <strong style="font-size:0.86rem;line-height:1.25;">${esc(b.batch_name)}</strong>
+                  <span class="badge badge-neutral" style="font-size:0.66rem;">${esc(b.city || "Unspecified")}</span>
+                </div>
+                <div style="font-size:0.73rem;color:var(--muted);margin-top:2px;">${esc(b.donor || "—")} · ${esc(b.faculty_name || "Unassigned")}</div>
+              </div>
+              <div class="adm-snap-body">
+                ${pie}
+                <div class="adm-snap-legend">
+                  <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#10b981;"></span>Present</span><strong>${b.present || 0}</strong></div>
+                  <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#f59e0b;"></span>Half Day</span><strong>${b.half_day || 0}</strong></div>
+                  <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#ef4444;"></span>Absent</span><strong>${b.absent || 0}</strong></div>
+                  <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#cbd5e1;"></span>Not Marked</span><strong>${b.not_marked || 0}</strong></div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.71rem;color:var(--muted);border-top:1px solid #f1f5f9;padding-top:6px;">
+                <span>Students: <strong>${b.total_students || 0}</strong></span>
+                <span>Days: <strong>${b.days_tracked || 0}</strong> · Logs: <strong>${b.marked_records || 0}</strong></span>
+              </div>
+            </div>`;
+        })
+        .join("")
+    : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:16px;font-size:0.85rem;">No batches match the selected filters${onlyActive ? " — uncheck 'With logs only' to view all batches." : "."}</div>`;
+
+  bodyEl.innerHTML = `
+    <div class="adm-att-top-grid">
+      <div class="adm-att-overall-box">
+        ${overallPie}
+        <div class="adm-snap-legend" style="min-width:130px;">
+          <div style="font-size:0.76rem;font-weight:800;color:#0f172a;margin-bottom:2px;">Overall Snapshot</div>
+          <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#10b981;"></span>Present</span><strong>${ov.present || 0}</strong></div>
+          <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#f59e0b;"></span>Half Day</span><strong>${ov.half_day || 0}</strong></div>
+          <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#ef4444;"></span>Absent</span><strong>${ov.absent || 0}</strong></div>
+          <div class="adm-snap-leg-row"><span><span class="legend-dot" style="background:#cbd5e1;"></span>Not Marked</span><strong>${ov.not_marked || 0}</strong></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:0.84rem;">City-Wise Breakdown <span style="font-weight:500;color:var(--muted);font-size:0.75rem;">(click a city to filter)</span></strong>
+          ${_admAttCity ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.72rem;" onclick="setAdminAttCity('')">✕ Clear City</button>` : ""}
+        </div>
+        <div class="adm-city-grid">${cityCardsHtml}</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:0.86rem;">Per-Batch Snapshots <span class="badge badge-info">${batches.length}</span></strong>
+      <span style="font-size:0.74rem;color:var(--muted);">Batches with recent attendance logs are listed first</span>
+    </div>
+    <div class="adm-batch-snap-grid">${batchCardsHtml}</div>`;
 }
 
 
