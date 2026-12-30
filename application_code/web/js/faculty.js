@@ -386,29 +386,24 @@ function renderFacultyPerfPie() {
     }
   }
 
-  if (!subs.length) {
-    host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">No student submissions yet for this batch / test selection.</p>`;
-    return;
-  }
-
   const bands = [
     { key: "vgood", label: "Very Good", range: "≥ 80%", color: "#10b981", items: subs.filter((s) => s.pct >= 80) },
     { key: "good", label: "Good", range: "65–79%", color: "#3b82f6", items: subs.filter((s) => s.pct >= 65 && s.pct < 80) },
     { key: "avg", label: "Avg", range: "50–64%", color: "#f59e0b", items: subs.filter((s) => s.pct >= 50 && s.pct < 65) },
     { key: "bavg", label: "Below Avg", range: "< 50%", color: "#ef4444", items: subs.filter((s) => s.pct < 50) },
   ];
-  const avgPct = Math.round(subs.reduce((acc, s) => acc + s.pct, 0) / subs.length);
+  const avgPct = subs.length ? Math.round(subs.reduce((acc, s) => acc + s.pct, 0) / subs.length) : null;
   const pieHtml = buildDonutPieHtml(
     bands.map((b) => ({ label: b.label, value: b.items.length, color: b.color })),
-    `${avgPct}%`,
-    `${subs.length} Sub${subs.length === 1 ? "" : "s"}`,
+    avgPct !== null ? `${avgPct}%` : "—",
+    subs.length ? `${subs.length} Sub${subs.length === 1 ? "" : "s"}` : "0 Subs",
     164,
     26
   );
 
   const tierCards = bands
     .map((b) => {
-      const share = Math.round((b.items.length / subs.length) * 100);
+      const share = subs.length ? Math.round((b.items.length / subs.length) * 100) : 0;
       const listHtml = b.items.length
         ? b.items
             .slice()
@@ -416,7 +411,7 @@ function renderFacultyPerfPie() {
             .slice(0, 30)
             .map((s) => `<div><strong>${esc(s.name)}</strong> — ${s.pct}%${!selTopic ? ` <span style="color:var(--muted);">(${esc(s.test)})</span>` : ""}</div>`)
             .join("") + (b.items.length > 30 ? `<div style="color:var(--muted);">+ ${b.items.length - 30} more…</div>` : "")
-        : `<div style="color:var(--muted);">None in this tier.</div>`;
+        : `<div style="color:var(--muted);">${subs.length ? "None in this tier." : "Waiting for student submissions."}</div>`;
       return `
         <details class="perf-tier-box">
           <summary class="perf-tier-summary">
@@ -428,11 +423,15 @@ function renderFacultyPerfPie() {
     })
     .join("");
 
+  const helperTxt = subs.length
+    ? "Click any tier below to expand student names &amp; scores:"
+    : "No student submissions yet for this batch / test — chart slices fill automatically as students complete tests.";
+
   host.innerHTML = `
     <div class="topic-pie-layout" style="align-items:center;">
       ${pieHtml}
       <div class="topic-pie-details">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">Click any tier below to expand student names &amp; scores:</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">${helperTxt}</div>
         <div class="perf-tier-grid">${tierCards}</div>
       </div>
     </div>`;
