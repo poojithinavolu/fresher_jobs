@@ -28586,5 +28586,379 @@
         "topic": "Company Logic"
       }
     ]
+  },
+  "https://recruiting2.ultipro.com/web1004webin/jobboard/1786dc47-531b-4fc7-a333-399de6a6684c/opportunitydetail?opportunityid=a1fae729-2211-4dff-bd51-1ea3198160de&postingid=b7671e21-2bdb-4494-a39b-04dfaf3c2489": {
+    "title": "Associate Software Engineer",
+    "company": "WebPT India Private Limited",
+    "updated_at": "2026-12-30T11:30:27Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java inheritance is true?",
+        "options": [
+          "A class can inherit from multiple classes",
+          "A subclass can override a private method of its superclass",
+          "A subclass inherits both public and private members of its superclass",
+          "A subclass can call the superclass constructor using super()"
+        ],
+        "answer": 3,
+        "explanation": "The super() call is used to invoke a superclass constructor.",
+        "topic": "Java"
+      },
+      {
+        "q": "What principle does encapsulation primarily enforce?",
+        "options": [
+          "Code reuse",
+          "Data hiding",
+          "Dynamic binding",
+          "Multiple inheritance"
+        ],
+        "answer": 1,
+        "explanation": "Encapsulation hides internal state and requires interaction through methods.",
+        "topic": "OOP"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a Java ArrayList?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 2,
+        "explanation": "Elements must be shifted, giving linear O(n) time.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which keyword is used to create an immutable class in Java?",
+        "options": [
+          "final",
+          "static",
+          "const",
+          "immutable"
+        ],
+        "answer": 0,
+        "explanation": "Marking the class as final prevents subclassing, a step toward immutability.",
+        "topic": "Java"
+      },
+      {
+        "q": "In Selenium WebDriver, which method is used to switch to an alert box?",
+        "options": [
+          "driver.switchTo().alert()",
+          "driver.handleAlert()",
+          "driver.switchAlert()",
+          "driver.getAlert()"
+        ],
+        "answer": 0,
+        "explanation": "switchTo().alert() returns the Alert interface for handling alerts.",
+        "topic": "Selenium"
+      },
+      {
+        "q": "Which Playwright selector syntax selects an element with exact text 'Submit'?",
+        "options": [
+          "text='Submit'",
+          "css=button:has-text('Submit')",
+          "xpath=//button[text()='Submit']",
+          "role=button[name='Submit']"
+        ],
+        "answer": 0,
+        "explanation": "Playwright's text selector uses text='ExactText' for exact matches.",
+        "topic": "Playwright"
+      },
+      {
+        "q": "In IntelliJ IDEA, which shortcut opens the 'Find Usages' dialog?",
+        "options": [
+          "Alt+F7",
+          "Ctrl+Shift+F",
+          "Ctrl+Alt+U",
+          "Shift+F12"
+        ],
+        "answer": 0,
+        "explanation": "Alt+F7 is the default shortcut for Find Usages.",
+        "topic": "IDE"
+      },
+      {
+        "q": "What is the primary advantage of using Eclipse's 'Clean' build option?",
+        "options": [
+          "It removes unused libraries",
+          "It rebuilds the entire project from scratch, clearing stale class files",
+          "It compresses the output JAR",
+          "It automatically formats code"
+        ],
+        "answer": 1,
+        "explanation": "Clean forces a full recompilation, eliminating outdated compiled files.",
+        "topic": "IDE"
+      },
+      {
+        "q": "Which collection class guarantees insertion order and allows duplicate elements?",
+        "options": [
+          "HashSet",
+          "LinkedHashSet",
+          "ArrayList",
+          "TreeSet"
+        ],
+        "answer": 2,
+        "explanation": "ArrayList maintains order and permits duplicates.",
+        "topic": "Java"
+      },
+      {
+        "q": "What data structure is most suitable for implementing an undo feature in a text editor?",
+        "options": [
+          "Queue",
+          "Stack",
+          "Priority Queue",
+          "HashMap"
+        ],
+        "answer": 1,
+        "explanation": "A stack provides LIFO behavior ideal for undo operations.",
+        "topic": "DSA"
+      },
+      {
+        "q": "WebPT wants to schedule daily builds at equal intervals over a 24‑hour period. If they run 6 builds per day, how many hours are there between consecutive builds?",
+        "options": [
+          "2 hours",
+          "3 hours",
+          "4 hours",
+          "6 hours"
+        ],
+        "answer": 1,
+        "explanation": "24 ÷ 6 = 4, but intervals are between builds, so 24/6 = 4 hours.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A junior developer reports a flaky test that fails 30% of the time. If the test is run 5 times, what is the probability it passes all 5 runs?",
+        "options": [
+          "0.16807",
+          "0.7",
+          "0.168",
+          "0.5"
+        ],
+        "answer": 0,
+        "explanation": "Pass probability per run = 0.7; 0.7⁵ ≈ 0.16807.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "WebPT’s client portal must load the dashboard within 2 seconds for 95% of users. Which metric should the team monitor most closely?",
+        "options": [
+          "CPU utilization",
+          "Average response time",
+          "95th percentile page load time",
+          "Number of concurrent users"
+        ],
+        "answer": 2,
+        "explanation": "The 95th percentile directly measures the target SLA for most users.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During a sprint, the team discovers a dependency on a third‑party API that will be deprecated in 3 months. What is the best immediate action?",
+        "options": [
+          "Ignore it; the sprint deadline is more important",
+          "Create a spike to evaluate migration options",
+          "Push the change to production to test it now",
+          "Ask the product owner to extend the sprint"
+        ],
+        "answer": 1,
+        "explanation": "A spike allows the team to research and plan the migration without affecting current commitments.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "WebPT follows a code‑review policy where at least two peers must approve a pull request. If a developer submits a PR with 5 files changed, what is the minimum number of reviewers needed?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "answer": 1,
+        "explanation": "Policy states at least two reviewers, regardless of file count.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505351777": {
+    "title": "Associate - Oracle Technical Freshers",
+    "company": "Winfo Solutions",
+    "updated_at": "2026-12-30T11:30:27Z",
+    "questions": [
+      {
+        "q": "Which SQL clause is used to filter rows before any group aggregation is performed?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 0,
+        "explanation": "WHERE filters rows before GROUP BY and aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the ANSI SQL keyword DISTINCT do in a SELECT statement?",
+        "options": [
+          "Removes duplicate rows from the result set",
+          "Sorts the result set",
+          "Limits the number of rows returned",
+          "Creates a temporary table"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT eliminates duplicate rows.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In PL/SQL, which block structure is used to handle exceptions?",
+        "options": [
+          "BEGIN...END",
+          "DECLARE...END",
+          "BEGIN...EXCEPTION...END",
+          "IF...THEN...END IF"
+        ],
+        "answer": 2,
+        "explanation": "The EXCEPTION block follows BEGIN and handles runtime errors.",
+        "topic": "PL/SQL"
+      },
+      {
+        "q": "Which of the following is a correct way to declare a cursor for a SELECT statement in PL/SQL?",
+        "options": [
+          "CURSOR c_emp IS SELECT * FROM employees;",
+          "DECLARE c_emp CURSOR SELECT * FROM employees;",
+          "CURSOR c_emp SELECT * FROM employees;",
+          "DECLARE CURSOR c_emp IS SELECT * FROM employees;"
+        ],
+        "answer": 0,
+        "explanation": "The syntax CURSOR name IS SELECT ...; is correct.",
+        "topic": "PL/SQL"
+      },
+      {
+        "q": "In Oracle BI Publisher, which file format is primarily used for the template design?",
+        "options": [
+          "XSL-FO",
+          "HTML",
+          "PDF",
+          "CSV"
+        ],
+        "answer": 0,
+        "explanation": "BI Publisher templates are typically built using XSL-FO.",
+        "topic": "BI Publisher"
+      },
+      {
+        "q": "Which data source type can be directly used by BI Publisher without writing a custom data model?",
+        "options": [
+          "SQL Query",
+          "XML File",
+          "CSV File",
+          "Excel Workbook"
+        ],
+        "answer": 0,
+        "explanation": "BI Publisher can execute a SQL query as a data source directly.",
+        "topic": "BI Publisher"
+      },
+      {
+        "q": "What is the primary purpose of the 'Setup and Maintenance' work area in Oracle Fusion Cloud?",
+        "options": [
+          "Running daily batch jobs",
+          "Configuring functional and technical setup tasks",
+          "Generating financial reports",
+          "Managing user passwords"
+        ],
+        "answer": 1,
+        "explanation": "Setup and Maintenance is used for configuring the application.",
+        "topic": "Oracle Fusion Cloud"
+      },
+      {
+        "q": "Which tool is used to import bulk data into Oracle Fusion Cloud applications?",
+        "options": [
+          "FBDI",
+          "ADFdi",
+          "OTBI",
+          "SQL*Loader"
+        ],
+        "answer": 0,
+        "explanation": "FBDI (File-Based Data Import) is the standard bulk import tool.",
+        "topic": "Oracle Fusion Cloud"
+      },
+      {
+        "q": "When preparing an FBDI spreadsheet, which column is mandatory for every row?",
+        "options": [
+          "OBJECT_VERSION_NUMBER",
+          "ATTRIBUTE1",
+          "ATTRIBUTE2",
+          "ATTRIBUTE3"
+        ],
+        "answer": 0,
+        "explanation": "OBJECT_VERSION_NUMBER is required for all FBDI rows.",
+        "topic": "FBDI"
+      },
+      {
+        "q": "ADFdi in Oracle Fusion Cloud is primarily used for:",
+        "options": [
+          "Bulk data import",
+          "Real‑time data entry via web UI",
+          "Reporting and analytics",
+          "Security configuration"
+        ],
+        "answer": 1,
+        "explanation": "ADFdi (Application Development Framework Desktop Integration) enables real‑time UI data entry.",
+        "topic": "ADFdi"
+      },
+      {
+        "q": "Which statement best describes OTBI?",
+        "options": [
+          "A batch data loading tool",
+          "A real‑time reporting framework",
+          "A data modeling language",
+          "A database backup utility"
+        ],
+        "answer": 1,
+        "explanation": "OTBI (Oracle Transactional Business Intelligence) provides real‑time reports.",
+        "topic": "OTBI"
+      },
+      {
+        "q": "If a project requires integrating data from three independent sources, which approach ensures minimal data redundancy?",
+        "options": [
+          "Create three separate tables with identical structures",
+          "Use a single denormalized table combining all fields",
+          "Implement a normalized star schema with a fact table and dimension tables",
+          "Store data in flat files and merge at runtime"
+        ],
+        "answer": 2,
+        "explanation": "A star schema normalizes data and avoids redundancy.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "A candidate is given 5 minutes to sort the following numbers in ascending order: 42, 7, 19, 7, 33. What is the correct sorted list?",
+        "options": [
+          "7, 7, 19, 33, 42",
+          "7, 19, 33, 42, 7",
+          "7, 19, 7, 33, 42",
+          "42, 33, 19, 7, 7"
+        ],
+        "answer": 0,
+        "explanation": "Sorting ascending yields 7, 7, 19, 33, 42.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "In a team of 6 developers, each must review code written by exactly two other teammates, and no one reviews their own code. How many total code reviews will occur?",
+        "options": [
+          "6",
+          "8",
+          "12",
+          "14"
+        ],
+        "answer": 2,
+        "explanation": "Each of the 6 developers performs 2 reviews, giving 6×2 = 12 reviews.",
+        "topic": "Logical & Analytical"
+      },
+      {
+        "q": "Winfo Solutions values timely delivery. If a task takes 3 days and the deadline is in 5 days, what is the buffer time remaining after completion?",
+        "options": [
+          "1 day",
+          "2 days",
+          "3 days",
+          "No buffer"
+        ],
+        "answer": 1,
+        "explanation": "5 days - 3 days = 2 days buffer.",
+        "topic": "Logical & Analytical"
+      }
+    ]
   }
 }

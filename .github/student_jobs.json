@@ -1,9 +1,45 @@
 {
-  "updated_at": "2026-12-30T07:26:05Z",
-  "count": 22,
+  "updated_at": "2026-12-30T11:30:32Z",
+  "count": 24,
   "jobs": [
     {
       "is_new": true,
+      "title": "Associate - Oracle Technical Freshers",
+      "company": "Winfo Solutions",
+      "location": "Greater Hyderabad Area",
+      "tech_category": "Software Engineer",
+      "site": "linkedin",
+      "date_posted": "2026-12-30",
+      "uploaded_at": "2026-12-30T05:58:47Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "",
+      "required_skills": "SQL, PL/SQL, BI Publisher, Oracle Fusion Cloud, FBDI, ADFdi, OTBI",
+      "apply_url": "https://www.linkedin.com/jobs/view/4505351777",
+      "prep_url": "https://drive.google.com/file/d/1Og4PVbQjahl_GUu3HzyxH7H-Wu2EtBDG/view",
+      "applicant_sheet_id": "1OPMvFiU9Bh_I8uKSm-qPjHgOnTMFr2FVtWeiGOf5TPQ",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1OPMvFiU9Bh_I8uKSm-qPjHgOnTMFr2FVtWeiGOf5TPQ/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Associate Software Engineer",
+      "company": "WebPT India Private Limited",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-30",
+      "uploaded_at": "2026-12-30T05:58:46Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "",
+      "required_skills": "Java, Selenium, Playwright, Object-Oriented Programming, Data Structures, Eclipse, IntelliJ IDEA",
+      "apply_url": "https://recruiting2.ultipro.com/WEB1004WEBIN/JobBoard/1786dc47-531b-4fc7-a333-399de6a6684c/OpportunityDetail?opportunityId=a1fae729-2211-4dff-bd51-1ea3198160de&postingId=b7671e21-2bdb-4494-a39b-04dfaf3c2489",
+      "prep_url": "https://drive.google.com/file/d/1Gy0vHCiN-yNDBQttDjqoWTtuCIgBko2v/view",
+      "applicant_sheet_id": "1_9IBuUKPDLFYFLDoufpvM4KBoSZcgvRcgxZ3cOcvI70",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1_9IBuUKPDLFYFLDoufpvM4KBoSZcgvRcgxZ3cOcvI70/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
       "title": "HPE Recruitment 2027 Software Engineer Jobs in Bangalore | Freshers Apply Now",
       "company": "Hewlett Packard Enterprise (HPE)",
       "location": "Bengaluru, Karnataka – 560048, India",
@@ -21,7 +57,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Frontend Developer",
       "company": "TechnoNexis",
       "location": "Pune District, Maharashtra, India",
@@ -39,7 +75,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Engineer",
       "company": "Qualcomm",
       "location": "Greater Hyderabad Area",
@@ -57,7 +93,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Java Developer",
       "company": "Grazign",
       "location": "Pune, India",
@@ -75,7 +111,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software developer fresher",
       "company": "Winso Business Services Private Limited",
       "location": "KA, India",
@@ -93,7 +129,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Full Stack Developer – Product Engineering",
       "company": "Blyft",
       "location": "Hyderabad, Telangana, India",
@@ -111,7 +147,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior BI Developer",
       "company": "ABC Fitness Solutions",
       "location": "Hyderabad, India",
@@ -129,7 +165,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Advanced Analytics Analyst",
       "company": "MiniMed",
       "location": "Pune Division, Maharashtra, India",
