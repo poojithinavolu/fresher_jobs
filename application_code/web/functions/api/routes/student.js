@@ -1094,11 +1094,11 @@ export async function handleStudentRoutes(context, url, path, cfg) {
       // Helper: strict word-boundary + curated domain keyword matcher (100% pure single-topic practice sets)
       const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const DOMAIN_FINGERPRINTS = [
-        { test: /\bsql\b|mysql|postgres|rdbms|database/i, kw: /\b(sql|select\s+\*|\bselect\b[\s\S]{0,60}\bfrom\b|insert\s+into|update\s+\w+\s+set|delete\s+from|(?:inner|left|right|full|cross|self|outer)\s+join|group\s+by|having\b|order\s+by|primary\s+key|foreign\s+key|normaliz\w*|acid\s+propert\w*|cte|common\s+table\s+expression|subquery|rdbms|mysql|postgres(?:ql)?|mssql|tsql|pl\/sql|stored\s+procedure|trigger|ddl|dml|truncat\w*|coalesce|union\s+all|distinct\b|database\s+(?:index|table|schema|query|transaction|normalization))\b/i },
-        { test: /\bpython\b/i, kw: /\b(python|def\s+\w+|pandas|numpy|dataframe|tuple|list\s+comprehension|dict(?:ionary)?|decorator|generator|yield\b|lambda\s+|pip\s+|venv|__init__|self\.|len\(|range\(|gil|pep\s*8|type\(\[\]\)|print\(|fastapi|django|flask)\b/i },
+        { test: /\bsql\b|mysql|postgres|rdbms|database/i, kw: /\b(sql|select\s+\*|\bselect\b[\s\S]{0,60}\bfrom\b|select\s+distinct|insert\s+into|update\s+\w+\s+set|delete\s+from|(?:inner|left|right|full|cross|self|outer)\s+join|group\s+by|having\b|order\s+by|primary\s+key|foreign\s+key|normaliz\w*|acid\s+propert\w*|cte|common\s+table\s+expression|subquery|rdbms|mysql|postgres(?:ql)?|mssql|tsql|pl\/sql|stored\s+procedure|ddl|dml|truncat\w*|coalesce|union\s+all|database\s+(?:index|table|schema|query|transaction|normalization))\b/i },
+        { test: /\bpython\b/i, kw: /\b(python|def\s+\w+|pandas|numpy|dataframe|tuple|list\s+comprehension|decorator|generator|yield\b|pip\s+|venv|__init__|len\(|range\(|gil|pep\s*8|type\(\[\]\)|print\(|fastapi|django|flask)\b/i },
         { test: /\bexcel\b/i, kw: /\b(excel|vlookup|xlookup|hlookup|index.?match|pivot\s*table|sumifs?|countifs?|conditional\s+formatting|spreadsheet|workbook|worksheet|cell\s+[a-z]+\d+|formula\s*=|=if\(|=sum|power\s+query)\b/i },
         { test: /\bpower\s*bi\b/i, kw: /\b(power\s*bi|dax|power\s+query|slicer|calculated\s+column|star\s+schema|pbix|row[- ]?level\s+security|drill[- ]?through|power\s+pivot)\b/i },
-        { test: /data\s+analy|analytics|statistics/i, kw: /\b(data\s+analy\w*|kpi|dashboard|data\s+visualization|median|standard\s+deviation|variance|correlation|outlier|hypothesis\s+test|p[- ]value|a\/b\s+test|cohort|etl|data\s+clean\w*|missing\s+values|pivot\s*table|groupby|power\s*bi|tableau|pandas|dataframe|sumifs?|vlookup|xlookup|sql\s+query|normal\s+distribution|boxplot|histogram|regression)\b/i },
+        { test: /data\s+analy|analytics|statistics/i, kw: /\b(data\s+analy\w*|kpi|dashboard|data\s+visualization|median|standard\s+deviation|variance|correlation|outlier|hypothesis\s+test|p[- ]value|a\/b\s+test|cohort|etl|data\s+clean\w*|missing\s+values|pivot\s*table|groupby|power\s*bi|tableau|pandas|dataframe|sumifs?|vlookup|xlookup|sql\s+query|normal\s+distribution|boxplot|histogram)\b/i },
         { test: /machine\s+learning|\bml\b|deep\s+learning|\bai\b|genai/i, kw: /\b(machine\s+learning|regression|classification|overfitting|underfitting|cross[- ]?validation|random\s+forest|decision\s+tree|knn|k-means|gradient\s+descent|neural\s+network|transformer|llm|precision|recall|f1|roc|auc|confusion\s+matrix|scikit|sklearn|pytorch|tensorflow|torch\.nn|embedding|feature\s+scaling|regularization|rag|retrieval[- ]augmented)\b/i },
         { test: /\bjava\b(?!script)/i, kw: /\b(java|jvm|jdk|jre|spring\s*boot|hashmap|arraylist|hashset|abstract\s+class|synchronized|garbage\s+collect\w*|stream\s+api|generics|checked\s+exception|unchecked\s+exception|public\s+static\s+void)\b/i },
         { test: /javascript|\bjs\b|node\.?js|typescript/i, kw: /\b(javascript|typescript|ecmascript|es6|promise|async\/await|event\s+loop|closure|hoisting|prototype|const\b|let\b|var\b|===|arrow\s+function|callback|node\.js|express|npm|json\.parse|dom)\b/i },
@@ -1156,7 +1156,8 @@ export async function handleStudentRoutes(context, url, path, cfg) {
 
           for (const qObj of shuffleArray(qs)) {
             if (!qObj || !qObj.q) continue;
-            const matchedTopic = matchStrictQuestionTopic(qObj.topic, `${qObj.q} ${Array.isArray(qObj.options) ? qObj.options.join(" ") : ""}`);
+            // Match against the question stem ONLY so stray distractors in options never cause cross-topic leaks
+            const matchedTopic = matchStrictQuestionTopic(qObj.topic, String(qObj.q));
             if (matchedTopic) {
               pushUnique(qObj, matchedTopic);
             }
@@ -1173,8 +1174,8 @@ export async function handleStudentRoutes(context, url, path, cfg) {
             if (pool.length >= targetCount * 2) break;
             const picked = await pickMcqsForTopic(env, t, t, Math.min(20, perTopic), accessToken, { strict: true });
             for (const qObj of picked.questions || []) {
-              // Never trust tab name blindly — ALWAYS verify the question text matches the target topic fingerprint!
-              const okStrict = matchStrictQuestionTopic("", `${qObj.q} ${Array.isArray(qObj.options) ? qObj.options.join(" ") : ""}`);
+              // Never trust tab name blindly — ALWAYS verify the question stem matches the target topic fingerprint!
+              const okStrict = matchStrictQuestionTopic("", String(qObj.q || ""));
               if (okStrict) pushUnique(qObj, t);
             }
           }
