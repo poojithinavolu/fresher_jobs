@@ -82,7 +82,7 @@ async function loadAttendanceRoster() {
             const outTxt = g?.check_out_at ? `${esc(g.check_out_at.slice(11, 16))} IST${g.check_out_dist_m !== null ? ` (${g.check_out_dist_m}m)` : ""}` : "—";
             const srcBadge = g?.source ? `<span class="badge badge-neutral" style="margin-left:4px;">${esc(g.source)}</span>` : "";
             const devHtml = s.device_bound
-              ? ` <button type="button" class="btn btn-outline btn-sm" style="padding:2px 6px;font-size:0.7rem;margin-left:4px;" title="Reset bound phone (${esc(s.device_label || "device")})" onclick="resetStudentDevice('${esc(s.email)}','${esc(batch)}','faculty')">🔄 Reset Device</button>`
+              ? ` <button type="button" class="btn btn-outline btn-sm" style="padding:2px 6px;font-size:0.7rem;margin-left:4px;" title="Reset bound phone (${esc(s.device_label || "device")})" onclick="resetStudentDevice('${escJs(s.email)}','${escJs(batch)}','faculty')">🔄 Reset Device</button>`
               : "";
             return `
         <tr data-att-email="${esc(s.email)}" data-att-name="${esc(s.name)}" data-orig-status="${esc(st)}" data-touched="0">
@@ -122,6 +122,11 @@ function updateAttendanceSummary() {
   document.getElementById("facAttCountBadge").textContent = `Present: ${present} / ${checks.length}`;
   const selectAll = document.getElementById("facAttSelectAll");
   if (selectAll) selectAll.checked = checks.length > 0 && present === checks.length;
+  const touchedCount = document.querySelectorAll('#facAttBody tr[data-touched="1"]').length;
+  const saveBtn = document.getElementById("facSaveAttBtn");
+  if (saveBtn && !_facAttSaving) {
+    saveBtn.textContent = touchedCount > 0 ? `💾 Save Attendance (${touchedCount} changed)` : "💾 Save Attendance";
+  }
 }
 
 function toggleAllAttendance(checked) {
@@ -139,17 +144,20 @@ function toggleAllAttendance(checked) {
 }
 
 let _facBatchGeoPhotoOk = false;
+let _facAttSaving = false;
+let _facPhotoLoadSeq = 0;
 
 function syncFacSaveAttLock() {
   const btn = document.getElementById("facSaveAttBtn");
   if (!btn) return;
   const isAdmin = getRole() === "admin";
-  const locked = !isAdmin && !_facBatchGeoPhotoOk;
+  const locked = _facAttSaving || (!isAdmin && !_facBatchGeoPhotoOk);
   btn.disabled = locked;
-  btn.title = locked ? "Upload a geotagged classroom photo first to unlock attendance saving" : "";
+  btn.title = !isAdmin && !_facBatchGeoPhotoOk ? "Upload a geotagged classroom photo first to unlock attendance saving" : "";
 }
 
 async function saveAttendance() {
+  if (_facAttSaving) return;
   const sel = document.getElementById("facAttBatch");
   const batch = sel.value;
   const donor = sel.selectedOptions[0]?.getAttribute("data-donor") || "";
@@ -169,6 +177,9 @@ async function saveAttendance() {
     name: tr.getAttribute("data-att-name"),
     status: tr.querySelector(".att-check")?.checked ? "Present" : "Absent",
   }));
+  _facAttSaving = true;
+  const saveBtn = document.getElementById("facSaveAttBtn");
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "Saving..."; }
   try {
     const data = await apiFetch("/api/faculty/attendance", {
       method: "POST",
@@ -178,7 +189,18 @@ async function saveAttendance() {
     await loadAttendanceRoster();
   } catch (err) {
     showAlert("facAttFeedback", err.message, true);
+  } finally {
+    _facAttSaving = false;
+    syncFacSaveAttLock();
+    updateAttendanceSummary();
   }
+}
+
+function syncFacTopicBatchDonor() {
+  const bSel = document.getElementById("facTopicBatch");
+  const dSel = document.getElementById("facTopicDonor");
+  const donor = bSel?.selectedOptions?.[0]?.getAttribute("data-donor") || "";
+  if (dSel && donor) dSel.value = donor;
 }
 
 function openFacAddTopicModal() {
@@ -226,6 +248,8 @@ async function loadFacultyTopics() {
 
 document.getElementById("facAddTopicForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Adding..."; }
   try {
     const user = getUser() || {};
     const data = await apiFetch("/api/faculty/topics", {
@@ -244,6 +268,8 @@ document.getElementById("facAddTopicForm").addEventListener("submit", async (e) 
     loadFacultyTopics();
   } catch (err) {
     showAlert("facTopicFeedback", err.message, true);
+  } finally {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Add Topic"; }
   }
 });
 
@@ -458,6 +484,7 @@ async function loadFacultyClassPhotos(batch, dateVal) {
   const badge = document.getElementById("facPhotoStatusBadge");
   const listEl = document.getElementById("facPhotoList");
   if (!badge || !listEl) return;
+  const reqSeq = ++_photoSeqNext();
   if (!batch) {
     _facBatchGeoPhotoOk = false;
     syncFacSaveAttLock();
@@ -468,6 +495,7 @@ async function loadFacultyClassPhotos(batch, dateVal) {
   }
   try {
     const data = await apiFetch(`/api/faculty/class-photos?batch=${encodeURIComponent(batch)}&date=${encodeURIComponent(dateVal)}`);
+    if (reqSeq !== _facPhotoLoadSeq) return; // stale response from earlier batch switch
     const photos = data.photos || [];
     _facBatchGeoPhotoOk = photos.some((p) => p.lat !== null && p.lat !== undefined && p.lng !== null && p.lng !== undefined);
     syncFacSaveAttLock();
@@ -493,11 +521,14 @@ async function loadFacultyClassPhotos(batch, dateVal) {
         return `<a href="${esc(p.file_url)}" target="_blank" rel="noopener" class="badge badge-info" style="text-decoration:none;padding:6px 10px;font-size:0.76rem;">🖼️ ${esc(p.session_slot || "Photo")} (${esc((p.uploaded_at || "").slice(11, 16))}${esc(gpsTag)}) ↗</a>`;
       }).join("") + folderBtn;
   } catch (err) {
+    if (reqSeq !== _facPhotoLoadSeq) return;
     badge.textContent = "Load failed";
     badge.className = "badge badge-warn";
     listEl.innerHTML = `<span style="font-size:0.78rem;color:var(--muted);">${esc(err.message)}</span>`;
   }
 }
+
+function _photoSeqNext() { return ++_facPhotoLoadSeq; }
 
 function triggerClassPhotoUpload() {
   const batch = document.getElementById("facAttBatch")?.value || "";

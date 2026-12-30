@@ -409,12 +409,49 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
           .bind(now, assessmentId, row.id),
       ]);
 
+      // Notify batch students via Brevo email (matching manual mark-covered behavior)
+      let emailRes = { sent: 0 };
+      let targetCount = 0;
+      try {
+        const bKey = String(row.batch_name || "").trim().toLowerCase();
+        const dKey = String(row.donor || "").trim().toLowerCase();
+        const stuRes = bKey
+          ? await env.DB.prepare("SELECT name, email FROM students WHERE LOWER(TRIM(batch)) = ? AND email IS NOT NULL AND TRIM(email) != ''").bind(bKey).all()
+          : dKey
+            ? await env.DB.prepare("SELECT name, email FROM students WHERE LOWER(TRIM(donor)) = ? AND email IS NOT NULL AND TRIM(email) != ''").bind(dKey).all()
+            : { results: [] };
+        const targetStudents = (stuRes.results || []).map((s) => ({ name: s.name || "Student", email: String(s.email).trim() }));
+        targetCount = targetStudents.length;
+        if (targetStudents.length) {
+          const portalOrigin = new URL(request.url).origin;
+          const safeSub = String(row.subtopic_name || "").replace(/</g, "&lt;");
+          const safeMain = String(row.main_topic || row.course_name || "").replace(/</g, "&lt;");
+          emailRes = await sendBrevoEmail(
+            env,
+            targetStudents,
+            `New Topic Assessment Ready: ${row.subtopic_name} (${row.main_topic || row.course_name})`,
+            `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;">
+              <h2 style="color:#0a558c;margin-top:0;">Topic Completed: ${safeSub}</h2>
+              <p>Hi Student,</p>
+              <p>Your trainer has marked <strong>${safeSub}</strong> (Topic: <strong>${safeMain}</strong>) as completed.</p>
+              <p>An assessment with <strong>${questions.length} MCQs</strong> has been automatically assigned to your account.</p>
+              <p style="margin:22px 0;">
+                <a href="${portalOrigin}/#/student/assessments" style="background:#0a558c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">Take Assessment Now</a>
+              </p>
+              <p style="color:#64748b;font-size:12px;">Best regards,<br/>Quantum Learnings Placement &amp; Training Team</p>
+            </div>`
+          );
+        }
+      } catch { /* non-fatal email notification */ }
+
       return jsonResponse({
         ok: true,
         assessment_id: assessmentId,
         question_count: questions.length,
         source,
-        message: `Marked "${row.subtopic_name}" Covered and generated ${questions.length} MCQs (${source})!`,
+        students_notified: emailRes.sent || 0,
+        target_students: targetCount,
+        message: `Marked "${row.subtopic_name}" Covered! Generated ${questions.length} MCQs (${source})${targetCount ? ` & emailed ${emailRes.sent || 0}/${targetCount} student(s)` : ""}.`,
       });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);

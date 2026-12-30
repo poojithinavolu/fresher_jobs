@@ -157,11 +157,18 @@ body {
   border: 1.5px solid var(--border);
   border-radius: 10px;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: #334155;
   background: #fff;
   transition: all 0.18s ease;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+.radio-card input[type="radio"] {
+  width: auto !important;
+  flex-shrink: 0;
+  margin: 0;
 }
 
 .radio-card:has(input:checked) {
@@ -460,12 +467,22 @@ input:focus, select:focus, textarea:focus {
 }
 
 .kpi-card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 20px;
   box-shadow: var(--shadow);
-  border-top: 3px solid var(--accent, #0a558c);
+}
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent, #0a558c);
 }
 
 .kpi-label {
@@ -510,9 +527,48 @@ input:focus, select:focus, textarea:focus {
 }
 
 .filter-bar {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+}
+.filter-bar > input[type="text"],
+.filter-bar > input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+.filter-bar > select,
+.filter-bar > input[type="date"] {
+  flex: 1 1 155px;
+  min-width: 140px;
+}
+.filter-bar > button,
+.filter-bar > .btn {
+  flex: 0 0 auto;
+  height: 41px;
+  white-space: nowrap;
+}
+
+/* Uniform styling for time & date inputs (fixes tiny unstyled time pickers in Geofence modal) */
+input[type="time"],
+input[type="date"] {
+  width: 100%;
+  height: 41px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+/* Unmistakable locked/disabled button state (e.g. CSR mandatory photo lock) */
+button:disabled,
+.btn:disabled {
+  opacity: 0.48 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.22);
 }
 
 .cards-grid {
@@ -570,6 +626,15 @@ input:focus, select:focus, textarea:focus {
   color: #fff;
   border-color: #0a558c;
 }
+.btn-card-primary {
+  background: linear-gradient(135deg, #0a558c, #0284c7);
+  color: #fff;
+  border-color: #0a558c;
+}
+.btn-card-primary:hover {
+  filter: brightness(1.06);
+  background: linear-gradient(135deg, #0a558c, #0284c7);
+}
 
 .badge {
   display: inline-block;
@@ -577,6 +642,7 @@ input:focus, select:focus, textarea:focus {
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 .badge-success { background: #dcfce7; color: #166534; }
 .badge-warn { background: #fef3c7; color: #92400e; }
@@ -1262,7 +1328,7 @@ input:focus, select:focus, textarea:focus {
    ========================================================= */
 .topic-pie-layout {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 24px;
   flex-wrap: wrap;
 }
@@ -1484,11 +1550,17 @@ input:focus, select:focus, textarea:focus {
     padding: 7px 12px;
     font-size: 0.78rem;
   }
+  .kpi-card::before { display: none; }
   .panel-header select,
   .panel-header input[type="date"] {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
+  }
+  #stuHotTopicsBody > div[style*="grid-template-columns"],
+  #facHotTopicsBody > div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
   }
 }
 

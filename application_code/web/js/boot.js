@@ -21,8 +21,30 @@ async function loadStudentConfig() {
   if (yrSel) yrSel.innerHTML = portalConfig.graduation_years.map((y) => `<option value="${esc(y)}">${esc(y)}</option>`).join("");
   if (batSel) {
     const bats = portalConfig.batches || [];
-    batSel.innerHTML = `<option value="">-- Select Your Batch (Optional) --</option>` + bats.map((b) => `<option value="${esc(b.name)}">${esc(b.name)}${b.faculty_name ? ` — ${esc(b.faculty_name)}` : ""}</option>`).join("");
+    batSel.innerHTML = `<option value="">-- Select Your Batch (Optional) --</option>` + bats.map((b) => `<option value="${esc(b.name)}" data-donor="${esc(b.donor || "")}" data-trainer="${esc(b.faculty_name || "")}">${esc(b.name)}${b.faculty_name ? ` — ${esc(b.faculty_name)}` : ""}</option>`).join("");
   }
+}
+
+function syncRegBatchMeta() {
+  const batSel = document.getElementById("regBatch");
+  const opt = batSel?.selectedOptions?.[0];
+  if (!opt || !opt.value) return;
+  const donor = opt.getAttribute("data-donor") || "";
+  const trainer = opt.getAttribute("data-trainer") || "";
+  const projSel = document.getElementById("regProject");
+  const trInput = document.getElementById("regTrainer");
+  if (projSel && donor) {
+    const matchOpt = [...projSel.options].find((o) => o.value.toLowerCase() === donor.toLowerCase());
+    if (matchOpt) projSel.value = matchOpt.value;
+    else {
+      const added = document.createElement("option");
+      added.value = donor;
+      added.textContent = donor;
+      projSel.appendChild(added);
+      projSel.value = donor;
+    }
+  }
+  if (trInput && trainer) trInput.value = trainer;
 }
 
 function bindFormLabels() {

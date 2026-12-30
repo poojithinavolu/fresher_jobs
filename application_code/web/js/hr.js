@@ -30,6 +30,9 @@ function addKeyword(kw) {
 document.getElementById("scrapeForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert("formFeedback");
+  const submitBtn = document.getElementById("submitBtn");
+  if (submitBtn && submitBtn.disabled) return;
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Dispatching..."; }
   const cities = [...document.querySelectorAll("#cityPills .pill.selected")].map((p) => p.dataset.val);
   const customCities = document.getElementById("customCities").value.split(",").map((s) => s.trim()).filter(Boolean);
   const roles = [...document.querySelectorAll("#rolePills .pill.selected")].map((p) => p.dataset.val);
@@ -56,6 +59,8 @@ document.getElementById("scrapeForm").addEventListener("submit", async (e) => {
     loadStatus();
   } catch (err) {
     showAlert("formFeedback", err.message, true);
+  } finally {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "🚀 Start Job Scrape"; }
   }
 });
 
@@ -124,7 +129,7 @@ async function loadHrJobs() {
 let _hrShowAllRows = false;
 
 function renderHrJobsTable() {
-  const q = (document.getElementById("jobSearchInput")?.value || "").toLowerCase();
+  const q = (document.getElementById("jobSearchInput")?.value || "").trim().toLowerCase();
   const city = document.getElementById("jobCityFilter")?.value || "";
   const role = document.getElementById("jobRoleFilter")?.value || "";
   const rows = hrJobsCache.filter((j) => {

@@ -44,10 +44,44 @@ async function loadAdminAll() {
   }
 }
 
+function syncAdminBatchDonor(batchSelId, donorSelId, facSelId = "") {
+  const bSel = document.getElementById(batchSelId);
+  const opt = bSel?.selectedOptions?.[0];
+  if (!opt) return;
+  const donor = opt.getAttribute("data-donor") || "";
+  const dSel = document.getElementById(donorSelId);
+  if (dSel && donor) dSel.value = donor;
+  if (facSelId) {
+    const fEmail = opt.getAttribute("data-faculty-email") || "";
+    const fSel = document.getElementById(facSelId);
+    if (fSel && fEmail) fSel.value = fEmail;
+  }
+}
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      out.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
 function populateAdminDropdowns() {
   const donorOpts = portalConfig.projects.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
   const facOpts = `<option value="">-- Select Faculty --</option>` + adminCache.faculty.map((f) => `<option value="${esc(f.email)}" data-name="${esc(f.name)}">${esc(f.name)} (${esc(f.email)})</option>`).join("");
-  const batchOpts = `<option value="">-- Select Batch --</option>` + adminCache.batches.map((b) => `<option value="${esc(b.name)}" data-donor="${esc(b.donor)}" data-trainer="${esc(b.faculty_name)}">${esc(b.name)} (${esc(b.donor)})</option>`).join("");
+  const batchOpts = `<option value="">-- Select Batch --</option>` + adminCache.batches.map((b) => `<option value="${esc(b.name)}" data-donor="${esc(b.donor)}" data-trainer="${esc(b.faculty_name)}" data-faculty-email="${esc(b.faculty_email || "")}">${esc(b.name)} (${esc(b.donor)})</option>`).join("");
 
   ["admTopicDonor", "admBatchDonor", "admStuDonor"].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = donorOpts; });
   ["admTopicFaculty", "admBatchFaculty"].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = facOpts; });
@@ -105,6 +139,26 @@ function renderAdminTopicsTable() {
   }
 }
 
+function renderAdminStudentsTable() {
+  const q = (document.getElementById("admStuSearch")?.value || "").trim().toLowerCase();
+  const filtered = adminCache.students.filter((s) => {
+    if (!q) return true;
+    return `${s.name} ${s.email} ${s.phone} ${s.batch} ${s.donor} ${s.trainer} ${s.skills} ${s.location}`.toLowerCase().includes(q);
+  });
+  const shown = filtered.slice(0, 150);
+  const cntEl = document.getElementById("admStuCount");
+  if (cntEl) cntEl.textContent = filtered.length === adminCache.students.length ? adminCache.students.length : `${filtered.length} / ${adminCache.students.length}`;
+  const hintEl = document.getElementById("admStuShownHint");
+  if (hintEl) {
+    hintEl.textContent = filtered.length > shown.length
+      ? `Showing ${shown.length} of ${filtered.length} matching students — refine your search to find specific records.`
+      : `${filtered.length} student${filtered.length === 1 ? "" : "s"} shown`;
+  }
+  document.getElementById("admStudentsBody").innerHTML = shown.length
+    ? shown.map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.email)}</td><td>${esc(s.phone)}</td><td><span class="badge badge-purple">${esc(s.batch || "Unassigned")}</span></td><td>${esc(s.donor)}</td><td>${esc(s.trainer || "—")}</td></tr>`).join("")
+    : `<tr><td colspan="6" style="color:var(--muted);">No matching students found.</td></tr>`;
+}
+
 function renderAdminTables() {
   const topBatchSel = document.getElementById("admTopicFilterBatch");
   if (topBatchSel) {
@@ -142,10 +196,7 @@ function renderAdminTables() {
         .join("")
     : `<tr><td colspan="6" style="color:var(--muted);">No batches created yet.</td></tr>`;
 
-  document.getElementById("admStuCount").textContent = adminCache.students.length;
-  document.getElementById("admStudentsBody").innerHTML = adminCache.students.length
-    ? adminCache.students.slice(0, 100).map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.email)}</td><td>${esc(s.phone)}</td><td><span class="badge badge-purple">${esc(s.batch || "Unassigned")}</span></td><td>${esc(s.donor)}</td><td>${esc(s.trainer || "—")}</td></tr>`).join("")
-    : `<tr><td colspan="6" style="color:var(--muted);">No students yet.</td></tr>`;
+  renderAdminStudentsTable();
 
   document.getElementById("admFacultyBody").innerHTML = adminCache.faculty.length
     ? adminCache.faculty.map((f) => `<tr><td><strong>${esc(f.name)}</strong></td><td>${esc(f.email)}</td><td>${esc(f.subjects)}</td><td>${esc(f.donors)}</td><td><span class="badge badge-purple">${f.batch_count || 0}</span></td><td><span class="badge badge-info">${f.student_count || 0}</span></td><td><span class="badge badge-success">${esc(f.status)}</span></td></tr>`).join("")
@@ -154,6 +205,8 @@ function renderAdminTables() {
 
 document.getElementById("admFacultyForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
   try {
     const data = await apiFetch("/api/admin/faculty", {
       method: "POST",
@@ -171,11 +224,15 @@ document.getElementById("admFacultyForm").addEventListener("submit", async (e) =
     loadAdminAll();
   } catch (err) {
     showAlert("admFacFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Create Faculty Login"; }
   }
 });
 
 document.getElementById("admBatchForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
   const facSel = document.getElementById("admBatchFaculty");
   try {
     const data = await apiFetch("/api/admin/batches", {
@@ -193,6 +250,8 @@ document.getElementById("admBatchForm").addEventListener("submit", async (e) => 
     loadAdminAll();
   } catch (err) {
     showAlert("admBatchFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Create Batch"; }
   }
 });
 
@@ -203,11 +262,15 @@ document.getElementById("admStudentUploadForm").addEventListener("submit", async
   const donor = document.getElementById("admStuDonor").value;
   const trainer = batchSel.selectedOptions[0]?.getAttribute("data-trainer") || "";
   const lines = document.getElementById("admStuBulkCsv").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const students = lines.map((line) => {
-    const [name, email, phone, college, skills, location] = line.split(",").map((x) => (x || "").trim());
-    return { name, email, phone, college, skills, location };
-  });
+  const students = lines
+    .map((line) => {
+      const [name, email, phone, college, skills, location] = parseCsvLine(line);
+      return { name, email, phone, college, skills, location };
+    })
+    .filter((s, idx) => !(idx === 0 && /^name$/i.test(s.name) && /^email$/i.test(s.email)));
   if (!students.length) return showAlert("admStuFeedback", "Paste at least one student row.", true);
+  const btn = e.target.querySelector('button[type="submit"]');
+  if (btn) { btn.disabled = true; btn.textContent = "Uploading..."; }
   try {
     const data = await apiFetch("/api/admin/students", {
       method: "POST",
@@ -224,11 +287,15 @@ document.getElementById("admStudentUploadForm").addEventListener("submit", async
     loadAdminAll();
   } catch (err) {
     showAlert("admStuFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Upload Students to Batch"; }
   }
 });
 
 document.getElementById("admTopicForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  if (btn) { btn.disabled = true; btn.textContent = "Uploading..."; }
   const facSel = document.getElementById("admTopicFaculty");
   try {
     const data = await apiFetch("/api/admin/topics", {
@@ -247,11 +314,15 @@ document.getElementById("admTopicForm").addEventListener("submit", async (e) => 
     loadAdminAll();
   } catch (err) {
     showAlert("admTopicFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Upload Topics"; }
   }
 });
 
 document.getElementById("admConfigForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
   try {
     const data = await apiFetch("/api/student-config", {
       method: "POST",
@@ -262,6 +333,7 @@ document.getElementById("admConfigForm").addEventListener("submit", async (e) =>
       }),
     });
     portalConfig = {
+      ...portalConfig,
       projects: data.projects || portalConfig.projects,
       graduation_years: data.graduation_years || portalConfig.graduation_years,
       experience_types: data.experience_types || portalConfig.experience_types,
@@ -270,6 +342,8 @@ document.getElementById("admConfigForm").addEventListener("submit", async (e) =>
     populateAdminDropdowns();
   } catch (err) {
     showAlert("admCfgFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Save Settings"; }
   }
 });
 
@@ -293,7 +367,7 @@ async function loadAdminUsers() {
               <td>${esc(a.email)}</td>
               <td><span class="badge ${a.admin_tier === "master" ? "badge-purple" : "badge-info"}">${a.admin_tier === "master" ? "Master Admin" : "Sub-Admin"}</span></td>
               <td>${esc(a.created_at || "—")}</td>
-              <td>${isMaster ? `<button type="button" class="btn btn-outline btn-sm" onclick="deleteAdminUser('${esc(a.email)}')">Remove</button>` : "—"}</td>
+              <td>${isMaster ? `<button type="button" class="btn btn-outline btn-sm" onclick="deleteAdminUser('${escJs(a.email)}')">Remove</button>` : "—"}</td>
             </tr>`
           )
           .join("")
@@ -470,7 +544,7 @@ async function loadAdminFeedback() {
       (groups.length > 1 ? renderFeedbackSummaryHtml(data.overall, "Overall Across Filtered Batches") : "") +
       groups
         .map((g) => {
-          const shareBtn = `<button type="button" class="btn btn-primary btn-sm" onclick="shareFeedbackWithFaculty('${esc(g.batch_name)}','${esc(selWeek)}','${esc(g.faculty_email || "")}')">📧 Share Report with Faculty</button>`;
+          const shareBtn = `<button type="button" class="btn btn-primary btn-sm" onclick="shareFeedbackWithFaculty('${escJs(g.batch_name)}','${escJs(selWeek)}','${escJs(g.faculty_email || "")}')">📧 Share Report with Faculty</button>`;
           return renderFeedbackSummaryHtml(g, `${g.batch_name} — Faculty: ${g.faculty_name || g.faculty_email || "Unassigned"}`, shareBtn);
         })
         .join("");
@@ -544,8 +618,13 @@ async function loadAdminClassPhotos() {
     if (missEl) {
       if (missing.length && dateVal !== "all") {
         missEl.className = "alert alert-err show";
-        missEl.innerHTML = `<strong>⚠️ Missing Daily Proof (${missing.length}) on ${esc(dateVal)}:</strong> ` +
-          missing.map((b) => `${esc(b.name)} (${esc(b.donor || "CSR")} · ${esc(b.faculty_name || b.faculty_email || "Unassigned")})`).join(" · ");
+        const chips = missing
+          .map((b) => `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid #fca5a5;color:#991b1b;font-size:0.75rem;font-weight:600;">${esc(b.name)} <span style="opacity:0.7;font-weight:500;">· ${esc(b.faculty_name || b.faculty_email || "Unassigned")}</span></span>`)
+          .join("");
+        missEl.innerHTML = `<details ${missing.length <= 6 ? "open" : ""}>
+          <summary style="cursor:pointer;font-weight:800;user-select:none;">⚠️ Missing Daily Proof (${missing.length}) on ${esc(dateVal)} — click to ${missing.length <= 6 ? "hide" : "expand"}</summary>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">${chips}</div>
+        </details>`;
       } else {
         missEl.className = "alert";
         missEl.innerHTML = "";
@@ -576,7 +655,7 @@ async function loadAdminClassPhotos() {
               </div>
             </div>`;
         }).join("")
-      : `<p style="color:var(--muted);margin:0;">No class proof photos uploaded for the selected filters.</p>`;
+      : `<p style="color:var(--muted);margin:0;grid-column:1/-1;text-align:center;padding:18px 8px;">No class proof photos uploaded for the selected filters.</p>`;
   } catch (err) {
     gridEl.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
   }

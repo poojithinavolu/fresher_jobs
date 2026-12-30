@@ -213,11 +213,11 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
               const accessToken = await getGoogleAccessToken(env);
               await sheetsAppendRow(
                 studentSheetId,
-                "Sheet1!A:M",
+                "Sheet1!A:N",
                 [
                   istNow, fields.name, fields.email, fields.phone, pwHash,
                   fields.project, fields.college, fields.skills, fields.stream,
-                  fields.graduation_year, fields.experience_type, fields.location, fields.trainer,
+                  fields.graduation_year, fields.experience_type, fields.location, fields.trainer, batchName,
                 ],
                 accessToken
               );
@@ -262,7 +262,7 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
 
       await sheetsAppendRow(
         studentSheetId,
-        "Sheet1!A:M",
+        "Sheet1!A:N",
         [
           istNow,
           fields.name,
@@ -277,6 +277,7 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
           fields.experience_type,
           fields.location,
           fields.trainer,
+          batchName,
         ],
         accessToken
       );
@@ -286,7 +287,12 @@ export async function handlePublicAuthRoutes(context, url, path, cfg) {
         ok: true,
         role: "student",
         token: sessionToken,
-        student: { name: fields.name, email: fields.email, project: fields.project },
+        student: {
+          name: fields.name, email: fields.email, phone: normPhone, project: fields.project,
+          college: fields.college, skills: fields.skills, stream: fields.stream,
+          graduation_year: fields.graduation_year, experience_type: fields.experience_type,
+          location: fields.location, trainer: fields.trainer, batch: batchName,
+        },
       });
     } catch (err) {
       return jsonResponse({ ok: false, error: "Registration failed: " + err.message }, 500);

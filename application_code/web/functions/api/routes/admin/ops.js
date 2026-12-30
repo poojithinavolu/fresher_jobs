@@ -72,8 +72,6 @@ export async function handleAdminOps(context, url, path, cfg) {
     if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
     try {
       await ensureGeoTables(env);
-      const accessToken = await getGoogleAccessToken(env);
-      await ensureSheetTab(studentSheetId, SHEET_TABS.faculty, accessToken);
       const body = await request.json();
       const name = String(body.name || "").trim();
       const email = String(body.email || "").trim().toLowerCase();
@@ -302,6 +300,8 @@ export async function handleAdminOps(context, url, path, cfg) {
       const portalOrigin = new URL(request.url).origin;
       const stuList = candidates.filter((c) => c.role === "student");
       const facList = candidates.filter((c) => c.role === "faculty");
+      const sentRecipients = [];
+      const sendErrors = [];
       let totalSent = 0;
 
       if (stuList.length) {
@@ -317,7 +317,12 @@ export async function handleAdminOps(context, url, path, cfg) {
             <p style="color:#64748b;font-size:12px;">Quantum Learnings Placement &amp; Training Team</p>
           </div>`
         );
-        totalSent += r.sent || 0;
+        if ((r.sent || 0) > 0) {
+          totalSent += r.sent;
+          sentRecipients.push(...stuList);
+        } else if (r.reason || (r.errors && r.errors.length)) {
+          sendErrors.push(`Students: ${r.reason || r.errors.join("; ")}`);
+        }
       }
       if (facList.length) {
         const r = await sendBrevoEmail(
@@ -332,17 +337,33 @@ export async function handleAdminOps(context, url, path, cfg) {
             <p style="color:#64748b;font-size:12px;">Quantum Learnings Admin Team</p>
           </div>`
         );
-        totalSent += r.sent || 0;
+        if ((r.sent || 0) > 0) {
+          totalSent += r.sent;
+          sentRecipients.push(...facList);
+        } else if (r.reason || (r.errors && r.errors.length)) {
+          sendErrors.push(`Faculty: ${r.reason || r.errors.join("; ")}`);
+        }
       }
 
-      const logStmts = candidates.map((c) =>
-        env.DB.prepare(
-          "INSERT INTO inactivity_alert_logs (sent_at, sent_date, recipient_email, role, days_inactive, batch_name, sent_by) VALUES (?, ?, ?, ?, ?, ?, ?)"
-        ).bind(ist.fullStr, ist.dateStr, c.email.toLowerCase(), c.role, c.days, c.batch, auth.email || "admin")
-      );
-      for (let i = 0; i < logStmts.length; i += 50) await env.DB.batch(logStmts.slice(i, i + 50));
+      if (sentRecipients.length) {
+        const logStmts = sentRecipients.map((c) =>
+          env.DB.prepare(
+            "INSERT INTO inactivity_alert_logs (sent_at, sent_date, recipient_email, role, days_inactive, batch_name, sent_by) VALUES (?, ?, ?, ?, ?, ?, ?)"
+          ).bind(ist.fullStr, ist.dateStr, c.email.toLowerCase(), c.role, c.days, c.batch, auth.email || "admin")
+        );
+        for (let i = 0; i < logStmts.length; i += 50) await env.DB.batch(logStmts.slice(i, i + 50));
+      }
 
-      return jsonResponse({ ok: true, sent: totalSent, logged: candidates.length, message: `Sent inactivity alert emails to ${totalSent} user(s) (${stuList.length} student, ${facList.length} faculty).` });
+      if (!totalSent && sendErrors.length) {
+        return jsonResponse({ ok: false, sent: 0, error: `Email delivery failed — ${sendErrors.join(" | ")}` }, 502);
+      }
+
+      return jsonResponse({
+        ok: true,
+        sent: totalSent,
+        logged: sentRecipients.length,
+        message: `Sent inactivity alert emails to ${totalSent} user(s)${sendErrors.length ? ` (partial issue: ${sendErrors.join(" | ")})` : ""}.`,
+      });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
     }
@@ -424,8 +445,11 @@ export async function handleAdminOps(context, url, path, cfg) {
       if (!summary.count) return jsonResponse({ ok: false, error: "No anonymous feedback responses found for this selection." }, 404);
 
       const a = summary.averages;
+      const escEmailHtml = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const safeBatch = escEmailHtml(batchName);
+      const safeWeek = escEmailHtml(weekKey || "All Weeks");
       const sugHtml = summary.suggestions.length
-        ? `<ul>${summary.suggestions.map((s) => `<li>${String(s.text).replace(/</g, "&lt;")} <em style="color:#64748b;">(${s.week_key})</em></li>`).join("")}</ul>`
+        ? `<ul>${summary.suggestions.map((s) => `<li>${escEmailHtml(s.text)} <em style="color:#64748b;">(${escEmailHtml(s.week_key)})</em></li>`).join("")}</ul>`
         : "<p><em>No written suggestions submitted.</em></p>";
 
       const emailRes = await sendBrevoEmail(
@@ -434,7 +458,7 @@ export async function handleAdminOps(context, url, path, cfg) {
         `Consolidated Anonymous Feedback: ${batchName}${weekKey ? ` (${weekKey})` : ""}`,
         `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;">
           <h2 style="color:#1e1b4b;margin-top:0;">Anonymous Weekly Feedback Summary</h2>
-          <p><strong>Batch:</strong> ${batchName} &nbsp;|&nbsp; <strong>Period:</strong> ${weekKey || "All Weeks"} &nbsp;|&nbsp; <strong>Responses:</strong> ${summary.count}</p>
+          <p><strong>Batch:</strong> ${safeBatch} &nbsp;|&nbsp; <strong>Period:</strong> ${safeWeek} &nbsp;|&nbsp; <strong>Responses:</strong> ${summary.count}</p>
           <p style="font-size:12px;color:#64748b;">Student identities are completely concealed — only batch-level aggregated data is shared.</p>
           <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;">
             <tr><td style="padding:7px;border-bottom:1px solid #e2e8f0;">Concepts Taught Well</td><td style="padding:7px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${a.concepts} / 5</td></tr>
@@ -450,7 +474,11 @@ export async function handleAdminOps(context, url, path, cfg) {
           ${sugHtml}
         </div>`
       );
-      return jsonResponse({ ok: true, sent: emailRes.sent || 0, email: facEmail, message: `Consolidated anonymous feedback emailed to ${facEmail}.` });
+      if (!emailRes.sent) {
+        const reason = emailRes.reason || (emailRes.errors && emailRes.errors.join("; ")) || "Email delivery failed.";
+        return jsonResponse({ ok: false, sent: 0, error: `Could not send feedback report: ${reason}` }, 502);
+      }
+      return jsonResponse({ ok: true, sent: emailRes.sent, email: facEmail, message: `Consolidated anonymous feedback emailed to ${facEmail}.` });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
     }
@@ -482,6 +510,7 @@ export async function handleAdminOps(context, url, path, cfg) {
         return true;
       });
       const uploadedSet = new Set(photos.map((p) => String(p.batch_name || "").toLowerCase()));
+      const coveredBatchesCount = allBatches.filter((b) => uploadedSet.has(String(b.name || "").toLowerCase())).length;
       const missingBatches = attDate !== "all"
         ? allBatches.filter((b) => !uploadedSet.has(String(b.name || "").toLowerCase()))
         : [];
@@ -492,7 +521,7 @@ export async function handleAdminOps(context, url, path, cfg) {
         missing_batches: missingBatches,
         summary: {
           total_batches: allBatches.length,
-          uploaded_batches: allBatches.length - missingBatches.length,
+          uploaded_batches: coveredBatchesCount,
           missing_batches: missingBatches.length,
           total_photos: photos.length,
         },

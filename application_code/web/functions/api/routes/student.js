@@ -169,13 +169,29 @@ export async function handleStudentRoutes(context, url, path, cfg) {
     }
 
     let studentLabel = "Student";
+    let stuProfile = null;
     const stuEmail = await verifyStudentToken(token, env);
-    if (stuEmail && env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    if (stuEmail && isD1Enabled(env)) {
+      try {
+        stuProfile = await env.DB.prepare("SELECT name, batch, donor FROM students WHERE LOWER(email) = ? LIMIT 1").bind(stuEmail.toLowerCase()).first();
+        if (stuProfile?.name) {
+          studentLabel = `${String(stuProfile.name).trim()}_${stuEmail}`.replace(/[^a-zA-Z0-9_.-]+/g, "_");
+        } else {
+          studentLabel = stuEmail.replace(/[^a-zA-Z0-9_.-]+/g, "_");
+        }
+      } catch {
+        studentLabel = stuEmail.replace(/[^a-zA-Z0-9_.-]+/g, "_");
+      }
+    }
+    if (!stuProfile && stuEmail && env.GOOGLE_SERVICE_ACCOUNT_JSON) {
       try {
         const accessToken = await getGoogleAccessToken(env);
-        const rows = await sheetsGetValues(studentSheetId, "Sheet1!A2:M", accessToken);
+        const rows = await sheetsGetValues(studentSheetId, "Sheet1!A2:N", accessToken);
         const match = rows.find((r) => String(r[2] || "").trim().toLowerCase() === stuEmail);
         const stuName = match ? String(match[1] || "").trim() : "";
+        if (match) {
+          stuProfile = { name: stuName, batch: match[13] || "", donor: match[5] || "" };
+        }
         studentLabel = `${stuName || "Student"}_${stuEmail}`.replace(/[^a-zA-Z0-9_.-]+/g, "_");
       } catch {
         studentLabel = stuEmail.replace(/[^a-zA-Z0-9_.-]+/g, "_");
@@ -204,12 +220,50 @@ export async function handleStudentRoutes(context, url, path, cfg) {
       const upData = await upRes.json();
       if (upData.ok && stuEmail) {
         const now = istNowStr();
-        const stuName = studentLabel.split("_")[0] || "Student";
+        const emailLow = stuEmail.toLowerCase();
+        const stuName = String(stuProfile?.name || studentLabel.split("_")[0] || "Student").trim();
+        const stuBatch = String(stuProfile?.batch || "").trim();
+        const stuDonor = String(stuProfile?.donor || "").trim();
+        const applyUrl = String(body.apply_url || "").trim();
+        const fileUrl = String(upData.file_url || "").trim();
         if (isD1Enabled(env)) {
-          await env.DB.prepare(
-            `INSERT INTO student_applications (applied_at, student_email, student_name, batch, donor, job_title, company, apply_url, proof_url, assessment_score, status)
-             VALUES (?, ?, ?, '', '', ?, ?, '', ?, '', 'Proof Uploaded')`
-          ).bind(now, stuEmail, stuName, title, company, upData.file_url || "").run();
+          await ensureGeoTables(env);
+          const existingApp = await env.DB.prepare(
+            `SELECT id, apply_url FROM student_applications
+             WHERE LOWER(student_email) = ? AND LOWER(TRIM(company)) = ? AND LOWER(TRIM(job_title)) = ?
+             ORDER BY id DESC LIMIT 1`
+          ).bind(emailLow, company.toLowerCase(), title.toLowerCase()).first();
+          const jKey = makeJobKey(applyUrl || existingApp?.apply_url || "", title, company);
+          if (existingApp) {
+            await env.DB.batch([
+              env.DB.prepare(
+                "UPDATE student_applications SET proof_url = ?, batch = COALESCE(NULLIF(batch, ''), ?), donor = COALESCE(NULLIF(donor, ''), ?), status = CASE WHEN status IN ('', 'Viewed', 'Prep Opened', 'Assessment Taken') THEN 'Proof Uploaded' ELSE status END WHERE id = ?"
+              ).bind(fileUrl, stuBatch, stuDonor, existingApp.id),
+              env.DB.prepare(
+                `INSERT INTO student_job_funnel (student_email, job_key, job_title, company, apply_url, stage, stage_rank, updated_at)
+                 VALUES (?, ?, ?, ?, ?, 'Applied', ?, ?)
+                 ON CONFLICT(student_email, job_key) DO UPDATE SET
+                   stage = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage ELSE student_job_funnel.stage END,
+                   stage_rank = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage_rank ELSE student_job_funnel.stage_rank END,
+                   updated_at = excluded.updated_at`
+              ).bind(emailLow, jKey, title, company, applyUrl || existingApp.apply_url || "", FUNNEL_STAGE_RANKS.Applied, now),
+            ]);
+          } else {
+            await env.DB.batch([
+              env.DB.prepare(
+                `INSERT INTO student_applications (applied_at, student_email, student_name, batch, donor, job_title, company, apply_url, proof_url, assessment_score, status)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '', 'Applied')`
+              ).bind(now, emailLow, stuName, stuBatch, stuDonor, title, company, applyUrl, fileUrl),
+              env.DB.prepare(
+                `INSERT INTO student_job_funnel (student_email, job_key, job_title, company, apply_url, stage, stage_rank, updated_at)
+                 VALUES (?, ?, ?, ?, ?, 'Applied', ?, ?)
+                 ON CONFLICT(student_email, job_key) DO UPDATE SET
+                   stage = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage ELSE student_job_funnel.stage END,
+                   stage_rank = CASE WHEN student_job_funnel.stage_rank < excluded.stage_rank AND student_job_funnel.stage != 'Rejected' THEN excluded.stage_rank ELSE student_job_funnel.stage_rank END,
+                   updated_at = excluded.updated_at`
+              ).bind(emailLow, jKey, title, company, applyUrl, FUNNEL_STAGE_RANKS.Applied, now),
+            ]);
+          }
         }
         if (env.GOOGLE_SERVICE_ACCOUNT_JSON) {
           bgMirror(
@@ -220,7 +274,7 @@ export async function handleStudentRoutes(context, url, path, cfg) {
               await sheetsAppendRow(
                 studentSheetId,
                 "StudentApplications!A:K",
-                [now, stuEmail, stuName, "", "", title, company, "", upData.file_url || "", "", "Proof Uploaded"],
+                [now, emailLow, stuName, stuBatch, stuDonor, title, company, applyUrl, fileUrl, "", "Proof Uploaded"],
                 accessToken
               );
             })()
@@ -1037,22 +1091,62 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         });
       };
 
-      // Fast path: draw matching MCQs from D1 cached assessments first
+      // Helper: strict word-boundary topic matcher so "SQL" never pulls C#/ASP.NET questions
+      const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const expandTopicTerms = (topicStr) => {
+        const parts = String(topicStr || "")
+          .split(/[—–:,/&|]+/)
+          .map((p) => p.trim().toLowerCase())
+          .filter((p) => p.length >= 2 || p === "c");
+        const full = String(topicStr || "").trim().toLowerCase();
+        const list = full ? [full, ...parts] : parts;
+        return [...new Set(list)].filter((t) => !["core", "topics", "basics", "advanced", "introduction", "intro", "fundamentals", "general", "module", "course"].includes(t));
+      };
+      const termRegexes = targetTopics.map((t) => {
+        const terms = expandTopicTerms(t);
+        const regs = terms.map((term) => new RegExp(`(^|[^a-z0-9])${escapeRe(term)}([^a-z0-9]|$)`, "i"));
+        return { topic: t, regs };
+      });
+      const matchTopicLabel = (text) => {
+        const txt = String(text || "");
+        if (!txt.trim()) return null;
+        for (const entry of termRegexes) {
+          if (entry.regs.some((re) => re.test(txt))) return entry.topic;
+        }
+        return null;
+      };
+
+      // Fast path: draw matching MCQs from D1 cached assessments first (prefer exact question-level topic tag!)
       if (isD1Enabled(env)) {
         const asmRows = await env.DB.prepare(
-          "SELECT subject, topic, title, questions_json FROM assessments ORDER BY rowid DESC LIMIT 60"
+          "SELECT subject, topic, title, questions_json FROM assessments ORDER BY rowid DESC LIMIT 120"
         ).all();
-        const topicLowers = targetTopics.map((t) => t.toLowerCase());
         for (const a of asmRows.results || []) {
-          const hay = `${a.subject || ""} ${a.topic || ""} ${a.title || ""}`.toLowerCase();
-          const matchedTopic = targetTopics.find((t, idx) => hay.includes(topicLowers[idx]));
-          if (!matchedTopic) continue;
+          const asmHay = `${a.topic || ""} ${a.title || ""} ${a.subject || ""}`;
+          const asmMatch = matchTopicLabel(asmHay);
+          let qs = [];
           try {
-            const qs = JSON.parse(a.questions_json || "[]");
-            for (const qObj of shuffleArray(Array.isArray(qs) ? qs : [])) {
-              pushUnique(qObj, matchedTopic);
+            const parsed = JSON.parse(a.questions_json || "[]");
+            qs = Array.isArray(parsed) ? parsed : [];
+          } catch { continue; }
+
+          for (const qObj of shuffleArray(qs)) {
+            if (!qObj) continue;
+            const qTopicRaw = String(qObj.topic || "").trim();
+            if (qTopicRaw) {
+              // Strict check against the question's own topic tag
+              const qMatch = matchTopicLabel(qTopicRaw);
+              if (qMatch) pushUnique(qObj, qMatch);
+            } else if (asmMatch) {
+              // Fallback only when the question carries no topic tag itself — verify question text isn't obviously unrelated for single-skill queries
+              const qTextMatch = matchTopicLabel(String(qObj.q || ""));
+              if (qTextMatch) {
+                pushUnique(qObj, qTextMatch);
+              } else if (!/controller|asp\.net|cshtml|razor|spring\s*boot|react\s*hook|html5|semantic\s+element|jquery|css\s+selector|dom\s+manipulation|flexbox|css\s+grid/i.test(String(qObj.q || "")) || /asp\.net|\.net|c#|spring|react|html|css|javascript|web/i.test(asmMatch)) {
+                pushUnique(qObj, asmMatch);
+              }
             }
-          } catch { /* skip malformed JSON */ }
+          }
         }
       }
 

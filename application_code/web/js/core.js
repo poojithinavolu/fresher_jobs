@@ -27,6 +27,16 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+function escJs(s) {
+  return String(s ?? "")
+    .replace(/\\/g, "\\\\")
+    .replace(/'/g, "\\'")
+    .replace(/"/g, "&quot;")
+    .replace(/\r?\n/g, " ")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function readAuthStore(key) {
   try {
     const val = localStorage.getItem(key);
@@ -147,10 +157,10 @@ async function loadHotTopics(prefix, isFaculty = false) {
             const samples = Array.isArray(s.sample_subtopics) ? s.sample_subtopics : [];
             const peekTxt = samples.length ? samples.join(" · ") : "View job roles & related skills →";
             const actBtn = isFaculty
-              ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.7rem;margin-top:6px;" onclick="event.stopPropagation(); scheduleHotTopic('${esc(s.name)}')">+ Schedule Topic</button>`
+              ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.7rem;margin-top:6px;" onclick="event.stopPropagation(); scheduleHotTopic('${escJs(s.name)}')">+ Schedule Topic</button>`
               : "";
             return `
-              <div onclick="openHotTopicDetail('${esc(s.name)}')" style="cursor:pointer;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent,#0a558c)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div onclick="openHotTopicDetail('${escJs(s.name)}')" style="cursor:pointer;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent,#0a558c)'" onmouseout="this.style.borderColor='var(--border)'">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                   <strong style="font-size:0.86rem;">${esc(s.name)} ↗</strong>
                   <span class="badge badge-info">${s.count} jobs · ${s.pct}%</span>

@@ -86,6 +86,30 @@ document.getElementById("stuProfileForm").addEventListener("submit", async (e) =
   }
 });
 
+function canonicalCityHub(rawLoc) {
+  const s = String(rawLoc || "").trim();
+  if (!s) return "";
+  const low = s.toLowerCase();
+  if (/bengaluru|bangalore|\bblore\b|\bka,\s*india\b/.test(low)) return "Bengaluru / Bangalore";
+  if (/hyderabad|secunderabad|\bts,\s*india\b/.test(low)) return "Hyderabad";
+  if (/\bpune\b|hinjewadi|pimpri|chinchwad/.test(low)) return "Pune";
+  if (/mumbai|navi mumbai|thane/.test(low)) return "Mumbai";
+  if (/chennai|\btn,\s*india\b/.test(low)) return "Chennai";
+  if (/delhi|noida|gurgaon|gurugram|ncr|faridabad|ghaziabad/.test(low)) return "Delhi NCR";
+  if (/kolkata/.test(low)) return "Kolkata";
+  if (/remote|work from home|\bwfh\b|anywhere|pan india/.test(low)) return "Remote / Pan India";
+  return s.split(",")[0].trim() || s;
+}
+
+function resetStudentJobFilters() {
+  const s = document.getElementById("stuSearchInput"); if (s) s.value = "";
+  const c = document.getElementById("stuCityFilter"); if (c) c.value = "";
+  const r = document.getElementById("stuRoleFilter"); if (r) r.value = "";
+  const m = document.getElementById("stuMatchFilter"); if (m) m.value = "0";
+  const o = document.getElementById("stuSortFilter"); if (o) o.value = "newest";
+  renderStudentCards();
+}
+
 async function loadStudentJobs() {
   try {
     const data = await apiFetch("/api/jobs?scope=student");
@@ -94,7 +118,7 @@ async function loadStudentJobs() {
     document.getElementById("stuKpiJobs").textContent = studentJobsCache.length;
     document.getElementById("studentUpdatedAt").textContent = data.updated_at ? `Updated: ${new Date(data.updated_at).toLocaleString()}` : "";
 
-    const cities = [...new Set(studentJobsCache.map((j) => j.location).filter(Boolean))].sort();
+    const cities = [...new Set(studentJobsCache.map((j) => canonicalCityHub(j.location)).filter(Boolean))].sort();
     const roles = [...new Set(studentJobsCache.map((j) => j.tech_category).filter(Boolean))].sort();
     document.getElementById("stuCityFilter").innerHTML = `<option value="">All Cities</option>${cities.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}`;
     document.getElementById("stuRoleFilter").innerHTML = `<option value="">All Roles</option>${roles.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join("")}`;
@@ -176,7 +200,7 @@ function buildJobCardHtml(j) {
         ${skillStrip}
       </div>
       <div class="job-actions">
-        <a class="btn-card" target="_blank" rel="noopener" href="${esc(j.apply_url)}"
+        <a class="btn-card btn-card-primary" target="_blank" rel="noopener" href="${esc(j.apply_url)}"
            data-sheet-id="${esc(j.applicant_sheet_id || "")}"
            data-title="${esc(j.title || "")}"
            data-company="${esc(j.company || "")}"
@@ -192,6 +216,7 @@ function buildJobCardHtml(j) {
           <input type="file" accept="image/*" class="hidden"
                  data-company="${esc(j.company || "")}"
                  data-title="${esc(j.title || "")}"
+                 data-url="${esc(j.apply_url || "")}"
                  onchange="uploadJobProof(this)" />
         </label>
         <button type="button" class="btn-card"
@@ -211,10 +236,10 @@ function renderStudentCards() {
   const minMatch = Number(document.getElementById("stuMatchFilter")?.value || 0);
   const sortMode = document.getElementById("stuSortFilter")?.value || "newest";
   const filtered = studentJobsCache.filter((j) => {
-    if (city && j.location !== city) return false;
+    if (city && canonicalCityHub(j.location) !== city) return false;
     if (role && j.tech_category !== role) return false;
     if (minMatch > 0 && Number(j.match_score ?? -1) < minMatch) return false;
-    if (q && !`${j.title} ${j.company} ${j.required_skills}`.toLowerCase().includes(q)) return false;
+    if (q && !`${j.title} ${j.company} ${j.required_skills} ${j.location}`.toLowerCase().includes(q)) return false;
     return true;
   });
   if (sortMode === "match") {
@@ -246,14 +271,22 @@ async function trackJobFunnelStage(el, stage) {
 }
 
 async function trackJobApply(el) {
+  const applyUrl = el.dataset.url || "";
+  const urlLow = applyUrl.trim().toLowerCase();
+  const hit = studentJobsCache.find((x) => String(x.apply_url || "").trim().toLowerCase() === urlLow);
+  if (hit && hit.funnel_stage !== "Rejected" && !["Shortlisted", "Interview", "Offered"].includes(hit.funnel_stage)) {
+    hit.funnel_stage = "Applied";
+    renderStudentCards();
+  }
   try {
     await apiFetch("/api/track-apply", {
       method: "POST",
+      keepalive: true,
       body: JSON.stringify({
         sheet_id: el.dataset.sheetId || "",
         title: el.dataset.title || "",
         company: el.dataset.company || "",
-        apply_url: el.dataset.url || "",
+        apply_url: applyUrl,
       }),
     });
     loadStudentApplications();
@@ -268,6 +301,7 @@ async function uploadJobProof(input) {
     input.value = "";
     return;
   }
+  const applyUrl = input.dataset.url || "";
   const labelSpan = input.closest("label")?.querySelector(".proof-btn-label");
   if (labelSpan) labelSpan.textContent = "Uploading...";
   const reader = new FileReader();
@@ -279,11 +313,18 @@ async function uploadJobProof(input) {
         body: JSON.stringify({
           company: input.dataset.company || "Company",
           title: input.dataset.title || "Job",
+          apply_url: applyUrl,
           mimeType: file.type || "image/png",
           base64,
         }),
       });
       if (labelSpan) labelSpan.textContent = "Proof Uploaded ✓";
+      const urlLow = applyUrl.trim().toLowerCase();
+      const hit = urlLow ? studentJobsCache.find((x) => String(x.apply_url || "").trim().toLowerCase() === urlLow) : null;
+      if (hit && hit.funnel_stage !== "Rejected" && !["Shortlisted", "Interview", "Offered"].includes(hit.funnel_stage)) {
+        hit.funnel_stage = "Applied";
+        renderStudentCards();
+      }
       alert("Application proof uploaded to Google Drive!");
       loadStudentApplications();
     } catch (err) {
@@ -390,18 +431,39 @@ function renderStudentTopicPie(assessments) {
     })
     .join("");
 
-  const pillsHtml = ordered
-    .map((item) => {
-      const shortTitle = item.a.topic || item.a.title || "Topic";
-      if (item.state === "weak") {
-        return `<span class="topic-pill weak">🔴 ${esc(shortTitle)} (${item.a.result.percentage}%)</span>`;
-      }
-      if (item.state === "passed") {
-        return `<span class="topic-pill passed">🟢 ${esc(shortTitle)} (${item.a.result.percentage}%)</span>`;
-      }
-      return `<span class="topic-pill pending">⚪ ${esc(shortTitle)}</span>`;
-    })
-    .join("");
+  const renderPill = (item) => {
+    const shortTitle = item.a.topic || item.a.title || "Topic";
+    const practiceTopic = item.a.topic || item.a.subject || shortTitle;
+    if (item.state === "weak") {
+      return `<button type="button" class="topic-pill weak" style="cursor:pointer;border:none;font:inherit;" title="Click to practice ${esc(practiceTopic)}" onclick="openWeakTopicPractice(['${escJs(practiceTopic)}'])">🔴 ${esc(shortTitle)} (${item.a.result.percentage}%) ↻</button>`;
+    }
+    if (item.state === "passed") {
+      return `<button type="button" class="topic-pill passed" style="cursor:pointer;border:none;font:inherit;" title="Click to review ${esc(practiceTopic)}" onclick="openWeakTopicPractice(['${escJs(practiceTopic)}'])">🟢 ${esc(shortTitle)} (${item.a.result.percentage}%)</button>`;
+    }
+    return `<span class="topic-pill pending">⚪ ${esc(shortTitle)}</span>`;
+  };
+
+  // Always show ALL weak (red) pills; cap non-weak pills cleanly so the pie chart never gets buried under 130 grey pills!
+  const weakItems = ordered.filter((x) => x.state === "weak");
+  const otherItems = ordered.filter((x) => x.state !== "weak");
+  const visibleOther = otherItems.slice(0, weakItems.length ? 6 : 10);
+  const hiddenOther = otherItems.slice(visibleOther.length);
+
+  const pillsHtml =
+    weakItems.map(renderPill).join("") +
+    visibleOther.map(renderPill).join("") +
+    (hiddenOther.length
+      ? `<details style="width:100%;margin-top:8px;">
+           <summary style="cursor:pointer;font-size:0.78rem;font-weight:700;color:#0a558c;user-select:none;">+ Show ${hiddenOther.length} more topic${hiddenOther.length === 1 ? "" : "s"}</summary>
+           <div class="topic-slice-list" style="margin-top:8px;max-height:220px;overflow-y:auto;padding-right:4px;">${hiddenOther.map(renderPill).join("")}</div>
+         </details>`
+      : "");
+
+  const statusMsg = weak.length
+    ? `<div style="font-size:0.8rem;font-weight:700;color:#b91c1c;margin-bottom:6px;">Needs extra focus — click any red pill to practice:</div>`
+    : passed.length
+      ? `<div style="font-size:0.8rem;font-weight:700;color:#166534;margin-bottom:6px;">Great job! No weak topics across your completed tests.</div>`
+      : `<div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Take your first topic test to see your strengths &amp; weak areas here.</div>`;
 
   host.innerHTML = `
     <div class="topic-pie-layout">
@@ -421,11 +483,7 @@ function renderStudentTopicPie(assessments) {
           <span class="topic-legend-chip"><span class="legend-dot" style="background:#22c55e;"></span>Passed: ${passed.length}</span>
           <span class="topic-legend-chip"><span class="legend-dot" style="background:#cbd5e1;"></span>Pending: ${pending.length}</span>
         </div>
-        ${
-          weak.length
-            ? `<div style="font-size:0.8rem;font-weight:700;color:#b91c1c;margin-bottom:6px;">Needs extra focus (marked in red):</div>`
-            : `<div style="font-size:0.8rem;font-weight:700;color:#166534;margin-bottom:6px;">Great job! No weak topics so far.</div>`
-        }
+        ${statusMsg}
         <div class="topic-slice-list">${pillsHtml}</div>
       </div>
     </div>`;
@@ -454,15 +512,18 @@ function renderFunnelBar(counts) {
 
 async function updateApplicationStage(selectEl, appId) {
   const status = selectEl.value;
+  const prevStatus = selectEl.dataset.prev || "Applied";
   selectEl.disabled = true;
   try {
     await apiFetch("/api/student/application-status", {
       method: "POST",
       body: JSON.stringify({ id: Number(appId), status }),
     });
+    selectEl.dataset.prev = status;
     const fData = await apiFetch("/api/student/funnel").catch(() => null);
     if (fData && fData.counts) renderFunnelBar(fData.counts);
   } catch (err) {
+    selectEl.value = prevStatus;
     alert("Could not update stage: " + err.message);
   } finally {
     selectEl.disabled = false;
@@ -478,10 +539,9 @@ async function loadStudentApplications() {
     const apps = data.applications || [];
     const scores = data.assessments || [];
     document.getElementById("stuKpiApplied").textContent = apps.length;
-    if (scores.length) {
-      const avg = Math.round(scores.reduce((acc, x) => acc + Number(x.percentage || 0), 0) / scores.length);
-      document.getElementById("stuKpiAvgScore").textContent = `${avg}%`;
-    }
+    document.getElementById("stuKpiAvgScore").textContent = scores.length
+      ? `${Math.round(scores.reduce((acc, x) => acc + Number(x.percentage || 0), 0) / scores.length)}%`
+      : "—";
     renderFunnelBar(funnelData?.counts || { Applied: apps.length });
 
     const stageOptions = ["Applied", "Shortlisted", "Interview", "Offered", "Rejected"];
@@ -489,7 +549,7 @@ async function loadStudentApplications() {
       ? apps.map((a) => {
           const curSt = stageOptions.includes(a.status) ? a.status : "Applied";
           const stageCell = a.id
-            ? `<select class="app-stage-select" onchange="updateApplicationStage(this, ${Number(a.id)})">${stageOptions.map((st) => `<option value="${st}"${st === curSt ? " selected" : ""}>${st}</option>`).join("")}</select>`
+            ? `<select class="app-stage-select" data-prev="${esc(curSt)}" onchange="updateApplicationStage(this, ${Number(a.id)})">${stageOptions.map((st) => `<option value="${st}"${st === curSt ? " selected" : ""}>${st}</option>`).join("")}</select>`
             : `<span class="badge badge-info">${esc(a.status || "Applied")}</span>`;
           return `<tr><td>${esc(a.applied_at)}</td><td><strong>${esc(a.job_title)}</strong></td><td>${esc(a.company)}</td><td>${stageCell}</td><td>${a.proof_url ? `<a target="_blank" href="${esc(a.proof_url)}">View Proof ↗</a>` : "—"}</td></tr>`;
         }).join("")
@@ -576,20 +636,27 @@ function renderAssessmentModal(title, subtitle, questions) {
     return;
   }
   document.getElementById("assessFooter").classList.remove("hidden");
-  document.getElementById("assessSubmitBtn").classList.remove("hidden");
-  document.getElementById("assessSubmitBtn").disabled = false;
+  const subBtn = document.getElementById("assessSubmitBtn");
+  if (subBtn) {
+    subBtn.classList.remove("hidden");
+    subBtn.disabled = false;
+    subBtn.textContent = "Submit Assessment";
+    subBtn.onclick = submitAssessment;
+  }
   document.getElementById("assessPracticeRefreshBtn")?.classList.add("hidden");
   document.getElementById("assessPracticeScore")?.classList.add("hidden");
   document.getElementById("assessBody").innerHTML = questions
     .map(
       (q, qi) => `
     <div class="mcq-block" id="mcq_${qi}">
+      ${q.topic ? `<span class="mcq-topic-tag">${esc(q.topic)}</span>` : ""}
       <div style="font-weight:700;margin-bottom:6px;">Q${qi + 1}. ${esc(q.q)}</div>
       ${q.options
         .map(
-          (opt, oi) => `<label class="mcq-opt"><input type="radio" name="mcq_ans_${qi}" value="${oi}" style="width:auto;" /> ${esc(opt)}</label>`
+          (opt, oi) => `<label class="mcq-opt" id="mcq_${qi}_opt_${oi}"><input type="radio" name="mcq_ans_${qi}" value="${oi}" style="width:auto;" /> ${esc(opt)}</label>`
         )
         .join("")}
+      <div id="mcq_exp_${qi}" class="hidden"></div>
     </div>`
     )
     .join("");
@@ -599,6 +666,10 @@ async function submitAssessment() {
   if (!activeAssessmentCtx) return;
   const ctx = activeAssessmentCtx;
   const qs = ctx.questions;
+  const unanswered = qs.filter((_, qi) => !document.querySelector(`input[name="mcq_ans_${qi}"]:checked`)).length;
+  if (unanswered > 0 && !confirm(`You still have ${unanswered} unanswered question(s) out of ${qs.length}. Submit anyway?`)) {
+    return;
+  }
   const submitBtn = document.getElementById("assessSubmitBtn");
   if (submitBtn && submitBtn.disabled) return;
   if (submitBtn) {
@@ -608,21 +679,32 @@ async function submitAssessment() {
   let score = 0;
   qs.forEach((q, qi) => {
     const picked = document.querySelector(`input[name="mcq_ans_${qi}"]:checked`);
+    const pickedIdx = picked ? Number(picked.value) : -1;
+    const isCorrect = pickedIdx === q.answer;
     const block = document.getElementById(`mcq_${qi}`);
-    if (picked && Number(picked.value) === q.answer) {
+    if (isCorrect) {
       score++;
-      block.style.borderColor = "#22c55e";
-    } else {
+      if (block) block.style.borderColor = "#22c55e";
+    } else if (block) {
       block.style.borderColor = "#ef4444";
+    }
+    q.options.forEach((_, oi) => {
+      const lbl = document.getElementById(`mcq_${qi}_opt_${oi}`);
+      if (!lbl) return;
+      const inp = lbl.querySelector("input");
+      if (inp) inp.disabled = true;
+      if (oi === q.answer) lbl.classList.add("opt-correct");
+      else if (oi === pickedIdx && !isCorrect) lbl.classList.add("opt-wrong");
+    });
+    const expEl = document.getElementById(`mcq_exp_${qi}`);
+    if (expEl) {
+      expEl.className = `practice-exp-box ${isCorrect ? "correct" : "wrong"}`;
+      const prefix = isCorrect ? "✓ Correct!" : `✗ Correct answer: ${q.options[q.answer] || "Option " + (q.answer + 1)}`;
+      expEl.innerHTML = `<strong>${esc(prefix)}</strong>${q.explanation ? ` — ${esc(q.explanation)}` : ""}`;
     }
   });
   const pct = Math.round((score / qs.length) * 100);
   const statusLabel = pct >= 60 ? "Passed" : "Needs Review";
-  showAlert("assessScoreBanner", `You scored ${score} / ${qs.length} (${pct}%) — ${statusLabel}. Returning to Dashboard...`, pct < 60);
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
-  }
 
   let saveErr = "";
   try {
@@ -645,10 +727,21 @@ async function submitAssessment() {
   // Refresh lists so new score immediately reflects in Scores & Job Tests
   await Promise.allSettled([loadStudentAssessments(), loadStudentApplications()]);
 
-  if (submitBtn) submitBtn.textContent = "Submit Assessment";
-  closeAssessmentModal();
   const isJob = String(ctx.assessment_type || "").toLowerCase() === "job";
-  switchPortalTab("student", isJob ? "jobtests" : "applications");
+  if (saveErr) {
+    showAlert("assessScoreBanner", `Scored ${score} / ${qs.length} (${pct}%) — Score NOT saved: ${saveErr}. Review the answers below.`, true);
+  } else {
+    showAlert("assessScoreBanner", `${pct >= 60 ? "🎉" : "📝"} Scored ${score} / ${qs.length} (${pct}%) — ${statusLabel}. Review each question and explanation below.`, pct < 60);
+  }
+
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = isJob ? "Done — View Job Tests" : "Done — View Scores";
+    submitBtn.onclick = () => {
+      closeAssessmentModal();
+      switchPortalTab("student", isJob ? "jobtests" : "applications");
+    };
+  }
 
   const bannerId = isJob ? "stuJobTestResultBanner" : "stuAppsResultBanner";
   const banner = document.getElementById(bannerId);

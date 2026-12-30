@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Quantum Learnings — Placement, Training &amp; Assessment Portal</title>
-  <link rel="stylesheet" href="/styles.css?v=33" />
+  <link rel="stylesheet" href="/styles.css?v=35" />
 </head>
 <body>
 
@@ -80,9 +80,17 @@
                 </div>
               </div>
             </div>
+            <div class="field">
+              <label>Batch Enrolled In (Auto-fills Donor &amp; Trainer + loads topic tests)</label>
+              <select id="regBatch" onchange="syncRegBatchMeta()"><option value="">-- Select Your Batch (Optional) --</option></select>
+            </div>
             <div class="grid-2">
               <div class="field"><label>Project Enrolled In (Donor) *</label><select id="regProject" required></select></div>
+              <div class="field"><label>Trainer Reporting To *</label><input id="regTrainer" type="text" required /></div>
+            </div>
+            <div class="grid-2">
               <div class="field"><label>College *</label><input id="regCollege" type="text" required /></div>
+              <div class="field"><label>Location *</label><input id="regLocation" type="text" placeholder="City" required /></div>
             </div>
             <div class="grid-2">
               <div class="field"><label>Skills *</label><input id="regSkills" type="text" placeholder="Python, SQL, Excel..." required /></div>
@@ -97,14 +105,6 @@
                   <label class="radio-card"><input type="radio" name="regExpType" value="Experienced" /> Experienced</label>
                 </div>
               </div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Location *</label><input id="regLocation" type="text" placeholder="City" required /></div>
-              <div class="field"><label>Trainer Reporting To *</label><input id="regTrainer" type="text" required /></div>
-            </div>
-            <div class="field">
-              <label>Batch Enrolled In (Auto-loads your completed topic tests!)</label>
-              <select id="regBatch"><option value="">-- Select Your Batch (Optional) --</option></select>
             </div>
             <button type="submit" class="btn-brand">Create Student Account</button>
           </form>
@@ -340,6 +340,7 @@
                 <option value="newest">Sort: Newest</option>
                 <option value="match">Sort: Best Match %</option>
               </select>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetStudentJobFilters()">✕ Clear</button>
             </div>
             <div id="stuMatchHint" style="font-size:0.76rem;color:var(--muted);margin-top:6px;"></div>
           </div>
@@ -349,9 +350,12 @@
         <!-- TAB: TOPIC TESTS (Course -> Topic -> Subtopic) -->
         <section id="stu-tab-assessments" class="hidden">
           <div class="panel-card">
-            <div class="panel-header">
+            <div class="panel-header" style="gap:8px;flex-wrap:wrap;">
               <h2>📝 Topic Tests (Course → Topic → Subtopic)</h2>
-              <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentAssessments()">↻ Refresh</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-practice-weak" onclick="openWeakTopicPractice()">🎯 Practice Weak Topics</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentAssessments()">↻ Refresh</button>
+              </div>
             </div>
             <div id="stuAssessmentsList">Loading...</div>
           </div>
@@ -700,7 +704,7 @@
                 </div>
                 <div class="field" style="margin:0;display:flex;align-items:flex-end;gap:8px;">
                   <input id="facPhotoInput" type="file" accept="image/*" style="display:none;" onchange="handleClassPhotoSelected(this)" />
-                  <button type="button" id="facPhotoUploadBtn" class="btn btn-primary btn-sm" style="width:100%;" onclick="triggerClassPhotoUpload()">📷 Capture / Upload Photo</button>
+                  <button type="button" id="facPhotoUploadBtn" class="btn btn-primary btn-sm" style="width:100%;height:41px;" onclick="triggerClassPhotoUpload()">📷 Capture / Upload Photo</button>
                 </div>
               </div>
               <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px;">Auto-watermarks Donor, Batch, IST Timestamp, Trainer, Attendance &amp; GPS coordinates before saving to Google Drive.</div>
@@ -897,7 +901,7 @@
                 <div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',true)">All</button><button type="button" class="btn btn-outline btn-sm" onclick="toggleGroup('cities',false)">Clear</button></div>
               </div>
               <div id="cityPills" class="pill-grid"></div>
-              <input id="customCities" type="text" style="margin-top:8px;" placeholder="+ Add additional cities (comma-separated, e.g. Chennai, Noida)" />
+              <input id="customCities" type="text" style="margin-top:8px;" placeholder="+ Add additional cities (comma-separated, e.g. Ahmedabad, Kochi, Jaipur)" />
             </div>
             <div class="field">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
@@ -928,17 +932,16 @@
               <div class="field">
                 <label>5. Posted Within</label>
                 <select id="hoursSelect">
-                  <option value="">-- Select Lookback --</option>
-                  <option value="24">Last 24 Hours</option>
+                  <option value="24" selected>Last 24 Hours</option>
                   <option value="48">Last 48 Hours</option>
                   <option value="72">Last 72 Hours</option>
                 </select>
               </div>
-              <div class="field"><label>6. Max Results Per Query</label><input id="limitInput" type="number" min="5" max="100" placeholder="25" /></div>
+              <div class="field"><label>6. Max Results Per Query</label><input id="limitInput" type="number" min="5" max="100" value="25" placeholder="25" /></div>
             </div>
             <div class="grid-2" style="margin-bottom:14px;">
-              <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;"><input id="sendAlertsCheck" type="checkbox" style="width:auto;" /> Send Student &amp; HR Alerts</label>
-              <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;"><input id="interviewDocsCheck" type="checkbox" style="width:auto;" /> Generate Interview Prep PDFs</label>
+              <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;"><input id="sendAlertsCheck" type="checkbox" style="width:auto;" checked /> Send Student &amp; HR Alerts</label>
+              <label style="display:flex;gap:8px;align-items:center;font-size:0.84rem;"><input id="interviewDocsCheck" type="checkbox" style="width:auto;" checked /> Generate Interview Prep PDFs</label>
             </div>
             <button id="submitBtn" type="submit" class="btn btn-primary">🚀 Start Job Scrape</button>
             <div id="formFeedback" class="alert"></div>
@@ -969,9 +972,9 @@
               </div>
             </div>
             <div class="filter-bar" style="margin-bottom:14px;">
-              <input id="jobSearchInput" type="text" placeholder="Search title, company, skills, HR..." oninput="renderHrJobsTable()" />
-              <select id="jobCityFilter" onchange="renderHrJobsTable()"><option value="">All Cities</option></select>
-              <select id="jobRoleFilter" onchange="renderHrJobsTable()"><option value="">All Categories</option></select>
+              <input id="jobSearchInput" type="text" placeholder="Search title, company, skills, HR..." oninput="_hrShowAllRows=false;renderHrJobsTable()" />
+              <select id="jobCityFilter" onchange="_hrShowAllRows=false;renderHrJobsTable()"><option value="">All Cities</option></select>
+              <select id="jobRoleFilter" onchange="_hrShowAllRows=false;renderHrJobsTable()"><option value="">All Categories</option></select>
             </div>
             <div class="table-wrap">
               <table class="data-table">
@@ -1103,7 +1106,7 @@
               <div class="field"><label>Subject *</label><input id="admTopicSubject" type="text" placeholder="e.g. C Programming, Python, SQL" required /></div>
               <div class="field"><label>Donor (Project) *</label><select id="admTopicDonor" required></select></div>
               <div class="field"><label>Assign Faculty</label><select id="admTopicFaculty"></select></div>
-              <div class="field"><label>Assign Batch (Optional)</label><select id="admTopicBatch"></select></div>
+              <div class="field"><label>Assign Batch (Optional)</label><select id="admTopicBatch" onchange="syncAdminBatchDonor('admTopicBatch','admTopicDonor','admTopicFaculty')"></select></div>
               <div class="field" style="grid-column:1/-1;">
                 <label>Topics (one per line or comma-separated) *</label>
                 <textarea id="admTopicList" rows="3" placeholder="Pointers &amp; Arrays&#10;Functions &amp; Recursion&#10;File Handling" required></textarea>
@@ -1161,7 +1164,7 @@
               <div class="panel-header"><h2>📥 Add / Bulk-Upload Students Batch-Wise</h2></div>
               <form id="admStudentUploadForm">
                 <div class="grid-2">
-                  <div class="field"><label>Target Batch *</label><select id="admStuBatch" required></select></div>
+                  <div class="field"><label>Target Batch *</label><select id="admStuBatch" required onchange="syncAdminBatchDonor('admStuBatch','admStuDonor')"></select></div>
                   <div class="field"><label>Donor (Project) *</label><select id="admStuDonor" required></select></div>
                 </div>
                 <div class="field">
@@ -1186,7 +1189,11 @@
           </div>
 
           <div id="admBsStudentsCard" class="panel-card hidden">
-            <div class="panel-header"><h2>👥 Registered Students <span id="admStuCount" class="badge badge-purple">0</span></h2></div>
+            <div class="panel-header" style="gap:10px;flex-wrap:wrap;">
+              <h2>👥 Registered Students <span id="admStuCount" class="badge badge-purple">0</span></h2>
+              <input id="admStuSearch" type="text" placeholder="Search name, email, batch, skill..." style="max-width:280px;" oninput="renderAdminStudentsTable()" />
+            </div>
+            <div id="admStuShownHint" style="font-size:0.76rem;color:var(--muted);margin:-4px 0 10px;"></div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Batch</th><th>Donor</th><th>Trainer</th></tr></thead>
@@ -1515,7 +1522,7 @@
         <div class="field"><label>Subject *</label><input id="facTopicSubject" type="text" placeholder="e.g. Python, SQL, C Programming" required /></div>
         <div class="field"><label>Topic Name *</label><input id="facTopicName" type="text" placeholder="e.g. Functions & Loops" required /></div>
         <div class="field"><label>Donor</label><select id="facTopicDonor"></select></div>
-        <div class="field"><label>Batch</label><select id="facTopicBatch"></select></div>
+        <div class="field"><label>Batch</label><select id="facTopicBatch" onchange="syncFacTopicBatchDonor()"></select></div>
         <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn btn-outline" onclick="closeFacAddTopicModal()">Cancel</button>
           <button type="submit" class="btn btn-primary">Add Topic</button>
@@ -1524,14 +1531,14 @@
     </div>
   </div>
 
-  <script src="/js/core.js?v=29"></script>
+  <script src="/js/core.js?v=34"></script>
   <script src="/js/auth.js?v=31"></script>
-  <script src="/js/student.js?v=33"></script>
-  <script src="/js/faculty.js?v=32"></script>
-  <script src="/js/hr.js?v=29"></script>
-  <script src="/js/admin.js?v=31"></script>
-  <script src="/js/curriculum.js?v=30"></script>
-  <script src="/js/pwa_geo.js?v=29"></script>
-  <script src="/js/boot.js?v=27"></script>
+  <script src="/js/student.js?v=35"></script>
+  <script src="/js/faculty.js?v=34"></script>
+  <script src="/js/hr.js?v=34"></script>
+  <script src="/js/admin.js?v=35"></script>
+  <script src="/js/curriculum.js?v=34"></script>
+  <script src="/js/pwa_geo.js?v=35"></script>
+  <script src="/js/boot.js?v=35"></script>
 </body>
 </html>

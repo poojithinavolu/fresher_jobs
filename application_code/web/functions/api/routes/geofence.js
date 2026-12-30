@@ -41,7 +41,16 @@ export async function handleGeofenceRoutes(context, url, path, cfg) {
 
       if (auth.role === "student") {
         if (!userEmail) {
-          return jsonResponse({ ok: true, server_ist: ist.fullStr, date: ist.dateStr, needs_individual_login: true, batches: [], history: [] });
+          return jsonResponse({
+            ok: true,
+            server_ist: ist.fullStr,
+            server_time: ist.timeStr,
+            day: ist.dayName,
+            date: ist.dateStr,
+            needs_individual_login: true,
+            batches: [],
+            history: [],
+          });
         }
         const stu = await env.DB.prepare("SELECT name, batch, donor FROM students WHERE LOWER(email) = ? LIMIT 1").bind(userEmail).first();
         if (!stu && env.GOOGLE_SERVICE_ACCOUNT_JSON) {

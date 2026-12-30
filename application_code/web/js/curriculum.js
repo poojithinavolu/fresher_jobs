@@ -20,26 +20,31 @@ async function loadFacultyCurriculum() {
       batchSel.innerHTML = `<option value="">All Batches</option>` + allBatches.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
     }
 
-    const courses = [...new Set(_facCurriculumCache.map((x) => x.course_name).filter(Boolean))].sort();
-    if (filterHost) {
-      filterHost.innerHTML =
-        `<button type="button" class="fac-subtab ${!_facCurrCourseFilter ? "active" : ""}" onclick="setFacCurrCourseFilter('')">All Courses (${_facCurriculumCache.length})</button>` +
-        courses
-          .map((c) => {
-            const cnt = _facCurriculumCache.filter((x) => x.course_name === c).length;
-            return `<button type="button" class="fac-subtab ${_facCurrCourseFilter === c ? "active" : ""}" onclick="setFacCurrCourseFilter('${esc(c)}')">${esc(c)} (${cnt})</button>`;
-          })
-          .join("");
-    }
+    renderFacCurrCoursePills();
     renderFacultyCurriculumTree();
   } catch (err) {
     host.innerHTML = `<p style="color:var(--muted);margin:0;">${esc(err.message)}</p>`;
   }
 }
 
+function renderFacCurrCoursePills() {
+  const filterHost = document.getElementById("facCurrCourseFilters");
+  if (!filterHost) return;
+  const courses = [...new Set(_facCurriculumCache.map((x) => x.course_name).filter(Boolean))].sort();
+  filterHost.innerHTML =
+    `<button type="button" class="fac-subtab ${!_facCurrCourseFilter ? "active" : ""}" onclick="setFacCurrCourseFilter('')">All Courses (${_facCurriculumCache.length})</button>` +
+    courses
+      .map((c) => {
+        const cnt = _facCurriculumCache.filter((x) => x.course_name === c).length;
+        return `<button type="button" class="fac-subtab ${_facCurrCourseFilter === c ? "active" : ""}" onclick="setFacCurrCourseFilter('${escJs(c)}')">${esc(c)} (${cnt})</button>`;
+      })
+      .join("");
+}
+
 function setFacCurrCourseFilter(course) {
   _facCurrCourseFilter = course;
-  loadFacultyCurriculum();
+  renderFacCurrCoursePills();
+  renderFacultyCurriculumTree();
 }
 
 function renderFacultyCurriculumTree() {
@@ -103,7 +108,7 @@ function renderFacultyCurriculumTree() {
                             ${
                               isCov
                                 ? `<span class="badge badge-success">Covered</span>`
-                                : `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:0.74rem;" onclick="markCurriculumSubtopicCovered('${esc(s.id)}',this)">✓ Mark Covered &amp; Auto-Test</button>`
+                                : `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:0.74rem;" onclick="markCurriculumSubtopicCovered('${escJs(s.id)}',this)">✓ Mark Covered &amp; Auto-Test</button>`
                             }
                           </div>`;
                       })
@@ -292,7 +297,7 @@ async function openHotTopicDetail(skillName, updateHash = true) {
                   ${r.subtopics
                     .map((st) =>
                       isFaculty
-                        ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.78rem;padding:5px 10px;" onclick="scheduleHotTopic('${esc(skillName)}', '${esc(st)}')">+ ${esc(st)}</button>`
+                        ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.78rem;padding:5px 10px;" onclick="scheduleHotTopic('${escJs(skillName)}', '${escJs(st)}')">+ ${esc(st)}</button>`
                         : `<span class="badge badge-neutral" style="font-size:0.78rem;padding:5px 10px;">${esc(st)}</span>`
                     )
                     .join("")}

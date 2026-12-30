@@ -289,7 +289,7 @@ async function loadGeofenceStatus(role, allowAutoCheck = false) {
   const pendingBanner = pendingEvents.length
     ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;margin-bottom:10px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;font-size:0.8rem;color:#92400e;">
         <span>📦 <strong>${pendingEvents.length}</strong> offline GPS check-in(s) waiting to sync</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="flushOfflineGeoQueue('${esc(role)}',false).then(()=>loadGeofenceStatus('${esc(role)}',false))">↻ Sync Now</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="flushOfflineGeoQueue('${escJs(role)}',false).then(()=>loadGeofenceStatus('${escJs(role)}',false))">↻ Sync Now</button>
       </div>`
     : "";
 
@@ -312,10 +312,14 @@ async function loadGeofenceStatus(role, allowAutoCheck = false) {
   if (timeEl) {
     timeEl.textContent = isOfflineCache
       ? `Offline Mode (using saved schedule)`
-      : `Server IST: ${data.server_time || ""} (${data.day || ""})`;
+      : data.server_time
+        ? `Server IST: ${data.server_time}${data.day ? ` (${data.day})` : ""}`
+        : "";
   }
 
   if (data.needs_individual_login) {
+    const stripEl = document.getElementById(`${prefix}MobStatusStrip`);
+    if (stripEl) stripEl.innerHTML = `<span class="strip-dot warn"></span><span>Sign in individually for GPS attendance</span>`;
     bodyEl.innerHTML = `<p style="color:var(--muted);margin:0;">Sign in with your individual email/password to enable automatic location attendance.</p>`;
     return;
   }
@@ -388,11 +392,11 @@ async function loadGeofenceStatus(role, allowAutoCheck = false) {
                 <div class="geo-slot-pill ${t.check_in_at ? "verified" : ""}">In: ${t.check_in_at ? `${esc(t.check_in_at.slice(11, 16))} ✓` : esc(w.checkin_window)}</div>
                 <div class="geo-slot-pill ${t.check_out_at ? "verified" : ""}">Out: ${t.check_out_at ? `${esc(t.check_out_at.slice(11, 16))} ✓` : esc(w.checkout_window)}</div>
               </div>` : ""}
-            ${canCheckNow && !needPinInput ? `<button type="button" class="btn btn-geo-verify" style="width:100%;margin-top:4px;border-radius:13px;padding:11px 16px;" onclick="performGeoCheckIn('${esc(role)}','${esc(b.batch_name)}',this,false)">${needsCheck ? "📍 Verify Location Now" : "↻ Re-Verify Location"}</button>` : ""}
+            ${canCheckNow && !needPinInput ? `<button type="button" class="btn btn-geo-verify" style="width:100%;margin-top:4px;border-radius:13px;padding:11px 16px;" onclick="performGeoCheckIn('${escJs(role)}','${escJs(b.batch_name)}',this,false)">${needsCheck ? "📍 Verify Location Now" : "↻ Re-Verify Location"}</button>` : ""}
             ${needPinInput ? `
               <div class="pin-input-row">
                 <input id="geoPinInput_${bi}" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit code" value="${esc(prefillPin)}" />
-                <button type="button" class="btn btn-geo-verify" onclick="performGeoCheckIn('${esc(role)}','${esc(b.batch_name)}',this,false,'geoPinInput_${bi}')">✓ Verify Code &amp; GPS</button>
+                <button type="button" class="btn btn-geo-verify" onclick="performGeoCheckIn('${escJs(role)}','${escJs(b.batch_name)}',this,false,'geoPinInput_${bi}')">✓ Verify Code &amp; GPS</button>
               </div>` : ""}
             ${b.geo_enabled ? `
               <div class="geo-slots">
@@ -790,7 +794,7 @@ async function refreshGeoAttViewModal() {
     const blocked = data.blocked_attempts || [];
     const rowHtml = (r, isStu = false) => {
       const devBtn = isStu && r.device_bound
-        ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 6px;font-size:0.7rem;margin-top:3px;" onclick="resetStudentDevice('${esc(r.user_email)}','${esc(activeGeoViewBatch)}','admin')">🔄 Reset Device</button>`
+        ? `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 6px;font-size:0.7rem;margin-top:3px;" onclick="resetStudentDevice('${escJs(r.user_email)}','${escJs(activeGeoViewBatch)}','admin')">🔄 Reset Device</button>`
         : "";
       return `
       <tr>

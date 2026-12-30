@@ -116,8 +116,9 @@ export async function handleAdminGeofence(context, url, path, cfg) {
       const requirePin = body.require_pin ? 1 : 0;
       const updatedAt = getIstParts().fullStr;
 
-      const curCfg = await env.DB.prepare("SELECT pin_secret FROM batch_geofences WHERE LOWER(batch_name) = ? LIMIT 1")
+      const curCfg = await env.DB.prepare("SELECT batch_name, pin_secret FROM batch_geofences WHERE LOWER(batch_name) = ? LIMIT 1")
         .bind(batchName.toLowerCase()).first();
+      const canonicalBatchName = curCfg?.batch_name || batchName;
       const pinSecret = curCfg?.pin_secret || (requirePin === 1 ? generateRandomSecretHex(16) : "");
 
       await env.DB.prepare(
@@ -141,7 +142,7 @@ export async function handleAdminGeofence(context, url, path, cfg) {
            pin_secret = COALESCE(NULLIF(batch_geofences.pin_secret, ''), excluded.pin_secret),
            updated_at = excluded.updated_at`
       ).bind(
-        batchName, batchId, donor, geoEnabled, locationLabel,
+        canonicalBatchName, batchId, donor, geoEnabled, locationLabel,
         Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null,
         radiusM, startTime, endTime, windowMin, activeDays, sheetUrl, requirePin, pinSecret, updatedAt
       ).run();

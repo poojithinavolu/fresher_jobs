@@ -192,8 +192,13 @@ export async function handleFacultyClassroom(context, url, path, cfg) {
         }
       }
 
-      const facName = String(auth.name || auth.email || "Trainer").trim();
       const facEmail = String(auth.email || "faculty@quantumlearnings.in").trim().toLowerCase();
+      let facName = String(body.faculty_name || "").trim();
+      if (!facName && isD1Enabled(env) && facEmail && facEmail !== "faculty@quantumlearnings.in") {
+        const facRow = await env.DB.prepare("SELECT name FROM faculty WHERE LOWER(email) = ? LIMIT 1").bind(facEmail).first().catch(() => null);
+        if (facRow?.name) facName = String(facRow.name).trim();
+      }
+      if (!facName) facName = facEmail;
       const safeSlot = sessionSlot.replace(/[^a-zA-Z0-9]+/g, "_");
       const safeFac = facName.replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 24);
       const stamp = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(11, 16).replace(":", "");

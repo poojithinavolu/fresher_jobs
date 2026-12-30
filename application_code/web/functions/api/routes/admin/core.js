@@ -286,6 +286,13 @@ export async function handleAdminCore(context, url, path, cfg) {
       if (!name || !donor) {
         return jsonResponse({ ok: false, error: "Batch name and Donor are required." }, 400);
       }
+      if (isD1Enabled(env)) {
+        const dupBat = await env.DB.prepare("SELECT name FROM batches WHERE LOWER(TRIM(name)) = ? LIMIT 1")
+          .bind(name.toLowerCase()).first().catch(() => null);
+        if (dupBat) {
+          return jsonResponse({ ok: false, error: `Batch "${dupBat.name}" already exists. Choose a different batch name.` }, 409);
+        }
+      }
       const id = makeId("BAT");
       const startDate = String(body.start_date || "").trim();
       const createdAt = istNowStr();
