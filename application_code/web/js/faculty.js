@@ -432,14 +432,7 @@ function renderFacultyPerfPie() {
     <div class="topic-pie-layout" style="align-items:center;">
       ${pieHtml}
       <div class="topic-pie-details">
-        <div class="topic-legend-row" style="margin-bottom:6px;">
-          ${bands
-            .map(
-              (b) => `<span class="topic-legend-chip"><span class="legend-dot" style="background:${b.color};"></span>${esc(b.label)}: ${b.items.length} (${Math.round((b.items.length / subs.length) * 100)}%)</span>`
-            )
-            .join("")}
-        </div>
-        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:6px;">Click any tier below to view student names &amp; scores:</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">Click any tier below to expand student names &amp; scores:</div>
         <div class="perf-tier-grid">${tierCards}</div>
       </div>
     </div>`;

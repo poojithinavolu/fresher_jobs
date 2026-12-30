@@ -424,9 +424,11 @@ const SKILL_TOKEN_ALIASES = {
 
 function tokenizeSkills(raw) {
   const stop = new Set(["and", "or", "with", "in", "of", "for", "to", "a", "an", "the", "good", "strong", "knowledge", "experience", "basic", "skills", "tools", "etc", "n/a", "none", "-", "fresher"]);
+  // Preserve well-known slash tokens so PL/SQL, CI/CD, HTML/CSS, UI/UX aren't split into fragments like "PL"
+  const protectedRaw = String(raw || "").replace(/\b(pl|ci|cd|ui|ux|tcp|html|css|i)\s*\/\s*(sql|cd|ux|ui|ip|css|js|o)\b/gi, (m, a, b) => `${a}__SL__${b}`);
   const out = new Map();
-  for (const part of String(raw || "").split(/[,;|/•\n]+/)) {
-    const cleaned = part.trim().replace(/^[•\-–*\s]+|[.\s]+$/g, "");
+  for (const part of protectedRaw.split(/[,;|/•\n]+/)) {
+    const cleaned = part.replace(/__SL__/g, "/").trim().replace(/^[•\-–*\s]+|[.\s]+$/g, "");
     if (!cleaned || cleaned.length > 40) continue;
     const low = cleaned.toLowerCase();
     if (stop.has(low) || (cleaned.length < 2 && low !== "c")) continue;

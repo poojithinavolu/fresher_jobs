@@ -534,13 +534,13 @@ input:focus, select:focus, textarea:focus {
 }
 .filter-bar > input[type="text"],
 .filter-bar > input[type="search"] {
-  flex: 1 1 220px;
-  min-width: 180px;
+  flex: 1.5 1 180px;
+  min-width: 150px;
 }
 .filter-bar > select,
 .filter-bar > input[type="date"] {
-  flex: 1 1 155px;
-  min-width: 140px;
+  flex: 1 1 118px;
+  min-width: 108px;
 }
 .filter-bar > button,
 .filter-bar > .btn {
@@ -1770,6 +1770,14 @@ button:disabled,
   border-color: var(--brand, #0a558c);
   color: #fff;
 }
+.theme-faculty .ct-range-pill.active {
+  background: #0d9488;
+  border-color: #0d9488;
+}
+.theme-admin .ct-range-pill.active {
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
 .ct-range-pill .ct-cnt {
   padding: 1px 6px;
   border-radius: 999px;
@@ -1872,9 +1880,13 @@ button:disabled,
 /* Performance band cards (Faculty Student Marks Pie) */
 .perf-tier-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .perf-tier-grid { grid-template-columns: 1fr; }
 }
 .perf-tier-box {
   border: 1px solid var(--border);
@@ -1954,6 +1966,9 @@ button:disabled,
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
   gap: 12px;
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 .adm-batch-snap-card {
   border: 1px solid var(--border);
@@ -1964,6 +1979,9 @@ button:disabled,
   flex-direction: column;
   gap: 10px;
 }
+.adm-batch-snap-card > div:first-child {
+  min-height: 44px;
+}
 .adm-batch-snap-card.has-data {
   border-color: #c7d2fe;
 }
@@ -1971,6 +1989,7 @@ button:disabled,
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-top: auto;
 }
 .adm-snap-legend {
   flex: 1;
