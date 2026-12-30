@@ -1094,21 +1094,21 @@ export async function handleStudentRoutes(context, url, path, cfg) {
       // Helper: strict word-boundary + curated domain keyword matcher (100% pure single-topic practice sets)
       const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const DOMAIN_FINGERPRINTS = [
-        { test: /\bsql\b|mysql|postgres|rdbms|database/i, kw: /\b(sql|select\s+|insert\s+into|update\s+\w+\s+set|delete\s+from|join|left\s+join|inner\s+join|right\s+join|group\s+by|having\b|order\s+by|where\s+|primary\s+key|foreign\s+key|index(?:es)?|normaliz\w*|acid|cte|subquery|rdbms|mysql|postgres(?:ql)?|mssql|table\s+schema|ddl|dml|truncat\w*|coalesce)\b/i },
-        { test: /\bpython\b/i, kw: /\b(python|def\s+|pandas|numpy|dataframe|tuple|list\s+comprehension|dict(?:ionary)?|decorator|generator|yield|lambda|pip|venv|__init__|self\.|len\(|range\(|gil|pep\s*8)\b/i },
-        { test: /\bexcel\b/i, kw: /\b(excel|vlookup|xlookup|hlookup|index.?match|pivot\s*table|sumifs?|countifs?|conditional\s+formatting|spreadsheet|workbook|worksheet|cell\s+referenc\w*|formula|macro|power\s+query)\b/i },
-        { test: /\bpower\s*bi\b/i, kw: /\b(power\s*bi|dax|power\s+query|slicer|calculated\s+column|measure|star\s+schema|relationship|pbix|workspace|dashboard|drill[- ]?through|row[- ]?level\s+security)\b/i },
-        { test: /data\s+analy|analytics|statistics/i, kw: /\b(data\s+analy\w*|kpi|metric|dashboard|visualization|median|mean|mode|standard\s+deviation|variance|correlation|outlier|hypothesis|p[- ]value|a\/b\s+test|cohort|funnel|etl|data\s+clean\w*|missing\s+values|pivot|groupby|sql|excel|power\s*bi|tableau|pandas)\b/i },
-        { test: /machine\s+learning|\bml\b|deep\s+learning|\bai\b|genai/i, kw: /\b(machine\s+learning|regression|classification|overfitting|underfitting|cross[- ]?validation|random\s+forest|decision\s+tree|knn|k-means|gradient\s+descent|neural\s+network|transformer|llm|precision|recall|f1|roc|auc|confusion\s+matrix|scikit|sklearn|pytorch|tensorflow|torch\.nn|embedding|feature\s+scaling|regularization)\b/i },
-        { test: /\bjava\b(?!script)/i, kw: /\b(java|jvm|jdk|jre|spring\s*boot|hashmap|arraylist|hashset|interface|abstract\s+class|synchronized|garbage\s+collect\w*|stream\s+api|generics|checked\s+exception|unchecked\s+exception|public\s+static\s+void)\b/i },
+        { test: /\bsql\b|mysql|postgres|rdbms|database/i, kw: /\b(sql|select\s+\*|\bselect\b[\s\S]{0,60}\bfrom\b|insert\s+into|update\s+\w+\s+set|delete\s+from|(?:inner|left|right|full|cross|self|outer)\s+join|group\s+by|having\b|order\s+by|primary\s+key|foreign\s+key|normaliz\w*|acid\s+propert\w*|cte|common\s+table\s+expression|subquery|rdbms|mysql|postgres(?:ql)?|mssql|tsql|pl\/sql|stored\s+procedure|trigger|ddl|dml|truncat\w*|coalesce|union\s+all|distinct\b|database\s+(?:index|table|schema|query|transaction|normalization))\b/i },
+        { test: /\bpython\b/i, kw: /\b(python|def\s+\w+|pandas|numpy|dataframe|tuple|list\s+comprehension|dict(?:ionary)?|decorator|generator|yield\b|lambda\s+|pip\s+|venv|__init__|self\.|len\(|range\(|gil|pep\s*8|type\(\[\]\)|print\(|fastapi|django|flask)\b/i },
+        { test: /\bexcel\b/i, kw: /\b(excel|vlookup|xlookup|hlookup|index.?match|pivot\s*table|sumifs?|countifs?|conditional\s+formatting|spreadsheet|workbook|worksheet|cell\s+[a-z]+\d+|formula\s*=|=if\(|=sum|power\s+query)\b/i },
+        { test: /\bpower\s*bi\b/i, kw: /\b(power\s*bi|dax|power\s+query|slicer|calculated\s+column|star\s+schema|pbix|row[- ]?level\s+security|drill[- ]?through|power\s+pivot)\b/i },
+        { test: /data\s+analy|analytics|statistics/i, kw: /\b(data\s+analy\w*|kpi|dashboard|data\s+visualization|median|standard\s+deviation|variance|correlation|outlier|hypothesis\s+test|p[- ]value|a\/b\s+test|cohort|etl|data\s+clean\w*|missing\s+values|pivot\s*table|groupby|power\s*bi|tableau|pandas|dataframe|sumifs?|vlookup|xlookup|sql\s+query|normal\s+distribution|boxplot|histogram|regression)\b/i },
+        { test: /machine\s+learning|\bml\b|deep\s+learning|\bai\b|genai/i, kw: /\b(machine\s+learning|regression|classification|overfitting|underfitting|cross[- ]?validation|random\s+forest|decision\s+tree|knn|k-means|gradient\s+descent|neural\s+network|transformer|llm|precision|recall|f1|roc|auc|confusion\s+matrix|scikit|sklearn|pytorch|tensorflow|torch\.nn|embedding|feature\s+scaling|regularization|rag|retrieval[- ]augmented)\b/i },
+        { test: /\bjava\b(?!script)/i, kw: /\b(java|jvm|jdk|jre|spring\s*boot|hashmap|arraylist|hashset|abstract\s+class|synchronized|garbage\s+collect\w*|stream\s+api|generics|checked\s+exception|unchecked\s+exception|public\s+static\s+void)\b/i },
         { test: /javascript|\bjs\b|node\.?js|typescript/i, kw: /\b(javascript|typescript|ecmascript|es6|promise|async\/await|event\s+loop|closure|hoisting|prototype|const\b|let\b|var\b|===|arrow\s+function|callback|node\.js|express|npm|json\.parse|dom)\b/i },
-        { test: /\breact\b/i, kw: /\b(react|jsx|usestate|useeffect|usememo|usecallback|usecontext|useref|virtual\s+dom|props|state|redux|component|hook|reconciliation|key\s+prop)\b/i },
-        { test: /\bhtml\b/i, kw: /\b(html5?|semantic|<div>|<section>|<article>|<header>|<nav>|<footer>|aria-|doctype|canvas|meta\s+tag|attribute|hyperlink|form\s+element)\b/i },
-        { test: /\bcss\b/i, kw: /\b(css3?|flexbox|css\s+grid|box\s+model|z-index|specificity|media\s+query|pseudo-class|pseudo-element|selector|position:\s*(?:relative|absolute|fixed|sticky)|margin|padding|display:\s*flex)\b/i },
-        { test: /\bgit\b/i, kw: /\b(git|commit|branch|merge|rebase|cherry-pick|stash|pull\s+request|git\s+reset|git\s+revert|staging|repository|conflict|clone|fetch)\b/i },
+        { test: /\breact\b/i, kw: /\b(react|jsx|usestate|useeffect|usememo|usecallback|usecontext|useref|virtual\s+dom|props|redux|reconciliation|key\s+prop)\b/i },
+        { test: /\bhtml\b/i, kw: /\b(html5?|semantic|<div>|<section>|<article>|<header>|<nav>|<footer>|aria-|doctype|canvas|meta\s+tag|hyperlink|form\s+element)\b/i },
+        { test: /\bcss\b/i, kw: /\b(css3?|flexbox|css\s+grid|box\s+model|z-index|specificity|media\s+query|pseudo-class|pseudo-element|selector|position:\s*(?:relative|absolute|fixed|sticky)|display:\s*flex)\b/i },
+        { test: /\bgit\b/i, kw: /\b(git|commit|branch|merge|rebase|cherry-pick|stash|pull\s+request|git\s+reset|git\s+revert|staging\s+area|merge\s+conflict|git\s+clone|git\s+fetch)\b/i },
         { test: /\bcloud\b|\baws\b|\bazure\b|\bgcp\b/i, kw: /\b(aws|azure|gcp|ec2|s3|lambda|iam|vpc|rds|kubernetes|docker|container|iaas|paas|saas|load\s+balancer|auto[- ]?scaling|cloud\s+computing|serverless|cdn)\b/i },
-        { test: /\bc\+\+|\bcpp\b|\bc\s+programming\b/i, kw: /\b(c\+\+|pointer|malloc|calloc|free\(|struct|virtual\s+function|destructor|constructor|raii|smart\s+pointer|stl|vector|namespace|reference|header\s+file|printf|scanf)\b/i },
-        { test: /\bdsa\b|data\s+structure|algorithm/i, kw: /\b(time\s+complexity|space\s+complexity|big[- ]?o|binary\s+search|linked\s+list|stack|queue|hash\s*table|binary\s+tree|bst|heap|graph|dfs|bfs|dynamic\s+programming|sorting|quicksort|mergesort|recursion|two[- ]?pointer)\b/i },
+        { test: /\bc\+\+|\bcpp\b|\bc\s+programming\b/i, kw: /\b(c\+\+|pointer|malloc|calloc|free\(|struct\b|virtual\s+function|destructor|constructor|raii|smart\s+pointer|stl|std::|namespace|header\s+file|printf|scanf)\b/i },
+        { test: /\bdsa\b|data\s+structure|algorithm/i, kw: /\b(time\s+complexity|space\s+complexity|big[- ]?o|binary\s+search|linked\s+list|fifo\s+queue|lifo|stack|hash\s*table|binary\s+tree|bst|heap|graph|dfs|bfs|dynamic\s+programming|quicksort|mergesort|recursion|two[- ]?pointer)\b/i },
       ];
       const expandTopicTerms = (topicStr) => {
         const parts = String(topicStr || "")
@@ -1125,21 +1125,17 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         const fps = DOMAIN_FINGERPRINTS.filter((d) => d.test.test(t)).map((d) => d.kw);
         return { topic: t, regs, fps };
       });
+      // Always verify actual question text against the domain fingerprint when available (even if tagged or inside a sheet tab!)
       const matchStrictQuestionTopic = (qTopicRaw, qText) => {
         const tRaw = String(qTopicRaw || "").trim();
-        if (tRaw) {
-          for (const e of termEntries) {
-            if (e.regs.some((re) => re.test(tRaw))) return e.topic;
-          }
-          return null;
-        }
-        // Untagged question: require positive domain fingerprint OR direct word-boundary topic match in question text
         const text = String(qText || "");
         if (!text.trim()) return null;
         for (const e of termEntries) {
+          const topicTagOk = tRaw ? e.regs.some((re) => re.test(tRaw)) : true;
+          if (!topicTagOk) continue;
           if (e.fps.length > 0) {
             if (e.fps.some((kw) => kw.test(text))) return e.topic;
-          } else if (e.regs.some((re) => re.test(text))) {
+          } else if (tRaw || e.regs.some((re) => re.test(text))) {
             return e.topic;
           }
         }
@@ -1172,13 +1168,13 @@ export async function handleStudentRoutes(context, url, path, cfg) {
       if (pool.length < targetCount && env.GOOGLE_SERVICE_ACCOUNT_JSON) {
         try {
           const accessToken = await getGoogleAccessToken(env);
-          const perTopic = Math.max(5, Math.ceil((targetCount - pool.length) / targetTopics.length) + 3);
+          const perTopic = Math.max(8, Math.ceil((targetCount - pool.length) / targetTopics.length) * 3);
           for (const t of targetTopics.slice(0, 3)) {
             if (pool.length >= targetCount * 2) break;
-            const picked = await pickMcqsForTopic(env, t, t, perTopic, accessToken, { strict: true });
+            const picked = await pickMcqsForTopic(env, t, t, Math.min(20, perTopic), accessToken, { strict: true });
             for (const qObj of picked.questions || []) {
-              // Sheet tab is dedicated to this canonical topic, still guard against stray off-topic rows
-              const okStrict = matchStrictQuestionTopic(qObj.topic || t, `${qObj.q} ${Array.isArray(qObj.options) ? qObj.options.join(" ") : ""}`);
+              // Never trust tab name blindly — ALWAYS verify the question text matches the target topic fingerprint!
+              const okStrict = matchStrictQuestionTopic("", `${qObj.q} ${Array.isArray(qObj.options) ? qObj.options.join(" ") : ""}`);
               if (okStrict) pushUnique(qObj, t);
             }
           }
