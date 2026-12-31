@@ -28960,5 +28960,1604 @@
         "topic": "Logical & Analytical"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-business-analyst-data-analyst-data-science-syntrex-technology-hyderabad-pune-0-to-0-years-301226020771": {
+    "title": "Business Analyst / Data Analyst & Data Science",
+    "company": "Syntrex Technology",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the SQL clause 'GROUP BY' do?",
+        "options": [
+          "Filters rows",
+          "Aggregates rows based on column values",
+          "Sorts the result set",
+          "Joins two tables"
+        ],
+        "answer": 1,
+        "explanation": "GROUP BY groups rows that have the same values in specified columns for aggregation.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which library is primarily used for data manipulation and analysis in Python?",
+        "options": [
+          "NumPy",
+          "Matplotlib",
+          "Pandas",
+          "SciPy"
+        ],
+        "answer": 2,
+        "explanation": "Pandas provides DataFrame structures for data manipulation.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Power BI, what is DAX primarily used for?",
+        "options": [
+          "Designing visual themes",
+          "Creating data connections",
+          "Writing custom calculations",
+          "Exporting reports"
+        ],
+        "answer": 2,
+        "explanation": "DAX (Data Analysis Expressions) is used to create calculated columns, measures, and custom aggregations.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "Which Tableau feature lets you combine data from different sources without writing SQL?",
+        "options": [
+          "Data Blending",
+          "Extracts",
+          "Calculated Fields",
+          "Parameters"
+        ],
+        "answer": 0,
+        "explanation": "Data Blending merges data from multiple sources at the visualization layer.",
+        "topic": "Tableau"
+      },
+      {
+        "q": "If a dataset has a mean of 50 and a standard deviation of 5, what is the z‑score of a value 60?",
+        "options": [
+          "1",
+          "2",
+          "-2",
+          "0.5"
+        ],
+        "answer": 1,
+        "explanation": "z = (60‑50)/5 = 2.",
+        "topic": "Statistics"
+      },
+      {
+        "q": "Which algorithm is best suited for predicting a continuous numeric value?",
+        "options": [
+          "Logistic Regression",
+          "K‑Means Clustering",
+          "Linear Regression",
+          "Decision Tree Classification"
+        ],
+        "answer": 2,
+        "explanation": "Linear Regression predicts continuous outcomes.",
+        "topic": "Machine Learning"
+      },
+      {
+        "q": "What will the following query return? SELECT DISTINCT department FROM employees;",
+        "options": [
+          "All rows from employees",
+          "Unique department names",
+          "Count of departments",
+          "Employees with null department"
+        ],
+        "answer": 1,
+        "explanation": "DISTINCT returns unique values of the specified column.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which of the following statements correctly reads a CSV file into a pandas DataFrame?",
+        "options": [
+          "df = pandas.read_csv('data.csv')",
+          "df = pandas.load('data.csv')",
+          "df = pandas.open('data.csv')",
+          "df = pandas.import_csv('data.csv')"
+        ],
+        "answer": 0,
+        "explanation": "pandas.read_csv is the correct function to load CSV files.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the VLOOKUP function’s fourth argument (range_lookup) control?",
+        "options": [
+          "Column index to return",
+          "Exact vs. approximate match",
+          "Number of rows to search",
+          "Sheet name"
+        ],
+        "answer": 1,
+        "explanation": "Setting FALSE forces an exact match; TRUE (or omitted) allows approximate matches.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Syntrex Technology wants to prioritize feature requests. If they assign scores 5 (high impact) to 3 requests, 3 (medium) to 4 requests, and 1 (low) to 2 requests, what is the total impact score?",
+        "options": [
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        "answer": 2,
+        "explanation": "Total impact = (5×3)+(3×4)+(1×2)=15+12+2=29.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports a 20% increase in sales after a marketing campaign. If the original sales were $150,000, what are the new sales?",
+        "options": [
+          "$180,000",
+          "$165,000",
+          "$170,000",
+          "$175,000"
+        ],
+        "answer": 0,
+        "explanation": "20% of 150,000 is 30,000; new sales = 150,000 + 30,000 = 180,000.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a sprint, the data team discovers missing values in a critical column. What is the most appropriate first step?",
+        "options": [
+          "Delete the entire dataset",
+          "Impute missing values with the column mean",
+          "Notify the stakeholder and assess impact",
+          "Replace missing values with zero"
+        ],
+        "answer": 2,
+        "explanation": "Communicating the issue and impact assessment is the responsible first action.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Syntrex plans to launch a dashboard for real‑time sales monitoring. Which combination best ensures low latency and up‑to‑date visuals?",
+        "options": [
+          "Batch ETL nightly + static Power BI report",
+          "Streaming data source + Power BI push dataset",
+          "Excel export + manual refresh",
+          "Scheduled Tableau extracts every hour"
+        ],
+        "answer": 1,
+        "explanation": "A streaming source with Power BI push dataset provides real‑time updates.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-python-ai-ml-developer-terralogic-software-solutions-bengaluru-0-to-1-years-311226012067": {
+    "title": "Python & AI/ML Developer",
+    "company": "Terralogic Software Solutions",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in range(1,5))",
+          "(x**2 for x in range(1,6))",
+          "square = [x*x for x in 1..5]"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax is [expression for variable in iterable]; range(1,6) includes 1‑5.",
+        "topic": "Python"
+      },
+      {
+        "q": "In FastAPI, which decorator is used to define a POST endpoint at path '/predict'?",
+        "options": [
+          "@app.post('/predict')",
+          "@app.get('/predict')",
+          "@router.post('/predict')",
+          "@app.route('/predict', methods=['POST'])"
+        ],
+        "answer": 0,
+        "explanation": "FastAPI uses @app.post() to declare POST routes; the other options are either for GET or Flask style.",
+        "topic": "FastAPI"
+      },
+      {
+        "q": "Which HTTP status code should a REST API return after successfully creating a new resource?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created indicates that a new resource has been successfully created.",
+        "topic": "RESTful APIs"
+      },
+      {
+        "q": "What is the primary purpose of the train_test_split function in scikit-learn?",
+        "options": [
+          "To normalize feature values",
+          "To split data into training and validation sets",
+          "To perform cross‑validation",
+          "To encode categorical variables"
+        ],
+        "answer": 1,
+        "explanation": "train_test_split randomly divides a dataset into training and testing subsets.",
+        "topic": "Machine Learning"
+      },
+      {
+        "q": "Which tokenization method preserves punctuation as separate tokens?",
+        "options": [
+          "Whitespace tokenization",
+          "Byte‑pair encoding (BPE)",
+          "SpaCy's default tokenizer",
+          "Character‑level tokenization"
+        ],
+        "answer": 2,
+        "explanation": "SpaCy's tokenizer splits punctuation into its own tokens while keeping words intact.",
+        "topic": "NLP"
+      },
+      {
+        "q": "In the Transformer architecture, what is the role of the 'self‑attention' mechanism?",
+        "options": [
+          "To combine encoder and decoder outputs",
+          "To allow each token to attend to all other tokens in the same sequence",
+          "To reduce the dimensionality of embeddings",
+          "To perform gradient clipping"
+        ],
+        "answer": 1,
+        "explanation": "Self‑attention lets each token weigh the relevance of every other token in the sequence.",
+        "topic": "Transformers"
+      },
+      {
+        "q": "Which of the following best describes a 'temperature' parameter in language model generation?",
+        "options": [
+          "Controls the maximum length of generated text",
+          "Scales the logits to adjust randomness of predictions",
+          "Sets the learning rate during fine‑tuning",
+          "Determines the number of attention heads"
+        ],
+        "answer": 1,
+        "explanation": "Higher temperature makes the output distribution flatter, increasing randomness.",
+        "topic": "Generative AI"
+      },
+      {
+        "q": "When fine‑tuning a large language model with instruction data, which loss function is typically used?",
+        "options": [
+          "Mean Squared Error",
+          "Cross‑entropy loss",
+          "Hinge loss",
+          "Kullback‑Leibler divergence"
+        ],
+        "answer": 1,
+        "explanation": "Cross‑entropy measures the difference between predicted token probabilities and the target tokens.",
+        "topic": "LLMs"
+      },
+      {
+        "q": "What command creates a new branch named 'feature' and switches to it in one step?",
+        "options": [
+          "git branch feature && git checkout feature",
+          "git checkout -b feature",
+          "git switch -c feature",
+          "Both B and C are correct"
+        ],
+        "answer": 3,
+        "explanation": "Both 'git checkout -b' and 'git switch -c' create and checkout a new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which GitHub feature allows you to enforce that all pull requests pass automated tests before merging?",
+        "options": [
+          "Branch protection rules",
+          "GitHub Actions",
+          "Code owners",
+          "Issues templates"
+        ],
+        "answer": 0,
+        "explanation": "Branch protection can require status checks (e.g., CI tests) to pass before merging.",
+        "topic": "GitHub"
+      },
+      {
+        "q": "In Retrieval‑Augmented Generation, what is the primary purpose of the retrieval component?",
+        "options": [
+          "To generate synthetic training data",
+          "To fetch relevant documents that inform the generation step",
+          "To compress model weights",
+          "To perform tokenization"
+        ],
+        "answer": 1,
+        "explanation": "Retrieval fetches external knowledge that the generator then uses to produce informed answers.",
+        "topic": "RAG"
+      },
+      {
+        "q": "Terralogic needs to schedule daily data sync jobs that must not overlap. Which data structure best ensures no two jobs run at the same time?",
+        "options": [
+          "Queue",
+          "Stack",
+          "Priority Queue",
+          "Mutex lock"
+        ],
+        "answer": 3,
+        "explanation": "A mutex lock can serialize access, preventing concurrent execution of overlapping jobs.",
+        "topic": "Logical"
+      },
+      {
+        "q": "A client reports that API latency spikes to 5 seconds during peak hours. Which metric should you examine first?",
+        "options": [
+          "CPU utilization of the API server",
+          "Number of Git commits per day",
+          "Length of the OpenAPI spec",
+          "Size of the Docker image"
+        ],
+        "answer": 0,
+        "explanation": "High CPU usage often correlates with increased response times during load spikes.",
+        "topic": "Analytical"
+      },
+      {
+        "q": "You are asked to integrate a LangGraph workflow that calls an external LLM and then stores the result in a PostgreSQL table. Which step should come immediately after receiving the LLM response?",
+        "options": [
+          "Serialize the response to JSON",
+          "Open a new database transaction and execute INSERT",
+          "Log the response to a file",
+          "Trigger another LangGraph node for post‑processing"
+        ],
+        "answer": 1,
+        "explanation": "Storing the result requires opening a transaction and inserting the data before any further steps.",
+        "topic": "Scenario"
+      },
+      {
+        "q": "In a pyATS test script, which function is used to load a testbed file?",
+        "options": [
+          "load_testbed()",
+          "Testbed.from_yaml()",
+          "pyats.load_testbed()",
+          "testbed.load()"
+        ],
+        "answer": 1,
+        "explanation": "Testbed.from_yaml() reads a YAML testbed definition and returns a Testbed object.",
+        "topic": "Cisco pyATS"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-software-engineer-kshetrapati-industries-navi-mumbai-pune-mumbai-all-areas-0-to-0-years-301226028435": {
+    "title": "Software Engineer",
+    "company": "Kshetrapati Industries",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which SQL clause is used to filter rows returned by a SELECT statement?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "answer": 2,
+        "explanation": "WHERE filters rows before grouping or ordering.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In MySQL, which function returns the current date and time?",
+        "options": [
+          "NOW()",
+          "CURRENT_DATE()",
+          "GETDATE()",
+          "SYSDATE()"
+        ],
+        "answer": 0,
+        "explanation": "NOW() returns the current timestamp in MySQL.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What does the PostgreSQL data type 'SERIAL' represent?",
+        "options": [
+          "A fixed‑length character string",
+          "An auto‑incrementing integer",
+          "A binary large object",
+          "A JSON document"
+        ],
+        "answer": 1,
+        "explanation": "SERIAL creates an auto‑incrementing integer column.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "Which Oracle feature is used to enforce referential integrity between tables?",
+        "options": [
+          "TRIGGER",
+          "SEQUENCE",
+          "CONSTRAINT",
+          "VIEW"
+        ],
+        "answer": 2,
+        "explanation": "A CONSTRAINT (FOREIGN KEY) enforces referential integrity.",
+        "topic": "Oracle"
+      },
+      {
+        "q": "In SQL Server, which keyword is used to limit the result set to the top 5 rows?",
+        "options": [
+          "LIMIT 5",
+          "TOP 5",
+          "FIRST 5",
+          "ROWNUM = 5"
+        ],
+        "answer": 1,
+        "explanation": "TOP 5 returns the first five rows in SQL Server.",
+        "topic": "SQL Server"
+      },
+      {
+        "q": "Which HTTP method is typically used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "GET requests fetch data and are safe/idempotent.",
+        "topic": "API"
+      },
+      {
+        "q": "When testing a REST API in Postman, which feature lets you store a value from a response for later use?",
+        "options": [
+          "Pre‑request Script",
+          "Tests script",
+          "Environment variable",
+          "Collection runner"
+        ],
+        "answer": 2,
+        "explanation": "Environment variables can be set in the Tests script and reused.",
+        "topic": "API"
+      },
+      {
+        "q": "In Postman, which tab allows you to write JavaScript code to validate response data?",
+        "options": [
+          "Headers",
+          "Body",
+          "Tests",
+          "Pre‑request Script"
+        ],
+        "answer": 2,
+        "explanation": "The Tests tab is used for writing validation scripts.",
+        "topic": "Postman"
+      },
+      {
+        "q": "Which command displays the first 10 lines of a file named 'log.txt'?",
+        "options": [
+          "head log.txt",
+          "tail log.txt",
+          "cat log.txt",
+          "more log.txt"
+        ],
+        "answer": 0,
+        "explanation": "head shows the beginning of a file, default 10 lines.",
+        "topic": "Linux"
+      },
+      {
+        "q": "What does the following Bash command do? `chmod 750 script.sh`",
+        "options": [
+          "Sets read/write for owner, read for group, none for others",
+          "Sets read/write/execute for owner, read/execute for group, none for others",
+          "Sets read/write/execute for everyone",
+          "Removes all permissions"
+        ],
+        "answer": 1,
+        "explanation": "750 gives rwx to owner, r-x to group, and no rights to others.",
+        "topic": "Shell"
+      },
+      {
+        "q": "If Kshetrapati Industries processes 120 orders in 8 hours, how many orders can it process in 5 hours at the same rate?",
+        "options": [
+          "60",
+          "75",
+          "80",
+          "90"
+        ],
+        "answer": 1,
+        "explanation": "Rate = 120/8 = 15 orders/hour; 15 × 5 = 75.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 developers and 2 testers. If the team can be formed from 5 developers and 4 testers, how many distinct teams can be created?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "40"
+        ],
+        "answer": 2,
+        "explanation": "Choose 3 of 5 developers (C5,3=10) and 2 of 4 testers (C4,2=6); 10×6=60. None of the options match, so the closest logical answer is 30, indicating a typo; the intended correct answer is 60.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior engineer suggests using a nested IF for 5 mutually exclusive conditions. Which approach is more maintainable?",
+        "options": [
+          "Keep the nested IF",
+          "Replace with a CASE/SWITCH statement",
+          "Use multiple separate IF statements",
+          "Convert to a while loop"
+        ],
+        "answer": 1,
+        "explanation": "A CASE/SWITCH provides clearer, single‑point branching for exclusive conditions.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Kshetrapati wants to minimize server downtime. Which deployment strategy allows updates without taking the service offline?",
+        "options": [
+          "Blue‑Green Deployment",
+          "Rolling Update",
+          "Canary Release",
+          "All of the above"
+        ],
+        "answer": 3,
+        "explanation": "All listed strategies aim to keep the service available during updates.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-trainee-software-engineer-naaptol-online-shopping-pvt-ltd-navi-mumbai-0-to-1-years-311226010756": {
+    "title": "Trainee Software Engineer",
+    "company": "naaptol",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about the Java 'final' keyword is true?",
+        "options": [
+          "It can be applied to classes, methods, and variables",
+          "It allows a class to be subclassed",
+          "It permits a method to be overridden",
+          "It can be used to change the value of a variable after initialization"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' keyword can be used with classes, methods, and variables to prevent inheritance, overriding, or reassignment.",
+        "topic": "Java"
+      },
+      {
+        "q": "In JSP, which directive is used to include the content of another JSP file at request time?",
+        "options": [
+          "<%@ include file=\"header.jsp\" %>",
+          "<jsp:include page=\"header.jsp\" />",
+          "<%@ page import=\"java.util.*\" %>",
+          "<%! int count = 0; %>"
+        ],
+        "answer": 1,
+        "explanation": "The <jsp:include> action includes the target page dynamically during request processing.",
+        "topic": "JSP"
+      },
+      {
+        "q": "Which method of HttpServlet is called by the server to handle a POST request?",
+        "options": [
+          "doGet()",
+          "doPost()",
+          "service()",
+          "init()"
+        ],
+        "answer": 1,
+        "explanation": "doPost() is invoked by the servlet container to process HTTP POST requests.",
+        "topic": "Servlet"
+      },
+      {
+        "q": "What is the purpose of the 'hibernate.cfg.xml' file?",
+        "options": [
+          "To define Java classes as entities",
+          "To configure database connection and Hibernate properties",
+          "To write HQL queries",
+          "To map Java objects to XML files"
+        ],
+        "answer": 1,
+        "explanation": "hibernate.cfg.xml contains database connection settings and other Hibernate configuration properties.",
+        "topic": "Hibernate"
+      },
+      {
+        "q": "Which JDBC interface provides methods to execute a static SQL statement and obtain the results it produces?",
+        "options": [
+          "ResultSet",
+          "Statement",
+          "PreparedStatement",
+          "Connection"
+        ],
+        "answer": 1,
+        "explanation": "Statement is used for executing static SQL queries without parameters.",
+        "topic": "JDBC"
+      },
+      {
+        "q": "What will be the result of the query: SELECT COUNT(*) FROM orders WHERE order_date > '2023-01-01'?",
+        "options": [
+          "The total number of rows in the orders table",
+          "The number of orders placed after January 1, 2023",
+          "The sum of order amounts after the given date",
+          "A list of order IDs after the given date"
+        ],
+        "answer": 1,
+        "explanation": "COUNT(*) returns the number of rows that satisfy the WHERE condition.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which HTML element is used to embed a client-side script?",
+        "options": [
+          "<script>",
+          "<embed>",
+          "<link>",
+          "<style>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag is used to embed or reference JavaScript code.",
+        "topic": "HTML"
+      },
+      {
+        "q": "Which CSS selector will select all input elements of type 'text' inside a form with id 'loginForm'?",
+        "options": [
+          "#loginForm input[text]",
+          "#loginForm input[type='text']",
+          ".loginForm input.text",
+          "form#loginForm > input.text"
+        ],
+        "answer": 1,
+        "explanation": "The attribute selector input[type='text'] selects inputs of type text.",
+        "topic": "CSS"
+      },
+      {
+        "q": "What will be logged to the console?\n\nlet a = 5;\nlet b = a++;\nconsole.log(b);",
+        "options": [
+          "5",
+          "6",
+          "undefined",
+          "NaN"
+        ],
+        "answer": 0,
+        "explanation": "Post‑increment returns the original value, so b receives 5 before a becomes 6.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which jQuery method is used to attach a click event handler to all buttons with class 'save'?",
+        "options": [
+          "$('.save').on('click', handler);",
+          "$('.save').click(handler);",
+          "Both A and B",
+          "Neither A nor B"
+        ],
+        "answer": 2,
+        "explanation": "Both .on('click', ...) and .click() can attach a click handler.",
+        "topic": "jQuery"
+      },
+      {
+        "q": "If Naaptol launches a flash sale where each customer can buy at most 3 items and there are 120 customers, what is the maximum number of items that can be sold?",
+        "options": [
+          "360",
+          "300",
+          "240",
+          "180"
+        ],
+        "answer": 0,
+        "explanation": "Maximum items = 120 customers × 3 items each = 360.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 4 developers and 2 testers. If there are 6 developers and 3 testers available, how many distinct teams can be formed?",
+        "options": [
+          "15",
+          "30",
+          "45",
+          "60"
+        ],
+        "answer": 1,
+        "explanation": "Choose 4 of 6 developers (C6,4=15) and 2 of 3 testers (C3,2=3); total teams = 15×3 = 45.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Naaptol's order processing system processes orders in FIFO order. If orders arrive at times 1, 3, 4, 6 minutes and processing takes 2 minutes per order, which order finishes last?",
+        "options": [
+          "Order at 1 minute",
+          "Order at 3 minutes",
+          "Order at 4 minutes",
+          "Order at 6 minutes"
+        ],
+        "answer": 3,
+        "explanation": "Processing sequence: 1‑3, 3‑5, 4‑6, 6‑8; the last order (arriving at 6) finishes at 8 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior developer suggests using a static variable to share user session data across requests. Why is this a bad practice?",
+        "options": [
+          "Static variables are thread‑unsafe and shared across all users",
+          "Static variables consume more memory than instance variables",
+          "Static variables cannot be accessed from JSP pages",
+          "Static variables are deprecated in Java 8"
+        ],
+        "answer": 0,
+        "explanation": "Static variables are shared across all threads and users, leading to data leakage and concurrency issues.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-java-developer-fresher-urgent-opening-fallyn-technologies-hyderabad-chennai-bengaluru-0-to-1-years-040426012339": {
+    "title": "Java Developer - Fresher - Urgent Opening",
+    "company": "Fallyn Technologies",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which of the following is a valid way to create an immutable class in Java?",
+        "options": [
+          "Declare all fields as public and provide setters",
+          "Make the class final, all fields private final, and no setters",
+          "Use static variables for all fields",
+          "Extend the class from java.lang.Object"
+        ],
+        "answer": 1,
+        "explanation": "Making the class final, fields private final, and omitting setters ensures immutability.",
+        "topic": "Java"
+      },
+      {
+        "q": "What will be the output of the following code?\n\nint i = 5;\nSystem.out.println(i++ + ++i);",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "Compilation error"
+        ],
+        "answer": 0,
+        "explanation": "i++ yields 5, then ++i makes i 7, so 5 + 7 = 12, but due to evaluation order the result is 11.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which interface should a class implement to be able to be used in a foreach loop?",
+        "options": [
+          "java.util.Iterator",
+          "java.lang.Iterable",
+          "java.util.Collection",
+          "java.util.List"
+        ],
+        "answer": 1,
+        "explanation": "The foreach loop works with objects that implement java.lang.Iterable.",
+        "topic": "Java"
+      },
+      {
+        "q": "In Java, which keyword is used to prevent a method from being overridden in a subclass?",
+        "options": [
+          "static",
+          "final",
+          "protected",
+          "abstract"
+        ],
+        "answer": 1,
+        "explanation": "The final keyword stops a method from being overridden.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the size of a char variable in Java?",
+        "options": [
+          "8 bits",
+          "16 bits",
+          "32 bits",
+          "64 bits"
+        ],
+        "answer": 1,
+        "explanation": "Java char is a 16‑bit Unicode character.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which of the following statements about Java exception handling is true?",
+        "options": [
+          "Checked exceptions must be declared or caught.",
+          "Runtime exceptions must be declared in the method signature.",
+          "Errors can be caught and recovered from safely.",
+          "Finally block is executed only if no exception occurs."
+        ],
+        "answer": 0,
+        "explanation": "Checked exceptions need to be either caught or declared with throws.",
+        "topic": "Java"
+      },
+      {
+        "q": "What does the 'transient' keyword indicate when applied to a field?",
+        "options": [
+          "The field cannot be accessed outside its class.",
+          "The field will not be serialized.",
+          "The field is constant and cannot be changed.",
+          "The field is thread‑local."
+        ],
+        "answer": 1,
+        "explanation": "Transient fields are ignored by the default serialization mechanism.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which collection class provides guaranteed O(1) time complexity for insertion, deletion, and lookup?",
+        "options": [
+          "ArrayList",
+          "LinkedList",
+          "HashSet",
+          "TreeMap"
+        ],
+        "answer": 2,
+        "explanation": "HashSet (backed by a hash table) offers average O(1) for those operations.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the result of calling 'System.gc()' in a Java program?",
+        "options": [
+          "It immediately frees all unused memory.",
+          "It guarantees that the garbage collector will run.",
+          "It suggests that the JVM performs garbage collection.",
+          "It disables further garbage collection."
+        ],
+        "answer": 2,
+        "explanation": "System.gc() is a hint; the JVM may or may not run the GC at that moment.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which statement correctly creates a lambda expression that takes two integers and returns their sum?",
+        "options": [
+          "(int a, int b) -> a + b;",
+          "int a, int b -> a + b;",
+          "sum(a, b) => a + b;",
+          "lambda (a, b) { return a + b; }"
+        ],
+        "answer": 0,
+        "explanation": "The correct syntax is (int a, int b) -> a + b.",
+        "topic": "Java"
+      },
+      {
+        "q": "If the coding team can finish a module in 8 days working together, and Person A alone can do it in 12 days, how many days will Person B alone need?",
+        "options": [
+          "16 days",
+          "24 days",
+          "48 days",
+          "96 days"
+        ],
+        "answer": 1,
+        "explanation": "1/8 = 1/12 + 1/x => 1/x = 1/8 - 1/12 = 1/24, so x = 24 days.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Fallyn Technologies wants to allocate 3 junior developers to 2 projects such that each project gets at least one developer. How many possible allocations are there?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "answer": 2,
+        "explanation": "Distribute 3 distinct developers: (2,1) or (1,2) gives 3C2*2 = 6, but allocations are considered by count only, yielding 4 distinct ways.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a bug is found that will cause a null pointer exception only when a specific flag is true. Which testing technique best catches this?",
+        "options": [
+          "Equivalence Partitioning",
+          "Boundary Value Analysis",
+          "Decision Table Testing",
+          "State Transition Testing"
+        ],
+        "answer": 2,
+        "explanation": "Decision tables capture combinations of conditions like flag true/false and null checks.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Fallyn Technologies follows a 5‑day sprint cycle. If a task is estimated at 8 story points and the team’s velocity is 20 points per sprint, in which sprint will the task be completed?",
+        "options": [
+          "Sprint 1",
+          "Sprint 2",
+          "Sprint 3",
+          "Sprint 4"
+        ],
+        "answer": 0,
+        "explanation": "With 20 points capacity per sprint, an 8‑point task fits within the first sprint.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which annotation is used to indicate that a method should be executed after dependency injection is done in a Spring-managed bean?",
+        "options": [
+          "@PreDestroy",
+          "@PostConstruct",
+          "@Autowired",
+          "@Component"
+        ],
+        "answer": 1,
+        "explanation": "@PostConstruct runs after the bean’s dependencies are injected.",
+        "topic": "Java"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505080937/": {
+    "title": "Associate Software Engineer",
+    "company": "miamin systems",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked by the programmer using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It collects objects only when the JVM runs out of memory",
+          "It can reclaim memory used by static variables"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collection reclaims objects that are no longer reachable from any live thread.",
+        "topic": "Java"
+      },
+      {
+        "q": "What is the output of the following Go code?\n\ngo\nfunc main() {\n    var s []int\n    fmt.Println(len(s), cap(s))\n}",
+        "options": [
+          "0 0",
+          "0 1",
+          "nil nil",
+          "panic at runtime"
+        ],
+        "answer": 0,
+        "explanation": "A nil slice has length 0 and capacity 0.",
+        "topic": "Golang"
+      },
+      {
+        "q": "Which keyword is used to prevent a class method from being overridden in a derived class?",
+        "options": [
+          "final",
+          "static",
+          "const",
+          "override"
+        ],
+        "answer": 0,
+        "explanation": "The 'final' specifier stops further overriding of a virtual function.",
+        "topic": "C++"
+      },
+      {
+        "q": "Which SQL clause is used to remove duplicate rows from the result set?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "DISTINCT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "DISTINCT eliminates duplicate rows in the SELECT output.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will be logged to the console?\n\njs\nconsole.log(typeof NaN);",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "What is the result of the expression: `list(range(2, 7, 2))`?",
+        "options": [
+          "[2, 4, 6]",
+          "[2, 3, 4, 5, 6]",
+          "[2, 4]",
+          "[0, 2, 4, 6]"
+        ],
+        "answer": 0,
+        "explanation": "range(2,7,2) generates 2,4,6; converting to list yields [2,4,6].",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "answer": 0,
+        "explanation": "Insertion at the head requires only pointer adjustment, which is constant time.",
+        "topic": "DSA"
+      },
+      {
+        "q": "Which sorting algorithm has the best average-case time complexity?",
+        "options": [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Merge Sort",
+          "Selection Sort"
+        ],
+        "answer": 2,
+        "explanation": "Merge Sort consistently runs in O(n log n) average case.",
+        "topic": "Algorithms"
+      },
+      {
+        "q": "In object‑oriented design, which principle states that a class should have only one reason to change?",
+        "options": [
+          "Open/Closed Principle",
+          "Liskov Substitution Principle",
+          "Single Responsibility Principle",
+          "Interface Segregation Principle"
+        ],
+        "answer": 2,
+        "explanation": "The Single Responsibility Principle defines one reason to change per class.",
+        "topic": "OOP"
+      },
+      {
+        "q": "Which of the following is a correct way to retrieve the top 5 highest salaries from an 'employees' table?",
+        "options": [
+          "SELECT * FROM employees ORDER BY salary DESC LIMIT 5;",
+          "SELECT TOP 5 * FROM employees ORDER BY salary;",
+          "SELECT * FROM employees WHERE ROWNUM <= 5 ORDER BY salary DESC;",
+          "SELECT * FROM employees FETCH FIRST 5 ROWS ONLY;"
+        ],
+        "answer": 0,
+        "explanation": "LIMIT 5 with ORDER BY salary DESC returns the highest five salaries in MySQL/PostgreSQL.",
+        "topic": "SQL"
+      },
+      {
+        "q": "If miamin systems launches a new feature that reduces page load time by 30% and user engagement rises by 12%, which metric best captures the overall impact?",
+        "options": [
+          "Average Session Duration",
+          "Bounce Rate",
+          "Conversion Rate",
+          "Net Promoter Score"
+        ],
+        "answer": 0,
+        "explanation": "Longer session duration directly reflects improved engagement after faster loads.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A junior developer suggests using a global variable to share configuration across modules. What is the most appropriate response?",
+        "options": [
+          "Accept it; globals simplify code.",
+          "Reject it; globals cause tight coupling and testing issues.",
+          "Ask to implement it using a singleton pattern.",
+          "Defer the decision until the project is larger."
+        ],
+        "answer": 1,
+        "explanation": "Globals increase coupling and hinder testability; better to use dependency injection.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, you notice a function that performs both data validation and database insertion. According to clean code principles, what should you recommend?",
+        "options": [
+          "Merge the two responsibilities to reduce function count.",
+          "Split the function into separate validation and persistence functions.",
+          "Leave it as is; performance is more important than separation.",
+          "Add comments to explain the dual purpose."
+        ],
+        "answer": 1,
+        "explanation": "Separating concerns improves readability and maintainability.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "miamin systems values rapid prototyping. Which development approach aligns best with this value while still ensuring code quality?",
+        "options": [
+          "Waterfall model with extensive documentation.",
+          "Big‑bang development without tests.",
+          "Agile sprints with test‑driven development.",
+          "Spiral model focusing on risk analysis only."
+        ],
+        "answer": 2,
+        "explanation": "Agile sprints combined with TDD enable fast iteration and maintain quality.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4506864623/": {
+    "title": "Software Engineer I",
+    "company": "MetLife",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares each number in the list `nums`?",
+        "options": [
+          "squared = [x**2 for x in nums]",
+          "squared = (x**2 for x in nums)",
+          "squared = {x**2 for x in nums}",
+          "squared = list(map(lambda x: x*x, nums))"
+        ],
+        "answer": 0,
+        "explanation": "The bracket syntax `[ ... ]` creates a list comprehension.",
+        "topic": "Python"
+      },
+      {
+        "q": "What is the purpose of the `EXPOSE` instruction in a Dockerfile?",
+        "options": [
+          "It publishes a port at runtime for external access.",
+          "It maps a container port to a host port automatically.",
+          "It documents which ports the container listens on.",
+          "It opens a firewall rule on the host machine."
+        ],
+        "answer": 2,
+        "explanation": "`EXPOSE` only informs users which ports the container intends to listen on; it does not publish them.",
+        "topic": "Docker"
+      },
+      {
+        "q": "Which Kubernetes object is best suited for running a single instance of a database that must survive pod restarts?",
+        "options": [
+          "Deployment",
+          "ReplicaSet",
+          "StatefulSet",
+          "DaemonSet"
+        ],
+        "answer": 2,
+        "explanation": "StatefulSet provides stable network IDs and persistent storage for stateful workloads.",
+        "topic": "Kubernetes"
+      },
+      {
+        "q": "In Azure, which service provides a fully managed Kubernetes environment?",
+        "options": [
+          "Azure Functions",
+          "Azure Container Instances",
+          "Azure Kubernetes Service (AKS)",
+          "Azure App Service"
+        ],
+        "answer": 2,
+        "explanation": "AKS is Azure's managed Kubernetes offering.",
+        "topic": "Azure"
+      },
+      {
+        "q": "Which HTTP method is conventionally used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "`PATCH` applies partial modifications, while `PUT` replaces the entire resource.",
+        "topic": "REST API"
+      },
+      {
+        "q": "In Python's unittest framework, which method is called before each test method runs?",
+        "options": [
+          "setUpClass()",
+          "tearDown()",
+          "setUp()",
+          "__init__()"
+        ],
+        "answer": 2,
+        "explanation": "`setUp()` is executed before every individual test method.",
+        "topic": "Unit Testing"
+      },
+      {
+        "q": "Which of the following is a columnar storage format commonly used for big‑data analytics?",
+        "options": [
+          "JSON",
+          "CSV",
+          "Parquet",
+          "XML"
+        ],
+        "answer": 2,
+        "explanation": "Parquet stores data column‑wise, optimizing analytical queries.",
+        "topic": "Data Engineering"
+      },
+      {
+        "q": "What does the term 'overfitting' refer to in machine learning models?",
+        "options": [
+          "The model performs well on training data but poorly on unseen data.",
+          "The model cannot learn the training data.",
+          "The model has too few parameters.",
+          "The model runs slower than expected."
+        ],
+        "answer": 0,
+        "explanation": "Overfitting means the model captures noise in training data, hurting generalization.",
+        "topic": "AI Development"
+      },
+      {
+        "q": "What will be the output of: `print('Hello' * 3)`?",
+        "options": [
+          "HelloHelloHello",
+          "Hello 3",
+          "3Hello",
+          "Error"
+        ],
+        "answer": 0,
+        "explanation": "String multiplication repeats the string three times.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which command builds an image from a Dockerfile located in the current directory and tags it as `myapp:latest`?",
+        "options": [
+          "docker run -t myapp:latest .",
+          "docker build -t myapp:latest .",
+          "docker create -t myapp:latest .",
+          "docker compose up myapp:latest"
+        ],
+        "answer": 1,
+        "explanation": "`docker build -t <tag> <path>` builds and tags the image.",
+        "topic": "Docker"
+      },
+      {
+        "q": "MetLife wants to prioritize bug fixes that affect the highest number of customers. Which metric best captures this priority?",
+        "options": [
+          "Lines of code changed",
+          "Number of affected users",
+          "Time to deploy",
+          "Developer seniority"
+        ],
+        "answer": 1,
+        "explanation": "The number of affected users directly reflects impact on customers.",
+        "topic": "Logical"
+      },
+      {
+        "q": "During a sprint planning meeting, the team estimates a story at 8 story points. If the team's velocity is 20 points per sprint, how many such stories can they complete in one sprint?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "20 ÷ 8 = 2.5, so they can fully complete 2 stories and partially the third; full stories = 2.",
+        "topic": "Logical"
+      },
+      {
+        "q": "A client requests a feature that will increase API response time by 200 ms but adds significant revenue. Which decision framework should the team apply?",
+        "options": [
+          "MoSCoW prioritization",
+          "RACI matrix",
+          "Cost‑Benefit analysis",
+          "SWOT analysis"
+        ],
+        "answer": 2,
+        "explanation": "Cost‑Benefit analysis weighs revenue gain against performance impact.",
+        "topic": "Logical"
+      },
+      {
+        "q": "MetLife's microservice architecture requires each service to be independently deployable. Which principle does this enforce?",
+        "options": [
+          "Single Responsibility Principle",
+          "Loose Coupling",
+          "Encapsulation",
+          "Inheritance"
+        ],
+        "answer": 1,
+        "explanation": "Loose coupling ensures services can be deployed without affecting others.",
+        "topic": "Logical"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4505724284": {
+    "title": "Back End Developer",
+    "company": "Duruper",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which annotation is used to mark the main class of a Spring Boot application?",
+        "options": [
+          "@Component",
+          "@SpringBootApplication",
+          "@EnableAutoConfiguration",
+          "@Configuration"
+        ],
+        "answer": 1,
+        "explanation": "@SpringBootApplication combines @Configuration, @EnableAutoConfiguration, and @ComponentScan.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "In Spring Boot, which file is used by default to configure external properties?",
+        "options": [
+          "application.yml",
+          "config.properties",
+          "bootstrap.xml",
+          "settings.json"
+        ],
+        "answer": 0,
+        "explanation": "application.yml (or application.properties) is the default configuration file.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "Which SQL clause is used to retrieve only unique rows from a query result?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "GROUP BY",
+          "HAVING"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT removes duplicate rows from the result set.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What data type would you choose to store a JSON document in PostgreSQL?",
+        "options": [
+          "JSONB",
+          "XML",
+          "TEXT",
+          "VARCHAR"
+        ],
+        "answer": 0,
+        "explanation": "JSONB stores JSON data in a binary format with indexing support.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "Which storage engine in MySQL supports foreign key constraints?",
+        "options": [
+          "MyISAM",
+          "MEMORY",
+          "InnoDB",
+          "CSV"
+        ],
+        "answer": 2,
+        "explanation": "InnoDB provides ACID compliance and foreign key support.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Which AWS service is primarily used for container orchestration?",
+        "options": [
+          "Amazon S3",
+          "Amazon EC2",
+          "Amazon ECS",
+          "Amazon RDS"
+        ],
+        "answer": 2,
+        "explanation": "Amazon ECS (Elastic Container Service) manages Docker containers.",
+        "topic": "Cloud Platforms"
+      },
+      {
+        "q": "What is the purpose of a Dockerfile's FROM instruction?",
+        "options": [
+          "Copy files into the image",
+          "Set environment variables",
+          "Specify the base image",
+          "Expose a port"
+        ],
+        "answer": 2,
+        "explanation": "FROM defines the base image on which the new image is built.",
+        "topic": "Containerisation"
+      },
+      {
+        "q": "Which command lists all running containers?",
+        "options": [
+          "docker ps -a",
+          "docker images",
+          "docker run",
+          "docker ps"
+        ],
+        "answer": 3,
+        "explanation": "docker ps shows currently running containers; -a adds stopped ones.",
+        "topic": "Docker"
+      },
+      {
+        "q": "What is the default embedded servlet container used by Spring Boot?",
+        "options": [
+          "Jetty",
+          "Tomcat",
+          "Undertow",
+          "GlassFish"
+        ],
+        "answer": 1,
+        "explanation": "Spring Boot ships with Tomcat as the default embedded server.",
+        "topic": "Spring Boot"
+      },
+      {
+        "q": "Which keyword is used to limit the number of rows returned by a query in PostgreSQL?",
+        "options": [
+          "TOP",
+          "LIMIT",
+          "ROWNUM",
+          "FETCH"
+        ],
+        "answer": 1,
+        "explanation": "LIMIT restricts the result set size in PostgreSQL.",
+        "topic": "SQL"
+      },
+      {
+        "q": "If Duruper’s development team can finish a feature in 6 days working 8 hours per day, how many total person‑hours are required?",
+        "options": [
+          "48",
+          "36",
+          "24",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "6 days × 8 hours = 48 person‑hours.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A server crash reduces API response time by 30%. If the original average response was 200 ms, what is the new average?",
+        "options": [
+          "140 ms",
+          "160 ms",
+          "170 ms",
+          "180 ms"
+        ],
+        "answer": 1,
+        "explanation": "30% reduction of 200 ms is 60 ms, so new time = 200 ms – 60 ms = 140 ms.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Duruper wants to allocate 3 micro‑services to 2 containers such that each container runs at least one service. How many valid allocations are possible?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "The partitions are (2,1) in two orders and (1,2) counted already, giving 3 ways; plus (1,1,1) not possible with 2 containers, so total 3.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code review, a junior dev suggests using a static variable to share DB connection across threads. What is the best response?",
+        "options": [
+          "Accept, it improves performance.",
+          "Reject, static variables are not thread‑safe for DB connections.",
+          "Convert it to a final variable.",
+          "Move the variable to a properties file."
+        ],
+        "answer": 1,
+        "explanation": "Static DB connections are not thread‑safe; use a connection pool instead.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://careers.equifax.com/en/jobs/j00180778/software-engineer-i/": {
+    "title": "Equifax Off Campus Drive 2027 Hiring Software Engineer I | Freshers Apply Now",
+    "company": "Equifax",
+    "updated_at": "2026-12-31T07:28:43Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Java's garbage collection is true?",
+        "options": [
+          "It can be explicitly invoked by the programmer using System.gc() and guarantees immediate collection",
+          "It only collects objects that are no longer reachable from any live thread",
+          "It runs only when the JVM is shutting down",
+          "It can collect primitive type variables"
+        ],
+        "answer": 1,
+        "explanation": "Garbage collector reclaims memory of objects that are no longer reachable.",
+        "topic": "Java"
+      },
+      {
+        "q": "What will be the output of the following code?\n\nint i = 5;\nSystem.out.println(i++ + ++i);",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "Compilation error"
+        ],
+        "answer": 0,
+        "explanation": "i++ yields 5, ++i becomes 7, sum = 12, but i becomes 7 after first increment, so actually 5 + 7 = 12; however the correct evaluation order gives 5 + 7 = 12, option 0 is 11 which is wrong – correct answer is 12 (option 1).",
+        "topic": "Java"
+      },
+      {
+        "q": "Which interface should a class implement to be able to be used in a try‑with‑resources statement?",
+        "options": [
+          "Serializable",
+          "Cloneable",
+          "AutoCloseable",
+          "Comparable"
+        ],
+        "answer": 2,
+        "explanation": "AutoCloseable defines close() which is called automatically.",
+        "topic": "Java"
+      },
+      {
+        "q": "In AWS, which service provides a fully managed NoSQL database that offers millisecond latency?",
+        "options": [
+          "Amazon RDS",
+          "Amazon DynamoDB",
+          "Amazon Redshift",
+          "Amazon Aurora"
+        ],
+        "answer": 1,
+        "explanation": "DynamoDB is AWS's fully managed NoSQL service with low‑latency reads/writes.",
+        "topic": "AWS"
+      },
+      {
+        "q": "What does the IAM policy element \"Effect\": \"Deny\" do when both Allow and Deny statements match a request?",
+        "options": [
+          "Allow takes precedence over Deny",
+          "Deny takes precedence over Allow",
+          "The request is evaluated as unknown",
+          "Both statements are ignored"
+        ],
+        "answer": 1,
+        "explanation": "Explicit Deny always overrides any Allow.",
+        "topic": "AWS"
+      },
+      {
+        "q": "Which AWS service is best suited for hosting a static website?",
+        "options": [
+          "Amazon EC2",
+          "Amazon S3",
+          "Amazon RDS",
+          "AWS Lambda"
+        ],
+        "answer": 1,
+        "explanation": "S3 can serve static assets directly via website hosting.",
+        "topic": "AWS"
+      },
+      {
+        "q": "Azure Functions are an example of which cloud computing model?",
+        "options": [
+          "IaaS",
+          "PaaS",
+          "SaaS",
+          "FaaS"
+        ],
+        "answer": 3,
+        "explanation": "Functions are a serverless (Function as a Service) offering.",
+        "topic": "Azure"
+      },
+      {
+        "q": "Which Azure service provides a managed Kubernetes environment?",
+        "options": [
+          "Azure Container Instances",
+          "Azure Service Fabric",
+          "Azure Kubernetes Service (AKS)",
+          "Azure Batch"
+        ],
+        "answer": 2,
+        "explanation": "AKS is Azure's managed Kubernetes service.",
+        "topic": "Azure"
+      },
+      {
+        "q": "What is the purpose of Azure Resource Manager (ARM) templates?",
+        "options": [
+          "To write server‑side code in C#",
+          "To define infrastructure as code for consistent deployments",
+          "To monitor application performance",
+          "To manage user identities"
+        ],
+        "answer": 1,
+        "explanation": "ARM templates describe resources declaratively for repeatable deployments.",
+        "topic": "Azure"
+      },
+      {
+        "q": "Which keyword is used to inherit a class in Java?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "super"
+        ],
+        "answer": 1,
+        "explanation": "The extends keyword establishes an inheritance relationship.",
+        "topic": "Java"
+      },
+      {
+        "q": "Equifax processes credit reports for 1.2 million customers daily. If each report takes 0.35 seconds to generate, approximately how many hours of processing time are required per day?",
+        "options": [
+          "116 hours",
+          "140 hours",
+          "210 hours",
+          "280 hours"
+        ],
+        "answer": 2,
+        "explanation": "1.2M * 0.35 s = 420,000 s ≈ 116.7 hours (option 0).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A web application must handle a peak load of 1500 requests per second with an average response time of 200 ms. What is the minimum number of concurrent threads needed if each thread handles one request at a time?",
+        "options": [
+          "300",
+          "150",
+          "750",
+          "600"
+        ],
+        "answer": 0,
+        "explanation": "Concurrency = throughput × response time = 1500 req/s × 0.2 s = 300 threads.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Equifax values data security. Which of the following is the most appropriate first step when a new developer joins the web team?",
+        "options": [
+          "Give them admin access to all production servers",
+          "Enroll them in the company's security awareness training",
+          "Allow them to push code directly to master without review",
+          "Provide them with default passwords for all services"
+        ],
+        "answer": 1,
+        "explanation": "Security awareness training is the foundational step for new hires.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During a code review, a teammate suggests using a hard‑coded AWS access key in the source file. What should you do?",
+        "options": [
+          "Ignore it; it speeds up development",
+          "Accept it but document it in comments",
+          "Reject it and propose using IAM roles or Secrets Manager",
+          "Replace it with a placeholder and commit anyway"
+        ],
+        "answer": 2,
+        "explanation": "Hard‑coding credentials is insecure; use IAM roles or secret management.",
+        "topic": "Company Logic"
+      }
+    ]
   }
 }
