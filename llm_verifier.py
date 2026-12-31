@@ -126,9 +126,16 @@ class RotatingLLM:
             return max(2.0, min(120.0, val + 0.5))
         return default_s
 
-    def _get_client(self, provider: str, api_key: str, base_url: str, model: str, max_tokens: int, model_kwargs: Dict[str, Any], default_headers: Optional[Dict[str, str]] = None) -> Any:
+    def _get_client(self, provider: str, api_key: str, base_url: str, model: str, max_tokens: int, model_kwargs: Dict[str, Any], default_headers: Optional[Dict[str, str]] = None, extra_body: Optional[Dict[str, Any]] = None) -> Any:
         from langchain_openai import ChatOpenAI
-        cache_key = (provider, api_key, model, max_tokens, tuple(sorted((k, str(v)) for k, v in model_kwargs.items())))
+        cache_key = (
+            provider,
+            api_key,
+            model,
+            max_tokens,
+            tuple(sorted((k, str(v)) for k, v in model_kwargs.items())),
+            tuple(sorted((k, str(v)) for k, v in (extra_body or {}).items())),
+        )
         with self._lock:
             client = self._client_cache.get(cache_key)
             if client is None:
@@ -148,6 +155,8 @@ class RotatingLLM:
                     kwargs["reasoning_effort"] = reasoning_effort
                 if default_headers:
                     kwargs["default_headers"] = default_headers
+                if extra_body:
+                    kwargs["extra_body"] = extra_body
                 client = ChatOpenAI(**kwargs)
                 self._client_cache[cache_key] = client
             return client
@@ -178,8 +187,31 @@ class RotatingLLM:
         def _extract_text(resp: Any) -> str:
             content = getattr(resp, "content", resp)
             if isinstance(content, (list, tuple)):
-                content = " ".join(str(p) for p in content)
+                parts = []
+                for p in content:
+                    if isinstance(p, dict):
+                        text = p.get("text")
+                        if text is not None and p.get("type") in (None, "text"):
+                            parts.append(str(text))
+                    elif isinstance(p, str):
+                        parts.append(p)
+                    else:
+                        text = getattr(p, "text", None)
+                        if text is not None:
+                            parts.append(str(text))
+                        else:
+                            parts.append(str(p))
+                content = "".join(parts)
             return str(content or "").strip()
+
+        def _normalize_response(resp: Any, text: str) -> Any:
+            if isinstance(getattr(resp, "content", None), (list, tuple)):
+                try:
+                    resp.content = text
+                except Exception:
+                    if hasattr(resp, "model_copy"):
+                        return resp.model_copy(update={"content": text})
+            return resp
 
         with self._lock:
             self.telemetry["requests"] += 1
@@ -223,15 +255,18 @@ class RotatingLLM:
                                 base_url="https://openrouter.ai/api/v1",
                                 model=self.openrouter_model,
                                 max_tokens=max_tokens or 600,
-                                model_kwargs={"reasoning": {"enabled": False}},
+                                model_kwargs={},
+                                extra_body={"reasoning": {"enabled": False}},
                                 default_headers={
                                     "HTTP-Referer": "https://github.com/placement-prep/fresher-job-scraper",
                                     "X-Title": "Fresher Job Intelligence Scraper",
                                 },
                             )
                             res = client.invoke(messages)
-                            if not _extract_text(res):
+                            text = _extract_text(res)
+                            if not text:
                                 raise ValueError("OpenRouter returned empty response body")
+                            res = _normalize_response(res, text)
                             with self._lock:
                                 self.active_openrouter_idx = (idx + 1) % len(self.openrouter_keys)
                                 self._openrouter_cooldowns.pop(idx, None)
@@ -296,8 +331,10 @@ class RotatingLLM:
                                 model_kwargs=g_kwargs,
                             )
                             res = client.invoke(messages)
-                            if not _extract_text(res):
+                            text = _extract_text(res)
+                            if not text:
                                 raise ValueError("Groq returned empty response body")
+                            res = _normalize_response(res, text)
                             with self._lock:
                                 self.active_groq_idx = (idx + 1) % len(self.groq_keys)
                                 self._groq_cooldowns.pop(idx, None)
@@ -346,16 +383,19 @@ class RotatingLLM:
                     base_url="https://openrouter.ai/api/v1",
                     model=self.paid_openrouter_model,
                     max_tokens=max_tokens or 600,
-                    model_kwargs={"reasoning": {"enabled": False}},
+                    model_kwargs={},
+                    # Ensure OpenRouter routes to the cheapest healthy provider (Baidu $0.0225/$0.09 first)
+                    extra_body={"provider": {"sort": "price"}, "reasoning": {"enabled": False}},
                     default_headers={
                         "HTTP-Referer": "https://quantum-hr-jobs.pages.dev",
                         "X-Title": "Quantum Learnings Scraper Fallback",
                     },
                 )
-                # Ensure OpenRouter routes to the cheapest healthy provider (Baidu $0.0225/$0.09 first)
-                res = client.invoke(messages, extra_body={"provider": {"sort": "price"}})
-                if not _extract_text(res):
+                res = client.invoke(messages)
+                text = _extract_text(res)
+                if not text:
                     raise ValueError("Paid OpenRouter fallback returned empty response body")
+                res = _normalize_response(res, text)
                 with self._lock:
                     self.telemetry["paid_openrouter_200"] += 1
                 logger.info("[Paid OpenRouter Fallback] Succeeded using %s.", self.paid_openrouter_model)
