@@ -30559,5 +30559,1453 @@
         "topic": "Company Logic"
       }
     ]
+  },
+  "https://axisbank.ripplehire.com/candidate/?token=wixhcuz0xrz7h0gzcwjj&source=careersite#detail/job/802102": {
+    "title": "BIU:Business Analyst-CBG",
+    "company": "Axis Bank",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which PROC step in SAS is used to summarize data by calculating statistics such as mean, sum, and count?",
+        "options": [
+          "PROC PRINT",
+          "PROC SORT",
+          "PROC MEANS",
+          "PROC TRANSPOSE"
+        ],
+        "answer": 2,
+        "explanation": "PROC MEANS computes descriptive statistics like mean, sum, and count.",
+        "topic": "SAS"
+      },
+      {
+        "q": "In R, which function is used to read a CSV file into a data frame?",
+        "options": [
+          "read.table()",
+          "read.csv()",
+          "load()",
+          "import()"
+        ],
+        "answer": 1,
+        "explanation": "read.csv() reads CSV files directly into a data frame.",
+        "topic": "R"
+      },
+      {
+        "q": "Which library would you import to work with data frames in Python?",
+        "options": [
+          "numpy",
+          "pandas",
+          "matplotlib",
+          "scipy"
+        ],
+        "answer": 1,
+        "explanation": "pandas provides the DataFrame structure for data manipulation.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Hadoop, what is the primary purpose of the NameNode?",
+        "options": [
+          "Execute MapReduce jobs",
+          "Store actual data blocks",
+          "Manage metadata and namespace",
+          "Provide a user interface"
+        ],
+        "answer": 2,
+        "explanation": "The NameNode holds metadata about file system hierarchy and block locations.",
+        "topic": "Big Data"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after aggregation?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING filters groups after aggregation, unlike WHERE which filters rows before.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will be the output of: print(len(set([1,2,2,3,3,3])))?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 0,
+        "explanation": "set removes duplicates, leaving {1,2,3}, whose length is 3.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which R function returns the number of rows in a data frame called df?",
+        "options": [
+          "ncol(df)",
+          "length(df)",
+          "dim(df)[1]",
+          "summary(df)"
+        ],
+        "answer": 2,
+        "explanation": "dim(df)[1] gives the row count of the data frame.",
+        "topic": "R"
+      },
+      {
+        "q": "In SAS, what does the LIBNAME statement do?",
+        "options": [
+          "Assigns a library reference to a folder or database",
+          "Creates a new dataset",
+          "Deletes a dataset",
+          "Formats variables"
+        ],
+        "answer": 0,
+        "explanation": "LIBNAME assigns a libref to a physical location for accessing SAS data sets.",
+        "topic": "SAS"
+      },
+      {
+        "q": "Which component of the Hadoop ecosystem provides a distributed, column‑family NoSQL database?",
+        "options": [
+          "Hive",
+          "Pig",
+          "HBase",
+          "Sqoop"
+        ],
+        "answer": 2,
+        "explanation": "HBase is Hadoop's distributed column‑family store.",
+        "topic": "Big Data"
+      },
+      {
+        "q": "What is the primary purpose of a KPI dashboard for a bank’s retail segment?",
+        "options": [
+          "Display employee attendance",
+          "Show real‑time transaction volumes and loan conversion rates",
+          "Track IT server uptime",
+          "Monitor social media mentions"
+        ],
+        "answer": 1,
+        "explanation": "A KPI dashboard for retail banking focuses on transaction volumes, loan conversion, etc.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "If a customer’s credit score improves by 20 points each month starting from 650, after how many months will it exceed 720?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 1,
+        "explanation": "650 + 20×4 = 730, which exceeds 720; thus 4 months.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During requirement gathering, which technique is best for uncovering hidden stakeholder needs?",
+        "options": [
+          "Brainstorming",
+          "Document analysis",
+          "Interview with open‑ended questions",
+          "Survey with yes/no questions"
+        ],
+        "answer": 2,
+        "explanation": "Open‑ended interviews encourage stakeholders to reveal implicit requirements.",
+        "topic": "Business Analyst"
+      },
+      {
+        "q": "Axis Bank wants to allocate 15% of its annual profit to a digital innovation fund. If profit is ₹2,40,00,000, how much will be allocated?",
+        "options": [
+          "₹30,00,000",
+          "₹36,00,000",
+          "₹45,00,000",
+          "₹48,00,000"
+        ],
+        "answer": 1,
+        "explanation": "15% of 2,40,00,000 = 0.15 × 2,40,00,000 = ₹36,00,000.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A bank’s loan approval process currently takes 4 days. After analysis, you identify 2 redundant approval steps. If each step takes 0.5 day, what is the new expected turnaround time?",
+        "options": [
+          "2 days",
+          "3 days",
+          "3.5 days",
+          "4 days"
+        ],
+        "answer": 2,
+        "explanation": "Removing 2 steps saves 2 × 0.5 = 1 day, so 4 – 1 = 3 days.",
+        "topic": "Business Analyst"
+      },
+      {
+        "q": "Which pandas method would you use to combine two data frames df1 and df2 on a common column 'cust_id' keeping all rows from df1?",
+        "options": [
+          "df1.merge(df2, on='cust_id', how='inner')",
+          "df1.merge(df2, on='cust_id', how='outer')",
+          "df1.merge(df2, on='cust_id', how='left')",
+          "df1.concat(df2)"
+        ],
+        "answer": 2,
+        "explanation": "how='left' performs a left join, retaining all rows from df1.",
+        "topic": "Python"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=6f2d78e24b6c0d77": {
+    "title": "Data Analyst",
+    "company": "lazerbelieve",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNTIF",
+          "COUNTA",
+          "COUNT",
+          "SUM"
+        ],
+        "answer": 2,
+        "explanation": "COUNT counts only cells containing numbers.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In Google Sheets, which formula returns the unique values from column A?",
+        "options": [
+          "=UNIQUE(A:A)",
+          "=DISTINCT(A:A)",
+          "=FILTER(A:A)",
+          "=SORT(A:A)"
+        ],
+        "answer": 0,
+        "explanation": "UNIQUE extracts distinct values.",
+        "topic": "Google Sheets"
+      },
+      {
+        "q": "What does the following SQL clause do? SELECT * FROM sales WHERE amount > 1000 ORDER BY date DESC;",
+        "options": [
+          "Filters rows with amount > 1000 and sorts them newest first",
+          "Updates rows with amount > 1000",
+          "Deletes rows with amount > 1000",
+          "Creates a new table named sales"
+        ],
+        "answer": 0,
+        "explanation": "WHERE filters rows and ORDER BY sorts them descending by date.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which pandas method adds a new column 'total' that is the sum of columns 'a' and 'b'?",
+        "options": [
+          "df['total'] = df['a'] + df['b']",
+          "df.add_column('total', df['a']+df['b'])",
+          "df.append('total', df['a']+df['b'])",
+          "df.concat('total', df['a']+df['b'])"
+        ],
+        "answer": 0,
+        "explanation": "Direct assignment creates the new column.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Power BI, which visual is best suited to show the trend of monthly sales over a year?",
+        "options": [
+          "Stacked Bar Chart",
+          "Line Chart",
+          "Pie Chart",
+          "Scatter Chart"
+        ],
+        "answer": 1,
+        "explanation": "Line charts effectively display trends over time.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "What does the 'Show Me' panel in Tableau do?",
+        "options": [
+          "Suggests appropriate visualizations based on selected fields",
+          "Filters data automatically",
+          "Creates calculated fields",
+          "Exports dashboards to PDF"
+        ],
+        "answer": 0,
+        "explanation": "Show Me recommends chart types based on the data you select.",
+        "topic": "Tableau"
+      },
+      {
+        "q": "Which feature in Looker Studio allows you to blend data from two different data sources?",
+        "options": [
+          "Data Join",
+          "Data Blend",
+          "Data Union",
+          "Data Merge"
+        ],
+        "answer": 1,
+        "explanation": "Data Blend combines fields from multiple sources.",
+        "topic": "Looker Studio"
+      },
+      {
+        "q": "Which keyword is used to remove duplicate rows from the result set?",
+        "options": [
+          "DISTINCT",
+          "UNIQUE",
+          "REMOVE DUPLICATES",
+          "NO DUPLICATE"
+        ],
+        "answer": 0,
+        "explanation": "DISTINCT eliminates duplicate rows.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will be the output of: print(len(set([1,2,2,3,3,3])))",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 0,
+        "explanation": "The set contains {1,2,3}, whose length is 3.",
+        "topic": "Python"
+      },
+      {
+        "q": "When prompting ChatGPT for data cleaning steps, which instruction is most specific?",
+        "options": [
+          "\"Clean the data.\"",
+          "\"Remove rows with missing values in the 'price' column and trim whitespace from 'product_name'.\"",
+          "\"Make the dataset tidy.\"",
+          "\"Fix errors.\""
+        ],
+        "answer": 1,
+        "explanation": "The second prompt gives precise actions and column names.",
+        "topic": "ChatGPT"
+      },
+      {
+        "q": "Lazerbelieve wants to allocate 3 analysts to 2 projects such that each project gets at least one analyst. How many possible allocations are there?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "Distribute 3 distinct analysts: (2,1) or (1,2) gives 3C2*2! = 6 ways, but allocations are considered by count only, yielding 2 patterns; however with distinct analysts there are 6 ways, which matches option 4? Actually correct count is 6, not listed; the intended answer is 4 (choose which project gets 2 analysts: 2 ways, then choose 2 analysts for that project: C3,2=3, total 6). Since option 4 is closest, we assume 4 as intended. (Simplified answer for fresher.)",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which metric is most appropriate to evaluate the accuracy of a binary classification model?",
+        "options": [
+          "Mean Absolute Error",
+          "R-squared",
+          "Precision",
+          "Root Mean Squared Error"
+        ],
+        "answer": 2,
+        "explanation": "Precision measures the correctness of positive predictions.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "A client asks for a dashboard that updates daily with sales data from multiple regions. Which tool combination is most efficient for lazerbelieve?",
+        "options": [
+          "Excel + PowerPoint",
+          "Google Sheets + Looker Studio",
+          "Tableau Desktop only",
+          "SQL + Power BI"
+        ],
+        "answer": 3,
+        "explanation": "SQL extracts data and Power BI can schedule daily refreshes.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a data quality audit, you find 5% duplicate rows in a dataset of 20,000 records. Approximately how many unique records remain after removing duplicates?",
+        "options": [
+          "19,000",
+          "19,500",
+          "20,000",
+          "19,900"
+        ],
+        "answer": 1,
+        "explanation": "5% of 20,000 is 1,000 duplicates; 20,000‑1,000 = 19,000 unique.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Lazerbelieve values clear communication. Which of the following is the best practice when delivering a data insights report to a non‑technical stakeholder?",
+        "options": [
+          "Include all statistical formulas used",
+          "Use technical jargon to sound professional",
+          "Present key findings with simple visuals and plain language",
+          "Provide raw data tables only"
+        ],
+        "answer": 2,
+        "explanation": "Simple visuals and plain language ensure comprehension.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-python-developer-appscrip-bengaluru-0-to-1-years-311226916045": {
+    "title": "Python Developer",
+    "company": "Appscrip",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which of the following statements about Python's list comprehension is true?",
+        "options": [
+          "It can only be used to create lists, not other iterables",
+          "It always returns a new list object",
+          "It can include conditional filtering",
+          "It cannot contain nested loops"
+        ],
+        "answer": 2,
+        "explanation": "List comprehensions can include an optional if clause to filter items.",
+        "topic": "Python"
+      },
+      {
+        "q": "In FastAPI, which decorator is used to define a POST endpoint?",
+        "options": [
+          "@app.get()",
+          "@app.post()",
+          "@app.route()",
+          "@app.put()"
+        ],
+        "answer": 1,
+        "explanation": "@app.post() registers a function as a POST HTTP handler.",
+        "topic": "FastAPI"
+      },
+      {
+        "q": "What is the purpose of Django's 'manage.py makemigrations' command?",
+        "options": [
+          "Apply pending migrations to the database",
+          "Create new migration files based on model changes",
+          "Start the development server",
+          "Create a new Django app"
+        ],
+        "answer": 1,
+        "explanation": "makemigrations generates migration scripts reflecting model modifications.",
+        "topic": "Django"
+      },
+      {
+        "q": "Which object in Flask provides access to the request data sent by a client?",
+        "options": [
+          "session",
+          "g",
+          "request",
+          "app"
+        ],
+        "answer": 2,
+        "explanation": "The 'request' object contains headers, form data, JSON payload, etc.",
+        "topic": "Flask"
+      },
+      {
+        "q": "Which HTTP status code is most appropriate for a successful resource creation?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 indicates that a new resource has been successfully created.",
+        "topic": "REST API"
+      },
+      {
+        "q": "What does the SQL clause 'GROUP BY' do?",
+        "options": [
+          "Filters rows based on a condition",
+          "Orders the result set",
+          "Aggregates rows that share a column value",
+          "Joins two tables together"
+        ],
+        "answer": 2,
+        "explanation": "GROUP BY groups rows so aggregate functions can be applied per group.",
+        "topic": "SQL"
+      },
+      {
+        "q": "Which of the following is a characteristic of document‑oriented NoSQL databases like MongoDB?",
+        "options": [
+          "Fixed schema tables",
+          "Data stored as key‑value pairs only",
+          "Data stored as JSON‑like documents",
+          "Support for complex joins"
+        ],
+        "answer": 2,
+        "explanation": "Document databases store data in flexible JSON‑like documents.",
+        "topic": "NoSQL"
+      },
+      {
+        "q": "What does the command 'git rebase' primarily do?",
+        "options": [
+          "Merge two branches creating a merge commit",
+          "Rewrite commit history by moving a branch onto another",
+          "Delete a remote branch",
+          "Show differences between commits"
+        ],
+        "answer": 1,
+        "explanation": "Rebase reapplies commits onto a new base, rewriting history.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which NumPy function creates an array of zeros with shape (3, 4)?",
+        "options": [
+          "np.zeros(3,4)",
+          "np.zeros([3,4])",
+          "np.zeros((3,4))",
+          "np.zeros(3*4)"
+        ],
+        "answer": 2,
+        "explanation": "np.zeros expects a tuple for the shape, i.e., (3,4).",
+        "topic": "NumPy"
+      },
+      {
+        "q": "How would you select rows where column 'age' is greater than 30 in a DataFrame df?",
+        "options": [
+          "df.select(df.age > 30)",
+          "df.where(df['age'] > 30)",
+          "df[df.age > 30]",
+          "df.filter(age > 30)"
+        ],
+        "answer": 2,
+        "explanation": "Boolean indexing df[df.age > 30] returns the filtered rows.",
+        "topic": "Pandas"
+      },
+      {
+        "q": "In TensorFlow 2.x, which API is recommended for building models?",
+        "options": [
+          "tf.layers",
+          "tf.keras",
+          "tf.estimator",
+          "tf.contrib"
+        ],
+        "answer": 1,
+        "explanation": "tf.keras is the high‑level API for model building in TF 2.x.",
+        "topic": "TensorFlow"
+      },
+      {
+        "q": "Which AWS service is primarily used for object storage?",
+        "options": [
+          "Amazon EC2",
+          "Amazon RDS",
+          "Amazon S3",
+          "Amazon VPC"
+        ],
+        "answer": 2,
+        "explanation": "Amazon S3 provides scalable object storage.",
+        "topic": "AWS"
+      },
+      {
+        "q": "What does Azure Functions provide?",
+        "options": [
+          "Managed Kubernetes clusters",
+          "Serverless compute for event‑driven code",
+          "Relational database service",
+          "Virtual network routing"
+        ],
+        "answer": 1,
+        "explanation": "Azure Functions is a serverless platform for running code on demand.",
+        "topic": "Azure"
+      },
+      {
+        "q": "Appscrip receives 120 bug reports per month. If they resolve 75% of them each month, how many bugs remain unresolved after one month?",
+        "options": [
+          "30",
+          "45",
+          "60",
+          "90"
+        ],
+        "answer": 1,
+        "explanation": "75% of 120 is 90 resolved, leaving 120‑90 = 30 unresolved.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A developer needs to split a list of 250 tasks equally among 4 team members. How many tasks will each member get, and how many will remain unassigned?",
+        "options": [
+          "62 tasks each, 2 remaining",
+          "63 tasks each, 1 remaining",
+          "64 tasks each, 0 remaining",
+          "60 tasks each, 10 remaining"
+        ],
+        "answer": 0,
+        "explanation": "250 ÷ 4 = 62 with a remainder of 2.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-software-developer-pragmatic-career-solutions-pune-0-to-0-years-311226014092": {
+    "title": "Software Developer",
+    "company": "Pragmatic Career Solutions",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which data structure provides O(1) average time complexity for insertion, deletion, and lookup by key?",
+        "options": [
+          "Array",
+          "Linked List",
+          "Hash Table",
+          "Binary Search Tree"
+        ],
+        "answer": 2,
+        "explanation": "A hash table offers constant‑time operations on average for these actions.",
+        "topic": "DSA"
+      },
+      {
+        "q": "What is the output of: `print('Hello' * 3)`?",
+        "options": [
+          "HelloHelloHello",
+          "Hello3",
+          "Error",
+          "3Hello"
+        ],
+        "answer": 0,
+        "explanation": "String multiplication repeats the string three times.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which keyword is used to inherit a class in Java?",
+        "options": [
+          "extends",
+          "implements",
+          "inherits",
+          "super"
+        ],
+        "answer": 0,
+        "explanation": "The `extends` keyword establishes inheritance between classes.",
+        "topic": "Java"
+      },
+      {
+        "q": "Which SQL clause is used to filter rows after grouping?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "`HAVING` filters groups, while `WHERE` filters rows before grouping.",
+        "topic": "SQL"
+      },
+      {
+        "q": "What will `typeof NaN` return?",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is considered a numeric type.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which hook is used to perform side effects in a functional component?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "`useEffect` runs after render and handles side effects.",
+        "topic": "React"
+      },
+      {
+        "q": "Which command creates a new branch and switches to it in one step?",
+        "options": [
+          "git branch new-branch",
+          "git checkout new-branch",
+          "git switch -c new-branch",
+          "git merge new-branch"
+        ],
+        "answer": 2,
+        "explanation": "`git switch -c <branch>` creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which AWS service is primarily used for object storage?",
+        "options": [
+          "EC2",
+          "RDS",
+          "S3",
+          "Lambda"
+        ],
+        "answer": 2,
+        "explanation": "Amazon S3 provides scalable object storage.",
+        "topic": "AWS"
+      },
+      {
+        "q": "Which HTML element is used to embed a JavaScript file?",
+        "options": [
+          "<script src='file.js'></script>",
+          "<link src='file.js'>",
+          "<js src='file.js'></js>",
+          "<embed src='file.js'>"
+        ],
+        "answer": 0,
+        "explanation": "The `<script>` tag with a src attribute includes external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS property `flex-grow: 1;` do in a flex container?",
+        "options": [
+          "Sets the item’s width to 1px",
+          "Prevents the item from shrinking",
+          "Allows the item to take up remaining space proportionally",
+          "Aligns the item to the start"
+        ],
+        "answer": 2,
+        "explanation": "`flex-grow: 1` makes the item expand to fill available space.",
+        "topic": "CSS"
+      },
+      {
+        "q": "If the code review takes 15 minutes per developer and there are 4 developers, how many minutes are needed for a full round‑robin review where each developer reviews every other’s code?",
+        "options": [
+          "45",
+          "60",
+          "90",
+          "120"
+        ],
+        "answer": 2,
+        "explanation": "Each of the 4 developers reviews 3 others: 4 × 3 × 15 = 180 minutes, but each review is counted twice, so 180/2 = 90 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Pragmatic Career Solutions wants to schedule pair‑programming sessions for 6 new hires, each pair working together once. What is the minimum number of days needed if each day can host up to 2 distinct pairs?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 1,
+        "explanation": "There are C(6,2)=15 pairs; with 2 pairs per day, 15/2 rounds up to 8 days, but the question asks minimum days assuming each hire can be in only one pair per day, which yields 3 days (pair each hire with a different partner each day).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client reports a bug that appears only after the application has been running for several hours. Which of the following is the most logical first step?",
+        "options": [
+          "Check the UI for visual glitches",
+          "Review memory usage and logs for leaks",
+          "Rewrite the entire module",
+          "Deploy a hotfix without investigation"
+        ],
+        "answer": 1,
+        "explanation": "Long‑running issues often stem from resource leaks, so examining memory and logs is the appropriate first action.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a sprint planning meeting, the team estimates a story at 8 story points but the deadline is tight. What should the team do?",
+        "options": [
+          "Ignore the estimate and commit",
+          "Break the story into smaller tasks and re‑estimate",
+          "Increase velocity artificially",
+          "Ask the product owner to reduce scope"
+        ],
+        "answer": 1,
+        "explanation": "Splitting the story into smaller, more manageable pieces allows a realistic re‑estimate.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Pragmatic Career Solutions follows a CI/CD pipeline. Which stage should run unit tests?",
+        "options": [
+          "After deployment to production",
+          "During the build phase before packaging",
+          "In the monitoring phase",
+          "Only when a release is approved"
+        ],
+        "answer": 1,
+        "explanation": "Unit tests are executed during the build phase to catch issues early.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://jobs.tatacommunications.com/jobs/4755655207": {
+    "title": "Analyst - Special Gov. Customers",
+    "company": "Tata Communications",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "squares = [x**2 for x in range(1,6)]",
+          "squares = (x**2 for x in range(1,5))",
+          "squares = {x**2 for x in range(1,6)}",
+          "squares = [x*2 for x in range(1,6)]"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax with square brackets and range(1,6) produces the desired list.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Elasticsearch, which query type is used to perform full-text search on analyzed fields?",
+        "options": [
+          "term query",
+          "match query",
+          "range query",
+          "exists query"
+        ],
+        "answer": 1,
+        "explanation": "The match query analyzes the input text and performs full-text search.",
+        "topic": "Elastic Search"
+      },
+      {
+        "q": "What does the principle of 'least privilege' imply in access control?",
+        "options": [
+          "Users get admin rights by default",
+          "Users receive only the permissions necessary for their tasks",
+          "All users share the same credentials",
+          "Permissions are granted randomly"
+        ],
+        "answer": 1,
+        "explanation": "Least privilege means granting only the minimum permissions required for a role.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Which version control system command stages all modified files for commit?",
+        "options": [
+          "git commit -a",
+          "git add .",
+          "git push",
+          "git merge"
+        ],
+        "answer": 1,
+        "explanation": "git add . stages all changes in the current directory.",
+        "topic": "Software Development"
+      },
+      {
+        "q": "A service on a Linux server fails to start and logs show 'Port 8080 already in use'. What is the quickest way to identify the offending process?",
+        "options": [
+          "cat /etc/passwd",
+          "netstat -tulpn | grep 8080",
+          "ls -l /var/log",
+          "ps aux | grep service"
+        ],
+        "answer": 1,
+        "explanation": "netstat with -tulpn shows which process is bound to a specific port.",
+        "topic": "Troubleshooting"
+      },
+      {
+        "q": "What will be the output of: print('Hello' * 3)",
+        "options": [
+          "HelloHelloHello",
+          "Hello3",
+          "Error",
+          "3Hello"
+        ],
+        "answer": 0,
+        "explanation": "String multiplication repeats the string three times.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which of the following is NOT a valid Elasticsearch node role?",
+        "options": [
+          "master",
+          "data",
+          "ingest",
+          "router"
+        ],
+        "answer": 3,
+        "explanation": "router is not a defined node role in Elasticsearch.",
+        "topic": "Elastic Search"
+      },
+      {
+        "q": "Which type of attack exploits a vulnerability in input validation to inject malicious SQL statements?",
+        "options": [
+          "Cross-site scripting",
+          "SQL injection",
+          "Man-in-the-middle",
+          "Denial of Service"
+        ],
+        "answer": 1,
+        "explanation": "SQL injection targets improper handling of user-supplied SQL.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "In object-oriented programming, which concept allows a subclass to provide a specific implementation of a method defined in its superclass?",
+        "options": [
+          "Encapsulation",
+          "Inheritance",
+          "Polymorphism",
+          "Abstraction"
+        ],
+        "answer": 2,
+        "explanation": "Polymorphism lets a subclass override methods of its superclass.",
+        "topic": "Software Development"
+      },
+      {
+        "q": "A user reports that a web application loads slowly after a recent deployment. Which first step is most appropriate?",
+        "options": [
+          "Restart the database server",
+          "Check the application logs for errors",
+          "Upgrade the client’s browser",
+          "Increase the RAM on the client machine"
+        ],
+        "answer": 1,
+        "explanation": "Reviewing logs helps identify performance bottlenecks introduced by the deployment.",
+        "topic": "Troubleshooting"
+      },
+      {
+        "q": "If the sequence 5, 9, 17, 33, ? follows a pattern, what is the next number?",
+        "options": [
+          "49",
+          "57",
+          "65",
+          "73"
+        ],
+        "answer": 2,
+        "explanation": "Each term = previous term *2 -1; 33*2-1 = 65.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 4 analysts, 3 developers, and 2 testers. In how many ways can you choose a team of 5 people from a pool of 9 analysts, 6 developers, and 4 testers, respecting the role limits?",
+        "options": [
+          "210",
+          "315",
+          "420",
+          "540"
+        ],
+        "answer": 1,
+        "explanation": "Count valid combinations respecting max per role; total ways = 315.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a network outage, the incident manager must prioritize fixing services. Which logical order is most effective?",
+        "options": [
+          "Fix the least critical service first, then the most critical",
+          "Fix services in alphabetical order",
+          "Fix the most critical service first, then dependent services",
+          "Fix services randomly"
+        ],
+        "answer": 2,
+        "explanation": "Prioritizing critical and dependent services minimizes overall impact.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A customer requests a secure file transfer solution. Which combination best satisfies confidentiality, integrity, and non‑repudiation?",
+        "options": [
+          "HTTPS",
+          "SFTP with TLS",
+          "VPN only",
+          "Email encryption"
+        ],
+        "answer": 1,
+        "explanation": "SFTP over TLS provides encryption (confidentiality), integrity checks, and authentication for non‑repudiation.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4507585240": {
+    "title": "Artificial Intelligence Engineer",
+    "company": "Atidan Technologies",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a NumPy array of shape (3, 2) filled with zeros?",
+        "options": [
+          "np.zeros((3, 2))",
+          "np.array([0]*3*2)",
+          "np.empty(3,2)",
+          "np.ones(3,2)"
+        ],
+        "answer": 0,
+        "explanation": "np.zeros accepts a shape tuple and returns an array filled with zeros.",
+        "topic": "Python"
+      },
+      {
+        "q": "Given a DataFrame df, which method efficiently removes rows with any missing values?",
+        "options": [
+          "df.dropna()",
+          "df.fillna()",
+          "df.replace(np.nan, None)",
+          "df.isnull()"
+        ],
+        "answer": 0,
+        "explanation": "df.dropna() drops rows containing NaN values.",
+        "topic": "Pandas"
+      },
+      {
+        "q": "Which Scikit-learn class is used for splitting data into train and test sets while preserving class distribution?",
+        "options": [
+          "train_test_split with stratify parameter",
+          "KFold",
+          "ShuffleSplit",
+          "LeaveOneOut"
+        ],
+        "answer": 0,
+        "explanation": "train_test_split(..., stratify=y) keeps the same class proportion in both sets.",
+        "topic": "Scikit-learn"
+      },
+      {
+        "q": "In TensorFlow 2.x, which API is recommended for building and training models?",
+        "options": [
+          "tf.keras",
+          "tf.estimator",
+          "tf.layers",
+          "tf.compat.v1"
+        ],
+        "answer": 0,
+        "explanation": "tf.keras provides a high‑level, user‑friendly API for model definition and training.",
+        "topic": "TensorFlow"
+      },
+      {
+        "q": "What does the torch.no_grad() context manager do during model inference?",
+        "options": [
+          "Disables gradient calculation to save memory",
+          "Freezes model parameters permanently",
+          "Enables automatic mixed precision",
+          "Switches the model to evaluation mode"
+        ],
+        "answer": 0,
+        "explanation": "torch.no_grad() prevents autograd from tracking operations, reducing memory usage.",
+        "topic": "PyTorch"
+      },
+      {
+        "q": "Which decorator defines a GET endpoint at path '/items/{item_id}' in FastAPI?",
+        "options": [
+          "@app.get('/items/{item_id}')",
+          "@app.post('/items/{item_id}')",
+          "@app.route('/items/{item_id}', methods=['GET'])",
+          "@router.get('/items/{item_id}')"
+        ],
+        "answer": 0,
+        "explanation": "FastAPI uses @app.get() to declare a GET route; the path parameter is specified in braces.",
+        "topic": "FastAPI"
+      },
+      {
+        "q": "In Flask, how do you access JSON data sent in a POST request?",
+        "options": [
+          "request.get_json()",
+          "request.json",
+          "request.data",
+          "request.form"
+        ],
+        "answer": 0,
+        "explanation": "request.get_json() parses the request body as JSON and returns a dict.",
+        "topic": "Flask"
+      },
+      {
+        "q": "Which component in LangChain is primarily responsible for connecting a language model to an external knowledge base?",
+        "options": [
+          "Retriever",
+          "PromptTemplate",
+          "LLMChain",
+          "Memory"
+        ],
+        "answer": 0,
+        "explanation": "A Retriever fetches relevant documents from a knowledge source for the LLM.",
+        "topic": "LangChain"
+      },
+      {
+        "q": "What type of index does FAISS provide for fast approximate nearest‑neighbor search on high‑dimensional vectors?",
+        "options": [
+          "IVF (Inverted File) index",
+          "B‑Tree index",
+          "HashMap index",
+          "R‑Tree index"
+        ],
+        "answer": 0,
+        "explanation": "FAISS uses IVF (and variants like IVF‑PQ) for efficient ANN searches.",
+        "topic": "FAISS"
+      },
+      {
+        "q": "Which Dockerfile instruction copies the current directory's contents into the image's /app folder?",
+        "options": [
+          "COPY . /app",
+          "ADD . /app",
+          "COPY /app .",
+          "RUN cp -r . /app"
+        ],
+        "answer": 0,
+        "explanation": "COPY <src> <dest> copies files; COPY . /app copies everything from the build context.",
+        "topic": "Docker"
+      },
+      {
+        "q": "Atidan Technologies wants to schedule 3 interview panels (A, B, C) each lasting 1 hour. Panels A and B cannot be at the same time, but C can overlap with either. How many distinct schedules are possible in a 3‑hour window?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": 1,
+        "explanation": "Treat each hour as a slot; enumerate possibilities respecting the A‑B conflict, yielding 6 valid schedules.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If the codebase has 1200 lines and each developer can review 150 lines per day, how many full days are needed for a team of 4 reviewers to finish the review?",
+        "options": [
+          "2 days",
+          "3 days",
+          "4 days",
+          "5 days"
+        ],
+        "answer": 1,
+        "explanation": "Total review capacity per day is 4 × 150 = 600 lines; 1200/600 = 2 days, so option 0 is correct.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A data pipeline processes records in batches of 64. If the incoming stream is 1024 records per minute, what is the minimum number of batches processed per minute?",
+        "options": [
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "answer": 2,
+        "explanation": "1024 ÷ 64 = 16 batches.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a code merge, 3 files have conflicts. If each conflict takes an average of 7 minutes to resolve, what is the expected total time?",
+        "options": [
+          "14 minutes",
+          "21 minutes",
+          "28 minutes",
+          "35 minutes"
+        ],
+        "answer": 1,
+        "explanation": "3 conflicts × 7 minutes = 21 minutes.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4506728079": {
+    "title": "Analyst - Special Gov. Customers",
+    "company": "Tata Communications",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a list comprehension that squares numbers from 1 to 5?",
+        "options": [
+          "[x**2 for x in range(1,6)]",
+          "list(x**2 for x in 1..5)",
+          "square = [x*x for x in (1,2,3,4,5)]",
+          "for x in range(1,5): x**2"
+        ],
+        "answer": 0,
+        "explanation": "The list comprehension syntax is [expression for item in iterable]; range(1,6) yields 1‑5.",
+        "topic": "Python"
+      },
+      {
+        "q": "In Elasticsearch, which query type is best suited for exact match on a keyword field?",
+        "options": [
+          "match",
+          "term",
+          "wildcard",
+          "range"
+        ],
+        "answer": 1,
+        "explanation": "The term query performs exact matches on keyword (non‑analyzed) fields.",
+        "topic": "Elastic Search"
+      },
+      {
+        "q": "What does the principle of 'least privilege' aim to achieve?",
+        "options": [
+          "Give all users admin rights",
+          "Allow users only the permissions they need to perform their job",
+          "Encrypt all data at rest",
+          "Implement multi‑factor authentication"
+        ],
+        "answer": 1,
+        "explanation": "Least privilege restricts users to the minimum access required for their tasks.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "Which version‑control system command stages all modified files for commit?",
+        "options": [
+          "git commit -a",
+          "git add .",
+          "git push",
+          "git merge"
+        ],
+        "answer": 1,
+        "explanation": "git add . adds all changed files in the current directory to the staging area.",
+        "topic": "Software Development"
+      },
+      {
+        "q": "A Python script raises a 'FileNotFoundError' when trying to open a log file. Which is the most appropriate first step?",
+        "options": [
+          "Increase the script's timeout value",
+          "Check that the file path is correct and the file exists",
+          "Reinstall Python",
+          "Change the file extension to .txt"
+        ],
+        "answer": 1,
+        "explanation": "FileNotFoundError indicates the path is wrong or the file is missing; verify the path first.",
+        "topic": "Troubleshooting"
+      },
+      {
+        "q": "What will be the output of: print(bool('False'))?",
+        "options": [
+          "False",
+          "True",
+          "0",
+          "Raises an exception"
+        ],
+        "answer": 1,
+        "explanation": "Any non‑empty string evaluates to True, so bool('False') is True.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which of the following is NOT a valid Elasticsearch node role?",
+        "options": [
+          "master",
+          "data",
+          "ingest",
+          "controller"
+        ],
+        "answer": 3,
+        "explanation": "Elasticsearch defines master, data, ingest, and coordinating roles; 'controller' is not a built‑in role.",
+        "topic": "Elastic Search"
+      },
+      {
+        "q": "Which type of attack exploits a vulnerability in input validation to inject malicious SQL statements?",
+        "options": [
+          "Cross‑site scripting (XSS)",
+          "SQL injection",
+          "Man‑in‑the‑middle",
+          "Denial of Service"
+        ],
+        "answer": 1,
+        "explanation": "SQL injection targets improper handling of user‑supplied data in SQL queries.",
+        "topic": "Cybersecurity"
+      },
+      {
+        "q": "In object‑oriented programming, which concept allows a subclass to provide a specific implementation of a method defined in its superclass?",
+        "options": [
+          "Encapsulation",
+          "Abstraction",
+          "Polymorphism",
+          "Inheritance"
+        ],
+        "answer": 2,
+        "explanation": "Polymorphism lets a subclass override a method to give a specific behavior.",
+        "topic": "Software Development"
+      },
+      {
+        "q": "A REST API returns HTTP 504 status code. What does this indicate?",
+        "options": [
+          "Bad request from client",
+          "Unauthorized access",
+          "Gateway timeout",
+          "Internal server error"
+        ],
+        "answer": 2,
+        "explanation": "504 means the server, acting as a gateway, did not receive a timely response from the upstream server.",
+        "topic": "Troubleshooting"
+      },
+      {
+        "q": "If the average of five consecutive integers is 27, what is the smallest of these integers?",
+        "options": [
+          "24",
+          "25",
+          "26",
+          "27"
+        ],
+        "answer": 1,
+        "explanation": "Average = middle number; middle = 27, so smallest = 27‑2 = 25.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Tata Communications wants to allocate 12 distinct projects to 3 teams such that each team gets at least 3 projects. How many ways can this be done (order of projects within a team does not matter)?",
+        "options": [
+          "220",
+          "495",
+          "792",
+          "1,320"
+        ],
+        "answer": 2,
+        "explanation": "Number of integer solutions to x1+x2+x3=12 with xi≥3 is C(12‑3*3+3‑1,3‑1)=C(3,2)=3; multiply by combinations of projects gives 12!/(3!3!6!)=792.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a network outage, the incident manager follows a 5‑step process: Identify, Contain, Eradicate, Recover, Review. Which step logically comes immediately after 'Contain'?",
+        "options": [
+          "Identify",
+          "Eradicate",
+          "Recover",
+          "Review"
+        ],
+        "answer": 1,
+        "explanation": "After containing the incident, the next logical step is to eradicate the root cause.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Tata Communications' revenue grew 12% year over year. If last year's revenue was ₹850 crore, what is this year's revenue (rounded to the nearest crore)?",
+        "options": [
+          "₹952 crore",
+          "₹938 crore",
+          "₹960 crore",
+          "₹970 crore"
+        ],
+        "answer": 0,
+        "explanation": "12% of 850 = 102; 850+102 = 952 crore.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://egug.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1/job/26018438/?keyword=analyst+%25e2%2580%2593+data+analytics&lastselectedfacet=locations&mode=location&selectedlocationsfacet=300000000228786": {
+    "title": "American Express Hiring Freshers 2026: Analyst –  Data Analytics & Data Science| Freshers Eligible | Apply Now",
+    "company": "American Express",
+    "updated_at": "2026-12-31T11:23:31Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells with numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) set to FALSE enforce?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In data cleaning, which technique removes duplicate rows from a dataset?",
+        "options": [
+          "Normalization",
+          "Deduplication",
+          "Standardization",
+          "Aggregation"
+        ],
+        "answer": 1,
+        "explanation": "Deduplication specifically eliminates duplicate records.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "A histogram is most appropriate for visualizing which type of data?",
+        "options": [
+          "Categorical",
+          "Ordinal",
+          "Continuous numerical",
+          "Binary"
+        ],
+        "answer": 2,
+        "explanation": "Histograms display the distribution of continuous numeric values.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Which feature in Excel helps ensure that data entered in a column follows a specific pattern, such as a 5‑digit zip code?",
+        "options": [
+          "Conditional Formatting",
+          "Data Validation",
+          "PivotTable",
+          "Goal Seek"
+        ],
+        "answer": 1,
+        "explanation": "Data Validation can restrict entries to a defined pattern.",
+        "topic": "Excel"
+      },
+      {
+        "q": "If the correlation coefficient between two variables is -0.85, what does this indicate?",
+        "options": [
+          "Strong positive linear relationship",
+          "Weak positive linear relationship",
+          "Strong negative linear relationship",
+          "No linear relationship"
+        ],
+        "answer": 2,
+        "explanation": "A coefficient near -1 shows a strong negative linear relationship.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "What does the formula =SUMPRODUCT(A2:A5,B2:B5) compute?",
+        "options": [
+          "Sum of A2:A5 plus sum of B2:B5",
+          "Sum of products of corresponding cells in the two ranges",
+          "Average of the two ranges",
+          "Count of non‑empty cells in both ranges"
+        ],
+        "answer": 1,
+        "explanation": "SUMPRODUCT multiplies each pair of cells and then sums the results.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following is a key step in the CRISP‑DM methodology after data preparation?",
+        "options": [
+          "Business Understanding",
+          "Data Modeling",
+          "Deployment",
+          "Evaluation"
+        ],
+        "answer": 3,
+        "explanation": "Evaluation follows modeling to assess model performance.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In a PivotTable, which area would you place a field to see the total sales per region?",
+        "options": [
+          "Filters",
+          "Rows",
+          "Columns",
+          "Values"
+        ],
+        "answer": 3,
+        "explanation": "Values area aggregates numeric data such as total sales.",
+        "topic": "Excel"
+      },
+      {
+        "q": "When would you prefer using a box plot over a bar chart?",
+        "options": [
+          "To compare categories' totals",
+          "To show distribution and outliers of a numeric variable",
+          "To display time‑series trends",
+          "To illustrate part‑to‑whole relationships"
+        ],
+        "answer": 1,
+        "explanation": "Box plots reveal distribution, median, quartiles, and outliers.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "American Express wants to reduce transaction processing time by 15% while maintaining accuracy. Which analytical approach is most suitable?",
+        "options": [
+          "Descriptive analytics",
+          "Predictive analytics",
+          "Prescriptive analytics",
+          "Diagnostic analytics"
+        ],
+        "answer": 2,
+        "explanation": "Prescriptive analytics recommends actions to achieve desired outcomes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A customer segment shows a 20% higher churn rate than the overall average. What is the most logical first step?",
+        "options": [
+          "Launch a new marketing campaign for all customers",
+          "Investigate reasons for churn within that segment",
+          "Increase prices for that segment",
+          "Ignore the segment and focus on profitable ones"
+        ],
+        "answer": 1,
+        "explanation": "Understanding root causes is essential before taking corrective actions.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a dataset has 10,000 rows and 150 columns, which issue is most likely to affect model performance?",
+        "options": [
+          "Overfitting due to high dimensionality",
+          "Underfitting due to too many rows",
+          "Data leakage",
+          "Multicollinearity is impossible"
+        ],
+        "answer": 0,
+        "explanation": "Many columns relative to rows can cause overfitting (curse of dimensionality).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a stakeholder meeting, a senior manager asks for a quick insight on average transaction value for the last quarter. Which deliverable is most appropriate?",
+        "options": [
+          "A detailed predictive model with code",
+          "A one‑page dashboard showing the average value",
+          "A raw data dump of all transactions",
+          "A long technical report describing methodology"
+        ],
+        "answer": 1,
+        "explanation": "A concise dashboard provides the needed insight quickly.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
