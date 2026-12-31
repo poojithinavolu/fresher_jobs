@@ -395,11 +395,47 @@ function renderCompletedTopicsWidget(bodyEl, payload, activeRange, setRangeFnNam
             it.faculty_name ? `Trainer: ${esc(it.faculty_name)}` : "",
             timeTxt ? esc(timeTxt) : "",
           ].filter(Boolean).join(" · ");
-          const actionHtml = !isFaculty && it.assessment_id
-            ? (it.result
-                ? `<span class="badge badge-success" style="font-size:0.7rem;white-space:nowrap;flex-shrink:0;align-self:center;">✓ Completed (${Math.round(Number(it.result.percentage || 0))}%)</span>`
-                : `<button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px;font-size:0.72rem;white-space:nowrap;flex-shrink:0;align-self:center;" onclick="openTopicAssessment('${escJs(it.assessment_id)}')">Take Test →</button>`)
-            : "";
+          let actionHtml = "";
+          const note = it.class_note || null;
+          if (!isFaculty) {
+            const parts = [];
+            if (note) {
+              if (note.file_url) {
+                parts.push(`<a class="btn btn-notes-link btn-sm" style="padding:3px 10px;font-size:0.72rem;white-space:nowrap;" target="_blank" rel="noopener" href="${esc(note.file_url)}" title="Open Today's Class Notes PDF in Google Drive">📄 Class Notes</a>`);
+              } else {
+                parts.push(`<button type="button" class="btn btn-notes-link btn-sm" style="padding:3px 10px;font-size:0.72rem;white-space:nowrap;" onclick="openClassNotesPreview('${escJs(note.id)}')">📄 Class Notes</button>`);
+              }
+            }
+            if (it.assessment_id) {
+              parts.push(
+                it.result
+                  ? `<span class="badge badge-success" style="font-size:0.7rem;white-space:nowrap;">✓ Completed (${Math.round(Number(it.result.percentage || 0))}%)</span>`
+                  : `<button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px;font-size:0.72rem;white-space:nowrap;" onclick="openTopicAssessment('${escJs(it.assessment_id)}')">Take Test →</button>`
+              );
+            }
+            actionHtml = parts.length ? `<div class="ct-item-actions">${parts.join("")}</div>` : "";
+          } else {
+            const parts = [];
+            const payload = JSON.stringify({
+              topic_ref_id: it.source === "notes_only" ? "" : (it.id || ""),
+              source_type: it.source || "curriculum",
+              batch_name: it.batch || "",
+              course_name: it.course || "",
+              topic_title: it.title || "",
+              att_date: it.date_str || getIstDateStr(),
+            });
+            if (note) {
+              if (note.file_url) {
+                parts.push(`<a class="btn btn-notes-link btn-sm" style="padding:3px 9px;font-size:0.72rem;white-space:nowrap;" target="_blank" rel="noopener" href="${esc(note.file_url)}">📄 Notes PDF</a>`);
+              } else {
+                parts.push(`<button type="button" class="btn btn-notes-link btn-sm" style="padding:3px 9px;font-size:0.72rem;white-space:nowrap;" onclick="openClassNotesPreview('${escJs(note.id)}')">📄 Preview</button>`);
+              }
+              parts.push(`<button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:0.7rem;white-space:nowrap;" title="Re-upload or update class speech notes" onclick='openClassNotesModal(${esc(payload)})'>↻ Update</button>`);
+            } else {
+              parts.push(`<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:0.72rem;white-space:nowrap;" onclick='openClassNotesModal(${esc(payload)})'>🎙️ Upload Speech</button>`);
+            }
+            actionHtml = `<div class="ct-item-actions">${parts.join("")}</div>`;
+          }
           return `
             <div class="ct-item">
               <div class="ct-item-dot">✓</div>
@@ -423,6 +459,121 @@ function renderCompletedTopicsWidget(bodyEl, payload, activeRange, setRangeFnNam
     .join("");
 
   bodyEl.innerHTML = `${tabsHtml}<div class="ct-groups-wrap">${groupsHtml}</div>`;
+}
+
+// =========================================================
+// CLASS NOTES: SAFE MARKDOWN RENDERER & IN-APP PREVIEW MODAL
+// =========================================================
+function renderInlineMdSafe(str) {
+  let s = esc(str);
+  s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  return s;
+}
+
+function renderSimpleMarkdownHtml(md) {
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  const out = [];
+  let inCode = false;
+  let codeBuf = [];
+  let listTag = null;
+  const closeList = () => { if (listTag) { out.push(`</${listTag}>`); listTag = null; } };
+
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    if (/^```/.test(trimmed)) {
+      closeList();
+      if (!inCode) { inCode = true; codeBuf = []; }
+      else {
+        inCode = false;
+        out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
+        codeBuf = [];
+      }
+      continue;
+    }
+    if (inCode) { codeBuf.push(raw); continue; }
+    if (!trimmed) { closeList(); continue; }
+    if (/^#\s+/.test(trimmed)) { closeList(); out.push(`<h1>${renderInlineMdSafe(trimmed.replace(/^#\s+/, ""))}</h1>`); continue; }
+    if (/^##\s+/.test(trimmed)) { closeList(); out.push(`<h2>${renderInlineMdSafe(trimmed.replace(/^##\s+/, ""))}</h2>`); continue; }
+    if (/^###\s+/.test(trimmed)) { closeList(); out.push(`<h3>${renderInlineMdSafe(trimmed.replace(/^###\s+/, ""))}</h3>`); continue; }
+    if (/^>\s*/.test(trimmed)) { closeList(); out.push(`<blockquote>${renderInlineMdSafe(trimmed.replace(/^>\s*/, ""))}</blockquote>`); continue; }
+    const leadSpaces = raw.match(/^(\s*)/)?.[1]?.length || 0;
+    if (/^[-*]\s+/.test(trimmed)) {
+      if (listTag !== "ul") { closeList(); out.push("<ul>"); listTag = "ul"; }
+      const cls = leadSpaces >= 2 ? ` class="sub-pt"` : "";
+      out.push(`<li${cls}>${renderInlineMdSafe(trimmed.replace(/^[-*]\s+/, ""))}</li>`);
+      continue;
+    }
+    const nm = /^(\d+)[.)]\s+(.*)$/.exec(trimmed);
+    if (nm) {
+      if (listTag !== "ol") { closeList(); out.push("<ol>"); listTag = "ol"; }
+      out.push(`<li>${renderInlineMdSafe(nm[2])}</li>`);
+      continue;
+    }
+    closeList();
+    out.push(`<p style="margin:6px 0;">${renderInlineMdSafe(trimmed)}</p>`);
+  }
+  closeList();
+  if (inCode && codeBuf.length) out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
+  return out.join("\n");
+}
+
+let _lastPreviewNote = null;
+
+async function openClassNotesPreview(noteId) {
+  const modal = document.getElementById("notesPreviewModal");
+  const titleEl = document.getElementById("npTitle");
+  const metaEl = document.getElementById("npMeta");
+  const bodyEl = document.getElementById("npBody");
+  const driveBtn = document.getElementById("npDriveBtn");
+  if (!modal) return;
+  modal.classList.remove("hidden");
+  titleEl.textContent = "📄 Loading Class Notes...";
+  metaEl.textContent = "";
+  bodyEl.innerHTML = `<p style="color:var(--muted);">Fetching structured notes...</p>`;
+  driveBtn.classList.add("hidden");
+  try {
+    const data = await apiFetch(`/api/class-notes/detail?id=${encodeURIComponent(noteId)}`);
+    const n = data.note || {};
+    _lastPreviewNote = n;
+    titleEl.textContent = `📄 ${n.topic_title || "Today's Class Notes"}`;
+    metaEl.textContent = [
+      n.batch_name ? `Batch: ${n.batch_name}` : "",
+      n.faculty_name ? `Trainer: ${n.faculty_name}` : "",
+      n.att_date ? `Date: ${n.att_date}` : "",
+      n.transcript_words ? `${n.transcript_words} spoken words` : "",
+    ].filter(Boolean).join(" · ");
+    bodyEl.innerHTML = renderSimpleMarkdownHtml(n.notes_markdown || "No notes content found.");
+    if (n.file_url) {
+      driveBtn.href = n.file_url;
+      driveBtn.classList.remove("hidden");
+    }
+  } catch (err) {
+    bodyEl.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
+  }
+}
+
+function closeNotesPreviewModal() {
+  document.getElementById("notesPreviewModal")?.classList.add("hidden");
+}
+
+function printClassNotesPreview() {
+  const n = _lastPreviewNote;
+  if (!n) return;
+  const w = window.open("", "_blank", "width=850,height=700");
+  if (!w) { alert("Please allow pop-ups to print or save as PDF."); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"/><title>${esc(n.topic_title || "Class Notes")}</title>
+    <style>body{font-family:Segoe UI,Arial,sans-serif;max-width:780px;margin:24px auto;padding:0 20px;color:#1e293b;line-height:1.55;}
+    h1{color:#0a558c;margin-bottom:4px;} h2{color:#0a558c;border-bottom:2px solid #0d9488;padding-bottom:3px;margin-top:20px;}
+    blockquote{background:#f0f9ff;border-left:4px solid #0a558c;padding:10px 14px;margin:10px 0;}
+    pre{background:#f1f5f9;padding:10px 12px;border-radius:6px;overflow:auto;} li.sub-pt{margin-left:18px;list-style:circle;}
+    .meta{color:#64748b;font-size:12px;margin-bottom:16px;}</style></head><body>
+    <div class="meta"><strong>Quantum Learnings · Today's Class Notes</strong> — ${esc(n.batch_name || "")} · ${esc(n.faculty_name || "")} · ${esc(n.att_date || "")}</div>
+    ${renderSimpleMarkdownHtml(n.notes_markdown || "")}
+    </body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(() => w.print(), 250);
 }
 
 

@@ -99,17 +99,34 @@ function renderFacultyCurriculumTree() {
                     ${subs
                       .map((s) => {
                         const isCov = s.status === "Covered";
+                        const note = s.class_note || null;
+                        const notePayload = JSON.stringify({
+                          topic_ref_id: s.id || "",
+                          source_type: "curriculum",
+                          batch_name: s.batch_name || batchName || "",
+                          donor: s.donor || "",
+                          course_name: s.course_name || courseName || "",
+                          topic_title: s.subtopic_name || "",
+                          att_date: (s.covered_at && /^\d{4}-\d{2}-\d{2}/.test(s.covered_at)) ? s.covered_at.slice(0, 10) : getIstDateStr(),
+                        });
+                        const noteBtns = note
+                          ? `${note.file_url ? `<a class="btn btn-notes-link btn-sm" style="padding:3px 9px;font-size:0.72rem;white-space:nowrap;" target="_blank" rel="noopener" href="${esc(note.file_url)}">📄 Notes PDF</a>` : `<button type="button" class="btn btn-notes-link btn-sm" style="padding:3px 9px;font-size:0.72rem;white-space:nowrap;" onclick="openClassNotesPreview('${escJs(note.id)}')">📄 Notes</button>`}
+                             <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:0.72rem;" title="Update class speech notes" onclick='openClassNotesModal(${esc(notePayload)})'>↻</button>`
+                          : `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:0.72rem;white-space:nowrap;" onclick='openClassNotesModal(${esc(notePayload)})'>🎙️ Speech Notes</button>`;
                         return `
                           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:8px;background:${isCov ? "#f0fdf4" : "#f8fafc"};border:1px solid ${isCov ? "#bbf7d0" : "#e2e8f0"};">
-                            <div>
+                            <div style="min-width:0;flex:1;">
                               <strong style="font-size:0.83rem;">${esc(s.subtopic_name)}</strong>
                               <span style="font-size:0.72rem;color:var(--muted);margin-left:6px;">${isCov && s.assessment_id ? "✅ Test Ready" : isCov ? "✅ Covered" : "⏳ Pending"}</span>
                             </div>
-                            ${
-                              isCov
-                                ? `<span class="badge badge-success">Covered</span>`
-                                : `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:0.74rem;" onclick="markCurriculumSubtopicCovered('${escJs(s.id)}',this)">✓ Mark Covered &amp; Auto-Test</button>`
-                            }
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                              ${noteBtns}
+                              ${
+                                isCov
+                                  ? `<span class="badge badge-success">Covered</span>`
+                                  : `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:0.74rem;" onclick="markCurriculumSubtopicCovered('${escJs(s.id)}',this)">✓ Mark Covered &amp; Auto-Test</button>`
+                              }
+                            </div>
                           </div>`;
                       })
                       .join("")}

@@ -25,6 +25,7 @@ import {
   pickMcqsForTopic,
 } from "../lib/sheets.js";
 import { isD1Enabled, bgMirror, ensureGeoTables, getBatchRowsHybrid } from "../lib/db.js";
+import { callLlmWithRouting } from "../lib/class_notes.js";
 
 export async function handleStudentRoutes(context, url, path, cfg) {
   const { request, env } = context;
@@ -315,45 +316,28 @@ export async function handleStudentRoutes(context, url, path, cfg) {
       }
     }
 
-    // Optional on-demand fallback using Groq/OpenRouter if configured in Cloudflare Secrets
-    const groqKey = (env.GROQ_API_KEY || "").trim();
-    const orKey = (env.OPENROUTER_API_KEY || "").trim();
-    if (!groqKey && !orKey) {
-      return jsonResponse(
-        { ok: false, error: "Assessment is available for today's newly scraped jobs and upcoming runs." },
-        404
-      );
-    }
-
+    // On-demand fallback: Groq -> free OpenRouter -> paid OpenRouter last resort
     const prompt = `Generate EXACTLY 14 multiple-choice questions (10 technical on skills/role + 4 logical/scenario) for a fresher applying to ${title} at ${company}. Skills: ${skills.slice(0, 300)}. Return ONLY a valid JSON array of objects: [{"q":"...","options":["A","B","C","D"],"answer":0,"explanation":"..."}].`;
     try {
-      const apiEndpoint = groqKey
-        ? "https://api.groq.com/openai/v1/chat/completions"
-        : "https://openrouter.ai/api/v1/chat/completions";
-      const apiKey = groqKey || orKey;
-      const model = groqKey ? "llama-3.3-70b-versatile" : "google/gemma-4-26b-a4b-it:free";
-      const llmRes = await fetch(apiEndpoint, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model,
-          messages: [
-            { role: "system", content: "Return ONLY a valid JSON array of 14 MCQs." },
-            { role: "user", content: prompt },
-          ],
-          temperature: 0.4,
-        }),
-      });
-      const llmData = await llmRes.json();
-      let content = llmData.choices?.[0]?.message?.content || "";
-      content = content.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+      const llmRes = await callLlmWithRouting(
+        env,
+        [
+          { role: "system", content: "Return ONLY a valid JSON array of 14 MCQs." },
+          { role: "user", content: prompt },
+        ],
+        { mode: "general", temperature: 0.4, maxTokens: 2400 }
+      );
+      if (!llmRes.ok) {
+        return jsonResponse(
+          { ok: false, error: "Assessment is available for today's newly scraped jobs and upcoming runs." },
+          404
+        );
+      }
+      let content = llmRes.text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
       const match = content.match(/\[[\s\S]*\]/);
       const parsed = JSON.parse(match ? match[0] : content);
       const valid = (Array.isArray(parsed) ? parsed : []).filter(
-        (x) => x && x.q && Array.isArray(x.options) && x.options.length === 4 && [0, 1, 2, 3].includes(x.answer)
+        (x) => x && x.q && Array.isArray(x.options) && x.options.length === 4 && [0, 1, 2, 3].includes(Number(x.answer))
       ).slice(0, 15);
       if (valid.length < 10) {
         return jsonResponse({ ok: false, error: "Could not generate enough valid MCQs." }, 500);
@@ -1234,7 +1218,7 @@ export async function handleStudentRoutes(context, url, path, cfg) {
 
       const bKey = stuBatch.toLowerCase();
       const dKey = stuDonor.toLowerCase();
-      const [currRes, topRes, resRes] = await Promise.all([
+      const [currRes, topRes, resRes, notesRes] = await Promise.all([
         (bKey
           ? env.DB.prepare(
               `SELECT id, batch_name, donor, course_name, main_topic, subtopic_name, faculty_name, covered_at, assessment_id
@@ -1268,7 +1252,34 @@ export async function handleStudentRoutes(context, url, path, cfg) {
               "SELECT assessment_id, score, total, percentage, status FROM assessment_results WHERE LOWER(TRIM(student_email)) = ?"
             ).bind(auth.email.toLowerCase()).all().catch(() => ({ results: [] }))
           : Promise.resolve({ results: [] }),
+        (bKey
+          ? env.DB.prepare(
+              `SELECT id, topic_ref_id, source_type, att_date, batch_name, donor, course_name, topic_title, faculty_name, transcript_words, llm_model, file_url, folder_url, created_at, updated_at
+               FROM class_notes WHERE LOWER(TRIM(batch_name)) = ? ORDER BY att_date DESC, updated_at DESC LIMIT 200`
+            ).bind(bKey).all()
+          : env.DB.prepare(
+              `SELECT id, topic_ref_id, source_type, att_date, batch_name, donor, course_name, topic_title, faculty_name, transcript_words, llm_model, file_url, folder_url, created_at, updated_at
+               FROM class_notes WHERE LOWER(TRIM(donor)) = ? ORDER BY att_date DESC, updated_at DESC LIMIT 200`
+            ).bind(dKey).all()
+        ).catch(() => ({ results: [] })),
       ]);
+
+      const noteByTopicRef = new Map();
+      const noteByKey = new Map();
+      const matchedNoteIds = new Set();
+      for (const n of notesRes.results || []) {
+        const info = {
+          id: n.id,
+          file_url: n.file_url || "",
+          folder_url: n.folder_url || "",
+          transcript_words: Number(n.transcript_words || 0),
+          llm_model: n.llm_model || "",
+          updated_at: n.updated_at || n.created_at || "",
+        };
+        if (n.topic_ref_id) noteByTopicRef.set(String(n.topic_ref_id).trim(), info);
+        const k = `${String(n.batch_name || "").trim().toLowerCase()}|${String(n.att_date || "").trim()}|${String(n.topic_title || "").trim().toLowerCase()}`;
+        noteByKey.set(k, info);
+      }
 
       const resultByAsm = new Map();
       for (const rs of resRes.results || []) {
@@ -1288,6 +1299,10 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         const coveredAt = String(r.covered_at || "").trim();
         const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
         const aid = String(r.assessment_id || "").trim();
+        const note = noteByTopicRef.get(String(r.id || "").trim())
+          || noteByKey.get(`${String(r.batch_name || "").trim().toLowerCase()}|${dateStr}|${String(r.subtopic_name || "").trim().toLowerCase()}`)
+          || null;
+        if (note) matchedNoteIds.add(note.id);
         allItems.push({
           id: r.id || "",
           source: "curriculum",
@@ -1301,12 +1316,17 @@ export async function handleStudentRoutes(context, url, path, cfg) {
           days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
           assessment_id: aid,
           result: aid ? (resultByAsm.get(aid) || null) : null,
+          class_note: note,
         });
       }
       for (const r of topRes.results || []) {
         const coveredAt = String(r.covered_at || "").trim();
         const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
         const aid = String(r.assessment_id || "").trim();
+        const note = noteByTopicRef.get(String(r.id || "").trim())
+          || noteByKey.get(`${String(r.batch || "").trim().toLowerCase()}|${dateStr}|${String(r.topic || "").trim().toLowerCase()}`)
+          || null;
+        if (note) matchedNoteIds.add(note.id);
         allItems.push({
           id: r.id || "",
           source: "custom",
@@ -1320,6 +1340,34 @@ export async function handleStudentRoutes(context, url, path, cfg) {
           days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
           assessment_id: aid,
           result: aid ? (resultByAsm.get(aid) || null) : null,
+          class_note: note,
+        });
+      }
+      // Include standalone class notes not yet attached to a covered curriculum/topic row
+      for (const n of notesRes.results || []) {
+        if (matchedNoteIds.has(n.id)) continue;
+        const dateStr = String(n.att_date || "").slice(0, 10);
+        allItems.push({
+          id: n.id,
+          source: "notes_only",
+          course: n.course_name || "Class Session",
+          main_topic: "Today's Class Notes",
+          title: n.topic_title || "Class Notes",
+          batch: n.batch_name || "",
+          faculty_name: n.faculty_name || "",
+          covered_at: n.updated_at || n.created_at || `${dateStr} 00:00:00 IST`,
+          date_str: dateStr,
+          days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
+          assessment_id: "",
+          result: null,
+          class_note: {
+            id: n.id,
+            file_url: n.file_url || "",
+            folder_url: n.folder_url || "",
+            transcript_words: Number(n.transcript_words || 0),
+            llm_model: n.llm_model || "",
+            updated_at: n.updated_at || n.created_at || "",
+          },
         });
       }
 
@@ -1349,6 +1397,44 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         counts,
         items: filtered.slice(0, 300),
       });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // CLASS NOTES DETAIL VIEWER (Student / Faculty / Admin)
+  // =========================================================================
+  if (path === "/api/class-notes/detail" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (!["student", "faculty", "admin"].includes(auth.role)) {
+      return jsonResponse({ ok: false, error: "Authentication required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const id = String(url.searchParams.get("id") || "").trim();
+      if (!id) return jsonResponse({ ok: false, error: "Missing note id." }, 400);
+      const note = await env.DB.prepare(
+        `SELECT id, topic_ref_id, source_type, att_date, batch_name, donor, course_name, topic_title, faculty_name, transcript_words, notes_markdown, llm_model, llm_provider, file_url, folder_url, created_at, updated_at
+         FROM class_notes WHERE id = ? LIMIT 1`
+      ).bind(id).first();
+      if (!note) return jsonResponse({ ok: false, error: "Class notes not found." }, 404);
+      // Enforce batch isolation for students
+      if (auth.role === "student" && auth.email) {
+        const stu = await env.DB.prepare("SELECT batch, donor FROM students WHERE LOWER(TRIM(email)) = ? LIMIT 1").bind(auth.email.toLowerCase()).first();
+        const sb = String(stu?.batch || "").trim().toLowerCase();
+        const sd = String(stu?.donor || "").trim().toLowerCase();
+        const nb = String(note.batch_name || "").trim().toLowerCase();
+        const nd = String(note.donor || "").trim().toLowerCase();
+        if (sb && nb && sb !== nb) {
+          return jsonResponse({ ok: false, error: "These class notes belong to a different batch." }, 403);
+        }
+        if (!sb && sd && nd && sd !== nd) {
+          return jsonResponse({ ok: false, error: "These class notes belong to a different program." }, 403);
+        }
+      }
+      return jsonResponse({ ok: true, note });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
     }

@@ -14,6 +14,7 @@ async function ensureGeoTables(env) {
       env.DB.prepare("SELECT 1 FROM admin_users LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM batch_daily_photos LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM student_job_funnel LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM class_notes LIMIT 1"),
     ]);
     _geoTablesReady = true;
     return;
@@ -230,6 +231,32 @@ async function ensureGeoTables(env) {
       )`
     ),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_funnel_stu ON student_job_funnel(student_email)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS class_notes (
+        id TEXT PRIMARY KEY,
+        topic_ref_id TEXT,
+        source_type TEXT DEFAULT 'curriculum',
+        att_date TEXT NOT NULL,
+        batch_name TEXT NOT NULL,
+        donor TEXT,
+        course_name TEXT,
+        topic_title TEXT NOT NULL,
+        faculty_email TEXT,
+        faculty_name TEXT,
+        transcript_chars INTEGER DEFAULT 0,
+        transcript_words INTEGER DEFAULT 0,
+        notes_markdown TEXT,
+        llm_model TEXT,
+        llm_provider TEXT,
+        file_id TEXT,
+        file_url TEXT,
+        folder_url TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_class_notes_batch_date ON class_notes(batch_name, att_date)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_class_notes_topic_ref ON class_notes(topic_ref_id)`),
   ]);
   _geoTablesReady = true;
 }

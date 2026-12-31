@@ -774,4 +774,135 @@ async function handleClassPhotoSelected(input) {
   }
 }
 
+// =========================================================
+// CLASS SPEECH -> TODAY'S CLASS NOTES PDF (Faculty)
+// =========================================================
+function openClassNotesModal(preset = null) {
+  const modal = document.getElementById("classNotesModal");
+  if (!modal) return;
+  const batchSel = document.getElementById("cnBatch");
+  const batches = (Array.isArray(facultyBatchesCache) && facultyBatchesCache.length)
+    ? facultyBatchesCache
+    : [];
+  if (batchSel) {
+    batchSel.innerHTML = `<option value="">-- Select Batch --</option>` +
+      batches.map((b) => `<option value="${esc(b.name)}" data-donor="${esc(b.donor || "")}">${esc(b.name)} (${esc(b.donor || "")})</option>`).join("");
+    if (preset?.batch_name && !batches.some((b) => b.name === preset.batch_name)) {
+      batchSel.innerHTML += `<option value="${esc(preset.batch_name)}" data-donor="${esc(preset.donor || "")}">${esc(preset.batch_name)}</option>`;
+    }
+    batchSel.value = preset?.batch_name || document.getElementById("facCompBatchFilter")?.value || (batches[0]?.name || "");
+  }
+  document.getElementById("cnTopicRefId").value = preset?.topic_ref_id || "";
+  document.getElementById("cnSourceType").value = preset?.source_type || (preset?.topic_ref_id ? "curriculum" : "notes_only");
+  document.getElementById("cnDonor").value = preset?.donor || "";
+  document.getElementById("cnDate").value = preset?.att_date || getIstDateStr();
+  document.getElementById("cnCourse").value = preset?.course_name || "";
+  document.getElementById("cnTopicTitle").value = preset?.topic_title || "";
+  document.getElementById("cnTranscript").value = "";
+  const fi = document.getElementById("cnFileInput");
+  if (fi) fi.value = "";
+  syncClassNotesBatchMeta();
+  updateClassNotesStats();
+  clearAlert("cnFeedback");
+  const actEl = document.getElementById("cnResultActions");
+  if (actEl) { actEl.innerHTML = ""; actEl.classList.add("hidden"); }
+  modal.classList.remove("hidden");
+  setTimeout(() => {
+    if (preset?.topic_title) document.getElementById("cnTranscript")?.focus();
+    else document.getElementById("cnTopicTitle")?.focus();
+  }, 60);
+}
+
+function closeClassNotesModal() {
+  document.getElementById("classNotesModal")?.classList.add("hidden");
+}
+
+function syncClassNotesBatchMeta() {
+  const opt = document.getElementById("cnBatch")?.selectedOptions?.[0];
+  const donor = opt?.getAttribute("data-donor") || "";
+  if (donor) document.getElementById("cnDonor").value = donor;
+}
+
+function loadTranscriptFile(input) {
+  const file = input?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let txt = String(reader.result || "").replace(/\r\n/g, "\n");
+    // Strip VTT/SRT timestamps cleanly before displaying
+    txt = txt.replace(/^WEBVTT[^\n]*\n+/i, "")
+      .replace(/^\d+\s*$/gm, "")
+      .replace(/^\d{1,2}:\d{2}:\d{2}[.,]\d{3}\s*-->\s*\d{1,2}:\d{2}:\d{2}[.,]\d{3}.*$/gm, "")
+      .replace(/\n{3,}/g, "\n\n").trim();
+    document.getElementById("cnTranscript").value = txt;
+    if (!document.getElementById("cnTopicTitle").value.trim()) {
+      document.getElementById("cnTopicTitle").value = file.name.replace(/\.(txt|md|srt|vtt)$/i, "").replace(/[_-]+/g, " ").trim();
+    }
+    updateClassNotesStats();
+    showAlert("cnFeedback", `Loaded "${file.name}" (${txt.split(/\s+/).filter(Boolean).length} words). Click Generate when ready!`);
+  };
+  reader.onerror = () => showAlert("cnFeedback", "Could not read transcript file.", true);
+  reader.readAsText(file);
+}
+
+function updateClassNotesStats() {
+  const el = document.getElementById("cnWordStats");
+  const txt = (document.getElementById("cnTranscript")?.value || "").trim();
+  const words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+  const estTok = Math.round(words * 1.32);
+  const estCost = ((estTok + 350) / 1e6) * 0.0225 + (Math.min(4000, Math.max(950, Math.round(words * 0.52 + 800))) / 1e6) * 0.09;
+  if (el) {
+    el.textContent = words
+      ? `${words.toLocaleString()} words · ~${estTok.toLocaleString()} input tokens · Est. ~$${estCost.toFixed(5)} (DeepSeek V4.1 Flash)`
+      : `0 words · ~0 tokens · Powered by DeepSeek V4.1 Flash (paid fallback key)`;
+  }
+}
+
+document.getElementById("classNotesForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("cnFeedback");
+  const actEl = document.getElementById("cnResultActions");
+  if (actEl) { actEl.innerHTML = ""; actEl.classList.add("hidden"); }
+  const btn = document.getElementById("cnSubmitBtn");
+  const origTxt = btn?.textContent || "✨ Generate Today's Class Notes PDF";
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Generating Notes PDF & Uploading..."; }
+  try {
+    const user = getUser() || {};
+    const res = await apiFetch("/api/faculty/class-notes", {
+      method: "POST",
+      body: JSON.stringify({
+        topic_ref_id: document.getElementById("cnTopicRefId").value.trim(),
+        source_type: document.getElementById("cnSourceType").value.trim() || "notes_only",
+        batch_name: document.getElementById("cnBatch").value.trim(),
+        donor: document.getElementById("cnDonor").value.trim(),
+        course_name: document.getElementById("cnCourse").value.trim(),
+        topic_title: document.getElementById("cnTopicTitle").value.trim(),
+        att_date: document.getElementById("cnDate").value.trim(),
+        transcript: document.getElementById("cnTranscript").value.trim(),
+        faculty_name: user.name || "",
+      }),
+    });
+    showAlert("cnFeedback", `${res.message} (via ${res.llm_model || res.llm_provider})`);
+    if (actEl) {
+      const btns = [];
+      if (res.file_url) {
+        btns.push(`<a href="${esc(res.file_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">↗ Open PDF in Google Drive</a>`);
+      }
+      if (res.id) {
+        btns.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openClassNotesPreview('${escJs(res.id)}')">👁 Preview Notes</button>`);
+      }
+      actEl.innerHTML = btns.join("");
+      actEl.classList.remove("hidden");
+    }
+    await Promise.all([
+      loadFacultyCompletedTopics(),
+      typeof loadFacultyCurriculum === "function" ? loadFacultyCurriculum() : Promise.resolve(),
+    ]);
+  } catch (err) {
+    showAlert("cnFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = origTxt; }
+  }
+});
+
 

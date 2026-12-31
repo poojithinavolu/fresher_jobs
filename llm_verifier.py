@@ -70,6 +70,8 @@ class RotatingLLM:
     def __init__(self, cooldown_seconds: float = 65.0, max_cooldown_wait: float = 70.0, provider_breaker_seconds: Optional[float] = None):
         self.openrouter_keys = get_openrouter_keys()
         self.groq_keys = get_groq_keys()
+        self.paid_openrouter_key = os.getenv("OPENROUTER_PAID_API_KEY", "").strip()
+        self.paid_openrouter_model = os.getenv("OPENROUTER_PAID_MODEL", "deepseek/deepseek-v4.1-flash-1214").strip()
         self.active_openrouter_idx = 0
         self.active_groq_idx = 0
         self.openrouter_exhausted = False
@@ -95,6 +97,8 @@ class RotatingLLM:
             "openrouter_429": 0,
             "groq_200": 0,
             "groq_429": 0,
+            "paid_openrouter_200": 0,
+            "paid_openrouter_err": 0,
             "breaker_trips": 0,
             "breaker_skips": 0,
         }
@@ -149,7 +153,7 @@ class RotatingLLM:
             return client
 
     def has_keys(self) -> bool:
-        return bool(self.openrouter_keys or self.groq_keys)
+        return bool(self.openrouter_keys or self.groq_keys or self.paid_openrouter_key)
 
     @staticmethod
     def _is_permanent_auth_error(exc: Exception) -> bool:
@@ -333,6 +337,35 @@ class RotatingLLM:
                         continue
             break
 
+        # 4. Last-resort paid OpenRouter fallback (only reached if ALL Groq & free OpenRouter keys failed)
+        if self.paid_openrouter_key:
+            try:
+                client = self._get_client(
+                    provider="openrouter_paid",
+                    api_key=self.paid_openrouter_key,
+                    base_url="https://openrouter.ai/api/v1",
+                    model=self.paid_openrouter_model,
+                    max_tokens=max_tokens or 600,
+                    model_kwargs={"reasoning": {"enabled": False}},
+                    default_headers={
+                        "HTTP-Referer": "https://quantum-hr-jobs.pages.dev",
+                        "X-Title": "Quantum Learnings Scraper Fallback",
+                    },
+                )
+                # Ensure OpenRouter routes to the cheapest healthy provider (Baidu $0.0225/$0.09 first)
+                res = client.invoke(messages, extra_body={"provider": {"sort": "price"}})
+                if not _extract_text(res):
+                    raise ValueError("Paid OpenRouter fallback returned empty response body")
+                with self._lock:
+                    self.telemetry["paid_openrouter_200"] += 1
+                logger.info("[Paid OpenRouter Fallback] Succeeded using %s.", self.paid_openrouter_model)
+                return res
+            except Exception as exc:
+                last_exception = exc
+                with self._lock:
+                    self.telemetry["paid_openrouter_err"] += 1
+                logger.warning("[Paid OpenRouter Fallback] Request failed: %s", exc)
+
         raise RuntimeError(f"All configured OpenRouter and Groq keys have been exhausted for this job! Last error: {last_exception}")
 
 
@@ -349,8 +382,8 @@ def get_llm():
 
     _CACHED_LLM = pool
     logger.info(
-        "Initialized RotatingLLM pool with %d Groq key(s) and %d OpenRouter key(s).",
-        len(pool.groq_keys), len(pool.openrouter_keys)
+        "Initialized RotatingLLM pool with %d Groq key(s), %d free OpenRouter key(s), and paid fallback=%s.",
+        len(pool.groq_keys), len(pool.openrouter_keys), "enabled" if pool.paid_openrouter_key else "off"
     )
     return _CACHED_LLM
 

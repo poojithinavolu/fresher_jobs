@@ -1,5 +1,6 @@
 import { DEFAULT_QUESTION_BANK_SHEET_ID, base64UrlEncode, colIndexToLetter, shuffleArray, parseRepoMcqRows } from "./config.js";
 import { githubHeaders } from "./auth.js";
+import { callLlmWithRouting } from "./class_notes.js";
 
 async function sheetsUpsertRow(sheetId, tabDef, keyCols, keyValues, newRow, accessToken) {
   await ensureSheetTab(sheetId, tabDef, accessToken);
@@ -266,49 +267,37 @@ async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToke
     return { questions: unique.slice(0, Math.min(targetCount, 20)), source: matchedTabs[0] || "Central Repo" };
   }
 
-  // LLM fallback if central repo didn't have enough (or if Sheets token/API was unavailable)
-  const llmProviders = [];
-  const groqKey = (env.GROQ_API_KEY || "").trim();
-  const orKey = (env.OPENROUTER_API_KEY || "").trim();
-  if (groqKey) llmProviders.push({ endpoint: "https://api.groq.com/openai/v1/chat/completions", key: groqKey, model: "llama-3.3-70b-versatile" });
-  if (orKey) llmProviders.push({ endpoint: "https://openrouter.ai/api/v1/chat/completions", key: orKey, model: "google/gemma-4-26b-a4b-it:free" });
-
-  for (const prov of llmProviders) {
-    try {
-      const llmRes = await fetch(prov.endpoint, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${prov.key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: prov.model,
-          messages: [
-            { role: "system", content: "Return ONLY a valid JSON array of 15 MCQs." },
-            {
-              role: "user",
-              content: `Generate 15 multiple-choice questions on Subject: ${subject}, Topic: ${topicName}. Return ONLY JSON array: [{"q":"...","options":["A","B","C","D"],"answer":0,"explanation":"..."}].`,
-            },
-          ],
-          temperature: 0.4,
-        }),
-      });
-      if (!llmRes.ok) continue;
-      const llmData = await llmRes.json();
-      let content = (llmData.choices?.[0]?.message?.content || "").replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  // LLM fallback if central repo didn't have enough (Groq -> free OpenRouter -> paid OpenRouter last resort)
+  try {
+    const llmRes = await callLlmWithRouting(
+      env,
+      [
+        { role: "system", content: "Return ONLY a valid JSON array of 15 MCQs." },
+        {
+          role: "user",
+          content: `Generate 15 multiple-choice questions on Subject: ${subject}, Topic: ${topicName}. Return ONLY JSON array: [{"q":"...","options":["A","B","C","D"],"answer":0,"explanation":"..."}].`,
+        },
+      ],
+      { mode: "general", temperature: 0.4, maxTokens: 2600 }
+    );
+    if (llmRes.ok) {
+      let content = llmRes.text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
       const m = content.match(/\[[\s\S]*\]/);
       const parsed = JSON.parse(m ? m[0] : content);
-      const valid = (Array.isArray(parsed) ? parsed : []).filter(
-        (x) => x && x.q && Array.isArray(x.options) && x.options.length === 4 && [0, 1, 2, 3].includes(Number(x.answer))
-      ).map((x) => ({
-        q: String(x.q).trim(),
-        options: x.options.map((o) => String(o).trim()),
-        answer: Number(x.answer),
-        explanation: String(x.explanation || "").trim(),
-      }));
+      const valid = (Array.isArray(parsed) ? parsed : [])
+        .filter((x) => x && x.q && Array.isArray(x.options) && x.options.length === 4 && [0, 1, 2, 3].includes(Number(x.answer)))
+        .map((x) => ({
+          q: String(x.q).trim(),
+          options: x.options.map((o) => String(o).trim()),
+          answer: Number(x.answer),
+          explanation: String(x.explanation || "").trim(),
+        }));
       if (valid.length >= 5) {
-        return { questions: valid.slice(0, 20), source: "AI Generated" };
+        return { questions: valid.slice(0, 20), source: `AI Generated (${llmRes.provider})` };
       }
-    } catch {
-      // try next LLM provider or fall through to whatever unique questions we have
     }
+  } catch {
+    // fall through to whatever unique questions we have
   }
 
   return { questions: unique.slice(0, Math.min(targetCount, 20)), source: matchedTabs[0] || "Central Repo" };

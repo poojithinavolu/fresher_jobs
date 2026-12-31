@@ -26,6 +26,14 @@ import {
   pickMcqsForTopic,
 } from "../../lib/sheets.js";
 import { isD1Enabled, bgMirror, ensureGeoTables, getBatchRowsHybrid } from "../../lib/db.js";
+import {
+  CLASS_NOTES_SYSTEM_PROMPT,
+  callLlmWithRouting,
+  cleanTranscriptText,
+  estimateClassNotesMaxTokens,
+  buildClassNotesPdfBase64,
+  uploadClassNotesPdfToDrive,
+} from "../../lib/class_notes.js";
 
 
 export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
@@ -378,8 +386,25 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
       if (batchFilter) { conds.push("LOWER(batch_name) = ?"); binds.push(batchFilter); }
       if (conds.length) sql += " WHERE " + conds.join(" AND ");
       sql += " ORDER BY course_name ASC, batch_name ASC, main_topic ASC, rowid ASC";
-      const res = await env.DB.prepare(sql).bind(...binds).all();
-      return jsonResponse({ ok: true, items: res.results || [] });
+      const [res, notesRes] = await Promise.all([
+        env.DB.prepare(sql).bind(...binds).all(),
+        env.DB.prepare("SELECT id, topic_ref_id, file_url, folder_url, transcript_words, llm_model, updated_at FROM class_notes ORDER BY updated_at DESC LIMIT 300").all().catch(() => ({ results: [] })),
+      ]);
+      const noteMap = new Map();
+      for (const n of notesRes.results || []) {
+        if (n.topic_ref_id && !noteMap.has(n.topic_ref_id)) {
+          noteMap.set(n.topic_ref_id, {
+            id: n.id,
+            file_url: n.file_url || "",
+            folder_url: n.folder_url || "",
+            transcript_words: Number(n.transcript_words || 0),
+            llm_model: n.llm_model || "",
+            updated_at: n.updated_at || "",
+          });
+        }
+      }
+      const items = (res.results || []).map((r) => ({ ...r, class_note: noteMap.get(r.id) || null }));
+      return jsonResponse({ ok: true, items });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);
     }
@@ -521,7 +546,7 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
       const assignedBatches = (batRes.results || []).map((r) => String(r.name || "").trim()).filter(Boolean);
       const assignedSet = new Set(assignedBatches.map((b) => b.toLowerCase()));
 
-      const [currRes, topRes] = await Promise.all([
+      const [currRes, topRes, notesRes] = await Promise.all([
         env.DB.prepare(
           `SELECT id, batch_name, donor, course_name, main_topic, subtopic_name, faculty_email, faculty_name, covered_at, assessment_id
            FROM curriculum_subtopics
@@ -534,7 +559,30 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
            WHERE LOWER(COALESCE(status,'')) = 'covered'
            ORDER BY covered_at DESC LIMIT 200`
         ).all().catch(() => ({ results: [] })),
+        env.DB.prepare(
+          `SELECT id, topic_ref_id, source_type, att_date, batch_name, donor, course_name, topic_title, faculty_email, faculty_name, transcript_words, llm_model, file_url, folder_url, created_at, updated_at
+           FROM class_notes ORDER BY att_date DESC, updated_at DESC LIMIT 300`
+        ).all().catch(() => ({ results: [] })),
       ]);
+
+      const noteByTopicRef = new Map();
+      const noteByKey = new Map();
+      const matchedNoteIds = new Set();
+      for (const n of notesRes.results || []) {
+        const bName = String(n.batch_name || "").trim();
+        const fMail = String(n.faculty_email || "").trim().toLowerCase();
+        if (!isGeneric && fMail !== facEmail && !assignedSet.has(bName.toLowerCase())) continue;
+        const info = {
+          id: n.id,
+          file_url: n.file_url || "",
+          folder_url: n.folder_url || "",
+          transcript_words: Number(n.transcript_words || 0),
+          llm_model: n.llm_model || "",
+          updated_at: n.updated_at || n.created_at || "",
+        };
+        if (n.topic_ref_id) noteByTopicRef.set(String(n.topic_ref_id).trim(), info);
+        noteByKey.set(`${bName.toLowerCase()}|${String(n.att_date || "").trim()}|${String(n.topic_title || "").trim().toLowerCase()}`, info);
+      }
 
       const batchNamesSet = new Set(assignedBatches);
       const allItems = [];
@@ -546,6 +594,10 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
         if (batchFilter && bName.toLowerCase() !== batchFilter) continue;
         const coveredAt = String(r.covered_at || "").trim();
         const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        const note = noteByTopicRef.get(String(r.id || "").trim())
+          || noteByKey.get(`${bName.toLowerCase()}|${dateStr}|${String(r.subtopic_name || "").trim().toLowerCase()}`)
+          || null;
+        if (note) matchedNoteIds.add(note.id);
         allItems.push({
           id: r.id || "",
           source: "curriculum",
@@ -558,6 +610,7 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
           date_str: dateStr,
           days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
           assessment_id: r.assessment_id || "",
+          class_note: note,
         });
       }
       for (const r of topRes.results || []) {
@@ -568,6 +621,10 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
         if (batchFilter && bName.toLowerCase() !== batchFilter) continue;
         const coveredAt = String(r.covered_at || "").trim();
         const dateStr = /^\d{4}-\d{2}-\d{2}/.test(coveredAt) ? coveredAt.slice(0, 10) : "";
+        const note = noteByTopicRef.get(String(r.id || "").trim())
+          || noteByKey.get(`${bName.toLowerCase()}|${dateStr}|${String(r.topic || "").trim().toLowerCase()}`)
+          || null;
+        if (note) matchedNoteIds.add(note.id);
         allItems.push({
           id: r.id || "",
           source: "custom",
@@ -580,6 +637,37 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
           date_str: dateStr,
           days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
           assessment_id: r.assessment_id || "",
+          class_note: note,
+        });
+      }
+      for (const n of notesRes.results || []) {
+        if (matchedNoteIds.has(n.id)) continue;
+        const bName = String(n.batch_name || "").trim();
+        const fMail = String(n.faculty_email || "").trim().toLowerCase();
+        if (!isGeneric && fMail !== facEmail && !assignedSet.has(bName.toLowerCase())) continue;
+        if (bName) batchNamesSet.add(bName);
+        if (batchFilter && bName.toLowerCase() !== batchFilter) continue;
+        const dateStr = String(n.att_date || "").slice(0, 10);
+        allItems.push({
+          id: n.id,
+          source: "notes_only",
+          course: n.course_name || "Class Session",
+          main_topic: "Today's Class Notes",
+          title: n.topic_title || "Class Notes",
+          batch: bName,
+          faculty_name: n.faculty_name || "",
+          covered_at: n.updated_at || n.created_at || `${dateStr} 00:00:00 IST`,
+          date_str: dateStr,
+          days_ago: dateStr ? istDateDiffDays(dateStr, todayStr) : null,
+          assessment_id: "",
+          class_note: {
+            id: n.id,
+            file_url: n.file_url || "",
+            folder_url: n.folder_url || "",
+            transcript_words: Number(n.transcript_words || 0),
+            llm_model: n.llm_model || "",
+            updated_at: n.updated_at || n.created_at || "",
+          },
         });
       }
 
@@ -607,6 +695,169 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
         batches: [...batchNamesSet].sort(),
         counts,
         items: filtered.slice(0, 350),
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  // =========================================================================
+  // CLASS SPEECH -> STRUCTURED NOTES PDF -> GOOGLE DRIVE (Faculty / Admin)
+  // Uses OPENROUTER_PAID_API_KEY + deepseek/deepseek-v4.1-flash-1214 FIRST
+  // =========================================================================
+  if (path === "/api/faculty/class-notes" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const batchFilter = String(url.searchParams.get("batch") || "").trim().toLowerCase();
+      const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
+      const facEmail = String(auth.email || "").trim().toLowerCase();
+      const res = await env.DB.prepare(
+        `SELECT id, topic_ref_id, source_type, att_date, batch_name, donor, course_name, topic_title, faculty_email, faculty_name, transcript_words, llm_model, llm_provider, file_url, folder_url, created_at, updated_at
+         FROM class_notes ORDER BY att_date DESC, updated_at DESC LIMIT 200`
+      ).all();
+      const notes = (res.results || []).filter((n) => {
+        if (batchFilter && String(n.batch_name || "").trim().toLowerCase() !== batchFilter) return false;
+        if (isGeneric) return true;
+        return String(n.faculty_email || "").trim().toLowerCase() === facEmail;
+      });
+      return jsonResponse({ ok: true, notes });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/faculty/class-notes" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "faculty" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Faculty access required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const batchName = String(body.batch_name || "").trim();
+      const topicTitle = String(body.topic_title || "").trim();
+      const courseName = String(body.course_name || "").trim();
+      const donor = String(body.donor || "").trim();
+      const topicRefId = String(body.topic_ref_id || "").trim();
+      const sourceType = String(body.source_type || (topicRefId ? "curriculum" : "notes_only")).trim();
+      const attDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.att_date || "").trim())
+        ? String(body.att_date).trim()
+        : getIstParts().dateStr;
+      const cleanedTranscript = cleanTranscriptText(body.transcript || "");
+
+      if (!batchName) return jsonResponse({ ok: false, error: "Please select a batch." }, 400);
+      if (!topicTitle) return jsonResponse({ ok: false, error: "Please enter or select the topic title." }, 400);
+      if (cleanedTranscript.length < 40) {
+        return jsonResponse({ ok: false, error: "Please paste or upload at least a short class speech transcript (40+ characters)." }, 400);
+      }
+      if (cleanedTranscript.length > 140000) {
+        return jsonResponse({ ok: false, error: "Transcript is too large (max ~140,000 characters / ~3 hours of speech)." }, 400);
+      }
+
+      const wordCount = cleanedTranscript.split(/\s+/).filter(Boolean).length;
+      const maxTokens = estimateClassNotesMaxTokens(wordCount);
+      const facEmail = String(auth.email || "").trim().toLowerCase();
+      let facName = String(body.faculty_name || "").trim();
+      if (!facName && facEmail) {
+        const fRow = await env.DB.prepare("SELECT name FROM faculty WHERE LOWER(TRIM(email)) = ? LIMIT 1").bind(facEmail).first().catch(() => null);
+        facName = fRow?.name || facEmail.split("@")[0];
+      }
+      if (!facName) facName = "Faculty";
+
+      const userPrompt = [
+        `Topic: ${topicTitle}`,
+        courseName ? `Course: ${courseName}` : "",
+        `Batch: ${batchName} | Date: ${attDate} | Approx. length: ${wordCount} spoken words`,
+        "",
+        "Raw Class Speech Transcript:",
+        cleanedTranscript,
+      ].filter(Boolean).join("\n");
+
+      const llmRes = await callLlmWithRouting(
+        env,
+        [
+          { role: "system", content: CLASS_NOTES_SYSTEM_PROMPT },
+          { role: "user", content: userPrompt },
+        ],
+        { mode: "notes", temperature: 0.25, maxTokens }
+      );
+      if (!llmRes.ok) {
+        return jsonResponse({ ok: false, error: `Could not generate class notes right now: ${llmRes.error}` }, 502);
+      }
+
+      const notesMarkdown = llmRes.text;
+      const pdf = buildClassNotesPdfBase64(
+        { topic_title: topicTitle, batch_name: batchName, faculty_name: facName, att_date: attDate, course_name: courseName },
+        notesMarkdown
+      );
+
+      let driveInfo = { ok: false, file_id: "", file_url: "", folder_url: "", error: "" };
+      try {
+        driveInfo = await uploadClassNotesPdfToDrive(
+          env,
+          { topic_title: topicTitle, batch_name: batchName, donor, att_date: attDate },
+          pdf.base64
+        );
+      } catch (e) {
+        driveInfo = { ok: false, file_id: "", file_url: "", folder_url: "", error: e.message };
+      }
+
+      // Reuse existing ID if faculty regenerates notes for the same topic_ref_id
+      const existing = topicRefId
+        ? await env.DB.prepare("SELECT id FROM class_notes WHERE topic_ref_id = ? LIMIT 1").bind(topicRefId).first()
+        : null;
+      const noteId = existing?.id || makeId("NOTE");
+      const now = istNowStr();
+
+      if (existing?.id) {
+        await env.DB.prepare(
+          `UPDATE class_notes SET
+             source_type=?, att_date=?, batch_name=?, donor=?, course_name=?, topic_title=?,
+             faculty_email=?, faculty_name=?, transcript_chars=?, transcript_words=?,
+             notes_markdown=?, llm_model=?, llm_provider=?,
+             file_id=?, file_url=?, folder_url=?, updated_at=?
+           WHERE id=?`
+        ).bind(
+          sourceType, attDate, batchName, donor, courseName, topicTitle,
+          facEmail, facName, cleanedTranscript.length, wordCount,
+          notesMarkdown, llmRes.model || "", llmRes.provider || "",
+          driveInfo.file_id || "", driveInfo.file_url || "", driveInfo.folder_url || "", now,
+          noteId
+        ).run();
+      } else {
+        await env.DB.prepare(
+          `INSERT INTO class_notes
+           (id, topic_ref_id, source_type, att_date, batch_name, donor, course_name, topic_title, faculty_email, faculty_name, transcript_chars, transcript_words, notes_markdown, llm_model, llm_provider, file_id, file_url, folder_url, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(
+          noteId, topicRefId, sourceType, attDate, batchName, donor, courseName, topicTitle,
+          facEmail, facName, cleanedTranscript.length, wordCount,
+          notesMarkdown, llmRes.model || "", llmRes.provider || "",
+          driveInfo.file_id || "", driveInfo.file_url || "", driveInfo.folder_url || "", now, now
+        ).run();
+      }
+
+      return jsonResponse({
+        ok: true,
+        id: noteId,
+        pdf_uploaded: Boolean(driveInfo.ok && driveInfo.file_url),
+        pdf_pages: pdf.pageCount,
+        file_url: driveInfo.file_url || "",
+        folder_url: driveInfo.folder_url || "",
+        drive_error: driveInfo.ok ? "" : (driveInfo.error || ""),
+        llm_provider: llmRes.provider,
+        llm_model: llmRes.model,
+        transcript_words: wordCount,
+        notes_markdown: notesMarkdown,
+        message: driveInfo.ok
+          ? `Today's Class Notes PDF generated (${pdf.pageCount} page${pdf.pageCount === 1 ? "" : "s"}) and uploaded to Google Drive!`
+          : `Class Notes generated and saved in portal (Drive upload skipped: ${driveInfo.error || "unavailable"}).`,
       });
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message }, 500);

@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Quantum Learnings — Placement, Training &amp; Assessment Portal</title>
-  <link rel="stylesheet" href="/styles.css?v=39" />
+  <link rel="stylesheet" href="/styles.css?v=43" />
 </head>
 <body>
 
@@ -674,6 +674,7 @@
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <select id="facCompBatchFilter" style="width:auto;max-width:220px;" onchange="loadFacultyCompletedTopics()"><option value="">All Batches</option></select>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openClassNotesModal()">🎙️ Upload Class Speech</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyCompletedTopics()">↻ Refresh</button>
               </div>
             </div>
@@ -1627,13 +1628,86 @@
     </div>
   </div>
 
-  <script src="/js/core.js?v=42"></script>
+  <!-- FACULTY: UPLOAD CLASS SPEECH -> TODAY'S CLASS NOTES PDF -->
+  <div id="classNotesModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeClassNotesModal()">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:1.15rem;">🎙️ Upload Class Speech → Class Notes PDF</h2>
+          <p style="margin:3px 0 0;font-size:0.8rem;color:var(--muted);">Paste or upload your speech-to-text transcript — AI prepares structured <strong>Today's Class Notes</strong>, saves the PDF to Google Drive, and links it for students.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeClassNotesModal()">✕ Close</button>
+      </div>
+      <form id="classNotesForm">
+        <input id="cnTopicRefId" type="hidden" />
+        <input id="cnSourceType" type="hidden" value="notes_only" />
+        <input id="cnDonor" type="hidden" />
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field" style="margin:0;">
+            <label for="cnBatch">Batch *</label>
+            <select id="cnBatch" required onchange="syncClassNotesBatchMeta()"></select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cnDate">Class Date *</label>
+            <input id="cnDate" type="date" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field" style="margin:0;">
+            <label for="cnCourse">Course / Subject</label>
+            <input id="cnCourse" type="text" placeholder="e.g. Python, SQL, Full Stack Web" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="cnTopicTitle">Topic Name *</label>
+            <input id="cnTopicTitle" type="text" placeholder="e.g. SQL Joins &amp; GROUP BY" required />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+            <label for="cnTranscript" style="margin:0;">Class Speech Transcript *</label>
+            <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;padding:3px 10px;font-size:0.74rem;">
+              📎 Load .txt / .srt / .vtt File
+              <input id="cnFileInput" type="file" accept=".txt,.md,.srt,.vtt" class="hidden" onchange="loadTranscriptFile(this)" />
+            </label>
+          </div>
+          <textarea id="cnTranscript" rows="8" placeholder="Paste the speech-to-text transcript from today's class here (or click 'Load .txt / .srt / .vtt File' above)..." oninput="updateClassNotesStats()" required></textarea>
+          <div id="cnWordStats" style="font-size:0.74rem;color:var(--muted);margin-top:4px;">0 words · ~0 tokens · Generated with DeepSeek V4.1 Flash</div>
+        </div>
+        <div id="cnFeedback" class="alert" style="margin:8px 0;"></div>
+        <div id="cnResultActions" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeClassNotesModal()">Cancel</button>
+          <button type="submit" id="cnSubmitBtn" class="btn btn-primary">✨ Generate Today's Class Notes PDF</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SHARED: CLASS NOTES IN-APP PREVIEW MODAL (Student & Faculty) -->
+  <div id="notesPreviewModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNotesPreviewModal()">
+    <div class="modal-card" style="max-width:780px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="min-width:0;flex:1;">
+          <h2 id="npTitle" style="margin:0;font-size:1.15rem;">📄 Class Notes</h2>
+          <p id="npMeta" style="margin:3px 0 0;font-size:0.78rem;color:var(--muted);"></p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a id="npDriveBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden">↗ Open Drive PDF</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="printClassNotesPreview()">🖨️ Print / PDF</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeNotesPreviewModal()">✕ Close</button>
+        </div>
+      </div>
+      <div id="npBody" class="notes-md-body">Loading notes...</div>
+    </div>
+  </div>
+
+  <script src="/js/core.js?v=43"></script>
   <script src="/js/auth.js?v=31"></script>
-  <script src="/js/student.js?v=42"></script>
-  <script src="/js/faculty.js?v=40"></script>
+  <script src="/js/student.js?v=43"></script>
+  <script src="/js/faculty.js?v=43"></script>
   <script src="/js/hr.js?v=34"></script>
   <script src="/js/admin.js?v=38"></script>
-  <script src="/js/curriculum.js?v=41"></script>
+  <script src="/js/curriculum.js?v=43"></script>
   <script src="/js/pwa_geo.js?v=35"></script>
   <script src="/js/boot.js?v=35"></script>
 </body>

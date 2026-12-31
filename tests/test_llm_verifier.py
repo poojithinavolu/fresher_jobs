@@ -391,3 +391,37 @@ def test_clean_skills_text_strips_narrative_jd_blocks():
     # Already-clean skill lists are preserved untouched
     clean_input = "C, Linux, Object-Oriented Programming, Device Drivers, Data Structures"
     assert clean_skills_text(clean_input, title="Associate Engineer SW", role="Software Engineer") == clean_input
+
+
+def test_rotating_llm_falls_back_to_paid_openrouter_after_groq_exhausted(monkeypatch):
+    from llm_verifier import RotatingLLM
+
+    _clear_llm_env(monkeypatch)
+    monkeypatch.setenv("GROQ_API_KEY1", "gsk_fail_1")
+    monkeypatch.setenv("OPENROUTER_PAID_API_KEY", "sk-or-v1-paid-last-resort")
+    monkeypatch.setenv("OPENROUTER_PAID_MODEL", "deepseek/deepseek-v4.1-flash-1214")
+
+    calls = []
+
+    class MockChatOpenAI:
+        def __init__(self, api_key, model, **kwargs):
+            self.api_key = api_key
+            self.model = model
+
+        def invoke(self, messages, **kwargs):
+            calls.append((self.api_key, self.model, kwargs.get("extra_body")))
+            if self.api_key.startswith("gsk_"):
+                raise Exception("Error code: 429 - rate limit exceeded")
+            class Resp:
+                content = '{"ok": true}'
+            return Resp()
+
+    monkeypatch.setattr("langchain_openai.ChatOpenAI", MockChatOpenAI)
+
+    rotator = RotatingLLM(max_cooldown_wait=0.0)
+    res = rotator.invoke("hello")
+    assert res.content == '{"ok": true}'
+    assert calls[-1][0] == "sk-or-v1-paid-last-resort"
+    assert calls[-1][1] == "deepseek/deepseek-v4.1-flash-1214"
+    assert calls[-1][2] == {"provider": {"sort": "price"}}
+    assert rotator.get_telemetry()["paid_openrouter_200"] == 1
