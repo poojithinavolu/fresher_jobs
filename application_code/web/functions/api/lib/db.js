@@ -303,6 +303,12 @@ async function ensureGeoTables(env) {
     ),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_cas_asm ON custom_assessment_submissions(assessment_id)`),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_cas_stu ON custom_assessment_submissions(student_email)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_students_batch ON students(batch)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_assessments_batch ON assessments(batch)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_asm_res_stu ON assessment_results(student_email)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_asm_res_asm ON assessment_results(assessment_id)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_curr_sub_batch ON curriculum_subtopics(batch_name)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_topics_batch ON topics(batch)`),
   ]);
   _geoTablesReady = true;
 }

@@ -169,7 +169,7 @@ export async function handleHrRoutes(context, url, path, cfg) {
           await ensureGeoTables(env);
           const stuEmail = auth.email.toLowerCase();
           const [profRow, funRes] = await Promise.all([
-            env.DB.prepare("SELECT skills, stream, location FROM students WHERE LOWER(email) = ? LIMIT 1").bind(stuEmail).first(),
+            env.DB.prepare("SELECT skills, stream, location FROM students WHERE email = ? LIMIT 1").bind(stuEmail).first(),
             env.DB.prepare("SELECT job_key, stage FROM student_job_funnel WHERE student_email = ?").bind(stuEmail).all().catch(() => ({ results: [] })),
           ]);
           stuProfile = profRow || null;

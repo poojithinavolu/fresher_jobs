@@ -495,15 +495,18 @@ export async function handleStudentRoutes(context, url, path, cfg) {
         const stuBatch = stu ? stu.batch || "" : "";
         const stuDonor = stu ? stu.donor || "" : "";
         const sEmail = auth.email || "anonymous@student";
-        if (auth.email) {
-          await env.DB.prepare("DELETE FROM assessment_results WHERE student_email = ? AND assessment_id = ?").bind(sEmail, asmId).run();
-        }
-        await env.DB.prepare(
+        const insertStmt = env.DB.prepare(
           `INSERT INTO assessment_results (submitted_at, assessment_id, assessment_type, title, topic_or_company, student_email, student_name, batch, donor, score, total, percentage, status)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-          .bind(now, asmId, asmType, title, topicOrCompany, sEmail, stuName, stuBatch, stuDonor, score, total, pct, status)
-          .run();
+        ).bind(now, asmId, asmType, title, topicOrCompany, sEmail, stuName, stuBatch, stuDonor, score, total, pct, status);
+        if (auth.email) {
+          await env.DB.batch([
+            env.DB.prepare("DELETE FROM assessment_results WHERE student_email = ? AND assessment_id = ?").bind(sEmail, asmId),
+            insertStmt,
+          ]);
+        } else {
+          await insertStmt.run();
+        }
 
         if (auth.email && String(asmType).toLowerCase() === "job") {
           try {

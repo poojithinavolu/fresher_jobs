@@ -20,52 +20,78 @@ async function sheetsUpsertRow(sheetId, tabDef, keyCols, keyValues, newRow, acce
 }
 
 
+let _googleTokenCache = { email: "", token: "", expiresAt: 0 };
+let _googleTokenPromise = null;
+const _ensuredTabsCache = new Set();
+
 async function getGoogleAccessToken(env) {
   if (!env.GOOGLE_SERVICE_ACCOUNT_JSON) {
     throw new Error("GOOGLE_SERVICE_ACCOUNT_JSON secret is not configured");
   }
   const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON);
   const now = Math.floor(Date.now() / 1000);
-  const header = base64UrlEncode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claim = base64UrlEncode(
-    JSON.stringify({
-      iss: sa.client_email,
-      scope: "https://www.googleapis.com/auth/spreadsheets",
-      aud: "https://oauth2.googleapis.com/token",
-      iat: now,
-      exp: now + 3600,
-    })
-  );
-  const signingInput = `${header}.${claim}`;
-  const pemBody = sa.private_key
-    .replace(/-----BEGIN PRIVATE KEY-----/g, "")
-    .replace(/-----END PRIVATE KEY-----/g, "")
-    .replace(/\s+/g, "");
-  const keyBytes = Uint8Array.from(atob(pemBody), (c) => c.charCodeAt(0));
-  const cryptoKey = await crypto.subtle.importKey(
-    "pkcs8",
-    keyBytes.buffer,
-    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const sigBuf = await crypto.subtle.sign(
-    "RSASSA-PKCS1-v1_5",
-    cryptoKey,
-    new TextEncoder().encode(signingInput)
-  );
-  const jwt = `${signingInput}.${base64UrlEncode(sigBuf)}`;
-
-  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${encodeURIComponent(jwt)}`,
-  });
-  const tokenData = await tokenRes.json();
-  if (!tokenRes.ok || !tokenData.access_token) {
-    throw new Error(tokenData.error_description || "Failed to obtain Google OAuth token");
+  if (
+    _googleTokenCache.token &&
+    _googleTokenCache.email === sa.client_email &&
+    now < _googleTokenCache.expiresAt - 300
+  ) {
+    return _googleTokenCache.token;
   }
-  return tokenData.access_token;
+  if (_googleTokenPromise) {
+    return await _googleTokenPromise;
+  }
+  _googleTokenPromise = (async () => {
+    try {
+      const header = base64UrlEncode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+      const claim = base64UrlEncode(
+        JSON.stringify({
+          iss: sa.client_email,
+          scope: "https://www.googleapis.com/auth/spreadsheets",
+          aud: "https://oauth2.googleapis.com/token",
+          iat: now,
+          exp: now + 3600,
+        })
+      );
+      const signingInput = `${header}.${claim}`;
+      const pemBody = sa.private_key
+        .replace(/-----BEGIN PRIVATE KEY-----/g, "")
+        .replace(/-----END PRIVATE KEY-----/g, "")
+        .replace(/\s+/g, "");
+      const keyBytes = Uint8Array.from(atob(pemBody), (c) => c.charCodeAt(0));
+      const cryptoKey = await crypto.subtle.importKey(
+        "pkcs8",
+        keyBytes.buffer,
+        { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const sigBuf = await crypto.subtle.sign(
+        "RSASSA-PKCS1-v1_5",
+        cryptoKey,
+        new TextEncoder().encode(signingInput)
+      );
+      const jwt = `${signingInput}.${base64UrlEncode(sigBuf)}`;
+
+      const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${encodeURIComponent(jwt)}`,
+      });
+      const tokenData = await tokenRes.json();
+      if (!tokenRes.ok || !tokenData.access_token) {
+        throw new Error(tokenData.error_description || "Failed to obtain Google OAuth token");
+      }
+      _googleTokenCache = {
+        email: sa.client_email,
+        token: tokenData.access_token,
+        expiresAt: now + Number(tokenData.expires_in || 3600),
+      };
+      return tokenData.access_token;
+    } finally {
+      _googleTokenPromise = null;
+    }
+  })();
+  return await _googleTokenPromise;
 }
 
 async function sheetsGetValues(sheetId, range, accessToken) {
@@ -131,8 +157,13 @@ async function getSpreadsheetTabs(sheetId, accessToken) {
 }
 
 async function ensureSheetTab(sheetId, tabDef, accessToken) {
+  const tabKey = `${sheetId}::${tabDef.title}`;
+  if (_ensuredTabsCache.has(tabKey)) return;
   const existing = await getSpreadsheetTabs(sheetId, accessToken);
-  if (existing.includes(tabDef.title)) return;
+  if (existing.includes(tabDef.title)) {
+    _ensuredTabsCache.add(tabKey);
+    return;
+  }
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}:batchUpdate`;
   const res = await fetch(url, {
     method: "POST",
@@ -149,6 +180,7 @@ async function ensureSheetTab(sheetId, tabDef, accessToken) {
     throw new Error(data.error?.message || `Failed to create tab ${tabDef.title}`);
   }
   await sheetsUpdateValues(sheetId, `${tabDef.title}!A1`, [tabDef.headers], accessToken);
+  _ensuredTabsCache.add(tabKey);
 }
 
 async function sendBrevoEmail(env, recipients, subject, htmlContent) {
@@ -304,7 +336,14 @@ async function pickMcqsForTopic(env, subject, topicName, targetCount, accessToke
 }
 
 
+const _ghMemCache = new Map();
+
 async function fetchGithubJsonFile(owner, repo, filePath, env, ttlSeconds = 60, context = null, staleSeconds = 3600) {
+  const memKey = `${owner}/${repo}/${filePath}`;
+  const memHit = _ghMemCache.get(memKey);
+  if (memHit && Date.now() - memHit.ts < Math.min(30, ttlSeconds) * 1000) {
+    return { data: memHit.data, cached: true, l1: true };
+  }
   const ghUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=main`;
   const cacheKey = new Request(`https://cache.quantum.internal/gh/${owner}/${repo}/${filePath}`);
 
@@ -321,6 +360,7 @@ async function fetchGithubJsonFile(owner, repo, filePath, env, ttlSeconds = 60, 
       return { error: `GitHub API returned ${res.status}: ${errText}`, status: res.status };
     }
     const data = await res.json();
+    _ghMemCache.set(memKey, { ts: Date.now(), data });
     try {
       if (typeof caches !== "undefined" && caches.default && (ttlSeconds > 0 || staleSeconds > 0)) {
         const stored = { _cachedAt: Date.now(), _ttlMs: ttlSeconds * 1000, data };
@@ -348,11 +388,13 @@ async function fetchGithubJsonFile(owner, repo, filePath, env, ttlSeconds = 60, 
         // Support both wrapped SWR format and legacy cached raw payloads
         if (parsed && typeof parsed === "object" && "_cachedAt" in parsed && "data" in parsed) {
           const ageMs = Date.now() - Number(parsed._cachedAt || 0);
+          _ghMemCache.set(memKey, { ts: Date.now(), data: parsed.data });
           if (ageMs > Number(parsed._ttlMs || ttlSeconds * 1000) && context && typeof context.waitUntil === "function") {
             context.waitUntil(refreshFromOrigin().catch(() => {}));
           }
           return { data: parsed.data, cached: true, stale: ageMs > Number(parsed._ttlMs || ttlSeconds * 1000) };
         }
+        _ghMemCache.set(memKey, { ts: Date.now(), data: parsed });
         return { data: parsed, cached: true };
       }
     }
