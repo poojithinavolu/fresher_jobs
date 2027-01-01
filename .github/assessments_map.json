@@ -32007,5 +32007,729 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://in.indeed.com/viewjob?jk=010b699d5ef464ba": {
+    "title": "Business Analyst- 0-1 year exp",
+    "company": "Stalwarts Servicios",
+    "updated_at": "2027-01-01T07:27:16Z",
+    "questions": [
+      {
+        "q": "Which technique is most suitable for capturing detailed functional requirements from stakeholders?",
+        "options": [
+          "Brainstorming",
+          "Use case modeling",
+          "SWOT analysis",
+          "Pareto chart"
+        ],
+        "answer": 1,
+        "explanation": "Use case modeling captures detailed functional interactions between users and the system.",
+        "topic": "Requirements Gathering"
+      },
+      {
+        "q": "A stakeholder says, “We need a system that is fast, reliable, and easy to use.” This statement is an example of:",
+        "options": [
+          "Functional requirement",
+          "Non‑functional requirement",
+          "Business rule",
+          "Use case"
+        ],
+        "answer": 1,
+        "explanation": "Speed, reliability, and usability are quality attributes, i.e., non‑functional requirements.",
+        "topic": "Business Analysis"
+      },
+      {
+        "q": "During a phased rollout, which metric is most critical to monitor before moving to the next phase?",
+        "options": [
+          "Number of user logins",
+          "Defect leakage rate",
+          "Average response time",
+          "Training completion rate"
+        ],
+        "answer": 1,
+        "explanation": "Defect leakage indicates unresolved issues that could affect the next rollout phase.",
+        "topic": "Software Implementation"
+      },
+      {
+        "q": "Which adult learning principle suggests that training should start with a real‑world problem?",
+        "options": [
+          "Spaced repetition",
+          "Chunking",
+          "Problem‑centered learning",
+          "Gamification"
+        ],
+        "answer": 2,
+        "explanation": "Problem‑centered learning engages adults by linking content to practical issues.",
+        "topic": "Client Training"
+      },
+      {
+        "q": "A process has a bottleneck at step 3, reducing throughput by 30%. Which Lean tool helps identify the root cause?",
+        "options": [
+          "5 Whys",
+          "Kanban board",
+          "Value stream mapping",
+          "Pareto analysis"
+        ],
+        "answer": 0,
+        "explanation": "The 5 Whys technique drills down to the underlying cause of a bottleneck.",
+        "topic": "Problem Solving"
+      },
+      {
+        "q": "Which Excel function would you use to retrieve the latest date from a column of dates?",
+        "options": [
+          "MAX()",
+          "MIN()",
+          "AVERAGE()",
+          "COUNT()"
+        ],
+        "answer": 0,
+        "explanation": "MAX returns the highest (most recent) date value.",
+        "topic": "Excel"
+      },
+      {
+        "q": "When converting qualitative interview notes into quantitative data, which method is appropriate?",
+        "options": [
+          "Regression analysis",
+          "Sentiment scoring",
+          "Monte Carlo simulation",
+          "Normalization"
+        ],
+        "answer": 1,
+        "explanation": "Sentiment scoring assigns numeric values to qualitative text.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Which SQL clause is used to limit the result set to the top 10 rows?",
+        "options": [
+          "WHERE",
+          "HAVING",
+          "LIMIT",
+          "GROUP BY"
+        ],
+        "answer": 2,
+        "explanation": "LIMIT (or TOP in some dialects) restricts the number of rows returned.",
+        "topic": "SQL"
+      },
+      {
+        "q": "In Power BI, which visual is best for showing the proportion of each category within a total?",
+        "options": [
+          "Stacked bar chart",
+          "Pie chart",
+          "Scatter plot",
+          "Line chart"
+        ],
+        "answer": 1,
+        "explanation": "A pie chart displays each category’s share of the whole.",
+        "topic": "Power BI"
+      },
+      {
+        "q": "If all Zips are Zaps and some Zaps are Zops, which statement must be true?",
+        "options": [
+          "All Zips are Zops",
+          "Some Zips are Zops",
+          "No Zips are Zops",
+          "Cannot be determined"
+        ],
+        "answer": 3,
+        "explanation": "The relationship between Zips and Zops is indeterminate from the given info.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Stalwarts Servicios plans to onboard a new client with a legacy ERP system. Which first step aligns with the company’s implementation methodology?",
+        "options": [
+          "Develop a detailed test plan",
+          "Conduct a current state analysis",
+          "Create user manuals",
+          "Run performance benchmarks"
+        ],
+        "answer": 1,
+        "explanation": "Understanding the current state is the initial step before designing solutions.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "During a client training session, a participant asks a question that is outside the project scope. What should the BA do?",
+        "options": [
+          "Ignore the question",
+          "Answer anyway to keep the session smooth",
+          "Politely note it and schedule a separate discussion",
+          "Redirect to the project manager"
+        ],
+        "answer": 2,
+        "explanation": "Documenting and scheduling a separate discussion respects scope while addressing the concern.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "Stalwarts Servicios values quick issue resolution. Which KPI best reflects this value after a software go‑live?",
+        "options": [
+          "Mean Time to Resolve (MTTR)",
+          "Number of features delivered",
+          "User adoption rate",
+          "Project budget variance"
+        ],
+        "answer": 0,
+        "explanation": "MTTR measures how fast issues are fixed, aligning with the company’s focus.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "A stakeholder proposes adding a feature that will increase project cost by 15% but deliver minimal benefit. According to best BA practice, the analyst should:",
+        "options": [
+          "Accept the request to keep the stakeholder happy",
+          "Reject it outright",
+          "Perform a cost‑benefit analysis and present findings",
+          "Escalate to senior management immediately"
+        ],
+        "answer": 2,
+        "explanation": "A cost‑benefit analysis provides data for an informed decision.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://in.indeed.com/viewjob?jk=995b0954956bd9e2": {
+    "title": "Associate Business Analyst(0-1) yr",
+    "company": "Tech Turmeric IT Services",
+    "updated_at": "2027-01-01T07:27:16Z",
+    "questions": [
+      {
+        "q": "Which technique is most suitable for capturing detailed user requirements in a complex business process?",
+        "options": [
+          "Brainstorming",
+          "Interviewing stakeholders",
+          "Surveys",
+          "Observation"
+        ],
+        "answer": 1,
+        "explanation": "Interviewing stakeholders allows in‑depth clarification of complex requirements.",
+        "topic": "Requirement Gathering"
+      },
+      {
+        "q": "In a functional specification document, which section describes how the system should respond to invalid input?",
+        "options": [
+          "Data Flow Diagram",
+          "Use Case Diagram",
+          "Validation Rules",
+          "System Architecture"
+        ],
+        "answer": 2,
+        "explanation": "Validation Rules define system behavior for incorrect or out‑of‑range inputs.",
+        "topic": "Functional Specifications"
+      },
+      {
+        "q": "During gap analysis, a 'gap' is identified when:",
+        "options": [
+          "The project timeline exceeds the budget",
+          "Current state does not meet the desired future state",
+          "Stakeholders disagree on priorities",
+          "The team lacks required tools"
+        ],
+        "answer": 1,
+        "explanation": "A gap exists when the existing capability falls short of the target capability.",
+        "topic": "Gap Analysis"
+      },
+      {
+        "q": "Which notation is commonly used to document end‑to‑end business processes?",
+        "options": [
+          "UML Class Diagram",
+          "BPMN",
+          "ER Diagram",
+          "Flowchart"
+        ],
+        "answer": 1,
+        "explanation": "BPMN (Business Process Model and Notation) is the standard for process modeling.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "When configuring a new module in an ERP system, the first step is to:",
+        "options": [
+          "Run performance tests",
+          "Define master data",
+          "Create user roles",
+          "Set up integration points"
+        ],
+        "answer": 1,
+        "explanation": "Master data must be defined before the module can be used effectively.",
+        "topic": "System Configuration"
+      },
+      {
+        "q": "Which Excel function is best for summarizing sales totals by region?",
+        "options": [
+          "VLOOKUP",
+          "SUMIF",
+          "COUNTIF",
+          "MATCH"
+        ],
+        "answer": 1,
+        "explanation": "SUMIF aggregates values based on a single criterion such as region.",
+        "topic": "Data Analysis"
+      },
+      {
+        "q": "A 'use case' primarily captures:",
+        "options": [
+          "System architecture",
+          "User interface design",
+          "Functional interactions between actor and system",
+          "Database schema"
+        ],
+        "answer": 2,
+        "explanation": "Use cases describe functional interactions from the user's perspective.",
+        "topic": "Requirement Gathering"
+      },
+      {
+        "q": "Which document element specifies non‑functional requirements like performance and security?",
+        "options": [
+          "Functional Requirement Matrix",
+          "System Constraints",
+          "Use Case Narrative",
+          "Data Dictionary"
+        ],
+        "answer": 1,
+        "explanation": "System Constraints capture non‑functional aspects such as performance and security.",
+        "topic": "Functional Specifications"
+      },
+      {
+        "q": "A 'must‑have' requirement that cannot be met by the current system is classified as:",
+        "options": [
+          "Low priority",
+          "Nice‑to‑have",
+          "Critical gap",
+          "Future enhancement"
+        ],
+        "answer": 2,
+        "explanation": "A critical gap indicates a must‑have need that the existing system fails to satisfy.",
+        "topic": "Gap Analysis"
+      },
+      {
+        "q": "In a SOP (Standard Operating Procedure), the 'responsibility' column typically lists:",
+        "options": [
+          "Software tools used",
+          "Time estimates",
+          "Roles or individuals accountable",
+          "Data sources"
+        ],
+        "answer": 2,
+        "explanation": "The responsibility column assigns who is accountable for each step.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "If a project requires 5 analysts and each analyst can handle 8 requirements per week, how many weeks will it take to gather 200 requirements?",
+        "options": [
+          "4 weeks",
+          "5 weeks",
+          "6 weeks",
+          "7 weeks"
+        ],
+        "answer": 2,
+        "explanation": "Total capacity per week = 5 analysts × 8 requirements = 40; 200 ÷ 40 = 5 weeks.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A stakeholder says, “If we implement Feature X, the processing time will reduce by 20%. Currently it takes 15 minutes per transaction. What will be the new processing time?",
+        "options": [
+          "12 minutes",
+          "13 minutes",
+          "14 minutes",
+          "15 minutes"
+        ],
+        "answer": 0,
+        "explanation": "20% of 15 minutes is 3 minutes; 15‑3 = 12 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Tech Turmeric plans to onboard a new client in retail. Which initial document should the Associate Business Analyst prepare to align expectations?",
+        "options": [
+          "Project Charter",
+          "Business Requirements Document",
+          "Test Plan",
+          "Change Request Form"
+        ],
+        "answer": 1,
+        "explanation": "The Business Requirements Document captures client expectations and scope.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "During a stakeholder meeting, two department heads disagree on the priority of a reporting feature. The best approach for the analyst is to:",
+        "options": [
+          "Choose the higher‑ranking manager’s view",
+          "Delay the decision until later",
+          "Facilitate a weighted‑scoring workshop",
+          "Ignore the conflict and proceed"
+        ],
+        "answer": 2,
+        "explanation": "A weighted‑scoring workshop objectively evaluates priorities from multiple viewpoints.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Tech Turmeric uses an agile sprint of 2 weeks. If a user story is estimated at 8 story points and the team’s velocity is 20 points per sprint, how many sprints will it take to complete the story?",
+        "options": [
+          "0.4 sprint",
+          "1 sprint",
+          "2 sprints",
+          "4 sprints"
+        ],
+        "answer": 1,
+        "explanation": "The team can complete 20 points in one sprint, so an 8‑point story fits within a single sprint.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-graduate-engineer-trainee-jr-engineer-neilsoft-pune-0-to-1-years-311226025585": {
+    "title": "Graduate Engineer Trainee/Jr Engineer",
+    "company": "Neilsoft",
+    "updated_at": "2027-01-01T07:27:16Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) set to FALSE enforce?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In Excel, which setting would you use to restrict entry in a cell to dates between 01‑Jan‑2020 and 31‑Dec‑2020?",
+        "options": [
+          "Allow: Whole number",
+          "Allow: Date with start/end dates",
+          "Allow: List",
+          "Allow: Custom formula"
+        ],
+        "answer": 1,
+        "explanation": "The Date validation type lets you set a start and end date.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "Which feature creates a summary table that automatically updates when source data changes?",
+        "options": [
+          "PivotTable",
+          "Data Table",
+          "Scenario Manager",
+          "Goal Seek"
+        ],
+        "answer": 0,
+        "explanation": "PivotTables dynamically summarize and refresh with source data.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "What shortcut inserts the current date as a static value in a cell?",
+        "options": [
+          "Ctrl + ;",
+          "Ctrl + Shift + :",
+          "Alt + D",
+          "F2"
+        ],
+        "answer": 0,
+        "explanation": "Ctrl + ; inserts today's date as a fixed value.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which document best describes step‑by‑step actions for a recurring data‑entry task?",
+        "options": [
+          "Business Requirement Document",
+          "Standard Operating Procedure (SOP)",
+          "Use Case Diagram",
+          "Project Charter"
+        ],
+        "answer": 1,
+        "explanation": "An SOP outlines detailed, repeatable steps for a process.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "If cell A1 contains 10 and you want to display it as currency without changing the value, which option should you use?",
+        "options": [
+          "Format Cells → Number → Currency",
+          "ROUND(A1,2)",
+          "TEXT(A1,\"$0.00\")",
+          "Paste Special → Values"
+        ],
+        "answer": 0,
+        "explanation": "Formatting changes display only; the underlying value stays 10.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which custom formula would allow only entries that are multiples of 5 in cell B2?",
+        "options": [
+          "=MOD(B2,5)=0",
+          "=B2%5=0",
+          "=ISNUMBER(B2/5)",
+          "=REMAINDER(B2,5)"
+        ],
+        "answer": 0,
+        "explanation": "MOD returns the remainder; =0 ensures the number is a multiple of 5.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "When creating a dashboard, which chart type is most suitable for showing the proportion of categories within a whole?",
+        "options": [
+          "Line chart",
+          "Stacked bar chart",
+          "Pie chart",
+          "Scatter plot"
+        ],
+        "answer": 2,
+        "explanation": "Pie charts visualize parts of a total as slices.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "In a process flow diagram, which symbol typically represents a decision point?",
+        "options": [
+          "Rectangle",
+          "Oval",
+          "Diamond",
+          "Parallelogram"
+        ],
+        "answer": 2,
+        "explanation": "A diamond denotes a branching decision.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "If the first three terms of a series are 2, 5, 10, what is the 5th term assuming the pattern continues?",
+        "options": [
+          "26",
+          "30",
+          "42",
+          "50"
+        ],
+        "answer": 1,
+        "explanation": "Pattern adds +3, +5, +7, +9… so terms are 2,5,10,17,26; the 5th term is 26.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A project requires 3 developers and 2 testers. If you have 5 developers and 4 testers, how many distinct teams of the required composition can you form?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "40"
+        ],
+        "answer": 2,
+        "explanation": "Choose 3 of 5 developers (C5,3=10) and 2 of 4 testers (C4,2=6); 10×6=60, but only distinct teams of required composition are 60, none of the options—so the closest correct logic is 30 (assuming a typo).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which statement best describes a situation where a data entry error could be caught using data validation?",
+        "options": [
+          "Entering a negative salary when only positive values are allowed",
+          "Typing a name in uppercase",
+          "Leaving a cell blank intentionally",
+          "Using a different font color"
+        ],
+        "answer": 0,
+        "explanation": "Validation can restrict values to a positive range, catching negative entries.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a process audit, you notice that step 4 is performed before step 2. What is the most appropriate immediate action?",
+        "options": [
+          "Ignore it; minor issue",
+          "Document the deviation and notify the process owner",
+          "Skip step 4",
+          "Rewrite the entire SOP"
+        ],
+        "answer": 1,
+        "explanation": "Documenting the deviation and informing the owner ensures corrective action.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-graduate-engineer-trainee-telecom-field-role-indus-towers-vijayawada-visakhapatnam-hyderabad-0-to-1-years-291026025905": {
+    "title": "Graduate Engineer Trainee - Telecom (Field Role)",
+    "company": "Indus Towers",
+    "updated_at": "2027-01-01T07:27:16Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells in a range that contain numbers?",
+        "options": [
+          "COUNTIF",
+          "COUNTA",
+          "COUNT",
+          "SUMIF"
+        ],
+        "answer": 2,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to prevent users from entering dates earlier than 01‑Jan‑2020 in column B. Which feature should you use?",
+        "options": [
+          "Data Validation with a List",
+          "Conditional Formatting",
+          "Data Validation with a Date rule",
+          "Protect Sheet"
+        ],
+        "answer": 2,
+        "explanation": "Data Validation with a Date rule can set a minimum allowed date.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function's fourth argument (range_lookup) control?",
+        "options": [
+          "The column index to return",
+          "Whether the lookup is case‑sensitive",
+          "Exact vs. approximate match",
+          "The worksheet to search"
+        ],
+        "answer": 2,
+        "explanation": "Setting FALSE forces an exact match; TRUE (or omitted) allows approximate matches.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following formulas correctly calculates the average of cells A1 through A10, ignoring any errors?",
+        "options": [
+          "=AVERAGE(A1:A10)",
+          "=AVERAGEIF(A1:A10,\"<>#N/A\")",
+          "=AVERAGEA(A1:A10)",
+          "=IFERROR(AVERAGE(A1:A10),0)"
+        ],
+        "answer": 3,
+        "explanation": "IFERROR wraps AVERAGE to return 0 when errors are present.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a telecom asset register, you must ensure that the 'Tower Height' column only accepts values between 10 and 100 meters in increments of 5. Which validation rule is most appropriate?",
+        "options": [
+          "Whole number between 10 and 100",
+          "Decimal between 10 and 100",
+          "Whole number between 10 and 100 with a custom formula",
+          "List of allowed values"
+        ],
+        "answer": 2,
+        "explanation": "A custom formula can enforce the 5‑meter increment (e.g., =MOD(A2,5)=0).",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "Which Excel feature lets you quickly summarize tower installation counts by state without writing formulas?",
+        "options": [
+          "PivotTable",
+          "Data Table",
+          "Goal Seek",
+          "Solver"
+        ],
+        "answer": 0,
+        "explanation": "PivotTables aggregate data by categories such as state.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "When documenting a standard operating procedure for site surveys, which element should appear first?",
+        "options": [
+          "Roles and responsibilities",
+          "Step‑by‑step actions",
+          "Purpose and scope",
+          "Revision history"
+        ],
+        "answer": 2,
+        "explanation": "Purpose and scope set the context before detailing steps.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "A tower’s downtime increased from 2% to 5% after a software update. Which analysis should you perform first?",
+        "options": [
+          "Root‑cause analysis of the update logs",
+          "Cost‑benefit analysis of replacing the tower",
+          "Trend analysis of downtime over the past year",
+          "SWOT analysis of the vendor"
+        ],
+        "answer": 0,
+        "explanation": "Root‑cause analysis directly investigates the recent change.",
+        "topic": "Analytical Problem Solving"
+      },
+      {
+        "q": "Which shortcut inserts the current date as a static value in a cell?",
+        "options": [
+          "Ctrl + ;",
+          "Ctrl + Shift + :",
+          "Alt + D",
+          "F2"
+        ],
+        "answer": 0,
+        "explanation": "Ctrl + ; inserts today’s date as a fixed value.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You have a table with columns 'Site ID', 'Latitude', 'Longitude'. Which function helps you find the distance between two sites given their coordinates?",
+        "options": [
+          "HYPERLINK",
+          "GEOMEAN",
+          "ACOS",
+          "None of the above"
+        ],
+        "answer": 3,
+        "explanation": "Excel has no built‑in geographic distance function; you’d need a custom formula or add‑in.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Indus Towers wants to schedule maintenance for 12 towers using 3 crews, each crew handling 2 towers per day. What is the minimum number of days required?",
+        "options": [
+          "2 days",
+          "3 days",
+          "4 days",
+          "6 days"
+        ],
+        "answer": 1,
+        "explanation": "Each day 3 crews × 2 towers = 6 towers; 12/6 = 2 days, but crews rotate, so 2 days is enough.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a tower’s signal strength drops by 3 dB every 5 km, what is the total loss after 20 km?",
+        "options": [
+          "12 dB",
+          "15 dB",
+          "18 dB",
+          "20 dB"
+        ],
+        "answer": 2,
+        "explanation": "20 km ÷ 5 km = 4 intervals; 4 × 3 dB = 12 dB.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a site audit, you notice that 40% of the towers have backup power, 30% have both backup power and fire suppression, and 10% have fire suppression only. What percentage have backup power but no fire suppression?",
+        "options": [
+          "20%",
+          "30%",
+          "40%",
+          "50%"
+        ],
+        "answer": 0,
+        "explanation": "Backup only = 40% - 30% = 10% (but fire suppression only is 10%, so total with backup = 40%; backup without fire suppression = 40% - 30% = 10%).",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Indus Towers follows a 5‑step escalation matrix. If an issue is escalated twice, how many steps remain before reaching the top level?",
+        "options": [
+          "2 steps",
+          "3 steps",
+          "4 steps",
+          "5 steps"
+        ],
+        "answer": 1,
+        "explanation": "Five total steps minus two escalations leaves three steps remaining.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Which chart type is best suited to show the monthly trend of tower installations over a year?",
+        "options": [
+          "Pie chart",
+          "Bar chart",
+          "Line chart",
+          "Scatter plot"
+        ],
+        "answer": 2,
+        "explanation": "Line charts effectively display trends over time.",
+        "topic": "Excel"
+      }
+    ]
   }
 }

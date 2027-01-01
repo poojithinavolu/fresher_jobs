@@ -1,9 +1,101 @@
 {
-  "updated_at": "2026-12-31T11:23:49Z",
-  "count": 530,
+  "updated_at": "2027-01-01T07:27:25Z",
+  "count": 534,
   "jobs": [
     {
       "is_new": true,
+      "title": "Graduate Engineer Trainee - Telecom (Field Role)",
+      "company": "Indus Towers",
+      "location": "Hyderabad, Vijayawada, Visakhapatnam, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-31",
+      "uploaded_at": "2027-01-01T01:55:51Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "400000.0",
+      "required_skills": "Analytical Problem Solving, Microsoft Excel, Data Validation, Reporting, Process Documentation",
+      "apply_url": "https://www.naukri.com/job-listings-graduate-engineer-trainee-telecom-field-role-indus-towers-vijayawada-visakhapatnam-hyderabad-0-to-1-years-291026025905",
+      "prep_url": "https://drive.google.com/file/d/1r2x1Autd-1JiHh8zA_IPWzDF9iAY6qNl/view",
+      "hr_name": "Preeti Mudgil",
+      "hr_role": "Talent Acquisition Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/preetimudgil",
+      "applicant_sheet_id": "1N1LTEJQqMfVQDgNmJVYnFGw1Fss-Ls8XYn8VZnyRMp4",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1N1LTEJQqMfVQDgNmJVYnFGw1Fss-Ls8XYn8VZnyRMp4/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Graduate Engineer Trainee/Jr Engineer",
+      "company": "Neilsoft",
+      "location": "Pune, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-31",
+      "uploaded_at": "2027-01-01T01:55:50Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "200000.0 - 300000.0",
+      "required_skills": "Analytical Problem Solving, Microsoft Excel, Data Validation, Reporting, Process Documentation",
+      "apply_url": "https://www.naukri.com/job-listings-graduate-engineer-trainee-jr-engineer-neilsoft-pune-0-to-1-years-311226025585",
+      "prep_url": "https://drive.google.com/file/d/1tABwsA8L3D5Rgij8rUxEyc73f_Ztfg1Z/view",
+      "hr_name": "Abhijeet Gupte",
+      "hr_role": "Recruitment Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/abhijeet-gupte-50a73a22",
+      "applicant_sheet_id": "174V153msLW3LXWSYW05I1MaSqmI-e9WXOyezp8fal6c",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/174V153msLW3LXWSYW05I1MaSqmI-e9WXOyezp8fal6c/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Associate Business Analyst(0-1) yr",
+      "company": "Tech Turmeric IT Services",
+      "location": "MH, India",
+      "tech_category": "Business Analyst",
+      "site": "indeed",
+      "date_posted": "2026-12-31",
+      "uploaded_at": "2027-01-01T01:55:48Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "250000.0 - 280000.0",
+      "required_skills": "Requirement Gathering, Functional Specifications, Gap Analysis, Process Documentation, System Configuration, Data Analysis",
+      "apply_url": "https://in.indeed.com/viewjob?jk=995b0954956bd9e2",
+      "prep_url": "https://drive.google.com/file/d/1mV_mrLYl7iCQLAZBGar_B-y-j6HN7Bqx/view",
+      "hr_name": "Gorla Reddy",
+      "hr_role": "College Recruiter",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/gorla-venkateswar-reddy-951243233",
+      "applicant_sheet_id": "1pWdBWAq4-dkROUZsFQASyOOD6kJPWaN_ccmjqhn1T20",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1pWdBWAq4-dkROUZsFQASyOOD6kJPWaN_ccmjqhn1T20/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": true,
+      "title": "Business Analyst- 0-1 year exp",
+      "company": "Stalwarts Servicios",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Business Analyst",
+      "site": "indeed",
+      "date_posted": "2026-12-31",
+      "uploaded_at": "2027-01-01T01:55:47Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "150000.0 - 250000.0",
+      "required_skills": "Business Analysis, Requirements Gathering, Software Implementation, Client Training, Problem Solving",
+      "apply_url": "https://in.indeed.com/viewjob?jk=010b699d5ef464ba",
+      "prep_url": "https://drive.google.com/file/d/1NADVNig7MS3bvSGWxUA47h7J8wxSnrA4/view",
+      "hr_name": "Monika M",
+      "hr_role": "Human Resources Executive",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/monika-m-14bb871b9",
+      "applicant_sheet_id": "1pp5PKIMVpa-IOijB3mDPe2290CCXm_UiHmjI7FDY_FA",
+      "applicant_sheet_url": "https://docs.google.com/spreadsheets/d/1pp5PKIMVpa-IOijB3mDPe2290CCXm_UiHmjI7FDY_FA/edit",
+      "has_assessment": true
+    },
+    {
+      "is_new": false,
       "title": "Analyst - Special Gov. Customers",
       "company": "Tata Communications",
       "location": "Mumbai, Maharashtra, India",
@@ -26,7 +118,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "American Express Hiring Freshers 2026: Analyst –  Data Analytics & Data Science| Freshers Eligible | Apply Now",
       "company": "American Express",
       "location": "Pan India / Multiple",
@@ -49,7 +141,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Artificial Intelligence Engineer",
       "company": "Atidan Technologies",
       "location": "Mumbai, Maharashtra, India",
@@ -72,7 +164,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Analyst - Special Gov. Customers",
       "company": "Tata Communications",
       "location": "Mumbai, Maharashtra, India",
@@ -95,7 +187,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Developer",
       "company": "Pragmatic Career Solutions",
       "location": "Pune, India",
@@ -118,7 +210,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Python Developer",
       "company": "Appscrip",
       "location": "Bengaluru, India",
@@ -141,7 +233,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Analyst",
       "company": "lazerbelieve",
       "location": "Mumbai, Maharashtra, India",
@@ -164,7 +256,7 @@
       "has_assessment": true
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "BIU:Business Analyst-CBG",
       "company": "Axis Bank",
       "location": "Mumbai, India",
