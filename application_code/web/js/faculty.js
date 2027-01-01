@@ -263,22 +263,40 @@ async function loadFacultyTopics() {
     document.getElementById("facManualTopicsCard")?.classList.toggle("hidden", topics.length === 0);
     document.getElementById("facTopicsBody").innerHTML = topics.length
       ? topics
-          .map(
-            (t) => `
+          .map((t) => {
+            const note = t.class_note || null;
+            const notePayload = JSON.stringify({
+              note_id: note?.id || "",
+              topic_ref_id: t.id || "",
+              source_type: "custom",
+              batch_name: t.batch || "",
+              donor: t.donor || "",
+              course_name: t.subject || "",
+              topic_title: t.topic || "",
+              att_date: (t.covered_at && /^\d{4}-\d{2}-\d{2}/.test(t.covered_at)) ? t.covered_at.slice(0, 10) : getIstDateStr(),
+            });
+            const noteBtns = note
+              ? `${note.file_url ? `<a class="btn btn-notes-link btn-sm" style="padding:4px 9px;font-size:0.74rem;white-space:nowrap;" target="_blank" rel="noopener" href="${esc(note.file_url)}">📄 Notes PDF</a>` : `<button type="button" class="btn btn-notes-link btn-sm" style="padding:4px 9px;font-size:0.74rem;white-space:nowrap;" onclick="openClassNotesPreview('${escJs(note.id)}')">📄 Notes</button>`}
+                 <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:0.74rem;" title="Update class speech notes" onclick='openClassNotesModal(${esc(notePayload)})'>↻</button>`
+              : `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:0.74rem;white-space:nowrap;" onclick='openClassNotesModal(${esc(notePayload)})'>🎙️ Speech Notes</button>`;
+            return `
         <tr>
           <td><strong>${esc(t.subject)}</strong></td>
           <td>${esc(t.topic)}</td>
           <td>${esc(t.donor)} ${t.batch ? `· ${esc(t.batch)}` : ""}</td>
           <td><span class="badge ${t.status === "Covered" ? "badge-success" : "badge-warn"}">${esc(t.status)}</span></td>
           <td>
-            ${
-              t.status === "Covered"
-                ? `<span style="font-size:0.78rem;color:var(--muted);">Sent (${esc(t.covered_at)})</span>`
-                : `<button type="button" class="btn btn-primary btn-sm" onclick="markTopicCovered('${esc(t.id)}', this)">✓ Mark Covered &amp; Send Test</button>`
-            }
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${noteBtns}
+              ${
+                t.status === "Covered"
+                  ? `<span style="font-size:0.76rem;color:var(--muted);">Sent (${esc(t.covered_at)})</span>`
+                  : `<button type="button" class="btn btn-primary btn-sm" onclick="markTopicCovered('${esc(t.id)}', this)">✓ Mark Covered &amp; Send Test</button>`
+              }
+            </div>
           </td>
-        </tr>`
-          )
+        </tr>`;
+          })
           .join("")
       : `<tr><td colspan="5" style="color:var(--muted);">No extra custom topics added yet — your full curriculum is displayed in the <strong>Curriculum Progress</strong> tree above.</td></tr>`;
   } catch (err) {
@@ -901,6 +919,7 @@ document.getElementById("classNotesForm")?.addEventListener("submit", async (e) 
     await Promise.all([
       loadFacultyCompletedTopics(),
       typeof loadFacultyCurriculum === "function" ? loadFacultyCurriculum() : Promise.resolve(),
+      typeof loadFacultyTopics === "function" ? loadFacultyTopics() : Promise.resolve(),
     ]);
   } catch (err) {
     showAlert("cnFeedback", err.message, true);

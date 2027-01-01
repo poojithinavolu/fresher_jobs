@@ -50,9 +50,25 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
         const isGeneric = !auth.email || auth.email === "faculty@quantumlearnings.in" || auth.role === "admin";
         if (isD1Enabled(env)) {
           await ensureGeoTables(env);
-          const tRes = isGeneric
-            ? await env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id FROM topics ORDER BY rowid DESC").all()
-            : await env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id FROM topics WHERE LOWER(faculty_email) = ? ORDER BY rowid DESC").bind(auth.email.toLowerCase()).all();
+          const [tRes, notesRes] = await Promise.all([
+            isGeneric
+              ? env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id FROM topics ORDER BY rowid DESC").all()
+              : env.DB.prepare("SELECT id, subject, topic, donor, batch, faculty_email, faculty_name, status, covered_at, assessment_id FROM topics WHERE LOWER(faculty_email) = ? ORDER BY rowid DESC").bind(auth.email.toLowerCase()).all(),
+            env.DB.prepare("SELECT id, topic_ref_id, file_url, folder_url, transcript_words, llm_model, updated_at FROM class_notes ORDER BY updated_at DESC LIMIT 300").all().catch(() => ({ results: [] })),
+          ]);
+          const noteMap = new Map();
+          for (const n of notesRes.results || []) {
+            if (n.topic_ref_id && !noteMap.has(n.topic_ref_id)) {
+              noteMap.set(n.topic_ref_id, {
+                id: n.id,
+                file_url: n.file_url || "",
+                folder_url: n.folder_url || "",
+                transcript_words: Number(n.transcript_words || 0),
+                llm_model: n.llm_model || "",
+                updated_at: n.updated_at || "",
+              });
+            }
+          }
           const tRows = tRes.results || [];
           return jsonResponse({
             ok: true,
@@ -68,6 +84,7 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
               status: r.status || "Pending",
               covered_at: r.covered_at || "",
               assessment_id: r.assessment_id || "",
+              class_note: noteMap.get(r.id) || null,
             })),
           });
         }
