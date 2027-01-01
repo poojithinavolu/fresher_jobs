@@ -32731,5 +32731,554 @@
         "topic": "Excel"
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-flight-data-analyst-nest-digital-bengaluru-0-to-1-years-010127006963": {
+    "title": "Flight Data Analyst",
+    "company": "Nest Digital",
+    "updated_at": "2027-01-01T11:24:26Z",
+    "questions": [
+      {
+        "q": "Which pandas function is used to read a CSV file into a DataFrame?",
+        "options": [
+          "pd.load_csv()",
+          "pd.read_csv()",
+          "pd.import_csv()",
+          "pd.open_csv()"
+        ],
+        "answer": 1,
+        "explanation": "pd.read_csv() reads CSV files into a DataFrame.",
+        "topic": "Python"
+      },
+      {
+        "q": "What will be the output of: `list(map(lambda x: x*2, [1, 2, 3]))`?",
+        "options": [
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "[1, 4, 9]",
+          "[2, 3, 4]"
+        ],
+        "answer": 1,
+        "explanation": "The lambda doubles each element, producing [2, 4, 6].",
+        "topic": "Python"
+      },
+      {
+        "q": "Which header file must be included to use the `printf` function in C?",
+        "options": [
+          "<stdlib.h>",
+          "<string.h>",
+          "<stdio.h>",
+          "<math.h>"
+        ],
+        "answer": 2,
+        "explanation": "<stdio.h> contains the declaration for printf.",
+        "topic": "C"
+      },
+      {
+        "q": "What is the size of `int` on a typical 64‑bit Linux system?",
+        "options": [
+          "2 bytes",
+          "4 bytes",
+          "8 bytes",
+          "Depends on compiler flags"
+        ],
+        "answer": 1,
+        "explanation": "On most 64‑bit Linux platforms, int remains 4 bytes.",
+        "topic": "C"
+      },
+      {
+        "q": "Which Excel function returns the number of days between two dates?",
+        "options": [
+          "DATEDIF()",
+          "DAYCOUNT()",
+          "NETWORKDAYS()",
+          "DATEDIFF()"
+        ],
+        "answer": 0,
+        "explanation": "DATEDIF calculates the difference in days (or other units) between dates.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In a pivot table, which option would you use to show the percentage of column total?",
+        "options": [
+          "Show Values As → % of Row Total",
+          "Show Values As → % of Column Total",
+          "Show Values As → Running Total",
+          "Show Values As → Difference From"
+        ],
+        "answer": 1,
+        "explanation": "The % of Column Total option displays each value as a share of its column.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which measure of central tendency is most robust to outliers?",
+        "options": [
+          "Mean",
+          "Median",
+          "Mode",
+          "Weighted Mean"
+        ],
+        "answer": 1,
+        "explanation": "The median is less affected by extreme values.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "What does a p‑value of 0.03 indicate in hypothesis testing?",
+        "options": [
+          "There is a 3% chance the null hypothesis is true",
+          "The result is statistically significant at the 5% level",
+          "The test has 3% power",
+          "The confidence interval is 97%"
+        ],
+        "answer": 1,
+        "explanation": "A p‑value below 0.05 means the result is statistically significant at the 5% level.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "In aviation, what does the term ‘FIR’ stand for?",
+        "options": [
+          "Flight Information Region",
+          "Fuel Inspection Report",
+          "Flight Incident Record",
+          "Frequency Interference Radar"
+        ],
+        "answer": 0,
+        "explanation": "FIR means Flight Information Region, a defined airspace for flight services.",
+        "topic": "Aviation Data"
+      },
+      {
+        "q": "Which dataset would you most likely use to analyze aircraft delay patterns?",
+        "options": [
+          "Airline financial statements",
+          "ATC voice recordings",
+          "Airport weather observations",
+          "Flight schedule and actual arrival times"
+        ],
+        "answer": 3,
+        "explanation": "Schedule vs. actual times directly capture delays.",
+        "topic": "Aviation Data"
+      },
+      {
+        "q": "Nest Digital wants to prioritize data pipelines that reduce processing time by at least 20% without increasing cost. Which metric best captures this goal?",
+        "options": [
+          "Throughput (records/second)",
+          "Latency reduction percentage",
+          "Cost per GB processed",
+          "Data quality score"
+        ],
+        "answer": 1,
+        "explanation": "Latency reduction percentage directly measures the desired time improvement.",
+        "topic": "Logical"
+      },
+      {
+        "q": "A senior analyst asks you to validate a new flight‑path clustering algorithm. Which first step should you take?",
+        "options": [
+          "Deploy it to production immediately",
+          "Compare its output with a baseline using a confusion matrix",
+          "Run it on a single random flight record",
+          "Ask the senior analyst to write the code"
+        ],
+        "answer": 1,
+        "explanation": "Comparing against a baseline with appropriate metrics validates the algorithm.",
+        "topic": "Logical"
+      },
+      {
+        "q": "During a stakeholder meeting, you discover that the business wants a dashboard updated daily, but the data source refreshes only weekly. What is the most practical solution?",
+        "options": [
+          "Ignore the request",
+          "Explain the limitation and propose a weekly dashboard",
+          "Create a mock‑up and promise future updates",
+          "Suggest using cached data with a disclaimer about freshness"
+        ],
+        "answer": 3,
+        "explanation": "Using cached data with a disclaimer manages expectations while providing a daily view.",
+        "topic": "Logical"
+      },
+      {
+        "q": "If a dataset contains missing values in the ‘Altitude’ column, which handling technique is generally preferred for a regression model predicting fuel consumption?",
+        "options": [
+          "Drop the entire row",
+          "Fill with zero",
+          "Impute using mean altitude",
+          "Impute using a model based on other flight parameters"
+        ],
+        "answer": 3,
+        "explanation": "Model‑based imputation leverages relationships and preserves information for regression.",
+        "topic": "Logical"
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4506785421": {
+    "title": "Full Stack Engineer",
+    "company": "Daily Stock Hunt",
+    "updated_at": "2027-01-01T11:24:26Z",
+    "questions": [
+      {
+        "q": "Which hook would you use to fetch data when a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can be configured to run only once on mount.",
+        "topic": "React"
+      },
+      {
+        "q": "What is the output of: console.log(typeof null);",
+        "options": [
+          "\"object\"",
+          "\"null\"",
+          "\"undefined\"",
+          "\"number\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, typeof null incorrectly returns \"object\".",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of the following statements creates a virtual environment named venv?",
+        "options": [
+          "python -m venv venv",
+          "pip install venv",
+          "virtualenv venv",
+          "conda create -n venv python"
+        ],
+        "answer": 0,
+        "explanation": "python -m venv venv is the standard way to create a venv with the built‑in module.",
+        "topic": "Python"
+      },
+      {
+        "q": "What does the @property decorator do in a Python class?",
+        "options": [
+          "Makes a method static",
+          "Creates a read‑only attribute",
+          "Caches the method result",
+          "Marks the method as abstract"
+        ],
+        "answer": 1,
+        "explanation": "@property allows a method to be accessed like an attribute, often used for read‑only properties.",
+        "topic": "Python"
+      },
+      {
+        "q": "Which HTTP status code indicates that the request was successful and a new resource was created?",
+        "options": [
+          "200 OK",
+          "201 Created",
+          "202 Accepted",
+          "204 No Content"
+        ],
+        "answer": 1,
+        "explanation": "201 Created signals that a new resource has been successfully created.",
+        "topic": "REST API"
+      },
+      {
+        "q": "In a RESTful design, which method should be used to partially update a resource?",
+        "options": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is intended for partial updates, whereas PUT replaces the entire resource.",
+        "topic": "REST API"
+      },
+      {
+        "q": "What command discards all local changes in the working directory and resets to the last commit?",
+        "options": [
+          "git revert",
+          "git reset --hard",
+          "git checkout .",
+          "git clean -fd"
+        ],
+        "answer": 1,
+        "explanation": "git reset --hard resets the index and working tree to match the last commit.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which Git command creates a new branch and switches to it in one step?",
+        "options": [
+          "git branch new && git checkout new",
+          "git checkout -b new",
+          "git switch new",
+          "git merge -b new"
+        ],
+        "answer": 1,
+        "explanation": "git checkout -b <branch> creates and checks out the new branch.",
+        "topic": "Git"
+      },
+      {
+        "q": "Which PostgreSQL data type is best suited for storing JSON documents?",
+        "options": [
+          "TEXT",
+          "JSON",
+          "JSONB",
+          "VARCHAR"
+        ],
+        "answer": 2,
+        "explanation": "JSONB stores JSON in a binary format, allowing indexing and efficient queries.",
+        "topic": "PostgreSQL"
+      },
+      {
+        "q": "What does the SQL clause 'ON DELETE CASCADE' do in a foreign key definition?",
+        "options": [
+          "Prevents deletion of parent rows",
+          "Deletes child rows when parent is deleted",
+          "Updates child rows on parent change",
+          "Locks the table during delete"
+        ],
+        "answer": 1,
+        "explanation": "ON DELETE CASCADE automatically removes dependent child rows when the parent row is deleted.",
+        "topic": "SQL"
+      },
+      {
+        "q": "When calling the OpenAI Chat Completion endpoint, which parameter controls the randomness of the output?",
+        "options": [
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "frequency_penalty"
+        ],
+        "answer": 1,
+        "explanation": "The temperature parameter adjusts randomness; higher values produce more varied responses.",
+        "topic": "OpenAI API"
+      },
+      {
+        "q": "In LangChain, which component is responsible for converting a user query into a format suitable for a language model?",
+        "options": [
+          "Retriever",
+          "PromptTemplate",
+          "Chain",
+          "Memory"
+        ],
+        "answer": 1,
+        "explanation": "PromptTemplate formats the input query into the prompt that the model receives.",
+        "topic": "LangChain"
+      },
+      {
+        "q": "Daily Stock Hunt wants to display the top 5 most active stocks each hour. Which data structure gives O(log n) insertion and O(k) retrieval of the top k items?",
+        "options": [
+          "Array",
+          "HashMap",
+          "Binary Heap",
+          "Linked List"
+        ],
+        "answer": 2,
+        "explanation": "A binary heap maintains a priority queue with O(log n) insert and O(k) extraction of top k.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If the API latency spikes to 2 seconds for a price‑fetch endpoint, what is the most immediate mitigation for the front‑end?",
+        "options": [
+          "Increase server CPU",
+          "Add client‑side caching",
+          "Rewrite the endpoint in Go",
+          "Switch to WebSockets"
+        ],
+        "answer": 1,
+        "explanation": "Client‑side caching reduces repeated calls and instantly improves perceived performance.",
+        "topic": "Company Logic"
+      },
+      {
+        "q": "Daily Stock Hunt plans to onboard a new data source that provides CSV files daily. Which pipeline step should be prioritized to ensure data quality?",
+        "options": [
+          "Data visualization",
+          "Schema migration",
+          "Data validation and cleansing",
+          "User authentication"
+        ],
+        "answer": 2,
+        "explanation": "Validating and cleaning incoming CSV data prevents corrupt or inconsistent records from entering the system.",
+        "topic": "Company Logic"
+      }
+    ]
+  },
+  "https://careers.wipro.com/job/analyst/195409-en_us": {
+    "title": "Wipro Off Campus Drive 2027 Hiring 3 specialized Analyst Roles | | Freshers Eligible  | Apply Now",
+    "company": "Wipro Limited",
+    "updated_at": "2027-01-01T11:24:26Z",
+    "questions": [
+      {
+        "q": "Which Excel function would you use to count the number of cells that contain numbers in a range?",
+        "options": [
+          "COUNT",
+          "COUNTA",
+          "COUNTIF",
+          "COUNTBLANK"
+        ],
+        "answer": 0,
+        "explanation": "COUNT counts only cells containing numeric values.",
+        "topic": "Excel"
+      },
+      {
+        "q": "What does the VLOOKUP function’s fourth argument (range_lookup) set to FALSE ensure?",
+        "options": [
+          "Exact match lookup",
+          "Approximate match lookup",
+          "Case‑sensitive lookup",
+          "Horizontal lookup"
+        ],
+        "answer": 0,
+        "explanation": "FALSE forces VLOOKUP to find an exact match.",
+        "topic": "Excel"
+      },
+      {
+        "q": "You need to prevent users from entering dates earlier than 01‑Jan‑2020 in cell B2. Which feature should you use?",
+        "options": [
+          "Data Validation with a custom formula",
+          "Conditional Formatting",
+          "Protect Sheet",
+          "Freeze Panes"
+        ],
+        "answer": 0,
+        "explanation": "Data Validation can restrict entries based on a date condition.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which of the following pivot table options allows you to show the percentage contribution of each item to the column total?",
+        "options": [
+          "Show Values As → % of Row Total",
+          "% of Column Total",
+          "% of Grand Total",
+          "Running Total In"
+        ],
+        "answer": 1,
+        "explanation": "% of Column Total displays each item’s share of the column total.",
+        "topic": "Excel"
+      },
+      {
+        "q": "In Excel, what is the result of the formula =SUM(A1:A5)/COUNTIF(A1:A5,\">0\")?",
+        "options": [
+          "Average of all numbers",
+          "Average of positive numbers only",
+          "Sum of positive numbers",
+          "Count of positive numbers"
+        ],
+        "answer": 1,
+        "explanation": "It sums the range and divides by the count of cells greater than zero, giving the average of positive numbers.",
+        "topic": "Excel"
+      },
+      {
+        "q": "Which custom formula would you use in Data Validation to allow only entries that are 5‑digit numeric codes in cell C3?",
+        "options": [
+          "=AND(ISNUMBER(C3),LEN(C3)=5)",
+          "=LEN(C3)=5",
+          "=ISNUMBER(C3)",
+          "=AND(ISNUMBER(C3),C3>9999)"
+        ],
+        "answer": 0,
+        "explanation": "The formula checks that the entry is numeric and exactly 5 characters long.",
+        "topic": "Data Validation"
+      },
+      {
+        "q": "When preparing a monthly KPI report, which visualization is best to compare actual vs. target values over time?",
+        "options": [
+          "Stacked bar chart",
+          "Line chart with markers",
+          "Pie chart",
+          "Scatter plot"
+        ],
+        "answer": 1,
+        "explanation": "A line chart with markers clearly shows trends and deviations from targets over periods.",
+        "topic": "Reporting"
+      },
+      {
+        "q": "In process documentation, which diagram type is most suitable for illustrating decision points and workflow branches?",
+        "options": [
+          "Flowchart",
+          "Entity‑Relationship Diagram",
+          "Gantt chart",
+          "Heat map"
+        ],
+        "answer": 0,
+        "explanation": "Flowcharts depict steps, decisions, and branching logic in a process.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "What is the primary purpose of a Standard Operating Procedure (SOP) document?",
+        "options": [
+          "To define project timelines",
+          "To outline step‑by‑step execution of a task",
+          "To list employee salaries",
+          "To capture market research data"
+        ],
+        "answer": 1,
+        "explanation": "An SOP provides detailed, repeatable instructions for performing a specific task.",
+        "topic": "Process Documentation"
+      },
+      {
+        "q": "Which Excel feature helps you quickly identify outliers in a numeric column?",
+        "options": [
+          "Conditional Formatting → Highlight Cells Rules → More Rules",
+          "Data Validation",
+          "Goal Seek",
+          "Solver"
+        ],
+        "answer": 0,
+        "explanation": "Conditional Formatting can highlight cells that are above/below certain thresholds, revealing outliers.",
+        "topic": "Data Analytics"
+      },
+      {
+        "q": "Wipro receives 120 project requests per month. If each analyst can handle 8 requests, how many analysts are needed to manage the workload without overtime?",
+        "options": [
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "answer": 2,
+        "explanation": "120 ÷ 8 = 15 analysts; however, to avoid overtime you need a whole number, so 15 analysts are sufficient.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a process audit, you find that step B takes twice as long as step A, and step C takes half the time of step A. If step A takes 4 minutes, what is the total time for steps A, B, and C?",
+        "options": [
+          "12 minutes",
+          "14 minutes",
+          "16 minutes",
+          "18 minutes"
+        ],
+        "answer": 2,
+        "explanation": "Step B = 8 min, Step C = 2 min; total = 4+8+2 = 14 minutes.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client wants a report that shows sales growth month‑over‑month. Which Excel function can directly calculate the percentage change between two cells?",
+        "options": [
+          "=PERCENTILE()",
+          "=CHANGE()",
+          "=((New‑Old)/Old)",
+          "=GROWTH()"
+        ],
+        "answer": 2,
+        "explanation": "The formula ((New‑Old)/Old) gives the month‑over‑month percentage change.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a data entry form has three mandatory fields and the probability of a user correctly filling each field is 0.9, what is the probability that the entire form is filled correctly?",
+        "options": [
+          "0.729",
+          "0.81",
+          "0.9",
+          "0.99"
+        ],
+        "answer": 0,
+        "explanation": "Independent probabilities multiply: 0.9 × 0.9 × 0.9 = 0.729.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Wipro plans to reduce report generation time by 25%. If the current average time is 8 minutes, what should be the new target time?",
+        "options": [
+          "6 minutes",
+          "6.5 minutes",
+          "7 minutes",
+          "7.5 minutes"
+        ],
+        "answer": 0,
+        "explanation": "25% of 8 minutes is 2 minutes; 8‑2 = 6 minutes.",
+        "topic": "Aptitude & Logic"
+      }
+    ]
   }
 }
