@@ -1440,5 +1440,183 @@ export async function handleStudentRoutes(context, url, path, cfg) {
     }
   }
 
+  // =========================================================================
+  // STUDENT: CUSTOM PROJECT / FILE-UPLOAD ASSESSMENTS
+  // =========================================================================
+  if (path === "/api/student/custom-assessments" && request.method === "GET") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student" && auth.role !== "admin") {
+      return jsonResponse({ ok: false, error: "Student access required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const stuEmail = String(auth.email || "").trim().toLowerCase();
+      let stuBatch = "";
+      let stuDonor = "";
+      if (stuEmail) {
+        const stu = await env.DB.prepare("SELECT batch, donor FROM students WHERE LOWER(TRIM(email)) = ? LIMIT 1").bind(stuEmail).first();
+        stuBatch = String(stu?.batch || "").trim();
+        stuDonor = String(stu?.donor || "").trim();
+      }
+      const bKey = stuBatch.toLowerCase();
+      const dKey = stuDonor.toLowerCase();
+
+      const [asmRes, subRes] = await Promise.all([
+        (auth.role === "admin"
+          ? env.DB.prepare("SELECT * FROM custom_assessments ORDER BY created_at DESC LIMIT 100").all()
+          : bKey
+            ? env.DB.prepare("SELECT * FROM custom_assessments WHERE LOWER(TRIM(batch_name)) = ? ORDER BY created_at DESC LIMIT 100").bind(bKey).all()
+            : dKey
+              ? env.DB.prepare("SELECT * FROM custom_assessments WHERE LOWER(TRIM(donor)) = ? ORDER BY created_at DESC LIMIT 100").bind(dKey).all()
+              : Promise.resolve({ results: [] })
+        ).catch(() => ({ results: [] })),
+        stuEmail
+          ? env.DB.prepare("SELECT * FROM custom_assessment_submissions WHERE LOWER(TRIM(student_email)) = ?").bind(stuEmail).all().catch(() => ({ results: [] }))
+          : Promise.resolve({ results: [] }),
+      ]);
+
+      const subByAsm = new Map();
+      for (const s of subRes.results || []) {
+        subByAsm.set(String(s.assessment_id || ""), s);
+      }
+
+      const assessments = (asmRes.results || []).map((a) => ({
+        ...a,
+        submission: subByAsm.get(String(a.id || "")) || null,
+      }));
+      return jsonResponse({ ok: true, batch: stuBatch, assessments });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
+  if (path === "/api/student/custom-assessments/submit" && request.method === "POST") {
+    const auth = await resolveAuth(request, env);
+    if (auth.role !== "student") {
+      return jsonResponse({ ok: false, error: "Student access required" }, 401);
+    }
+    if (!isD1Enabled(env)) return jsonResponse({ ok: false, error: "Cloudflare D1 is required." }, 503);
+    try {
+      await ensureGeoTables(env);
+      const body = await request.json();
+      const assessmentId = String(body.assessment_id || "").trim();
+      const fileNameRaw = String(body.file_name || "").trim().slice(0, 140);
+      const mimeType = String(body.mime_type || "application/octet-stream").trim().slice(0, 120);
+      const base64Data = String(body.base64 || "").replace(/^data:[^;]+;base64,/, "").trim();
+      const externalUrlRaw = String(body.external_url || "").trim().slice(0, 500);
+      const studentNote = String(body.student_note || "").trim().slice(0, 1000);
+
+      if (!assessmentId) return jsonResponse({ ok: false, error: "Missing assessment_id." }, 400);
+      if (externalUrlRaw && !/^https?:\/\//i.test(externalUrlRaw)) {
+        return jsonResponse({ ok: false, error: "External link must start with http:// or https://." }, 400);
+      }
+      if (!base64Data && !externalUrlRaw) {
+        return jsonResponse({ ok: false, error: "Please upload a file (.zip, .pdf, .doc, etc.) or provide a valid project link." }, 400);
+      }
+      if (base64Data.length > 11_500_000) {
+        return jsonResponse({ ok: false, error: "File is too large (max 8 MB). Upload large projects to Google Drive/GitHub and paste the link instead." }, 400);
+      }
+
+      const asm = await env.DB.prepare("SELECT * FROM custom_assessments WHERE id = ? LIMIT 1").bind(assessmentId).first();
+      if (!asm) return jsonResponse({ ok: false, error: "Custom assessment not found." }, 404);
+
+      const stuEmail = String(auth.email || "").trim().toLowerCase();
+      if (!stuEmail) return jsonResponse({ ok: false, error: "Please sign in with your personal student account to submit." }, 401);
+      const stu = await env.DB.prepare("SELECT name, batch, donor FROM students WHERE LOWER(TRIM(email)) = ? LIMIT 1").bind(stuEmail).first();
+      const stuBatch = String(stu?.batch || "").trim();
+      const stuDonor = String(stu?.donor || "").trim();
+      const stuName = String(stu?.name || stuEmail.split("@")[0]).trim();
+
+      if (stuBatch && asm.batch_name && stuBatch.toLowerCase() !== String(asm.batch_name).trim().toLowerCase()) {
+        return jsonResponse({ ok: false, error: "This assessment belongs to a different batch." }, 403);
+      }
+      if (!stuBatch && stuDonor && asm.donor && stuDonor.toLowerCase() !== String(asm.donor).trim().toLowerCase()) {
+        return jsonResponse({ ok: false, error: "This assessment belongs to a different program." }, 403);
+      }
+
+      let fileId = "";
+      let fileUrl = "";
+      let fileSize = 0;
+      let cleanFileName = fileNameRaw ? fileNameRaw.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(0, 100) : "";
+
+      if (base64Data) {
+        fileSize = Math.floor((base64Data.length * 3) / 4);
+        if (!cleanFileName) cleanFileName = `submission_${Date.now()}.bin`;
+        const webappUrl = (env.NEW_DRIVE_WEBAPP_URL || DEFAULT_WEBAPP_URL).trim();
+        const folderId = (env.CUSTOM_ASSESSMENT_FOLDER_ID || env.PROOF_FOLDER_ID || DEFAULT_PROOF_FOLDER_ID).trim();
+        const safeAsm = String(asm.title || "Assessment").replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 36);
+        const safeStu = stuName.replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 28);
+        const uploadName = `${safeAsm}_${safeStu}_${cleanFileName}`;
+        const upRes = await fetch(webappUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "upload_proof",
+            folderId,
+            company: `Assessments_${String(asm.batch_name || "General").replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 28)}`,
+            title: safeAsm,
+            fileName: uploadName,
+            mimeType,
+            base64: base64Data,
+          }),
+        });
+        const upData = await upRes.json().catch(() => ({}));
+        if (!upRes.ok || !upData.ok || !upData.file_url) {
+          return jsonResponse({ ok: false, error: upData.error || `Google Drive upload failed (HTTP ${upRes.status}).` }, 502);
+        }
+        fileId = upData.file_id || "";
+        fileUrl = upData.file_url;
+        cleanFileName = uploadName;
+      }
+
+      const existing = await env.DB.prepare(
+        "SELECT id, file_id, file_url, file_name, mime_type, file_size FROM custom_assessment_submissions WHERE assessment_id = ? AND LOWER(TRIM(student_email)) = ? LIMIT 1"
+      ).bind(assessmentId, stuEmail).first();
+      const subId = existing?.id || makeId("CSUB");
+      const now = istNowStr();
+      const maxScore = Number(asm.max_score || 100);
+
+      if (existing?.id) {
+        await env.DB.prepare(
+          `UPDATE custom_assessment_submissions
+           SET student_name=?, batch_name=?, file_name=?, mime_type=?, file_size=?, file_id=?, file_url=?, external_url=?, student_note=?,
+               status='Submitted', max_score=?, submitted_at=?, updated_at=?
+           WHERE id=?`
+        ).bind(
+          stuName, stuBatch || asm.batch_name || "",
+          fileUrl ? cleanFileName : (existing.file_name || ""),
+          fileUrl ? mimeType : (existing.mime_type || ""),
+          fileUrl ? fileSize : Number(existing.file_size || 0),
+          fileUrl ? fileId : (existing.file_id || ""),
+          fileUrl || (existing.file_url || ""),
+          externalUrlRaw, studentNote, maxScore, now, now,
+          subId
+        ).run();
+      } else {
+        await env.DB.prepare(
+          `INSERT INTO custom_assessment_submissions
+           (id, assessment_id, student_email, student_name, batch_name, file_name, mime_type, file_size, file_id, file_url, external_url, student_note, status, max_score, submitted_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?)`
+        ).bind(
+          subId, assessmentId, stuEmail, stuName, stuBatch || asm.batch_name || "",
+          cleanFileName, mimeType, fileSize, fileId, fileUrl, externalUrlRaw, studentNote, maxScore, now, now
+        ).run();
+      }
+
+      return jsonResponse({
+        ok: true,
+        id: subId,
+        status: "Submitted",
+        file_url: fileUrl || existing?.file_url || "",
+        external_url: externalUrlRaw,
+        submitted_at: now,
+        message: "Submission uploaded successfully! Your trainer will review it shortly.",
+      });
+    } catch (err) {
+      return jsonResponse({ ok: false, error: err.message }, 500);
+    }
+  }
+
   return null;
 }

@@ -313,27 +313,34 @@ async function openHotTopicDetail(skillName, updateHash = true) {
 
     const renderRoleCard = (r) => {
       const hasSubs = Array.isArray(r.subtopics) && r.subtopics.length > 0;
+      const subCount = hasSubs ? r.subtopics.length : 0;
       return `
-        <div class="panel-card" style="margin:0;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:1rem;">💼 ${esc(r.role)}</strong>
-            <span class="badge ${r.job_count > 0 ? "badge-info" : "badge-neutral"}">${r.job_count} matching ${r.job_count === 1 ? "job" : "jobs"}</span>
+        <details class="hot-role-collapse">
+          <summary class="hot-role-summary">
+            <span class="hot-role-title">💼 ${esc(r.role)}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${hasSubs ? `<span class="badge badge-purple" style="font-size:0.7rem;">${subCount} topic${subCount === 1 ? "" : "s"}</span>` : ""}
+              <span class="badge ${r.job_count > 0 ? "badge-info" : "badge-neutral"}" style="font-size:0.72rem;">${r.job_count} ${r.job_count === 1 ? "job" : "jobs"}</span>
+              <span class="hot-role-chevron" aria-hidden="true">▾</span>
+            </span>
+          </summary>
+          <div class="hot-role-body">
+            ${r.co_skills?.length ? `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;"><strong>Often asked together:</strong> ${esc(r.co_skills.join(", "))}</div>` : ""}
+            ${
+              hasSubs
+                ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${r.subtopics
+                      .map((st) =>
+                        isFaculty
+                          ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.78rem;padding:5px 10px;" onclick="scheduleHotTopic('${escJs(skillName)}', '${escJs(st)}')">+ ${esc(st)}</button>`
+                          : `<span class="badge badge-neutral" style="font-size:0.78rem;padding:5px 10px;">${esc(st)}</span>`
+                      )
+                      .join("")}
+                  </div>`
+                : `<div style="font-size:0.78rem;color:var(--muted);">Click "Prepare for ${esc(skillName)}" above to practice MCQs for this role.</div>`
+            }
           </div>
-          ${r.co_skills?.length ? `<div style="font-size:0.78rem;color:var(--muted);"><strong>Often asked together:</strong> ${esc(r.co_skills.join(", "))}</div>` : ""}
-          ${
-            hasSubs
-              ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
-                  ${r.subtopics
-                    .map((st) =>
-                      isFaculty
-                        ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.78rem;padding:5px 10px;" onclick="scheduleHotTopic('${escJs(skillName)}', '${escJs(st)}')">+ ${esc(st)}</button>`
-                        : `<span class="badge badge-neutral" style="font-size:0.78rem;padding:5px 10px;">${esc(st)}</span>`
-                    )
-                    .join("")}
-                </div>`
-              : ""
-          }
-        </div>`;
+        </details>`;
     };
 
     if (!roles.length) {

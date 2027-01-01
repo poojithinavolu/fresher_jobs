@@ -29,10 +29,49 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px 16px;
+  --lr-accent: #059669;
+  --lr-accent-2: #0d9488;
+  --lr-soft: #ecfdf5;
+  --lr-border: #a7f3d0;
+  --lr-shadow: rgba(5, 150, 105, 0.16);
   background:
-    radial-gradient(circle at 12% 18%, rgba(10, 85, 140, 0.14), transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(75, 168, 46, 0.14), transparent 42%),
-    linear-gradient(135deg, #f0f7ff 0%, #f8fafc 50%, #f1f8f0 100%);
+    radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.18), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(251, 191, 36, 0.14), transparent 45%),
+    linear-gradient(135deg, #ecfdf5 0%, #f7fefb 52%, #e0f2fe 100%);
+  transition: background 0.3s ease;
+}
+.login-shell[data-login-role="faculty"] {
+  --lr-accent: #4f46e5;
+  --lr-accent-2: #6366f1;
+  --lr-soft: #eef2ff;
+  --lr-border: #c7d2fe;
+  --lr-shadow: rgba(79, 70, 229, 0.16);
+  background:
+    radial-gradient(circle at 14% 20%, rgba(99, 102, 241, 0.18), transparent 45%),
+    radial-gradient(circle at 86% 80%, rgba(20, 184, 166, 0.15), transparent 45%),
+    linear-gradient(135deg, #eef2ff 0%, #f6f7ff 52%, #ecfeff 100%);
+}
+.login-shell[data-login-role="hr"] {
+  --lr-accent: #d97706;
+  --lr-accent-2: #ea580c;
+  --lr-soft: #fff7ed;
+  --lr-border: #fed7aa;
+  --lr-shadow: rgba(217, 119, 6, 0.16);
+  background:
+    radial-gradient(circle at 15% 18%, rgba(251, 146, 60, 0.19), transparent 45%),
+    radial-gradient(circle at 86% 82%, rgba(250, 204, 21, 0.18), transparent 45%),
+    linear-gradient(135deg, #fff7ed 0%, #fffdf5 52%, #fef2f2 100%);
+}
+.login-shell[data-login-role="admin"] {
+  --lr-accent: #be185d;
+  --lr-accent-2: #9333ea;
+  --lr-soft: #fdf2f8;
+  --lr-border: #fbcfe8;
+  --lr-shadow: rgba(190, 24, 93, 0.15);
+  background:
+    radial-gradient(circle at 14% 18%, rgba(236, 72, 153, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 82%, rgba(168, 85, 247, 0.15), transparent 45%),
+    linear-gradient(135deg, #fdf2f8 0%, #fcf7fc 52%, #f5f3ff 100%);
 }
 
 .login-box {
@@ -41,15 +80,17 @@ body {
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--lr-border);
   border-radius: 22px;
-  box-shadow: 0 24px 60px rgba(10, 85, 140, 0.14), 0 4px 16px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 24px 60px var(--lr-shadow), 0 4px 16px rgba(15, 23, 42, 0.05);
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .login-top-bar {
-  height: 5px;
-  background: linear-gradient(90deg, #0a558c 0%, #0284c7 50%, #4ba82e 100%);
+  height: 6px;
+  background: linear-gradient(90deg, var(--lr-accent) 0%, var(--lr-accent-2) 100%);
+  transition: background 0.25s ease;
 }
 
 .login-inner { padding: 28px 30px 30px; }
@@ -94,12 +135,12 @@ body {
   transition: all 0.2s ease;
 }
 
-.role-tab:hover { color: #0a558c; }
+.role-tab:hover { color: var(--lr-accent, #059669); }
 
 .role-tab.active {
-  background: #ffffff;
-  color: #0a558c;
-  box-shadow: 0 2px 8px rgba(10, 85, 140, 0.14);
+  background: var(--lr-soft, #ecfdf5);
+  color: var(--lr-accent, #059669);
+  box-shadow: 0 2px 8px var(--lr-shadow, rgba(5, 150, 105, 0.16));
 }
 
 .sub-tabs {
@@ -122,9 +163,9 @@ body {
 }
 
 .sub-tab-btn.active {
-  border-color: #0a558c;
-  color: #0a558c;
-  background: #f0f9ff;
+  border-color: var(--lr-accent, #059669);
+  color: var(--lr-accent, #059669);
+  background: var(--lr-soft, #ecfdf5);
 }
 
 .pw-wrap { position: relative; }
@@ -182,16 +223,16 @@ body {
   padding: 12px 18px;
   border: none;
   border-radius: 11px;
-  background: linear-gradient(135deg, #0a558c 0%, #0284c7 100%);
+  background: linear-gradient(135deg, var(--lr-accent, #059669) 0%, var(--lr-accent-2, #0d9488) 100%);
   color: #fff;
   font-weight: 700;
   font-size: 0.94rem;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-  box-shadow: 0 6px 18px rgba(10, 85, 140, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 6px 18px var(--lr-shadow, rgba(5, 150, 105, 0.24));
 }
 
-.btn-brand:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(10, 85, 140, 0.32); }
+.btn-brand:hover { transform: translateY(-1px); box-shadow: 0 8px 22px var(--lr-shadow, rgba(5, 150, 105, 0.34)); }
 
 /* =========================================================
    FORM CONTROLS & BUTTONS
@@ -422,38 +463,38 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* =========================================================
-   4 DISTINCT ROLE THEMES
+   4 DISTINCT ROLE THEMES (Minimalistic Light Color Palette)
    ========================================================= */
 .theme-student {
-  --portal-bg: #f3f8fc;
-  --sidebar-bg: linear-gradient(180deg, #0a558c 0%, #073d66 100%);
-  --nav-active-bg: rgba(75, 168, 46, 0.35);
-  --accent: #0a558c;
-  --accent-soft: rgba(10, 85, 140, 0.14);
+  --portal-bg: linear-gradient(160deg, #effcf6 0%, #f5fbfd 55%, #fef9f2 100%);
+  --sidebar-bg: linear-gradient(180deg, #047857 0%, #0f766e 100%);
+  --nav-active-bg: rgba(255, 255, 255, 0.22);
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.14);
 }
 
 .theme-faculty {
-  --portal-bg: #f5f7fb;
-  --sidebar-bg: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
-  --nav-active-bg: rgba(13, 148, 136, 0.42);
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.14);
+  --portal-bg: linear-gradient(160deg, #f2f4ff 0%, #f6fbfa 55%, #fff8f3 100%);
+  --sidebar-bg: linear-gradient(180deg, #3730a3 0%, #4338ca 100%);
+  --nav-active-bg: rgba(20, 184, 166, 0.36);
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.13);
 }
 
 .theme-hr {
-  --portal-bg: #f8fafc;
-  --sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-  --nav-active-bg: rgba(217, 119, 6, 0.35);
-  --accent: #1d4ed8;
-  --accent-soft: rgba(29, 78, 216, 0.14);
+  --portal-bg: linear-gradient(160deg, #fff8f1 0%, #fefdf5 55%, #f3f7ff 100%);
+  --sidebar-bg: linear-gradient(180deg, #9a3412 0%, #c2410c 100%);
+  --nav-active-bg: rgba(251, 191, 36, 0.34);
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.14);
 }
 
 .theme-admin {
-  --portal-bg: #f5f5fa;
-  --sidebar-bg: linear-gradient(180deg, #111827 0%, #1f2937 100%);
-  --nav-active-bg: rgba(124, 58, 237, 0.42);
-  --accent: #6d28d9;
-  --accent-soft: rgba(109, 40, 217, 0.14);
+  --portal-bg: linear-gradient(160deg, #fdf3f8 0%, #f7f4ff 55%, #f4f9fb 100%);
+  --sidebar-bg: linear-gradient(180deg, #831843 0%, #6b21a8 100%);
+  --nav-active-bg: rgba(255, 255, 255, 0.22);
+  --accent: #be185d;
+  --accent-soft: rgba(190, 24, 93, 0.13);
 }
 
 /* =========================================================
@@ -1009,10 +1050,10 @@ button:disabled,
 }
 
 /* Desktop keeps clean mini icon inside kpi cards too? Hide on desktop so desktop stays 100% untouched */
-.theme-student { --mob-grad: linear-gradient(155deg, #0a558c 0%, #0284c7 100%); --mob-pill-active: #0a558c; }
-.theme-faculty { --mob-grad: linear-gradient(155deg, #1e1b4b 0%, #0d9488 100%); --mob-pill-active: #0d9488; }
-.theme-hr      { --mob-grad: linear-gradient(155deg, #0f172a 0%, #1d4ed8 100%); --mob-pill-active: #1d4ed8; }
-.theme-admin   { --mob-grad: linear-gradient(155deg, #111827 0%, #6d28d9 100%); --mob-pill-active: #6d28d9; }
+.theme-student { --mob-grad: linear-gradient(155deg, #047857 0%, #0d9488 100%); --mob-pill-active: #059669; }
+.theme-faculty { --mob-grad: linear-gradient(155deg, #3730a3 0%, #4f46e5 100%); --mob-pill-active: #4f46e5; }
+.theme-hr      { --mob-grad: linear-gradient(155deg, #9a3412 0%, #d97706 100%); --mob-pill-active: #d97706; }
+.theme-admin   { --mob-grad: linear-gradient(155deg, #831843 0%, #9333ea 100%); --mob-pill-active: #be185d; }
 
 /* =========================================================
    MOBILE CONCEPT 2: BOLD BRANDED CURVED HEADER + FLOATING PILL NAV
@@ -2103,4 +2144,191 @@ button:disabled,
   background: transparent;
   padding: 0;
   color: inherit;
+}
+
+/* =========================================================
+   V47: NOTION BATCH BLOCKS, COLLAPSIBLE HOT ROLES,
+        STUDENT TOPIC SUMMARIES/CHARTS & CUSTOM ASSESSMENTS
+   ========================================================= */
+.notion-batch-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.notion-batch-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--nb-border, #cbd5e1);
+  background: var(--nb-bg, #f8fafc);
+  color: var(--nb-text, #0f172a);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.notion-batch-block:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+.notion-batch-block.active {
+  background: var(--nb-active-bg, #e2e8f0);
+  border-color: var(--nb-active-border, #0f766e);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+}
+.notion-batch-block .nb-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--nb-dot, #0f766e);
+  flex-shrink: 0;
+}
+.notion-batch-block .nb-name {
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.25;
+}
+.notion-batch-block .nb-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.hot-role-collapse {
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.hot-role-collapse[open] {
+  border-color: var(--accent, #059669);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.hot-role-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  background: linear-gradient(90deg, #fafdfb 0%, #ffffff 100%);
+  user-select: none;
+}
+.hot-role-summary::-webkit-details-marker { display: none; }
+.hot-role-chevron {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.hot-role-collapse[open] .hot-role-chevron { transform: rotate(180deg); color: var(--accent, #059669); }
+.hot-role-body {
+  padding: 10px 15px 14px;
+  border-top: 1px solid var(--border);
+  background: #fcfdfd;
+}
+
+.stu-topic-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.stu-topic-sum-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stu-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+.stu-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.stu-chart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stu-chart-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 185px) 1fr 76px;
+  gap: 10px;
+  align-items: center;
+}
+.stu-chart-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stu-chart-bar-wrap {
+  height: 14px;
+  border-radius: 999px;
+  background: #eef2f6;
+  overflow: hidden;
+}
+.stu-chart-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.stu-chart-val {
+  font-size: 0.8rem;
+  text-align: right;
+  color: #0f172a;
+}
+.stu-chart-val span { color: var(--muted); font-size: 0.72rem; }
+
+.custom-asm-card {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbfa 100%);
+  margin-bottom: 10px;
+}
+.custom-asm-sub-card {
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .stu-chart-row {
+    grid-template-columns: 95px 1fr 64px;
+    gap: 7px;
+  }
+  .custom-asm-sub-card > div:last-child {
+    grid-template-columns: 1fr !important;
+  }
 }

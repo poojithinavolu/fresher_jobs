@@ -17,7 +17,15 @@ let _stuCompletedTopicsCache = null;
 let _stuCompletedTopicsRange = "today";
 
 async function refreshStudentAll() {
-  await Promise.all([loadGeofenceStatus("student", true), loadStudentCompletedTopics(), loadHotTopics("stu", false), loadStudentJobs(), loadStudentAssessments(), loadStudentApplications()]);
+  await Promise.all([
+    loadGeofenceStatus("student", true),
+    loadStudentCompletedTopics(),
+    loadHotTopics("stu", false),
+    loadStudentJobs(),
+    loadStudentAssessments(),
+    loadStudentApplications(),
+    loadStudentCustomAssessments(),
+  ]);
 }
 
 function setStudentCompletedRange(range) {
@@ -592,10 +600,14 @@ async function loadStudentApplications() {
     ]);
     const apps = data.applications || [];
     const scores = data.assessments || [];
+    _stuScoresCache = scores;
     document.getElementById("stuKpiApplied").textContent = apps.length;
     document.getElementById("stuKpiAvgScore").textContent = scores.length
       ? `${Math.round(scores.reduce((acc, x) => acc + Number(x.percentage || 0), 0) / scores.length)}%`
       : "—";
+    renderStudentTopicSummary();
+    renderStudentTestChart("topic");
+    renderStudentTestChart("job");
     renderFunnelBar(funnelData?.counts || { Applied: apps.length });
 
     const stageOptions = ["Applied", "Shortlisted", "Interview", "Offered", "Rejected"];
@@ -995,6 +1007,240 @@ document.getElementById("stuFeedbackForm")?.addEventListener("submit", async (e)
   } finally {
     btn.disabled = false;
     btn.textContent = "Submit Anonymous Feedback";
+  }
+});
+
+// =========================================================
+// STUDENT: TOPIC-WISE SUMMARY, FILTER & SORTABLE BAR CHARTS
+// =========================================================
+let _stuScoresCache = [];
+let _stuCustomAsmCache = [];
+
+function getTopicKeyFromScore(s) {
+  const raw = String(s.topic_or_company || s.title || "General").trim();
+  if (String(s.type || "").toLowerCase() === "job") return raw || "Company";
+  // Split "Course — Main Topic" or "Course - Main Topic" cleanly to group by subject/topic
+  const main = raw.split(/\s+[—–-]\s+/)[0].trim();
+  return main || raw || "General";
+}
+
+function buildGroupedTestStats(list) {
+  const map = new Map();
+  for (const s of list) {
+    const key = getTopicKeyFromScore(s);
+    if (!map.has(key)) map.set(key, { name: key, count: 0, totalPct: 0, best: 0, items: [] });
+    const g = map.get(key);
+    const pct = Math.round(Number(s.percentage || 0));
+    g.count++;
+    g.totalPct += pct;
+    if (pct > g.best) g.best = pct;
+    g.items.push(s);
+  }
+  return [...map.values()].map((g) => ({
+    ...g,
+    avg: Math.round(g.totalPct / Math.max(1, g.count)),
+  }));
+}
+
+function renderStudentTopicSummary() {
+  const host = document.getElementById("stuTopicSummaryBody");
+  const sel = document.getElementById("stuTopicFilterSelect");
+  if (!host) return;
+  const topicScores = _stuScoresCache.filter((s) => String(s.type || "").toLowerCase() !== "job");
+  const groups = buildGroupedTestStats(topicScores).sort((a, b) => b.avg - a.avg);
+
+  if (sel) {
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">All Topics / Subjects (${groups.length})</option>` +
+      groups.map((g) => `<option value="${esc(g.name)}">${esc(g.name)} (${g.count} test${g.count === 1 ? "" : "s"} · ${g.avg}%)</option>`).join("");
+    if (groups.some((g) => g.name === prev)) sel.value = prev;
+  }
+
+  if (!groups.length) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">Complete any topic test to see your individual score for Python, SQL, Java, Web Dev, and more.</p>`;
+    return;
+  }
+
+  const chosen = sel ? sel.value : "";
+  const shown = chosen ? groups.filter((g) => g.name === chosen) : groups;
+  host.innerHTML = `<div class="stu-topic-sum-grid">${shown.map((g) => {
+    const tone = g.avg >= 75 ? "#10b981" : g.avg >= 55 ? "#0ea5e9" : "#f59e0b";
+    const toneBg = g.avg >= 75 ? "#ecfdf5" : g.avg >= 55 ? "#f0f9ff" : "#fffbeb";
+    return `
+      <div class="stu-topic-sum-card" style="background:${toneBg};border-color:${tone}40;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:0.9rem;">${esc(g.name)}</strong>
+          <span style="font-size:1.1rem;font-weight:800;color:${tone};">${g.avg}%</span>
+        </div>
+        <div class="stu-bar-track"><div class="stu-bar-fill" style="width:${Math.max(4, g.avg)}%;background:${tone};"></div></div>
+        <div style="font-size:0.74rem;color:var(--muted);">${g.count} test${g.count === 1 ? "" : "s"} taken · Best: <strong>${g.best}%</strong></div>
+      </div>`;
+  }).join("")}</div>`;
+}
+
+function renderStudentTestChart(kind) {
+  const isJob = kind === "job";
+  const host = document.getElementById(isJob ? "stuJobChartBody" : "stuTopicChartBody");
+  const sortEl = document.getElementById(isJob ? "stuJobChartSort" : "stuTopicChartSort");
+  if (!host) return;
+
+  const filtered = _stuScoresCache.filter((s) =>
+    isJob ? String(s.type || "").toLowerCase() === "job" : String(s.type || "").toLowerCase() !== "job"
+  );
+  if (!filtered.length) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">${isJob ? "Complete any job test below to see your company/role chart here." : "Complete any topic test below to see your subject-wise chart here."}</p>`;
+    return;
+  }
+
+  const sortMode = sortEl?.value || "score_desc";
+  const groups = buildGroupedTestStats(filtered).sort((a, b) => {
+    if (sortMode === "score_asc") return a.avg - b.avg;
+    if (sortMode === "count_desc") return b.count - a.count || b.avg - a.avg;
+    if (sortMode === "name_asc") return a.name.localeCompare(b.name);
+    return b.avg - a.avg;
+  });
+
+  const rowsHtml = groups.map((g) => {
+    const color = g.avg >= 75 ? "#10b981" : g.avg >= 55 ? "#0ea5e9" : "#f59e0b";
+    return `
+      <div class="stu-chart-row">
+        <div class="stu-chart-label" title="${esc(g.name)}">${esc(g.name)}</div>
+        <div class="stu-chart-bar-wrap">
+          <div class="stu-chart-bar" style="width:${Math.max(5, g.avg)}%;background:${color};"></div>
+        </div>
+        <div class="stu-chart-val"><strong>${g.avg}%</strong> <span>(${g.count})</span></div>
+      </div>`;
+  }).join("");
+
+  const overall = Math.round(filtered.reduce((a, x) => a + Number(x.percentage || 0), 0) / filtered.length);
+  host.innerHTML = `
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:0.78rem;color:var(--muted);">
+      <span><strong>${groups.length}</strong> ${isJob ? "role/company group" : "subject"}${groups.length === 1 ? "" : "s"}</span>
+      <span><strong>${filtered.length}</strong> completed test${filtered.length === 1 ? "" : "s"}</span>
+      <span>Overall: <strong>${overall}%</strong></span>
+    </div>
+    <div class="stu-chart-list">${rowsHtml}</div>`;
+}
+
+// =========================================================
+// STUDENT: CUSTOM PROJECT / FILE-UPLOAD ASSESSMENTS
+// =========================================================
+async function loadStudentCustomAssessments() {
+  const host = document.getElementById("stuCustomAsmList");
+  const badge = document.getElementById("stuCustomAsmCount");
+  if (!host) return;
+  try {
+    const data = await apiFetch("/api/student/custom-assessments");
+    _stuCustomAsmCache = data.assessments || [];
+    if (badge) badge.textContent = _stuCustomAsmCache.length;
+    if (!_stuCustomAsmCache.length) {
+      host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">No custom project or file-upload assessments assigned to your batch yet.</p>`;
+      return;
+    }
+    host.innerHTML = _stuCustomAsmCache.map((a) => {
+      const sub = a.submission || null;
+      const isRev = sub && String(sub.status || "").toLowerCase() === "reviewed";
+      const badgeHtml = isRev
+        ? `<span class="badge badge-success">Reviewed${sub.score !== null && sub.score !== undefined ? ` · ${sub.score}/${Number(sub.max_score || a.max_score || 100)}` : ""}</span>`
+        : sub
+          ? `<span class="badge badge-info">Submitted</span>`
+          : `<span class="badge badge-warn">Pending Upload</span>`;
+      const dueTxt = a.due_date ? `Due: ${esc(a.due_date)}` : "Flexible deadline";
+      const fileLinks = sub ? [
+        sub.file_url && /^https?:\/\//i.test(sub.file_url) ? `<a href="${esc(sub.file_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ My Uploaded File</a>` : "",
+        sub.external_url && /^https?:\/\//i.test(sub.external_url) ? `<a href="${esc(sub.external_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔗 My Project Link</a>` : "",
+      ].filter(Boolean).join("") : "";
+      const fbHtml = isRev && sub.faculty_feedback
+        ? `<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:0.8rem;color:#065f46;"><strong>Trainer Feedback:</strong> ${esc(sub.faculty_feedback)}</div>`
+        : "";
+      return `
+        <div class="custom-asm-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div style="min-width:0;flex:1;">
+              <strong style="font-size:0.95rem;">${esc(a.title)}</strong>
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${a.course_name ? `${esc(a.course_name)} · ` : ""}${dueTxt} · Max ${Number(a.max_score || 100)} pts · By ${esc(a.faculty_name || "Trainer")}</div>
+              <div style="font-size:0.82rem;color:#334155;margin-top:6px;white-space:pre-wrap;">${esc(a.description)}</div>
+              ${fbHtml}
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              ${badgeHtml}
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${fileLinks}
+                <button type="button" class="btn btn-primary btn-sm" onclick="openStuCustomSubmitModal('${escJs(a.id)}')">${sub ? "↻ Update Upload" : "📤 Upload Work"}</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  } catch (err) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">${esc(err.message)}</p>`;
+  }
+}
+
+function openStuCustomSubmitModal(asmId) {
+  const a = _stuCustomAsmCache.find((x) => x.id === asmId);
+  if (!a) return;
+  document.getElementById("scsAsmId").value = a.id;
+  document.getElementById("scsTitle").textContent = `📤 ${a.title}`;
+  document.getElementById("scsMeta").textContent = `${a.course_name ? `${a.course_name} · ` : ""}${a.due_date ? `Due: ${a.due_date} · ` : ""}Max ${Number(a.max_score || 100)} pts`;
+  document.getElementById("scsDesc").textContent = a.description || "";
+  document.getElementById("scsFileInput").value = "";
+  document.getElementById("scsExtUrl").value = a.submission?.external_url || "";
+  document.getElementById("scsNote").value = a.submission?.student_note || "";
+  clearAlert("scsFeedback");
+  document.getElementById("stuCustomSubmitModal")?.classList.remove("hidden");
+}
+
+function closeStuCustomSubmitModal() {
+  document.getElementById("stuCustomSubmitModal")?.classList.add("hidden");
+}
+
+document.getElementById("scsForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("scsFeedback");
+  const btn = document.getElementById("scsSubmitBtn");
+  const file = document.getElementById("scsFileInput")?.files?.[0] || null;
+  const externalUrl = document.getElementById("scsExtUrl").value.trim();
+  const note = document.getElementById("scsNote").value.trim();
+  const asmId = document.getElementById("scsAsmId").value.trim();
+
+  if (!file && !externalUrl) {
+    showAlert("scsFeedback", "Please choose a file (.zip, .pdf, doc, etc.) or paste a project link.", true);
+    return;
+  }
+  if (file && file.size > 8 * 1024 * 1024) {
+    showAlert("scsFeedback", "File exceeds 8 MB. Upload large zips to Google Drive/GitHub and paste the link instead.", true);
+    return;
+  }
+
+  if (btn) { btn.disabled = true; btn.textContent = "Uploading..."; }
+  try {
+    let payload = { assessment_id: asmId, external_url: externalUrl, student_note: note };
+    if (file) {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.readAsDataURL(file);
+      });
+      payload = {
+        ...payload,
+        file_name: file.name,
+        mime_type: file.type || "application/octet-stream",
+        base64: dataUrl,
+      };
+    }
+    const res = await apiFetch("/api/student/custom-assessments/submit", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    showAlert("scsFeedback", res.message);
+    await loadStudentCustomAssessments();
+    setTimeout(() => closeStuCustomSubmitModal(), 900);
+  } catch (err) {
+    showAlert("scsFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "📤 Submit Work"; }
   }
 });
 

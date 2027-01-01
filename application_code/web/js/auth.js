@@ -4,6 +4,7 @@
 function setLoginMode(mode) {
   clearAlert("loginError");
   clearAlert("loginSuccess");
+  document.getElementById("loginView")?.setAttribute("data-login-role", mode);
   ["Student", "Faculty", "Hr", "Admin"].forEach((r) => {
     const btn = document.getElementById(`tab${r}`);
     if (btn) btn.classList.toggle("active", r.toLowerCase() === mode);

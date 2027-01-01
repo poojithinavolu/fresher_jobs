@@ -3,6 +3,21 @@
 // =========================================================
 let _facCompletedTopicsCache = null;
 let _facCompletedTopicsRange = "today";
+let _facSelectedBatch = "";
+let _facDashStatsCache = null;
+let _facKnownBatches = [];
+let _facFeedbackCache = [];
+
+const NOTION_BATCH_PALETTES = [
+  { bg: "#ecfdf5", border: "#a7f3d0", text: "#065f46", dot: "#10b981", activeBg: "#d1fae5", activeBorder: "#059669" },
+  { bg: "#eff6ff", border: "#bfdbfe", text: "#1e40af", dot: "#3b82f6", activeBg: "#dbeafe", activeBorder: "#2563eb" },
+  { bg: "#fdf2f8", border: "#fbcfe8", text: "#9d174d", dot: "#ec4899", activeBg: "#fce7f3", activeBorder: "#db2777" },
+  { bg: "#f5f3ff", border: "#ddd6fe", text: "#5b21b6", dot: "#8b5cf6", activeBg: "#ede9fe", activeBorder: "#7c3aed" },
+  { bg: "#fff7ed", border: "#fed7aa", text: "#9a3412", dot: "#f97316", activeBg: "#ffedd5", activeBorder: "#ea580c" },
+  { bg: "#f0fdfa", border: "#99f6e4", text: "#115e59", dot: "#14b8a6", activeBg: "#ccfbf1", activeBorder: "#0d9488" },
+  { bg: "#fefce8", border: "#fef08a", text: "#854d0e", dot: "#eab308", activeBg: "#fef9c3", activeBorder: "#ca8a04" },
+  { bg: "#fef2f2", border: "#fecaca", text: "#991b1b", dot: "#ef4444", activeBg: "#fee2e2", activeBorder: "#dc2626" },
+];
 
 async function initFacultyPortal() {
   const user = getUser() || {};
@@ -11,7 +26,78 @@ async function initFacultyPortal() {
   const greetEl = document.getElementById("facMobGreeting");
   if (greetEl) greetEl.textContent = `Hi, ${firstName} 👋`;
   document.getElementById("facAttDate").value = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-  await Promise.all([loadGeofenceStatus("faculty", true), loadFacultyCompletedTopics(), loadHotTopics("fac", true), loadFacultyDashboard(), loadFacultyTopics(), (typeof loadFacultyCurriculum === "function" ? loadFacultyCurriculum() : Promise.resolve())]);
+  await Promise.all([
+    loadGeofenceStatus("faculty", true),
+    loadFacultyCompletedTopics(),
+    loadHotTopics("fac", true),
+    loadFacultyDashboard(),
+    loadFacultyTopics(),
+    typeof loadFacultyCurriculum === "function" ? loadFacultyCurriculum() : Promise.resolve(),
+    typeof loadFacultyCustomAssessments === "function" ? loadFacultyCustomAssessments() : Promise.resolve(),
+  ]);
+}
+
+async function refreshFacultyOverview() {
+  await Promise.all([loadFacultyDashboard(), loadFacultyCompletedTopics()]);
+}
+
+function renderFacultyBatchBlocks() {
+  const host = document.getElementById("facBatchBlocks");
+  if (!host) return;
+  const names = [...new Set([
+    ...(facultyBatchesCache || []).map((b) => b.name).filter(Boolean),
+    ...(_facKnownBatches || []).filter(Boolean),
+  ])];
+  if (!names.length) {
+    host.innerHTML = "";
+    return;
+  }
+  const allActive = !_facSelectedBatch;
+  const allBtn = `<button type="button" class="notion-batch-block${allActive ? " active" : ""}" style="--nb-bg:#f8fafc;--nb-border:#cbd5e1;--nb-text:#0f172a;--nb-dot:#0f766e;--nb-active-bg:#e2f2f0;--nb-active-border:#0d9488;" onclick="selectFacultyBatchBlock('')">
+    <span class="nb-dot"></span><span class="nb-name">All Batches</span><span class="nb-count">${names.length}</span>
+  </button>`;
+  const blocks = names.map((name, i) => {
+    const pal = NOTION_BATCH_PALETTES[i % NOTION_BATCH_PALETTES.length];
+    const active = _facSelectedBatch && _facSelectedBatch.toLowerCase() === name.toLowerCase();
+    const bObj = (facultyBatchesCache || []).find((x) => String(x.name || "").toLowerCase() === name.toLowerCase());
+    const stuCnt = bObj ? Number(bObj.student_count || 0) : "";
+    return `<button type="button" class="notion-batch-block${active ? " active" : ""}" style="--nb-bg:${pal.bg};--nb-border:${pal.border};--nb-text:${pal.text};--nb-dot:${pal.dot};--nb-active-bg:${pal.activeBg};--nb-active-border:${pal.activeBorder};" onclick="selectFacultyBatchBlock('${escJs(name)}')">
+      <span class="nb-dot"></span><span class="nb-name">${esc(name)}</span>${stuCnt !== "" ? `<span class="nb-count">${stuCnt}</span>` : ""}
+    </button>`;
+  }).join("");
+  host.innerHTML = allBtn + blocks;
+}
+
+function updateFacultyKpisForBatch() {
+  const s = _facDashStatsCache || {};
+  const scopeBadge = document.getElementById("facKpiScopeBadge");
+  if (_facSelectedBatch) {
+    const match = (facultyBatchesCache || []).find((b) => String(b.name || "").trim().toLowerCase() === _facSelectedBatch.toLowerCase());
+    document.getElementById("facKpiBatches").textContent = match ? "1" : "0";
+    document.getElementById("facKpiStudents").textContent = match ? Number(match.student_count || 0) : 0;
+    document.getElementById("facKpiTopics").textContent = match ? `${Number(match.topics_covered || 0)} / ${Number(match.topics_total || 0)}` : "0 / 0";
+    document.getElementById("facKpiAssessments").textContent = match ? Number(match.assessments_count || 0) : 0;
+    if (scopeBadge) {
+      scopeBadge.textContent = `Showing: ${_facSelectedBatch}`;
+      scopeBadge.className = "badge badge-info";
+    }
+  } else {
+    document.getElementById("facKpiBatches").textContent = s.batches || 0;
+    document.getElementById("facKpiStudents").textContent = s.students || 0;
+    document.getElementById("facKpiTopics").textContent = `${s.topics_covered || 0} / ${s.topics_total || 0}`;
+    document.getElementById("facKpiAssessments").textContent = s.assessments || 0;
+    if (scopeBadge) {
+      scopeBadge.textContent = "Showing: All Batches";
+      scopeBadge.className = "badge badge-neutral";
+    }
+  }
+}
+
+async function selectFacultyBatchBlock(batchName) {
+  _facSelectedBatch = batchName || "";
+  renderFacultyBatchBlocks();
+  updateFacultyKpisForBatch();
+  await loadFacultyCompletedTopics();
 }
 
 function setFacultyCompletedRange(range) {
@@ -28,18 +114,15 @@ function setFacultyCompletedRange(range) {
 async function loadFacultyCompletedTopics() {
   const bodyEl = document.getElementById("facCompletedTopicsBody");
   const badgeEl = document.getElementById("facCompTopicsBadge");
-  const batchSel = document.getElementById("facCompBatchFilter");
   if (!bodyEl) return;
-  const selBatch = batchSel ? batchSel.value : "";
   try {
-    const qs = selBatch ? `?batch=${encodeURIComponent(selBatch)}` : "";
+    const qs = _facSelectedBatch ? `?batch=${encodeURIComponent(_facSelectedBatch)}` : "";
     const data = await apiFetch(`/api/faculty/completed-topics${qs}`);
     _facCompletedTopicsCache = data;
-    if (batchSel && Array.isArray(data.batches)) {
-      const prev = batchSel.value;
-      batchSel.innerHTML = `<option value="">All Batches</option>` + data.batches.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
-      if (data.batches.includes(prev)) batchSel.value = prev;
+    if (Array.isArray(data.batches) && data.batches.length) {
+      _facKnownBatches = data.batches;
     }
+    renderFacultyBatchBlocks();
     const c = data.counts || {};
     if (badgeEl) {
       badgeEl.textContent = `Today: ${c.today || 0}`;
@@ -55,11 +138,16 @@ async function loadFacultyDashboard() {
   try {
     const data = await apiFetch("/api/faculty/dashboard");
     facultyBatchesCache = data.batches || [];
-    const s = data.stats || {};
-    document.getElementById("facKpiBatches").textContent = s.batches || 0;
-    document.getElementById("facKpiStudents").textContent = s.students || 0;
-    document.getElementById("facKpiTopics").textContent = `${s.topics_covered || 0} / ${s.topics_total || 0}`;
-    document.getElementById("facKpiAssessments").textContent = s.assessments || 0;
+    _facDashStatsCache = data.stats || {};
+    renderFacultyBatchBlocks();
+    updateFacultyKpisForBatch();
+    // Populate Custom Assessment batch filter if present
+    const caBatchFilter = document.getElementById("facCustomAsmBatchFilter");
+    if (caBatchFilter) {
+      const prev = caBatchFilter.value;
+      caBatchFilter.innerHTML = `<option value="">All Batches</option>` + facultyBatchesCache.map((b) => `<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("");
+      if (facultyBatchesCache.some((b) => b.name === prev)) caBatchFilter.value = prev;
+    }
 
     const batchOpts = `<option value="">-- Select Batch --</option>` + facultyBatchesCache.map((b) => `<option value="${esc(b.name)}" data-donor="${esc(b.donor)}">${esc(b.name)} (${esc(b.donor)})</option>`).join("");
     document.getElementById("facAttBatch").innerHTML = batchOpts;
@@ -461,9 +549,19 @@ function renderFacultyResultsFiltered() {
   const asmEl = document.getElementById("facResultsContainer");
   try {
     const selBatch = (document.getElementById("facResBatchFilter")?.value || "").trim().toLowerCase();
-    const list = selBatch
+    const selStatus = (document.getElementById("facResStatusFilter")?.value || "").trim();
+    const selSort = (document.getElementById("facResSortFilter")?.value || "weak_first").trim();
+    const searchQ = (document.getElementById("facResSearchInput")?.value || "").trim().toLowerCase();
+    let list = selBatch
       ? _facResultsCache.filter((a) => String(a.batch || "").trim().toLowerCase() === selBatch)
       : _facResultsCache;
+    if (searchQ) {
+      list = list.filter((a) => {
+        const metaMatch = `${a.title || ""} ${a.topic || ""} ${a.subject || ""} ${a.batch || ""}`.toLowerCase().includes(searchQ);
+        const stuMatch = (a.submissions || []).some((s) => `${s.name || ""} ${s.email || ""}`.toLowerCase().includes(searchQ));
+        return metaMatch || stuMatch;
+      });
+    }
 
     // Populate Topic/Test selector for Batch Performance Pie Chart
     const topicSel = document.getElementById("facPerfTopicFilter");
@@ -481,7 +579,7 @@ function renderFacultyResultsFiltered() {
     renderFacultyPerfPie();
 
     // 1. Consolidated Weak Topics View (across ALL students' topic assessments)
-    const topicStats = list
+    let topicStats = list
       .map((a) => {
         const subs = Array.isArray(a.submissions) ? a.submissions : [];
         const weakSubs = subs.filter((s) => Number(s.percentage || 0) < 60);
@@ -490,13 +588,21 @@ function renderFacultyResultsFiltered() {
           ? Math.round(subs.reduce((acc, s) => acc + Number(s.percentage || 0), 0) / subs.length)
           : null;
         return { ...a, totalSubs: subs.length, weakSubs, passSubs, avg };
-      })
-      .sort((a, b) => {
-        if (b.weakSubs.length !== a.weakSubs.length) return b.weakSubs.length - a.weakSubs.length;
-        const aAvg = a.avg === null ? 999 : a.avg;
-        const bAvg = b.avg === null ? 999 : b.avg;
-        return aAvg - bAvg;
       });
+    if (selStatus === "weak") {
+      topicStats = topicStats.filter((t) => t.weakSubs.length > 0 || (t.avg !== null && t.avg < 60));
+    } else if (selStatus === "strong") {
+      topicStats = topicStats.filter((t) => t.totalSubs > 0 && t.weakSubs.length === 0 && (t.avg === null || t.avg >= 60));
+    }
+    topicStats.sort((a, b) => {
+      if (selSort === "avg_desc") return (b.avg === null ? -1 : b.avg) - (a.avg === null ? -1 : a.avg);
+      if (selSort === "subs_desc") return b.totalSubs - a.totalSubs;
+      if (selSort === "name_asc") return String(a.title || "").localeCompare(String(b.title || ""));
+      if (b.weakSubs.length !== a.weakSubs.length) return b.weakSubs.length - a.weakSubs.length;
+      const aAvg = a.avg === null ? 999 : a.avg;
+      const bAvg = b.avg === null ? 999 : b.avg;
+      return aAvg - bAvg;
+    });
 
     if (weakEl) {
       weakEl.innerHTML = topicStats.length
@@ -549,7 +655,17 @@ function renderFacultyResultsFiltered() {
         else entry.passed.push({ label: a.topic || a.title, pct });
       }
     }
-    const stuList = [...stuMap.values()].sort((a, b) => {
+    let stuList = [...stuMap.values()];
+    if (searchQ) {
+      const matchedByName = stuList.filter((st) => `${st.name} ${st.email}`.toLowerCase().includes(searchQ));
+      if (matchedByName.length) stuList = matchedByName;
+    }
+    if (selStatus === "weak") stuList = stuList.filter((st) => st.weak.length > 0);
+    else if (selStatus === "strong") stuList = stuList.filter((st) => st.weak.length === 0 && st.count > 0);
+    stuList.sort((a, b) => {
+      if (selSort === "avg_desc") return (b.totalPct / Math.max(1, b.count)) - (a.totalPct / Math.max(1, a.count));
+      if (selSort === "subs_desc") return b.count - a.count;
+      if (selSort === "name_asc") return String(a.name || "").localeCompare(String(b.name || ""));
       if (b.weak.length !== a.weak.length) return b.weak.length - a.weak.length;
       return a.totalPct / Math.max(1, a.count) - b.totalPct / Math.max(1, b.count);
     });
@@ -615,15 +731,32 @@ async function loadFacultyFeedback() {
   if (!el) return;
   try {
     const data = await apiFetch("/api/faculty/feedback");
-    const byBatch = data.by_batch || [];
-    if (!byBatch.length) {
-      el.innerHTML = `<p style="color:var(--muted);margin:0;">No anonymous student feedback submitted for your batches yet.</p>`;
-      return;
+    _facFeedbackCache = data.by_batch || [];
+    const sel = document.getElementById("facFbBatchFilter");
+    if (sel) {
+      const prev = sel.value;
+      const names = _facFeedbackCache.map((b) => b.batch_name).filter(Boolean);
+      sel.innerHTML = `<option value="">All Batches (${names.length})</option>` + names.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+      if (names.includes(prev)) sel.value = prev;
     }
-    el.innerHTML = byBatch.map((b) => renderFeedbackSummaryHtml(b, `${b.batch_name} (${b.donor || "Batch"})`)).join("");
+    renderFacultyFeedbackFiltered();
   } catch (err) {
     el.innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
   }
+}
+
+function renderFacultyFeedbackFiltered() {
+  const el = document.getElementById("facFeedbackBody");
+  if (!el) return;
+  const selBatch = (document.getElementById("facFbBatchFilter")?.value || "").trim().toLowerCase();
+  const byBatch = selBatch
+    ? _facFeedbackCache.filter((b) => String(b.batch_name || "").trim().toLowerCase() === selBatch)
+    : _facFeedbackCache;
+  if (!byBatch.length) {
+    el.innerHTML = `<p style="color:var(--muted);margin:0;">No anonymous student feedback submitted for ${selBatch ? "this batch" : "your batches"} yet.</p>`;
+    return;
+  }
+  el.innerHTML = byBatch.map((b) => renderFeedbackSummaryHtml(b, `${b.batch_name} (${b.donor || "Batch"})`)).join("");
 }
 
 // =========================================================
@@ -811,7 +944,7 @@ function openClassNotesModal(preset = null) {
     if (preset?.batch_name && !batches.some((b) => b.name === preset.batch_name)) {
       batchSel.innerHTML += `<option value="${esc(preset.batch_name)}" data-donor="${esc(preset.donor || "")}">${esc(preset.batch_name)}</option>`;
     }
-    batchSel.value = preset?.batch_name || document.getElementById("facCompBatchFilter")?.value || (batches[0]?.name || "");
+    batchSel.value = preset?.batch_name || _facSelectedBatch || (batches[0]?.name || "");
   }
   document.getElementById("cnTopicRefId").value = preset?.topic_ref_id || "";
   document.getElementById("cnSourceType").value = preset?.source_type || (preset?.topic_ref_id ? "curriculum" : "notes_only");
@@ -927,5 +1060,197 @@ document.getElementById("classNotesForm")?.addEventListener("submit", async (e) 
     if (btn) { btn.disabled = false; btn.textContent = origTxt; }
   }
 });
+
+// =========================================================
+// CUSTOM PROJECT / FILE-UPLOAD ASSESSMENTS (Faculty)
+// =========================================================
+let _facCustomAsmCache = [];
+let _activeCustomAsmId = "";
+
+async function loadFacultyCustomAssessments() {
+  const host = document.getElementById("facCustomAsmList");
+  if (!host) return;
+  try {
+    const selBatch = document.getElementById("facCustomAsmBatchFilter")?.value || "";
+    const qs = selBatch ? `?batch=${encodeURIComponent(selBatch)}` : "";
+    const data = await apiFetch(`/api/faculty/custom-assessments${qs}`);
+    _facCustomAsmCache = data.assessments || [];
+    if (!_facCustomAsmCache.length) {
+      host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">No custom project/file assessments assigned yet. Click <strong>+ Assign Custom Assessment</strong> to create one.</p>`;
+      return;
+    }
+    host.innerHTML = _facCustomAsmCache.map((a) => {
+      const dueTxt = a.due_date ? `Due: ${esc(a.due_date)}` : "No deadline";
+      const courseTxt = a.course_name ? `${esc(a.course_name)} · ` : "";
+      return `
+        <div class="custom-asm-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div style="min-width:0;flex:1;">
+              <strong style="font-size:0.95rem;">${esc(a.title)}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${courseTxt}Batch: <strong>${esc(a.batch_name)}</strong> · ${dueTxt} · Max ${Number(a.max_score || 100)} pts</div>
+              <div style="font-size:0.82rem;color:#334155;margin-top:6px;white-space:pre-wrap;">${esc(a.description)}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-info">Submitted: ${a.submitted_count} / ${a.expected_students || a.submitted_count}</span>
+                ${a.reviewed_count > 0 ? `<span class="badge badge-success">Reviewed: ${a.reviewed_count}</span>` : ""}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openCustomAsmSubmissions('${escJs(a.id)}')">👁 View &amp; Review</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c;border-color:#fecaca;" onclick="deleteCustomAssessment('${escJs(a.id)}', '${escJs(a.title)}')">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  } catch (err) {
+    host.innerHTML = `<p style="color:var(--muted);margin:0;font-size:0.84rem;">${esc(err.message)}</p>`;
+  }
+}
+
+function openCustomAsmModal() {
+  const modal = document.getElementById("customAsmModal");
+  if (!modal) return;
+  const sel = document.getElementById("caBatch");
+  if (sel) {
+    sel.innerHTML = `<option value="">-- Select Batch --</option>` +
+      (facultyBatchesCache || []).map((b) => `<option value="${esc(b.name)}">${esc(b.name)} (${esc(b.donor || "")})</option>`).join("");
+    const pre = _facSelectedBatch || document.getElementById("facCustomAsmBatchFilter")?.value || facultyBatchesCache[0]?.name || "";
+    if (pre) sel.value = pre;
+  }
+  document.getElementById("caTitle").value = "";
+  document.getElementById("caCourse").value = "";
+  document.getElementById("caDueDate").value = "";
+  document.getElementById("caMaxScore").value = "100";
+  document.getElementById("caDesc").value = "";
+  clearAlert("caFeedback");
+  modal.classList.remove("hidden");
+  setTimeout(() => document.getElementById("caTitle")?.focus(), 60);
+}
+
+function closeCustomAsmModal() {
+  document.getElementById("customAsmModal")?.classList.add("hidden");
+}
+
+document.getElementById("customAsmForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clearAlert("caFeedback");
+  const btn = document.getElementById("caSubmitBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "Assigning..."; }
+  try {
+    const user = getUser() || {};
+    const res = await apiFetch("/api/faculty/custom-assessments", {
+      method: "POST",
+      body: JSON.stringify({
+        title: document.getElementById("caTitle").value.trim(),
+        batch_name: document.getElementById("caBatch").value.trim(),
+        course_name: document.getElementById("caCourse").value.trim(),
+        due_date: document.getElementById("caDueDate").value.trim(),
+        max_score: Number(document.getElementById("caMaxScore").value || 100),
+        description: document.getElementById("caDesc").value.trim(),
+        faculty_name: user.name || "",
+      }),
+    });
+    showAlert("facCustomAsmFeedback", res.message);
+    closeCustomAsmModal();
+    await loadFacultyCustomAssessments();
+  } catch (err) {
+    showAlert("caFeedback", err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Assign Assessment →"; }
+  }
+});
+
+async function deleteCustomAssessment(id, title) {
+  if (!confirm(`Delete custom assessment "${title}" and all its submissions?`)) return;
+  try {
+    await apiFetch(`/api/faculty/custom-assessments?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    showAlert("facCustomAsmFeedback", `Deleted "${title}".`);
+    await loadFacultyCustomAssessments();
+  } catch (err) {
+    showAlert("facCustomAsmFeedback", err.message, true);
+  }
+}
+
+async function openCustomAsmSubmissions(asmId) {
+  _activeCustomAsmId = asmId;
+  const modal = document.getElementById("customAsmSubsModal");
+  const body = document.getElementById("casBody");
+  if (!modal || !body) return;
+  clearAlert("casFeedback");
+  body.innerHTML = `<p style="color:var(--muted);">Loading submissions...</p>`;
+  modal.classList.remove("hidden");
+  try {
+    const data = await apiFetch(`/api/faculty/custom-assessments/submissions?assessment_id=${encodeURIComponent(asmId)}`);
+    const a = data.assessment || {};
+    const subs = data.submissions || [];
+    const pending = data.pending_students || [];
+    document.getElementById("casTitle").textContent = `📂 ${a.title || "Submissions"}`;
+    document.getElementById("casMeta").textContent = `Batch: ${a.batch_name || ""} · ${subs.length} submitted · ${pending.length} pending · Max ${Number(a.max_score || 100)} pts`;
+
+    const subsHtml = subs.length
+      ? subs.map((s) => {
+          const isRev = String(s.status || "").toLowerCase() === "reviewed";
+          const fileBtn = s.file_url && /^https?:\/\//i.test(s.file_url)
+            ? `<a href="${esc(s.file_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ Open File (${esc(s.file_name || "Download")})</a>`
+            : "";
+          const linkBtn = s.external_url && /^https?:\/\//i.test(s.external_url)
+            ? `<a href="${esc(s.external_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔗 Project Link</a>`
+            : "";
+          return `
+            <div class="custom-asm-sub-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <div><strong>${esc(s.student_name || s.student_email)}</strong> <span style="font-size:0.76rem;color:var(--muted);">(${esc(s.student_email)}) · ${esc(s.submitted_at)}</span></div>
+                <span class="badge ${isRev ? "badge-success" : "badge-info"}">${isRev ? `Reviewed${s.score !== null && s.score !== undefined ? ` · ${s.score}/${Number(s.max_score || 100)}` : ""}` : "Submitted"}</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">${fileBtn}${linkBtn}</div>
+              ${s.student_note ? `<div style="font-size:0.8rem;color:#334155;background:#f8fafc;padding:6px 10px;border-radius:8px;margin-bottom:8px;"><strong>Student note:</strong> ${esc(s.student_note)}</div>` : ""}
+              <div style="display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;">
+                <input id="cas_score_${esc(s.id)}" type="number" step="0.5" min="0" max="${Number(s.max_score || 100)}" placeholder="Score" value="${s.score !== null && s.score !== undefined ? esc(s.score) : ""}" />
+                <input id="cas_fb_${esc(s.id)}" type="text" placeholder="Optional feedback note for student..." value="${esc(s.faculty_feedback || "")}" />
+                <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="saveCustomAsmReview('${escJs(s.id)}', this)">Save Review</button>
+              </div>
+            </div>`;
+        }).join("")
+      : `<p style="color:var(--muted);">No student submissions uploaded yet.</p>`;
+
+    const pendingHtml = pending.length
+      ? `<details style="margin-top:12px;">
+           <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:var(--muted);">Pending students (${pending.length})</summary>
+           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${pending.map((p) => `<span class="badge badge-neutral">${esc(p.name)}</span>`).join("")}</div>
+         </details>`
+      : "";
+
+    body.innerHTML = subsHtml + pendingHtml;
+  } catch (err) {
+    body.innerHTML = `<div class="alert alert-err show">${esc(err.message)}</div>`;
+  }
+}
+
+function closeCustomAsmSubsModal() {
+  document.getElementById("customAsmSubsModal")?.classList.add("hidden");
+}
+
+async function saveCustomAsmReview(subId, btn) {
+  const scoreRaw = (document.getElementById(`cas_score_${subId}`)?.value || "").trim();
+  const feedback = (document.getElementById(`cas_fb_${subId}`)?.value || "").trim();
+  if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+  clearAlert("casFeedback");
+  try {
+    const res = await apiFetch("/api/faculty/custom-assessments/review", {
+      method: "POST",
+      body: JSON.stringify({
+        submission_id: subId,
+        score: scoreRaw === "" ? null : Number(scoreRaw),
+        faculty_feedback: feedback,
+      }),
+    });
+    showAlert("casFeedback", res.message);
+    await Promise.all([loadFacultyCustomAssessments(), openCustomAsmSubmissions(_activeCustomAsmId)]);
+  } catch (err) {
+    showAlert("casFeedback", err.message, true);
+    if (btn) { btn.disabled = false; btn.textContent = "Save Review"; }
+  }
+}
 
 

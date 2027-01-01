@@ -10,14 +10,14 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Quantum Learnings — Placement, Training &amp; Assessment Portal</title>
-  <link rel="stylesheet" href="/styles.css?v=43" />
+  <link rel="stylesheet" href="/styles.css?v=47" />
 </head>
 <body>
 
   <!-- =========================================================
        LOGIN / SIGNUP PORTAL (4 ROLES)
        ========================================================= -->
-  <div id="loginView" class="login-shell">
+  <div id="loginView" class="login-shell" data-login-role="student">
     <div class="login-box">
       <div class="login-top-bar"></div>
       <div class="login-inner">
@@ -135,7 +135,7 @@
               <button type="button" class="pw-toggle" onclick="togglePass('facPasswordInput', this)">👁</button>
             </div>
           </div>
-          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#1e1b4b,#0d9488);">Sign In to Faculty Portal</button>
+          <button type="submit" class="btn-brand btn-role-faculty">Sign In to Faculty Portal</button>
           <div style="text-align:center;margin-top:10px;">
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('facPassFallback').classList.toggle('hidden')">Use Faculty Passcode</button>
           </div>
@@ -154,7 +154,7 @@
               <button type="button" class="pw-toggle" onclick="togglePass('hrPasscodeInput', this)">👁</button>
             </div>
           </div>
-          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#0f172a,#1d4ed8);">Unlock HR Dashboard</button>
+          <button type="submit" class="btn-brand btn-role-hr">Unlock HR Dashboard</button>
         </form>
 
         <!-- ADMIN AUTH (Master Admin + 2 Sub-Admins) -->
@@ -170,7 +170,7 @@
               <button type="button" class="pw-toggle" onclick="togglePass('admPasswordInput', this)">👁</button>
             </div>
           </div>
-          <button type="submit" class="btn-brand" style="background:linear-gradient(135deg,#111827,#6d28d9);">Sign In to Admin Console</button>
+          <button type="submit" class="btn-brand btn-role-admin">Sign In to Admin Console</button>
           <div style="text-align:center;margin-top:10px;">
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('admPassFallback').classList.toggle('hidden')">Use Master Admin Passcode</button>
           </div>
@@ -298,7 +298,7 @@
               <div class="kpi-text-wrap">
                 <div class="kpi-value" id="stuKpiPendingTests">0</div>
                 <div class="kpi-label">Pending Tests</div>
-                <div class="kpi-sub">Pending from your trainer</div>
+                <div class="kpi-sub">Faculty-assigned topic-wise tests</div>
               </div>
             </div>
             <div class="kpi-card">
@@ -313,10 +313,23 @@
               <span class="kpi-icon-badge kpi-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
               <div class="kpi-text-wrap">
                 <div class="kpi-value" id="stuKpiAvgScore">—</div>
-                <div class="kpi-label">Avg Score</div>
-                <div class="kpi-sub">Across completed tests</div>
+                <div class="kpi-label">Overall Avg</div>
+                <div class="kpi-sub">See topic-wise breakdown below</div>
               </div>
             </div>
+          </div>
+
+          <div class="panel-card" id="stuTopicSummaryCard">
+            <div class="panel-header" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin-bottom:2px;">🎯 Topic-Wise Assessment Summary</h2>
+                <span style="font-size:0.76rem;color:var(--muted);">Check your score in each subject separately — one tough topic never defines your strengths</span>
+              </div>
+              <select id="stuTopicFilterSelect" style="width:auto;max-width:240px;min-width:165px;" onchange="renderStudentTopicSummary()">
+                <option value="">All Topics / Subjects</option>
+              </select>
+            </div>
+            <div id="stuTopicSummaryBody"><p style="color:var(--muted);margin:0;font-size:0.84rem;">Complete any topic test to see your subject-wise score breakdown here.</p></div>
           </div>
 
           <div class="panel-card" id="stuHotTopicsCard">
@@ -372,6 +385,31 @@
 
         <!-- TAB: TOPIC TESTS (Course -> Topic -> Subtopic) -->
         <section id="stu-tab-assessments" class="hidden">
+          <div class="panel-card" id="stuTopicTestsChartCard">
+            <div class="panel-header" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin-bottom:2px;">📊 Topic-Wise Performance Chart</h2>
+                <span style="font-size:0.76rem;color:var(--muted);">Average score &amp; tests taken per subject</span>
+              </div>
+              <select id="stuTopicChartSort" style="width:auto;max-width:200px;" onchange="renderStudentTestChart('topic')">
+                <option value="score_desc">Sort: Highest Score</option>
+                <option value="score_asc">Sort: Needs Focus</option>
+                <option value="count_desc">Sort: Most Tests</option>
+                <option value="name_asc">Sort: Name A–Z</option>
+              </select>
+            </div>
+            <div id="stuTopicChartBody"><p style="color:var(--muted);margin:0;font-size:0.84rem;">No completed topic tests yet.</p></div>
+          </div>
+          <div class="panel-card" id="stuCustomAsmCard">
+            <div class="panel-header" style="gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin-bottom:2px;">📂 Project &amp; File-Upload Assessments <span id="stuCustomAsmCount" class="badge badge-info" style="vertical-align:middle;">0</span></h2>
+                <span style="font-size:0.76rem;color:var(--muted);">Complete locally on your laptop and upload your .zip, .pdf, document, or project link</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentCustomAssessments()">↻ Refresh</button>
+            </div>
+            <div id="stuCustomAsmList"><p style="color:var(--muted);margin:0;font-size:0.84rem;">Loading custom assessments...</p></div>
+          </div>
           <div class="panel-card">
             <div class="panel-header" style="gap:8px;flex-wrap:wrap;">
               <h2>📝 Topic Tests (Course → Topic → Subtopic)</h2>
@@ -387,6 +425,21 @@
         <!-- TAB: JOB TESTS (SEPARATE FROM TOPIC TESTS) -->
         <section id="stu-tab-jobtests" class="hidden">
           <div id="stuJobTestResultBanner" class="alert" style="margin-top:0;margin-bottom:14px;"></div>
+          <div class="panel-card" id="stuJobTestsChartCard">
+            <div class="panel-header" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin-bottom:2px;">📊 Job Test Performance Summary</h2>
+                <span style="font-size:0.76rem;color:var(--muted);">Track your mock job-test scores by company / role</span>
+              </div>
+              <select id="stuJobChartSort" style="width:auto;max-width:200px;" onchange="renderStudentTestChart('job')">
+                <option value="score_desc">Sort: Highest Score</option>
+                <option value="score_asc">Sort: Needs Focus</option>
+                <option value="count_desc">Sort: Most Tests</option>
+                <option value="name_asc">Sort: Name A–Z</option>
+              </select>
+            </div>
+            <div id="stuJobChartBody"><p style="color:var(--muted);margin:0;font-size:0.84rem;">Complete any job test below to see your chart here.</p></div>
+          </div>
           <div class="panel-card">
             <div class="panel-header">
               <h2>💼 Completed Job Tests &amp; Scores <span id="stuJobTestScoresCount" class="badge badge-info">0</span></h2>
@@ -670,17 +723,20 @@
             <div class="panel-header" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
               <div>
                 <h2 style="margin-bottom:2px;">📚 Completed Topics <span id="facCompTopicsBadge" class="badge badge-info" style="vertical-align:middle;">Today: 0</span></h2>
-                <span style="font-size:0.76rem;color:var(--muted);">Track what you covered today &amp; in previous days</span>
+                <span style="font-size:0.76rem;color:var(--muted);">Click any batch block below to filter both Completed Topics &amp; the KPI cards underneath</span>
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <select id="facCompBatchFilter" style="width:auto;max-width:220px;" onchange="loadFacultyCompletedTopics()"><option value="">All Batches</option></select>
                 <button type="button" class="btn btn-primary btn-sm" onclick="openClassNotesModal()">🎙️ Upload Class Speech</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyCompletedTopics()">↻ Refresh</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="refreshFacultyOverview()">↻ Refresh</button>
               </div>
             </div>
+            <div id="facBatchBlocks" class="notion-batch-blocks"></div>
             <div id="facCompletedTopicsBody"><p style="color:var(--muted);margin:0;">Loading completed topics...</p></div>
           </div>
 
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 2px 8px;flex-wrap:wrap;">
+            <span id="facKpiScopeBadge" class="badge badge-neutral" style="font-size:0.72rem;">Showing: All Batches</span>
+          </div>
           <div class="kpi-grid">
             <div class="kpi-card">
               <span class="kpi-icon-badge kpi-teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
@@ -804,6 +860,21 @@
             <div id="facCurriculumTree"><p style="color:var(--muted);margin:0;">Loading structured curriculum...</p></div>
           </div>
 
+          <div id="facCustomAsmCard" class="panel-card">
+            <div class="panel-header" style="gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin-bottom:2px;">📂 Custom Project / File Assessments</h2>
+                <span style="font-size:0.76rem;color:var(--muted);">Assign hands-on projects or document tasks — students upload .zip, .pdf, or project links</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="facCustomAsmBatchFilter" style="width:auto;max-width:220px;" onchange="loadFacultyCustomAssessments()"><option value="">All Batches</option></select>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openCustomAsmModal()">+ Assign Custom Assessment</button>
+              </div>
+            </div>
+            <div id="facCustomAsmFeedback" class="alert" style="margin:6px 0;"></div>
+            <div id="facCustomAsmList"><p style="color:var(--muted);margin:0;font-size:0.84rem;">No custom assessments assigned yet.</p></div>
+          </div>
+
           <div id="facManualTopicsCard" class="panel-card hidden">
             <div class="panel-header">
               <h2>📚 Extra Custom Topics</h2>
@@ -821,12 +892,24 @@
         <!-- TAB: RESULTS -->
         <section id="fac-tab-results" class="hidden">
           <div class="panel-card">
-            <div class="panel-header">
+            <div class="panel-header" style="gap:8px;flex-wrap:wrap;">
               <h2>🏆 Student Marks &amp; Weak Topics</h2>
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <select id="facResBatchFilter" style="width:auto;max-width:100%;min-width:0;" onchange="renderFacultyResultsFiltered()"><option value="">All Batches</option></select>
-                <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyResults()">↻ Refresh</button>
-              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyResults()">↻ Refresh</button>
+            </div>
+            <div class="filter-bar" style="margin-bottom:12px;">
+              <input id="facResSearchInput" type="text" placeholder="Search student or topic..." oninput="renderFacultyResultsFiltered()" />
+              <select id="facResBatchFilter" onchange="renderFacultyResultsFiltered()"><option value="">All Batches</option></select>
+              <select id="facResStatusFilter" onchange="renderFacultyResultsFiltered()">
+                <option value="">All Performance</option>
+                <option value="weak">Needs Focus (&lt;60%)</option>
+                <option value="strong">Strong (≥60%)</option>
+              </select>
+              <select id="facResSortFilter" onchange="renderFacultyResultsFiltered()">
+                <option value="weak_first">Sort: Weakest First</option>
+                <option value="avg_desc">Sort: Highest Avg</option>
+                <option value="subs_desc">Sort: Most Submissions</option>
+                <option value="name_asc">Sort: Name A–Z</option>
+              </select>
             </div>
             <div id="facPerfPieCard" style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fafc;margin-bottom:14px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -853,9 +936,12 @@
         <!-- TAB: CONSOLIDATED ANONYMOUS FEEDBACK -->
         <section id="fac-tab-feedback" class="hidden">
           <div class="panel-card">
-            <div class="panel-header">
+            <div class="panel-header" style="gap:8px;flex-wrap:wrap;">
               <h2>💬 Consolidated Anonymous Student Feedback</h2>
-              <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyFeedback()">↻ Refresh</button>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="facFbBatchFilter" style="width:auto;max-width:220px;" onchange="renderFacultyFeedbackFiltered()"><option value="">All Batches</option></select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadFacultyFeedback()">↻ Refresh</button>
+              </div>
             </div>
             <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">Student identities are completely concealed — only batch-level scores &amp; improvement points are shown.</p>
             <div id="facFeedbackBody">Loading...</div>
@@ -1701,13 +1787,95 @@
     </div>
   </div>
 
+  <!-- FACULTY: ASSIGN CUSTOM PROJECT / FILE ASSESSMENT -->
+  <div id="customAsmModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCustomAsmModal()">
+    <div class="modal-card" style="max-width:600px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:1.15rem;">📂 Assign Custom Assessment</h2>
+          <p style="margin:3px 0 0;font-size:0.8rem;color:var(--muted);">Give students a simple project, case study, or document task to upload as a .zip, .pdf, doc, or link.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;flex-shrink:0;" onclick="closeCustomAsmModal()">✕ Close</button>
+      </div>
+      <form id="customAsmForm">
+        <div class="field"><label for="caTitle">Assessment Name *</label><input id="caTitle" type="text" placeholder="e.g. Build a Sales Dashboard in Power BI" required /></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field" style="margin:0;"><label for="caBatch">Batch *</label><select id="caBatch" required></select></div>
+          <div class="field" style="margin:0;"><label for="caCourse">Subject / Topic (optional)</label><input id="caCourse" type="text" placeholder="e.g. Power BI, Python, SQL" /></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field" style="margin:0;"><label for="caDueDate">Due Date (optional)</label><input id="caDueDate" type="date" /></div>
+          <div class="field" style="margin:0;"><label for="caMaxScore">Max Score (optional)</label><input id="caMaxScore" type="number" min="1" max="1000" value="100" /></div>
+        </div>
+        <div class="field">
+          <label for="caDesc">Description &amp; Instructions *</label>
+          <textarea id="caDesc" rows="5" placeholder="Explain clearly what students should build, include, and upload..." required></textarea>
+        </div>
+        <div id="caFeedback" class="alert" style="margin:8px 0;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeCustomAsmModal()">Cancel</button>
+          <button type="submit" id="caSubmitBtn" class="btn btn-primary">Assign Assessment →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FACULTY: VIEW & REVIEW CUSTOM ASSESSMENT SUBMISSIONS -->
+  <div id="customAsmSubsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCustomAsmSubsModal()">
+    <div class="modal-card" style="max-width:780px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div style="min-width:0;flex:1;">
+          <h2 id="casTitle" style="margin:0;font-size:1.15rem;">📂 Submissions</h2>
+          <p id="casMeta" style="margin:3px 0 0;font-size:0.78rem;color:var(--muted);"></p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;flex-shrink:0;" onclick="closeCustomAsmSubsModal()">✕ Close</button>
+      </div>
+      <div id="casFeedback" class="alert" style="margin:0 0 10px;"></div>
+      <div id="casBody">Loading submissions...</div>
+    </div>
+  </div>
+
+  <!-- STUDENT: SUBMIT CUSTOM ASSESSMENT FILE / LINK -->
+  <div id="stuCustomSubmitModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStuCustomSubmitModal()">
+    <div class="modal-card" style="max-width:580px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div style="min-width:0;flex:1;">
+          <h2 id="scsTitle" style="margin:0;font-size:1.15rem;">📤 Upload Assessment</h2>
+          <p id="scsMeta" style="margin:3px 0 0;font-size:0.78rem;color:var(--muted);"></p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;flex-shrink:0;" onclick="closeStuCustomSubmitModal()">✕ Close</button>
+      </div>
+      <div id="scsDesc" style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);font-size:0.84rem;margin-bottom:12px;white-space:pre-wrap;"></div>
+      <form id="scsForm">
+        <input id="scsAsmId" type="hidden" />
+        <div class="field">
+          <label for="scsFileInput">Upload File (.zip, .pdf, .doc, .docx, .py, .ipynb, .xlsx, .pptx — max 8 MB)</label>
+          <input id="scsFileInput" type="file" accept=".zip,.rar,.7z,.pdf,.doc,.docx,.txt,.md,.py,.ipynb,.js,.html,.css,.xlsx,.csv,.pptx" />
+        </div>
+        <div class="field">
+          <label for="scsExtUrl">Or Paste GitHub / Google Drive Link (optional)</label>
+          <input id="scsExtUrl" type="url" placeholder="https://github.com/... or https://drive.google.com/..." />
+        </div>
+        <div class="field">
+          <label for="scsNote">Short Note to Trainer (optional)</label>
+          <textarea id="scsNote" rows="2" placeholder="Any notes about your submission..."></textarea>
+        </div>
+        <div id="scsFeedback" class="alert" style="margin:8px 0;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeStuCustomSubmitModal()">Cancel</button>
+          <button type="submit" id="scsSubmitBtn" class="btn btn-primary">📤 Submit Work</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="/js/core.js?v=44"></script>
-  <script src="/js/auth.js?v=31"></script>
-  <script src="/js/student.js?v=43"></script>
-  <script src="/js/faculty.js?v=46"></script>
+  <script src="/js/auth.js?v=47"></script>
+  <script src="/js/student.js?v=47"></script>
+  <script src="/js/faculty.js?v=47"></script>
   <script src="/js/hr.js?v=34"></script>
   <script src="/js/admin.js?v=38"></script>
-  <script src="/js/curriculum.js?v=44"></script>
+  <script src="/js/curriculum.js?v=47"></script>
   <script src="/js/pwa_geo.js?v=35"></script>
   <script src="/js/boot.js?v=35"></script>
 </body>

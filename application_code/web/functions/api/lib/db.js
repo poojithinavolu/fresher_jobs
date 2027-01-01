@@ -15,6 +15,8 @@ async function ensureGeoTables(env) {
       env.DB.prepare("SELECT 1 FROM batch_daily_photos LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM student_job_funnel LIMIT 1"),
       env.DB.prepare("SELECT 1 FROM class_notes LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM custom_assessments LIMIT 1"),
+      env.DB.prepare("SELECT 1 FROM custom_assessment_submissions LIMIT 1"),
     ]);
     _geoTablesReady = true;
     return;
@@ -257,6 +259,50 @@ async function ensureGeoTables(env) {
     ),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_class_notes_batch_date ON class_notes(batch_name, att_date)`),
     env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_class_notes_topic_ref ON class_notes(topic_ref_id)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS custom_assessments (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        description TEXT NOT NULL,
+        course_name TEXT,
+        batch_name TEXT NOT NULL,
+        donor TEXT,
+        due_date TEXT,
+        max_score INTEGER DEFAULT 100,
+        faculty_email TEXT,
+        faculty_name TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_custom_asm_batch ON custom_assessments(batch_name)`),
+    env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS custom_assessment_submissions (
+        id TEXT PRIMARY KEY,
+        assessment_id TEXT NOT NULL,
+        student_email TEXT NOT NULL,
+        student_name TEXT,
+        batch_name TEXT,
+        file_name TEXT,
+        mime_type TEXT,
+        file_size INTEGER DEFAULT 0,
+        file_id TEXT,
+        file_url TEXT,
+        external_url TEXT,
+        student_note TEXT,
+        status TEXT DEFAULT 'Submitted',
+        score REAL,
+        max_score INTEGER DEFAULT 100,
+        faculty_feedback TEXT,
+        reviewed_by TEXT,
+        reviewed_at TEXT,
+        submitted_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(assessment_id, student_email)
+      )`
+    ),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_cas_asm ON custom_assessment_submissions(assessment_id)`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_cas_stu ON custom_assessment_submissions(student_email)`),
   ]);
   _geoTablesReady = true;
 }

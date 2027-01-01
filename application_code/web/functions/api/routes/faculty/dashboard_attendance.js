@@ -41,7 +41,7 @@ export async function handleFacultyDashboardAttendance(context, url, path, cfg) 
       if (isD1Enabled(env)) {
         await ensureGeoTables(env);
         const facEmail = String(auth.email || "").trim().toLowerCase();
-        const [batRes, stuCountsRes, topAgg, currAgg, asmAgg] = await Promise.all([
+        const [batRes, stuCountsRes, topAgg, currAgg, asmAgg, topByBatchRes, currByBatchRes, asmByBatchRes] = await Promise.all([
           isGeneric
             ? env.DB.prepare("SELECT * FROM batches ORDER BY created_at DESC").all()
             : env.DB.prepare("SELECT * FROM batches WHERE LOWER(faculty_email) = ? ORDER BY created_at DESC").bind(facEmail).all(),
@@ -56,6 +56,18 @@ export async function handleFacultyDashboardAttendance(context, url, path, cfg) 
           isGeneric
             ? env.DB.prepare("SELECT COUNT(*) AS cnt FROM assessments").first()
             : env.DB.prepare("SELECT COUNT(*) AS cnt FROM assessments WHERE LOWER(faculty_email) = ?").bind(facEmail).first(),
+          (isGeneric
+            ? env.DB.prepare("SELECT LOWER(TRIM(batch)) AS batch_key, COUNT(*) AS total, SUM(CASE WHEN LOWER(status) = 'covered' THEN 1 ELSE 0 END) AS covered FROM topics GROUP BY LOWER(TRIM(batch))").all()
+            : env.DB.prepare("SELECT LOWER(TRIM(batch)) AS batch_key, COUNT(*) AS total, SUM(CASE WHEN LOWER(status) = 'covered' THEN 1 ELSE 0 END) AS covered FROM topics WHERE LOWER(faculty_email) = ? GROUP BY LOWER(TRIM(batch))").bind(facEmail).all()
+          ).catch(() => ({ results: [] })),
+          (isGeneric
+            ? env.DB.prepare("SELECT LOWER(TRIM(batch_name)) AS batch_key, COUNT(*) AS total, SUM(CASE WHEN LOWER(status) = 'covered' THEN 1 ELSE 0 END) AS covered FROM curriculum_subtopics GROUP BY LOWER(TRIM(batch_name))").all()
+            : env.DB.prepare("SELECT LOWER(TRIM(batch_name)) AS batch_key, COUNT(*) AS total, SUM(CASE WHEN LOWER(status) = 'covered' THEN 1 ELSE 0 END) AS covered FROM curriculum_subtopics WHERE LOWER(faculty_email) = ? GROUP BY LOWER(TRIM(batch_name))").bind(facEmail).all()
+          ).catch(() => ({ results: [] })),
+          (isGeneric
+            ? env.DB.prepare("SELECT LOWER(TRIM(batch)) AS batch_key, COUNT(*) AS cnt FROM assessments GROUP BY LOWER(TRIM(batch))").all()
+            : env.DB.prepare("SELECT LOWER(TRIM(batch)) AS batch_key, COUNT(*) AS cnt FROM assessments WHERE LOWER(faculty_email) = ? GROUP BY LOWER(TRIM(batch))").bind(facEmail).all()
+          ).catch(() => ({ results: [] })),
         ]);
         const batRows = batRes.results || [];
         const hasAnyBatches = batRows.length > 0 || !isGeneric;
@@ -67,17 +79,37 @@ export async function handleFacultyDashboardAttendance(context, url, path, cfg) 
             if (row.batch_key) countByBatch[row.batch_key] = c;
             totalStudents += c;
           }
+          const topByB = {};
+          for (const row of topByBatchRes.results || []) {
+            if (row.batch_key) topByB[row.batch_key] = { total: Number(row.total || 0), covered: Number(row.covered || 0) };
+          }
+          const currByB = {};
+          for (const row of currByBatchRes.results || []) {
+            if (row.batch_key) currByB[row.batch_key] = { total: Number(row.total || 0), covered: Number(row.covered || 0) };
+          }
+          const asmByB = {};
+          for (const row of asmByBatchRes.results || []) {
+            if (row.batch_key) asmByB[row.batch_key] = Number(row.cnt || 0);
+          }
           const myBatches = batRows
             .filter((r) => r.name)
-            .map((r) => ({
-              id: r.id,
-              name: r.name,
-              donor: r.donor,
-              faculty_email: r.faculty_email,
-              faculty_name: r.faculty_name,
-              start_date: r.start_date,
-              student_count: countByBatch[String(r.name || "").trim().toLowerCase()] || 0,
-            }));
+            .map((r) => {
+              const bKey = String(r.name || "").trim().toLowerCase();
+              const tB = topByB[bKey] || { total: 0, covered: 0 };
+              const cB = currByB[bKey] || { total: 0, covered: 0 };
+              return {
+                id: r.id,
+                name: r.name,
+                donor: r.donor,
+                faculty_email: r.faculty_email,
+                faculty_name: r.faculty_name,
+                start_date: r.start_date,
+                student_count: countByBatch[bKey] || 0,
+                topics_total: tB.total + cB.total,
+                topics_covered: tB.covered + cB.covered,
+                assessments_count: asmByB[bKey] || 0,
+              };
+            });
           const myStudentsCount = isGeneric
             ? totalStudents
             : myBatches.reduce((sum, b) => sum + Number(b.student_count || 0), 0);
