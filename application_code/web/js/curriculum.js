@@ -351,14 +351,14 @@ async function openHotTopicDetail(skillName, updateHash = true) {
     const curatedHtml = curatedRoles.length
       ? `<div style="margin-bottom:16px;">
           <h3 style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Key Interview Subtopics by Role</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;">${curatedRoles.map(renderRoleCard).join("")}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start;">${curatedRoles.map(renderRoleCard).join("")}</div>
         </div>`
       : "";
 
     const otherHtml = otherRoles.length
       ? `<div>
           <h3 style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">${curatedRoles.length ? "Other Scraped Roles Requiring This Skill" : "Job Roles Requiring This Skill"}</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">${otherRoles.map(renderRoleCard).join("")}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start;">${otherRoles.map(renderRoleCard).join("")}</div>
         </div>`
       : "";
 
