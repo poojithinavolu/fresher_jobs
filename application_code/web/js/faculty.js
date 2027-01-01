@@ -777,9 +777,12 @@ async function handleClassPhotoSelected(input) {
 // =========================================================
 // CLASS SPEECH -> TODAY'S CLASS NOTES PDF (Faculty)
 // =========================================================
+let _cnEditingNoteId = "";
+
 function openClassNotesModal(preset = null) {
   const modal = document.getElementById("classNotesModal");
   if (!modal) return;
+  _cnEditingNoteId = String(preset?.note_id || "").trim();
   const batchSel = document.getElementById("cnBatch");
   const batches = (Array.isArray(facultyBatchesCache) && facultyBatchesCache.length)
     ? facultyBatchesCache
@@ -871,6 +874,7 @@ document.getElementById("classNotesForm")?.addEventListener("submit", async (e) 
     const res = await apiFetch("/api/faculty/class-notes", {
       method: "POST",
       body: JSON.stringify({
+        note_id: _cnEditingNoteId,
         topic_ref_id: document.getElementById("cnTopicRefId").value.trim(),
         source_type: document.getElementById("cnSourceType").value.trim() || "notes_only",
         batch_name: document.getElementById("cnBatch").value.trim(),

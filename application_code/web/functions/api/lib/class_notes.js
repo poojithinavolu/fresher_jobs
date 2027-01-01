@@ -508,7 +508,7 @@ function buildClassNotesPdfBase64(meta, markdownText) {
     pCmds.push("0.85 0.88 0.92 RG 0.6 w");
     pCmds.push(`${MARGIN_X} 42 m ${PAGE_W - MARGIN_X} 42 l S`);
     pCmds.push("0.42 0.46 0.53 rg");
-    const footLeft = `Quantum Learnings · Class Notes (${meta.att_date || istNowStr().slice(0, 10)})`;
+    const footLeft = `Quantum Learnings | Class Notes (${meta.att_date || istNowStr().slice(0, 10)})`;
     const footRight = `Page ${idx + 1} of ${totalPages}`;
     pCmds.push(`BT /F1 8 Tf ${MARGIN_X} 29 Td (${pdfEscape(footLeft)}) Tj ET`);
     pCmds.push(`BT /F1 8 Tf ${PAGE_W - MARGIN_X - 52} 29 Td (${pdfEscape(footRight)}) Tj ET`);

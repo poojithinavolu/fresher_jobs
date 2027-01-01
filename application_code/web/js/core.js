@@ -24,7 +24,8 @@ function esc(s) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function escJs(s) {
@@ -417,6 +418,7 @@ function renderCompletedTopicsWidget(bodyEl, payload, activeRange, setRangeFnNam
           } else {
             const parts = [];
             const payload = JSON.stringify({
+              note_id: note?.id || "",
               topic_ref_id: it.source === "notes_only" ? "" : (it.id || ""),
               source_type: it.source || "curriculum",
               batch_name: it.batch || "",
@@ -544,7 +546,7 @@ async function openClassNotesPreview(noteId) {
       n.transcript_words ? `${n.transcript_words} spoken words` : "",
     ].filter(Boolean).join(" · ");
     bodyEl.innerHTML = renderSimpleMarkdownHtml(n.notes_markdown || "No notes content found.");
-    if (n.file_url) {
+    if (n.file_url && /^https?:\/\//i.test(String(n.file_url))) {
       driveBtn.href = n.file_url;
       driveBtn.classList.remove("hidden");
     }

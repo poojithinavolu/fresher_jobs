@@ -808,10 +808,21 @@ export async function handleFacultyCurriculumTopics(context, url, path, cfg) {
         driveInfo = { ok: false, file_id: "", file_url: "", folder_url: "", error: e.message };
       }
 
-      // Reuse existing ID if faculty regenerates notes for the same topic_ref_id
-      const existing = topicRefId
-        ? await env.DB.prepare("SELECT id FROM class_notes WHERE topic_ref_id = ? LIMIT 1").bind(topicRefId).first()
-        : null;
+      // Reuse existing ID if faculty updates an existing note (note_id) or regenerates for the same topic_ref_id
+      const requestedNoteId = String(body.note_id || "").trim();
+      let existing = null;
+      if (requestedNoteId) {
+        const row = await env.DB.prepare("SELECT id, faculty_email FROM class_notes WHERE id = ? LIMIT 1").bind(requestedNoteId).first();
+        if (row) {
+          const isGeneric = !facEmail || facEmail === "faculty@quantumlearnings.in" || auth.role === "admin";
+          if (isGeneric || String(row.faculty_email || "").trim().toLowerCase() === facEmail) {
+            existing = row;
+          }
+        }
+      }
+      if (!existing && topicRefId) {
+        existing = await env.DB.prepare("SELECT id FROM class_notes WHERE topic_ref_id = ? LIMIT 1").bind(topicRefId).first();
+      }
       const noteId = existing?.id || makeId("NOTE");
       const now = istNowStr();
 

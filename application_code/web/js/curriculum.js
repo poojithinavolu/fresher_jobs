@@ -101,6 +101,7 @@ function renderFacultyCurriculumTree() {
                         const isCov = s.status === "Covered";
                         const note = s.class_note || null;
                         const notePayload = JSON.stringify({
+                          note_id: note?.id || "",
                           topic_ref_id: s.id || "",
                           source_type: "curriculum",
                           batch_name: s.batch_name || batchName || "",
