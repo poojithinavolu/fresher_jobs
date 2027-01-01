@@ -73,7 +73,7 @@ async function loadFacultyDashboard() {
     }
 
     document.getElementById("facBatchesList").innerHTML = facultyBatchesCache.length
-      ? facultyBatchesCache.map((b) => `<span class="badge badge-info" style="margin:4px;font-size:0.82rem;padding:6px 12px;">${esc(b.name)} · ${esc(b.donor)} (${b.student_count || 0} students)</span>`).join("")
+      ? facultyBatchesCache.map((b) => `<span class="badge badge-info" style="margin:4px;font-size:0.82rem;padding:6px 12px;white-space:normal;word-break:break-word;max-width:100%;line-height:1.3;">${esc(b.name)} · ${esc(b.donor)} (${b.student_count || 0} students)</span>`).join("")
       : `<p style="color:var(--muted);">No batches assigned yet. Ask Admin to assign batches.</p>`;
   } catch (err) {
     document.getElementById("facBatchesList").innerHTML = `<p style="color:var(--muted);">${esc(err.message)}</p>`;
