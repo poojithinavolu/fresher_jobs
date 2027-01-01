@@ -1,0 +1,44 @@
+name: Portal & Scraper CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "application_code/**"
+      - "tests/**"
+      - "*.py"
+      - ".github/workflows/portal-ci.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: |
+          if [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
+          pip install -q pytest
+
+      - name: Run default portal verification (syntax, DOM, sw.js sync, node --test)
+        run: node application_code/scripts/verify_all.mjs
+
+      - name: Run Python test suite
+        run: python -m pytest -q
+
+      - name: Run read-only live portal benchmark & RBAC smoke test
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: node application_code/scripts/benchmark_portal.mjs

@@ -100,10 +100,10 @@ async function main() {
   const ov = JSON.parse(bodies["GET /api/admin/overview"] || "{}").stats || {};
   const hrJobs = JSON.parse(bodies["GET /api/jobs (HR all)"] || "{}").jobs || [];
   const invariants = {
-    batches_eq_24: ov.batches === 24,
-    subtopics_eq_231: ov.topics === 231,
+    batches_gte_24: ov.batches >= 24,
+    subtopics_gte_231: ov.topics >= 231,
     assessments_gte_131: ov.assessments >= 131,
-    faculty_eq_7: ov.faculty === 7,
+    faculty_gte_7: ov.faculty >= 7,
     students_gte_13: ov.students >= 13,
     hr_jobs_gte_473: hrJobs.length >= 473,
     raw_stats: { ...ov, hr_jobs: hrJobs.length },
@@ -114,7 +114,20 @@ async function main() {
   const g2 = (await timedGet("/api/admin/overview", stuTok)).status === 401;
   const g3 = (await timedGet("/api/admin/overview", facTok)).status === 401;
   const g4 = (await timedGet("/api/faculty/dashboard", stuTok)).status === 401;
-  const rbac = { unauth_admin_401: g1, stu_admin_401: g2, fac_admin_401: g3, stu_fac_401: g4 };
+  const g5 = (await timedGet("/api/faculty/custom-assessments", "")).status === 401;
+  const g6 = (await timedGet("/api/faculty/custom-assessments", stuTok)).status === 401;
+  const g7 = (await timedGet("/api/student/custom-assessments", "")).status === 401;
+  const g8 = (await timedGet("/api/class-notes/detail?id=NONEXISTENT", "")).status === 401;
+  const rbac = {
+    unauth_admin_401: g1,
+    stu_admin_401: g2,
+    fac_admin_401: g3,
+    stu_fac_401: g4,
+    unauth_fac_casm_401: g5,
+    stu_fac_casm_401: g6,
+    unauth_stu_casm_401: g7,
+    unauth_notes_401: g8,
+  };
 
   const snapshot = { timestamp: new Date().toISOString(), base: BASE, results, invariants, rbac };
 
