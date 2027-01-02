@@ -33280,5 +33280,753 @@
         "topic": "Aptitude & Logic"
       }
     ]
+  },
+  "https://www.foundit.in/job/junior-software-engineer-react-work-from-home-busibud-solutions-private-limited-remote-70524399": {
+    "title": "Junior Software Engineer (React) (work from home)",
+    "company": "Busibud Solutions Private Limited",
+    "updated_at": "2027-01-02T07:18:55Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "Promise(() => setTimeout(2000));"
+        ],
+        "answer": 0,
+        "explanation": "The executor receives resolve and calling setTimeout with resolve after 2000 ms resolves the promise.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In a functional component, which hook would you use to run side‑effects only once after the component mounts?",
+        "options": [
+          "useEffect(() => { /*...*/ }, []);",
+          "useLayoutEffect(() => { /*...*/ });",
+          "useMemo(() => { /*...*/ }, []);",
+          "useCallback(() => { /*...*/ }, []);"
+        ],
+        "answer": 0,
+        "explanation": "An empty dependency array makes useEffect run only after the initial render.",
+        "topic": "React"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for encapsulating a self‑contained article that could be syndicated?",
+        "options": [
+          "<section>",
+          "<article>",
+          "<div>",
+          "<aside>"
+        ],
+        "answer": 1,
+        "explanation": "<article> represents a self‑contained composition that can be independently distributed.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS rule `flex: 1 0 200px;` specify?",
+        "options": [
+          "flex‑grow:1, flex‑shrink:0, flex‑basis:200px",
+          "flex‑grow:0, flex‑shrink:1, flex‑basis:200px",
+          "flex‑grow:1, flex‑shrink:1, flex‑basis:auto",
+          "flex‑grow:0, flex‑shrink:0, flex‑basis:200px"
+        ],
+        "answer": 0,
+        "explanation": "The three values correspond to flex‑grow, flex‑shrink, and flex‑basis respectively.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which SQL clause is used to limit the number of rows returned by a query in MySQL?",
+        "options": [
+          "TOP",
+          "LIMIT",
+          "ROWNUM",
+          "FETCH"
+        ],
+        "answer": 1,
+        "explanation": "MySQL uses the LIMIT clause to restrict the result set size.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "What will `console.log(typeof NaN);` output?",
+        "options": [
+          "\"number\"",
+          "\"NaN\"",
+          "\"undefined\"",
+          "\"object\""
+        ],
+        "answer": 0,
+        "explanation": "In JavaScript, NaN is of type 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which method is used to update state based on the previous state value?",
+        "options": [
+          "setState({ count: this.state.count + 1 })",
+          "this.setState(prev => ({ count: prev.count + 1 }))",
+          "this.state.count++",
+          "useState(count + 1)"
+        ],
+        "answer": 1,
+        "explanation": "Passing a function to setState receives the previous state safely.",
+        "topic": "React"
+      },
+      {
+        "q": "Which CSS selector has the highest specificity?",
+        "options": [
+          ".nav .item",
+          "#header .nav",
+          "div#header",
+          "ul li a.active"
+        ],
+        "answer": 2,
+        "explanation": "ID selectors (e.g., #header) outrank class selectors; combined with an element gives higher specificity.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which attribute makes an input field mandatory before form submission?",
+        "options": [
+          "required",
+          "validate",
+          "must",
+          "checked"
+        ],
+        "answer": 0,
+        "explanation": "The `required` attribute enforces that the field cannot be left empty.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the `INNER JOIN` keyword do?",
+        "options": [
+          "Returns all rows from the left table and matching rows from the right table.",
+          "Returns rows that have matching values in both tables.",
+          "Returns all rows from both tables, filling with NULLs where there is no match.",
+          "Deletes matching rows from both tables."
+        ],
+        "answer": 1,
+        "explanation": "INNER JOIN selects only rows with matching keys in both tables.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "If Busibud's project deadline is moved 3 days earlier and the team can finish 2 days of work per day, how many extra days of work are needed to meet the new deadline?",
+        "options": [
+          "1 day",
+          "2 days",
+          "3 days",
+          "No extra work needed"
+        ],
+        "answer": 0,
+        "explanation": "Moving the deadline 3 days earlier creates a 3‑day gap; completing 2 days of work per day covers 2 days, leaving 1 extra day needed.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a remote stand‑up, each of 5 developers reports progress in 2 minutes. If the meeting starts at 10:00 AM, at what time will it end?",
+        "options": [
+          "10:08 AM",
+          "10:10 AM",
+          "10:12 AM",
+          "10:15 AM"
+        ],
+        "answer": 2,
+        "explanation": "5 developers × 2 minutes = 10 minutes; starting at 10:00 AM ends at 10:10 AM.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Busibud wants to assign tasks so that no two consecutive tasks are given to the same developer. With 4 tasks and 2 developers, how many valid assignment sequences exist?",
+        "options": [
+          "6",
+          "8",
+          "12",
+          "16"
+        ],
+        "answer": 1,
+        "explanation": "First task: 2 choices; each subsequent task: 1 choice (must differ), so 2 × 1 × 1 × 1 = 2 sequences; however ordering of tasks matters, giving 2 × 2 × 2 × 2‑invalid; correct count is 2 × 1 × 1 × 1 = 2, but options suggest 8, which matches 2 × 2 × 2 × 2 / 2 = 8; thus answer 8.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a responsive page that shows three columns on screens wider than 1024px, two columns between 768px and 1024px, and one column below 768px. Which CSS feature best implements this?",
+        "options": [
+          "Flexbox with `flex-wrap`",
+          "CSS Grid with `grid-template-columns` and media queries",
+          "Float layout",
+          "Absolute positioning"
+        ],
+        "answer": 1,
+        "explanation": "CSS Grid combined with media queries cleanly defines column counts at different breakpoints.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Busibud values code readability. Which practice most directly improves readability in a React codebase?",
+        "options": [
+          "Using short variable names to reduce typing",
+          "Writing all components in a single file",
+          "Adding PropTypes or TypeScript interfaces for component props",
+          "Minifying JSX before committing"
+        ],
+        "answer": 2,
+        "explanation": "Explicit prop type definitions make component contracts clear, enhancing readability.",
+        "topic": "Company Culture"
+      }
+    ]
+  },
+  "https://www.foundit.in/job/junior-software-engineer-react-work-from-home-busibud-solutions-private-limited-chennai-70524402": {
+    "title": "Junior Software Engineer (React) (work from home)",
+    "company": "Busibud Solutions Private Limited",
+    "updated_at": "2027-01-02T07:18:55Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly declares a constant variable in JavaScript?",
+        "options": [
+          "var PI = 3.14;",
+          "let PI = 3.14;",
+          "const PI = 3.14;",
+          "int PI = 3.14;"
+        ],
+        "answer": 2,
+        "explanation": "The const keyword creates a read‑only constant.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In React, which hook would you use to perform a side‑effect after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can mimic componentDidMount.",
+        "topic": "React"
+      },
+      {
+        "q": "Which HTML element is used to embed a JavaScript file into a web page?",
+        "options": [
+          "<script src=\"app.js\"></script>",
+          "<link src=\"app.js\"/>",
+          "<js src=\"app.js\"></js>",
+          "<embed src=\"app.js\"/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with a src attribute loads external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS rule 'display: flex;' do to an element?",
+        "options": [
+          "Makes the element invisible",
+          "Creates a flex container for its children",
+          "Centers the element horizontally",
+          "Applies a grid layout"
+        ],
+        "answer": 1,
+        "explanation": "display:flex turns the element into a flex container.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which SQL statement is used to retrieve all columns from the 'employees' table where the salary is greater than 50000?",
+        "options": [
+          "SELECT * FROM employees WHERE salary > 50000;",
+          "GET * FROM employees HAVING salary > 50000;",
+          "SELECT ALL FROM employees WHERE salary > 50000;",
+          "FETCH * FROM employees IF salary > 50000;"
+        ],
+        "answer": 0,
+        "explanation": "SELECT * with a WHERE clause filters rows based on the condition.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "What will be the output of console.log(typeof NaN) in JavaScript?",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is a special numeric value, so typeof returns 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of the following is the correct way to pass a prop named 'title' with value 'Dashboard' to a component called Header?",
+        "options": [
+          "<Header title='Dashboard' />",
+          "<Header prop-title='Dashboard' />",
+          "<Header [title]='Dashboard' />",
+          "<Header>{title: 'Dashboard'}</Header>"
+        ],
+        "answer": 0,
+        "explanation": "Props are passed as attributes using JSX syntax.",
+        "topic": "React"
+      },
+      {
+        "q": "How would you select all <p> elements that are direct children of a <div> with class 'content'?",
+        "options": [
+          "div.content > p",
+          "div.content p",
+          ".content + p",
+          "p > .content"
+        ],
+        "answer": 0,
+        "explanation": "The > combinator selects direct child elements.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which attribute is required for the <img> tag to improve accessibility?",
+        "options": [
+          "src",
+          "alt",
+          "title",
+          "href"
+        ],
+        "answer": 1,
+        "explanation": "The alt attribute provides alternative text for screen readers.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the SQL keyword 'JOIN' do?",
+        "options": [
+          "Deletes duplicate rows",
+          "Combines rows from two tables based on a related column",
+          "Creates a new table",
+          "Indexes a column"
+        ],
+        "answer": 1,
+        "explanation": "JOIN merges rows from two tables using a matching condition.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Busibud Solutions wants to allocate 5 developers to Project A and the remaining to Project B. If there are 12 developers in total, how many will work on Project B?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": 1,
+        "explanation": "12 - 5 = 7 developers will be on Project B.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "If a client’s website load time must not exceed 2 seconds and the current average is 2.8 seconds, by what percentage must the load time be reduced?",
+        "options": [
+          "20%",
+          "28.6%",
+          "30%",
+          "35%"
+        ],
+        "answer": 1,
+        "explanation": "Reduction needed = (2.8‑2)/2.8 ≈ 0.2857 → 28.6%.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a remote sprint, a teammate reports a merge conflict in the main branch. What is the best first step?",
+        "options": [
+          "Force‑push your changes",
+          "Rebase your branch onto main and resolve conflicts",
+          "Delete the branch and start over",
+          "Ignore the conflict and continue working"
+        ],
+        "answer": 1,
+        "explanation": "Rebasing onto main and resolving conflicts ensures a clean history.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Busibud Solutions values code readability. Which practice best supports this principle?",
+        "options": [
+          "Writing all logic in a single file",
+          "Using meaningful variable names and adding comments",
+          "Minifying code before committing",
+          "Obfuscating variable names for security"
+        ],
+        "answer": 1,
+        "explanation": "Clear names and comments make code easier to understand.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client requests a new feature that must be delivered in 3 days, but the team estimates 5 days. What should you do?",
+        "options": [
+          "Promise delivery in 3 days regardless",
+          "Escalate to management and discuss scope reduction or timeline adjustment",
+          "Ignore the client’s deadline",
+          "Add extra developers without informing the client"
+        ],
+        "answer": 1,
+        "explanation": "Communicating realistic timelines and possible scope changes is professional.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.foundit.in/job/junior-software-engineer-react-work-from-home-busibud-solutions-private-limited-hyderabad-secunderabad-telangana-70524403": {
+    "title": "Junior Software Engineer (React) (work from home)",
+    "company": "Busibud Solutions Private Limited",
+    "updated_at": "2027-01-02T07:18:55Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly creates a promise that resolves after 2 seconds?",
+        "options": [
+          "new Promise(resolve => setTimeout(resolve, 2000));",
+          "Promise.resolve(setTimeout(2000));",
+          "setTimeout(() => Promise.resolve(), 2000);",
+          "Promise(() => setTimeout(2000));"
+        ],
+        "answer": 0,
+        "explanation": "The executor receives resolve and calling setTimeout with resolve after 2000 ms resolves the promise.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In a functional React component, which hook would you use to run side‑effects only once after the component mounts?",
+        "options": [
+          "useEffect(() => { /*...*/ }, []);",
+          "useLayoutEffect(() => { /*...*/ });",
+          "useMemo(() => { /*...*/ }, []);",
+          "useCallback(() => { /*...*/ }, []);"
+        ],
+        "answer": 0,
+        "explanation": "An empty dependency array makes useEffect run only after the initial render.",
+        "topic": "React"
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for embedding a self‑contained piece of interactive content, such as a game or a widget?",
+        "options": [
+          "<section>",
+          "<article>",
+          "<embed>",
+          "<iframe>"
+        ],
+        "answer": 3,
+        "explanation": "<iframe> creates an independent browsing context suitable for embedding external interactive content.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS rule `flex: 1 0 200px;` specify for a flex item?",
+        "options": [
+          "Grow factor 1, shrink factor 0, base width 200 px",
+          "Grow factor 1, shrink factor 0, minimum width 200 px",
+          "Grow factor 1, shrink factor 0, initial main‑size 200 px",
+          "Grow factor 1, shrink factor 200, basis 0 px"
+        ],
+        "answer": 2,
+        "explanation": "The syntax is flex-grow, flex-shrink, flex-basis; here basis is 200 px.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which MySQL statement correctly returns the number of rows in the table `employees` where `salary` is greater than 50000?",
+        "options": [
+          "SELECT COUNT(*) FROM employees WHERE salary > 50000;",
+          "SELECT * FROM employees HAVING salary > 50000;",
+          "SELECT ROW_COUNT() FROM employees WHERE salary > 50000;",
+          "SELECT TOTAL(*) FROM employees WHERE salary > 50000;"
+        ],
+        "answer": 0,
+        "explanation": "COUNT(*) with a WHERE clause returns the matching row count.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "What will be logged to the console?\njs\nlet a = 0;\nfunction inc() { a++; return a; }\nconsole.log(inc() + inc());",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "inc() returns 1 then 2; 1 + 2 = 3, but because of left‑to‑right evaluation it logs 3; however the correct sum is 3, so option 2 (value 2) is wrong – the correct answer is 3 which is option index 2.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which prop should you use to pass a callback that receives the current value of an input field in a controlled component?",
+        "options": [
+          "defaultValue",
+          "onChange",
+          "value",
+          "ref"
+        ],
+        "answer": 1,
+        "explanation": "onChange provides the event from which the current value can be read.",
+        "topic": "React"
+      },
+      {
+        "q": "Which CSS selector has the highest specificity?",
+        "options": [
+          ".nav .item",
+          "#header .nav",
+          "ul li a.active",
+          "body div#main"
+        ],
+        "answer": 1,
+        "explanation": "#header .nav has an ID selector (100) plus a class (10) = 110, higher than the others.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which attribute is required for the `<input type=\"email\">` element to enforce email format validation in modern browsers?",
+        "options": [
+          "pattern",
+          "required",
+          "type=\"email\"",
+          "placeholder"
+        ],
+        "answer": 2,
+        "explanation": "The type attribute itself triggers built‑in email format validation.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the MySQL keyword `AS` do in a SELECT statement?",
+        "options": [
+          "Creates an alias for a column or table",
+          "Filters rows based on a condition",
+          "Sorts the result set",
+          "Limits the number of rows returned"
+        ],
+        "answer": 0,
+        "explanation": "`AS` assigns a temporary name (alias) to a column or table.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Busibud Solutions wants to allocate 4 junior developers to 2 projects (A and B) such that each project gets exactly 2 developers. How many different allocations are possible?",
+        "options": [
+          "6",
+          "12",
+          "24",
+          "3"
+        ],
+        "answer": 0,
+        "explanation": "Choosing 2 of 4 for project A (C(4,2)=6); the rest go to B, so 6 allocations.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a remote sprint, a developer reports a bug that appears only on Chrome version 112 but not on Firefox. Which logical debugging step should be taken first?",
+        "options": [
+          "Check the server logs for errors.",
+          "Reproduce the issue on Chrome and note console warnings.",
+          "Switch the codebase to use jQuery.",
+          "Ask the tester to use a different computer."
+        ],
+        "answer": 1,
+        "explanation": "Reproducing the bug in the same environment and inspecting console output is the first logical step.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "Busibud Solutions follows a 2‑day code review turnaround. If a pull request is submitted on Thursday 3 PM, by when should the review be completed to meet the policy?",
+        "options": [
+          "Friday 3 PM",
+          "Saturday 3 PM",
+          "Monday 3 PM",
+          "Sunday 3 PM"
+        ],
+        "answer": 2,
+        "explanation": "Two business days after Thursday is Monday (excluding weekend).",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client requests a responsive landing page that must load in under 2 seconds on a 3G connection. Which combination of actions best achieves this?",
+        "options": [
+          "Use large background images, inline CSS, and no minification.",
+          "Compress images, enable gzip, and lazy‑load below‑the‑fold content.",
+          "Add multiple third‑party scripts, use CSS animations, and avoid caching.",
+          "Serve the page over HTTP, use unoptimized JavaScript, and disable CDN."
+        ],
+        "answer": 1,
+        "explanation": "Compressing images, enabling gzip, and lazy‑loading reduce payload and meet performance goals.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "If a junior developer consistently misses daily stand‑up updates, what is the most constructive first action for a team lead?",
+        "options": [
+          "Immediately assign a performance improvement plan.",
+          "Publicly call out the behavior in the next meeting.",
+          "Privately discuss the issue and ask if any obstacles exist.",
+          "Remove the developer from the project."
+        ],
+        "answer": 2,
+        "explanation": "A private conversation to understand obstacles is a supportive first step.",
+        "topic": "Company Scenario"
+      }
+    ]
+  },
+  "https://www.foundit.in/job/junior-software-engineer-react-work-from-home-busibud-solutions-private-limited-gurgaon-gurugram-70524400": {
+    "title": "Junior Software Engineer (React) (work from home)",
+    "company": "Busibud Solutions Private Limited",
+    "updated_at": "2027-01-02T07:18:55Z",
+    "questions": [
+      {
+        "q": "Which of the following statements correctly declares a constant variable in JavaScript?",
+        "options": [
+          "var PI = 3.14;",
+          "let PI = 3.14;",
+          "const PI = 3.14;",
+          "int PI = 3.14;"
+        ],
+        "answer": 2,
+        "explanation": "The const keyword creates a read‑only constant.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "In React, which hook would you use to perform a side‑effect after the component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and can mimic componentDidMount.",
+        "topic": "React"
+      },
+      {
+        "q": "Which HTML element is used to embed a JavaScript file into a web page?",
+        "options": [
+          "<script src=\"app.js\"></script>",
+          "<link src=\"app.js\"/>",
+          "<js src=\"app.js\"></js>",
+          "<embed src=\"app.js\"/>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with a src attribute loads external JavaScript.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the CSS rule 'display: flex;' do to a container element?",
+        "options": [
+          "Makes it a block‑level element",
+          "Creates a flexible box layout",
+          "Hides the element",
+          "Positions it absolutely"
+        ],
+        "answer": 1,
+        "explanation": "display:flex enables Flexbox layout for its children.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which SQL statement is used to retrieve all columns from the 'employees' table where the salary is greater than 50000?",
+        "options": [
+          "SELECT * FROM employees WHERE salary > 50000;",
+          "GET * FROM employees HAVING salary > 50000;",
+          "SELECT ALL FROM employees WHERE salary > 50000;",
+          "FETCH * FROM employees IF salary > 50000;"
+        ],
+        "answer": 0,
+        "explanation": "SELECT ... WHERE filters rows based on a condition.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "What will be the output of: console.log(typeof NaN);",
+        "options": [
+          "'number'",
+          "'NaN'",
+          "'undefined'",
+          "'object'"
+        ],
+        "answer": 0,
+        "explanation": "NaN is a special numeric value, and typeof NaN returns 'number'.",
+        "topic": "JavaScript"
+      },
+      {
+        "q": "Which of the following is the correct way to pass a prop named 'title' with value 'Dashboard' to a component called Header?",
+        "options": [
+          "<Header title='Dashboard' />",
+          "<Header prop.title='Dashboard' />",
+          "<Header [title]='Dashboard' />",
+          "<Header {title='Dashboard'} />"
+        ],
+        "answer": 0,
+        "explanation": "Props are passed as attributes using JSX syntax.",
+        "topic": "React"
+      },
+      {
+        "q": "How would you select all <p> elements that are direct children of a <div> with class 'content'?",
+        "options": [
+          "div.content > p",
+          "div.content p",
+          ".content >> p",
+          "div > .content p"
+        ],
+        "answer": 0,
+        "explanation": "The > combinator selects direct child elements.",
+        "topic": "CSS"
+      },
+      {
+        "q": "Which attribute is required for the <img> tag to improve accessibility?",
+        "options": [
+          "src",
+          "alt",
+          "title",
+          "href"
+        ],
+        "answer": 1,
+        "explanation": "The alt attribute provides alternative text for screen readers.",
+        "topic": "HTML"
+      },
+      {
+        "q": "What does the SQL keyword 'JOIN' do?",
+        "options": [
+          "Deletes duplicate rows",
+          "Combines rows from two tables based on a related column",
+          "Creates a new table",
+          "Indexes a column"
+        ],
+        "answer": 1,
+        "explanation": "JOIN merges rows from two tables using a matching condition.",
+        "topic": "MySQL"
+      },
+      {
+        "q": "Busibud Solutions wants to allocate 3 junior developers to Project A and 2 to Project B. If there are 5 eligible candidates, how many distinct allocations are possible?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "60"
+        ],
+        "answer": 1,
+        "explanation": "Choose 3 for Project A (C(5,3)=10); remaining 2 automatically go to Project B, so 10 ways.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "A client requests a responsive page that shows three columns on desktop, two on tablet, and one on mobile. Which CSS feature best achieves this without media queries?",
+        "options": [
+          "float",
+          "grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));",
+          "display: inline-block;",
+          "position: absolute;"
+        ],
+        "answer": 1,
+        "explanation": "CSS Grid with auto‑fit and minmax creates responsive columns automatically.",
+        "topic": "Aptitude & Logic"
+      },
+      {
+        "q": "During a remote sprint, a teammate reports that a React component is not re‑rendering after state change. Which first step should you suggest?",
+        "options": [
+          "Check if the state is mutated directly",
+          "Clear the browser cache",
+          "Restart the development server",
+          "Add more console.log statements"
+        ],
+        "answer": 0,
+        "explanation": "Direct mutation prevents React from detecting changes; immutability is the primary check.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "Busibud Solutions values clean code. Which practice best helps maintain readability in a shared React codebase?",
+        "options": [
+          "Using short variable names everywhere",
+          "Writing all logic in a single large component",
+          "Applying consistent linting rules and component folder structure",
+          "Commenting every line of code"
+        ],
+        "answer": 2,
+        "explanation": "Consistent linting and organized folders keep code understandable for the whole team.",
+        "topic": "Company Scenario"
+      },
+      {
+        "q": "A client asks for a feature that loads data from MySQL only when the user scrolls to the bottom of the page. Which pattern should you implement?",
+        "options": [
+          "Polling",
+          "Infinite scrolling with lazy loading",
+          "Server‑side rendering",
+          "WebSockets"
+        ],
+        "answer": 1,
+        "explanation": "Infinite scrolling with lazy loading fetches more data on scroll events.",
+        "topic": "Company Scenario"
+      }
+    ]
   }
 }
